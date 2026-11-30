@@ -136,6 +136,73 @@ def ons_ena_monthly(cache_dir=None, first_year=2016):
     return m, daily
 
 
+def first_month_inflow(daily, start, ree, rees, mu, sd, z0, phi, window=7, min_years=2):
+    """First-month inflow forecast from what ONS had published before `start` (CALIBRATION, not ONS's own forecast).
+
+    ONS's PMO prices the first month on its DECOMP/PMO inflow forecast (rain-runoff models driven by weather-model
+    rainfall); no ONS open-data dataset holds that forecast (S3 listing of dataset/: only realised ENA, EAR, hydrology
+    and load forecasts) and the deck's vazpast.dat holds only the 12 past months. The closest sourced information is the
+    realised daily ENA (ena_ree_di) up to the day before the start. Per REE, a least-squares regression, fitted on
+    the months ONS published before the start (from Jan 2017), of the standardised monthly mean ENA of month m on
+      zp = standardised mean of the month before the start (the PAR(1) predictor) and
+      a7 = mean anomaly of the last `window` days against a smoothed day-of-year climatology, in monthly sd units.
+    Out-of-sample (leave-one-year-out, 2016-26) RMSE in z units, mean of the 12 REEs: PAR(1) 0.608, zp + a7 0.569.
+    The regression residuals of every past month (one vector per month, so the REEs stay correlated) are the
+    first-stage openings: the first month gets a spread. Returns (z_first (R,), eps_first_openings (n, R), info)."""
+    start = pd.Timestamp(start)
+    d = daily[daily.index < start]
+    names = [ree.at[r, "ons_name"] for r in rees]
+    mm = d.resample("MS").mean()
+    full = d.resample("MS").count().min(axis=1)
+    mm = mm[full.reindex(mm.index).values >= np.array([t.days_in_month for t in mm.index]) - 1]
+    # smoothed day-of-year climatology of the daily ENA (21-day centred window)
+    doy = d.groupby(d.index.dayofyear).mean()
+    doy = pd.concat([doy.iloc[-30:], doy, doy.iloc[:30]]).rolling(21, center=True).mean().iloc[30:-30]
+
+    def predictors(S, c, r):
+        prev = S - pd.offsets.MonthBegin(1)
+        w = d[c][(d.index >= S - pd.Timedelta(days=window)) & (d.index < S)]
+        if len(w) < window or prev not in mm.index or pd.isna(mm.at[prev, c]):
+            return None
+        a7 = float((w.values - doy.loc[w.index.dayofyear, c].values).mean()) / sd.at[S.month, r]
+        zp = (mm.at[prev, c] - mu.at[prev.month, r]) / sd.at[prev.month, r]
+        return float(zp), a7
+
+    R = len(rees)
+    z_first = np.array(phi.loc[start.month, rees].values * z0, float)      # fallback = PAR(1)
+    resid_by = {}
+    info = []
+    for i, (r, c) in enumerate(zip(rees, names)):
+        rows = []
+        for S in mm.index:
+            if S.year < 2017 or S + pd.offsets.MonthBegin(1) > start:
+                continue
+            pr = predictors(S, c, r)
+            if pr is None:
+                continue
+            y = (mm.at[S, c] - mu.at[S.month, r]) / sd.at[S.month, r]
+            rows.append((S, y, *pr))
+        pr0 = predictors(start, c, r)
+        if len(rows) < 12 * min_years or pr0 is None:
+            info.append(dict(ree=r, ree_name=c, n=len(rows), used="PAR(1) only"))
+            continue
+        X = np.array([[a, b] for _, _, a, b in rows])
+        y = np.array([t[1] for t in rows])
+        coef = np.linalg.lstsq(X, y, rcond=None)[0]
+        res = (y - X @ coef) * np.sqrt(len(y) / max(len(y) - 2, 1))
+        z_first[i] = float(np.array(pr0) @ coef)
+        for (S, *_), e in zip(rows, res):
+            resid_by.setdefault(S, np.full(R, np.nan))[i] = e
+        info.append(dict(ree=r, ree_name=c, n=len(rows), b_zp=round(float(coef[0]), 3), b_a7=round(float(coef[1]), 3),
+                         zp=round(pr0[0], 2), a7=round(pr0[1], 2), z_forecast=round(z_first[i], 2),
+                         z_par=round(float(phi.at[start.month, r] * z0[i]), 2), resid_sd=round(float(res.std()), 3),
+                         used="regression"))
+    M = np.array([v for v in resid_by.values()]) if resid_by else np.zeros((0, R))
+    # a REE without a regression (NaN) takes the PAR(1) residual scale: zero spread from this source
+    M = np.where(np.isnan(M), 0.0, M)
+    return z_first, M, pd.DataFrame(info).set_index("ree")
+
+
 def ena_history(ree, plants, cache_dir=None):
     """Calibrated monthly ENA history per REE (MWmed): rebuilt 1931-2015 x (least-squares scale vs ONS on the
     overlap), ONS's own monthly means from 2016. Returns (history, calibration table)."""
@@ -179,6 +246,94 @@ def par1(hist):
             phi.at[m, r] = float((a[ok] * b[ok]).sum() / (a[ok] ** 2).sum())
     resid = z - zl * phi.reindex(z.index.month).values
     return mu, sd, phi.clip(-0.95, 0.95), resid.dropna()
+
+
+PARP_MAX = 12            # state depth: lags 1..12 (the annual mean spans the previous 12 months)
+PARP_ZCRIT = 1.96        # 95% two-sided; PACF band = 1.96 / sqrt(N)
+
+
+def par_a(hist, pmax=6, with_annual=True, reduce_order=True):
+    """Periodic autoregression PAR(p)-A per REE and calendar month on the standardised monthly ENA
+    (dger.dat: ORDEM MAX. PAR(P) 6, AFLUENCIA ANUAL PARP 3 = annual component, 'exact with 12 axes').
+
+        z_t = sum_{i=1..p_m} phi_{m,i} z_{t-i} + psi_m a_t + e_t,
+        a_t = (A_t - mean_m(A)) / sd_m(A),  A_t = mean of the 12 raw monthly ENA before t
+            = sum_{j=1..12} c_{m,j} z_{t-j},  c_{m,j} = sd_{m-j} / (12 sd_m(A))     (exact, linear in the z lags)
+
+    Order p_m: the largest k <= pmax whose partial autocorrelation phi_kk (OLS of z_t on z_{t-1..t-k}, month m)
+    lies outside +/- 1.96 / sqrt(N) (min 1); with the annual term the highest lag is then dropped while its
+    |t| < 1.96 (deck 'REDUCAO DA ORDEM = 0 considers' - DERIVED reading of that flag). The equivalent lag
+    coefficients beta_{m,j} = phi_{m,j} (j <= p) + psi_m c_{m,j}, j = 1..12 are what the SDDP state needs.
+    Residuals are scaled by sqrt(N / (N - k)) (degrees of freedom) and kept by date for the cross-REE correlation.
+    Returns dict: mu, sd (month x ree), beta {month: ree x 12}, order, psi, nobs (month x ree frames), resid, info."""
+    h = hist.dropna()
+    cols = list(h.columns)
+    mu = h.groupby(h.index.month).mean()
+    sd = h.groupby(h.index.month).std()
+    z = (h - mu.reindex(h.index.month).values) / sd.reindex(h.index.month).values
+    A = h.rolling(12).mean().shift(1)                       # mean of the 12 months before t
+    sdA = A.groupby(A.index.month).std()
+    beta = {m: np.zeros((len(cols), PARP_MAX)) for m in range(1, 13)}
+    order = pd.DataFrame(index=range(1, 13), columns=cols, dtype=int)
+    psi = pd.DataFrame(0.0, index=range(1, 13), columns=cols)
+    nobs = pd.DataFrame(index=range(1, 13), columns=cols, dtype=int)
+    r2 = pd.DataFrame(index=range(1, 13), columns=cols, dtype=float)
+    resid = pd.DataFrame(np.nan, index=z.index, columns=cols)
+    for ri, r in enumerate(cols):
+        zl = pd.DataFrame({k: z[r].shift(k) for k in range(1, PARP_MAX + 1)})
+        for m in range(1, 13):
+            sel = (z.index.month == m)
+            sel &= np.arange(len(z)) >= PARP_MAX                # first year has no 12 lags
+            y = z.loc[sel, r].values
+            X = zl.loc[sel].values
+            N = len(y)
+            # annual regressor as an exact linear form in the lags
+            c = np.array([sd.at[((m - 1 - j) % 12) + 1, r] for j in range(1, PARP_MAX + 1)]) / (12 * sdA.at[m, r])
+            a = X @ c
+            p = 1
+            for k in range(1, pmax + 1):
+                b = np.linalg.lstsq(X[:, :k], y, rcond=None)[0]
+                if abs(b[-1]) > PARP_ZCRIT / np.sqrt(N):
+                    p = k
+            while True:
+                D = np.column_stack([X[:, :p], a]) if with_annual else X[:, :p]
+                b, *_ = np.linalg.lstsq(D, y, rcond=None)
+                e = y - D @ b
+                dof = N - D.shape[1]
+                s2 = float(e @ e) / dof
+                if not (reduce_order and with_annual and p > 1):
+                    break
+                cov = s2 * np.linalg.inv(D.T @ D)
+                if abs(b[p - 1] / np.sqrt(cov[p - 1, p - 1])) >= PARP_ZCRIT:
+                    break
+                p -= 1
+            bl = np.zeros(PARP_MAX)
+            bl[:p] = b[:p]
+            if with_annual:
+                bl += b[p] * c
+                psi.at[m, r] = b[p]
+            beta[m][ri] = bl
+            order.at[m, r] = p
+            nobs.at[m, r] = N
+            r2.at[m, r] = 1 - float(e @ e) / float(y @ y)
+            resid.loc[z.index[sel], r] = e * np.sqrt(N / dof)
+    return dict(mu=mu, sd=sd, beta=beta, order=order, psi=psi, nobs=nobs, r2=r2, resid=resid.dropna(),
+                z=z, hist=h, cols=cols)
+
+
+def par_lags(model, hist_to, start, ree_names=None):
+    """Initial 12 standardised lags (R x 12, column k = month start-1-k) from monthly ENA `hist_to` (DataFrame,
+    MS index, REE columns); a missing month is 0 (= its mean)."""
+    mu, sd = model["mu"], model["sd"]
+    z0 = np.zeros((len(model["cols"]), PARP_MAX))
+    for k in range(PARP_MAX):
+        d = start - pd.offsets.MonthBegin(k + 1)
+        if d in hist_to.index:
+            for i, r in enumerate(model["cols"]):
+                x = hist_to.at[d, r]
+                if pd.notna(x):
+                    z0[i, k] = (x - mu.at[d.month, r]) / sd.at[d.month, r]
+    return z0
 
 
 def ree_state(ree, cache_dir=None):
@@ -318,26 +473,15 @@ def modelled_unusable(nwf, ena_ree, efrac):
     return out
 
 
-def ree_storage_functions(ree_codes):
-    """NEWAVE's storage-dependent REE functions for the SDDP, from the deck (ree_energy.py), as coefficients
-    c0 + c1 e + c2 e^2 in e = stored energy / maximum, by calendar month (1-12) and REE:
-      fc     correction of the controllable inflow energy (1 at 65% of the useful volume)   NEWAVE's 3-point parabola
-      gh     maximum hydro generation, MW                                                    NEWAVE's 3-point parabola
-      evmin  minimum-outflow energy, MW                       straight line (least squares through the three points)
-      evap   evaporated energy, MW                            straight line (least squares through the three points)
-    NEWAVE uses parabolas for all four. Here a parabola is kept only where it leaves the cost-to-go convex in the
-    stored energy, so the Benders cuts stay valid: FC and GHmax are concave and enter as 'more water / more capacity
-    with more storage'; the minimum-outflow requirement and the evaporation loss grow with storage, where only a
-    straight line keeps convexity (a concave FC or GHmax parabola that came out convex would also fall back to it).
-    Also: gamma (controllable share of the inflow, month x REE), fio_lines (run-of-river loss lines per REE),
-    evmin_cost (penalid.dat VAZMIN, R$/MWh) and the tables for the workbook."""
+def _convex_coefficients(F, R, S):
+    """Coefficients c0 + c1 e + c2 e^2 per slot and REE of FC, GHmax, EVmin, EVAP from ree_energy.ree_functions: the
+    parabola where it keeps the cost-to-go convex, else the least-squares line. Returns ({key: [S arrays R x 3]},
+    largest relative deviation of the line fits)."""
     import ree_energy as re_
-    F = re_.ree_functions(ree_codes)
     g, coef = F["grid"], F["coef"]
-    R = len(ree_codes)
-    out = {k: {} for k in ("fc", "gh", "evmin", "evap")}
+    out = {k: [] for k in ("fc", "gh", "evmin", "evap")}
     dev = {k: 0.0 for k in out}
-    for mi in range(12):
+    for mi in range(S):
         for key, name, parab in (("fc", "FC", True), ("gh", "GHMAX", True), ("evmin", "EVMIN", False),
                                  ("evap", "EVAP", False)):
             c = np.zeros((R, 3))
@@ -353,7 +497,39 @@ def ree_storage_functions(ree_codes):
                     c[ri] = re_.line(e3, f3)
                     fit = c[ri, 0] + c[ri, 1] * np.asarray(e3)
                     dev[key] = max(dev[key], float(np.abs(fit - f3).max() / max(abs(f3[1]), 1e-9)))
-            out[key][mi + 1] = c
+            out[key].append(c)
+    return out, dev
+
+
+def ree_storage_functions_dated(ree_codes, slots):
+    """The same four functions as ree_storage_functions, one set per model month: ree_energy.ree_functions with
+    `slots` (deck_dates.slots: dated modif.dat entries, plants in service). Returns lists by stage for fc / gh / evmin /
+    evap (arrays R x 3), the 'limits' of ree_functions and the stored-energy maximum by slot."""
+    import ree_energy as re_
+    F = re_.ree_functions(ree_codes, slots)
+    out, dev = _convex_coefficients(F, len(ree_codes), len(slots))
+    return dict(fc_t=out["fc"], gh_t=out["gh"], evmin_t=out["evmin"], evap_t=out["evap"], limits=F["limits"],
+                earmax_t=F["grid"]["EA"][:, :, -1], gh_full_t=F["grid"]["GHMAX"][:, :, -1],
+                line_fit_deviation=dev)
+
+
+def ree_storage_functions(ree_codes):
+    """NEWAVE's storage-dependent REE functions for the SDDP, from the deck (ree_energy.py), as coefficients
+    c0 + c1 e + c2 e^2 in e = stored energy / maximum, by calendar month (1-12) and REE:
+      fc     correction of the controllable inflow energy (1 at 65% of the useful volume)   NEWAVE's 3-point parabola
+      gh     maximum hydro generation, MW                                                    NEWAVE's 3-point parabola
+      evmin  minimum-outflow energy, MW                       straight line (least squares through the three points)
+      evap   evaporated energy, MW                            straight line (least squares through the three points)
+    NEWAVE uses parabolas for all four. Here a parabola is kept only where it leaves the cost-to-go convex in the
+    stored energy, so the Benders cuts stay valid: FC and GHmax are concave and enter as 'more water / more capacity
+    with more storage'; the minimum-outflow requirement and the evaporation loss grow with storage, where only a
+    straight line keeps convexity (a concave FC or GHmax parabola that came out convex would also fall back to it).
+    Also: gamma (controllable share of the inflow, month x REE), fio_lines (run-of-river loss lines per REE),
+    evmin_cost (penalid.dat VAZMIN, R$/MWh) and the tables for the workbook."""
+    import ree_energy as re_
+    F = re_.ree_functions(ree_codes)
+    out, dev = _convex_coefficients(F, len(ree_codes), 12)
+    out = {k: {mi + 1: v[mi] for mi in range(12)} for k, v in out.items()}
     lines, lines_tab = re_.fio_loss_lines(ree_codes)
     pen = 0.0
     for ln in open(os.path.join(DECK, "penalid.dat"), encoding="latin-1").read().splitlines():
@@ -363,7 +539,7 @@ def ree_storage_functions(ree_codes):
     return dict(rees=list(ree_codes), fc=out["fc"], gh=out["gh"], evmin=out["evmin"], evap=out["evap"],
                 gamma=re_.controllable_share(ree_codes), fio_lines=[lines[r] for r in ree_codes], evmin_cost=pen,
                 table=F["table"], lines_table=lines_tab, line_fit_deviation=dev, earmax=F["earmax"], e65=F["e65"],
-                grid=g)
+                grid=F["grid"])
 
 
 def inflow_use(share, mu, alpha_t, losses_m, ree):
@@ -394,6 +570,18 @@ def inflow_use(share, mu, alpha_t, losses_m, ree):
                 su[j] = max(0.0, 1 - rest / sto)
         fio_u[m], sto_u[m] = fu, su
     return fio_u, sto_u
+
+
+def vminop_config():
+    """curva.dat first record (TIPO DE PENALIZACAO: 0-FIXA 1-MAXPEN; MES PENALIZACAO: 1 A 12; VMINOP SAZONAL NO
+    PRE/POS: 0-NAO CONSIDERA 1-CONSIDERA): the three integers on the line after the 'XXX XXX XXX' header.
+    Returns (tipo, mes_penalizacao, sazonal)."""
+    lines = open(os.path.join(DECK, "curva.dat"), encoding="latin-1").read().splitlines()
+    for i, ln in enumerate(lines):
+        if ln.strip().startswith("XXX XXX XXX"):
+            t = lines[i + 1].split()
+            return int(t[0]), int(t[1]), int(t[2])
+    raise ValueError("curva.dat: penalisation record not found")
 
 
 def vminop(months, ree_codes):
@@ -785,18 +973,177 @@ def thermals(cache_dir=None):
         avail = b.potencia_instalada * b.fator_capacidade_maximo / 100 * (1 - b.teif / 100) * \
             (1 - b.indisponibilidade_programada / 100)
         cvu = cvu_src.get(i, cl.get(i, np.nan))
+        from_ons = i in cvu_src
+        if from_ons and ct.at[i, "usina_existente"] == "NE" and cvu_src[i] == 0 and cl.get(i, 0) > 0:
+            # a plant not yet built that ONS lists at CVU 0 (e.g. Portocem I, 1.6 GW from Oct 2026, deck 707): taken as
+            # 'not declared yet' (ASSUMPTION), the deck value is used so it does not enter the merit order for free
+            cvu, from_ons = cl.get(i), False
         rows.append(dict(plant=i, name=ct.at[i, "nome_usina"].strip(), submarket=int(ct.at[i, "submercado"]),
                          status=ct.at[i, "usina_existente"], mw_installed=float(b.potencia_instalada),
-                         mw_avail=float(avail), cvu=float(cvu) if pd.notna(cvu) else np.nan,
-                         cvu_source="ONS" if i in cvu_src else "deck",
+                         mw_avail=float(avail), fcmax=float(b.fator_capacidade_maximo), teif=float(b.teif),
+                         ip=float(b.indisponibilidade_programada), cvu=float(cvu) if pd.notna(cvu) else np.nan,
+                         cvu_source="ONS" if from_ons else "deck",
                          **{f"gmin_{m}": float(gmin.at[i, m]) if m in gmin.columns else 0.0 for m in range(1, 14)}))
     th = pd.DataFrame(rows).set_index("plant")
     th = th[th.cvu.notna()]
     return th, cvu_info
 
 
+DECK_START = pd.Timestamp("2026-03-01")       # first study month of the PMO March 2026 deck (dger.dat)
+
+
+def deck_schedules_active(mode="auto"):
+    """expt.dat / manutt.dat of the deck hold dated schedules (2026-28) that were published with the March 2026 PMO.
+    'auto': used unless the run is a back-test as of a date before that PMO (nothing published after AS_OF may be
+    used); 'always' / 'never' force it (sensitivity runs)."""
+    if mode == "always":
+        return True
+    if mode == "never":
+        return False
+    return AS_OF is None or AS_OF >= DECK_START
+
+
+def _dger_int(label):
+    """First integer after `label` on its line of dger.dat (None if the line is missing)."""
+    import re
+    for line in open(os.path.join(DECK, "dger.dat"), encoding="latin-1"):
+        if label in line:
+            m = re.search(r"-?\d+", line[len(label):] if line.startswith(label) else line.split(label, 1)[1])
+            return int(m.group()) if m else None
+    return None
+
+
+def deck_thermal_schedules(th, months):
+    """The deck's dated thermal data that the base term.dat row does not carry, for the PMO plants in `th`:
+      expt.dat  POTEF (MW), FCMAX (%), TEIFT (%), IPTER (%) and GTMIN (MW), each valid from MI/AI to MF/AF (open end
+                if blank; outside the dates the term.dat value applies, as in NEWAVE);
+      manutt.dat  unit maintenance (start date, days, MW out). dger.dat 'No. ANOS MANUT.UTE'S' = 1: the first study
+                year (Mar 2026 - Feb 2027) takes each listed plant's programmed unavailability from the file (month
+                average MW out / available MW, REPLACING IPTER for those plants in those months - NEWAVE's rule as
+                I recall it from its manual, not verified against a primary text: ASSUMPTION; ONS's own expt GTMIN values
+                for the same plants fall by the same MW-days, e.g. ATLANTICO Jul-Aug 2026, which supports it).
+    Returns (avail months x plant MW, gmin months x plant MW, info dict). gmin is expt GTMIN where in force, else the
+    term.dat column of the month (2026) or its 'D+' column; GTMIN is clipped to availability by the solver."""
+    nw = _nw()
+    ex = nw.Expt.read(os.path.join(DECK, "expt.dat")).expansoes
+    mt = nw.Manutt.read(os.path.join(DECK, "manutt.dat")).manutencoes
+    n_years = _dger_int("ANOS MANUT") or 1
+    win_end = DECK_START + pd.DateOffset(years=n_years)
+
+    def inforce(e, kind, m):
+        r = e[e.tipo == kind]
+        hit = r[(r.data_inicio <= m) & (r.data_fim.isna() | (r.data_fim >= m))]
+        return float(hit.sort_values("data_inicio").modificacao.iloc[-1]) if len(hit) else None
+
+    out_mw = {}                       # (plant, month) -> maintenance MW-average
+    for _, r in mt.iterrows():
+        d0, d1 = r.data_inicio, r.data_inicio + pd.Timedelta(days=int(r.duracao))
+        for m in pd.date_range(d0.replace(day=1), d1, freq="MS"):
+            lo, hi = max(d0, m), min(d1, m + pd.offsets.MonthBegin(1))
+            days = max(0.0, (hi - lo).days)
+            out_mw[(int(r.codigo_usina), m)] = out_mw.get((int(r.codigo_usina), m), 0.0) + r.potencia * days / m.days_in_month
+    in_file = set(mt.codigo_usina.astype(int))
+    avail, gmin = {}, {}
+    n_man = 0
+    for j in th.index:
+        i = int(j) if not isinstance(j, str) else None
+        if i is None:
+            continue
+        b = th.loc[j]
+        e = ex[ex.codigo_usina == i]
+        a_s, g_s = [], []
+        for m in months:
+            pot = inforce(e, "POTEF", m)
+            pot = b.mw_installed if pot is None else pot
+            fc = inforce(e, "FCMAX", m)
+            fc = b.fcmax if fc is None else fc
+            teif = inforce(e, "TEIFT", m)
+            teif = b.teif if teif is None else teif
+            ip = inforce(e, "IPTER", m)
+            ip = b.ip if ip is None else ip
+            full = max(0.0, pot * fc / 100 * (1 - teif / 100))
+            if i in in_file and DECK_START <= m < win_end:
+                red = out_mw.get((i, m), 0.0)
+                av = max(0.0, full - red * (1 - teif / 100))
+                n_man += red > 0
+            else:
+                av = full * (1 - ip / 100)
+            gm = inforce(e, "GTMIN", m)
+            if gm is None:
+                gm = float(b[f"gmin_{m.month}"]) if m.year == 2026 else float(b["gmin_13"])
+            a_s.append(av)
+            g_s.append(min(gm, av))
+        avail[j], gmin[j] = a_s, g_s
+    return (pd.DataFrame(avail, index=months), pd.DataFrame(gmin, index=months),
+            dict(plants_with_maintenance=len(in_file & set(th.index)), plant_months_reduced=int(n_man),
+                 maintenance_window=f"{DECK_START:%b %Y} - {(win_end - pd.DateOffset(months=1)):%b %Y}"))
+
+
+def adterm_dispatch(months, plants):
+    """GNL anticipated dispatch (adterm.dat), if the deck switches it on (dger.dat 'DESP. ANTEC. GNL' = 1): per plant,
+    the generation (MW, mean over the file's patamares) already decided for the first `lag` study months (line k = month
+    k of the study). Returns (DataFrame months x plant MW, NaN = not fixed; info). The PMO March 2026 deck has the flag
+    at 0 and its two entries (Santa Cruz Nova, Porto de Sergipe I; lag 2) are all zero, so nothing is fixed here.
+    The lagged DECISION for later stages (state variable with cut gradients) is not built: see the model notes."""
+    flag = _dger_int("DESP. ANTEC.") or 0
+    ad = _nw().Adterm.read(os.path.join(DECK, "adterm.dat")).despachos
+    tab = pd.DataFrame(np.nan, index=months, columns=list(plants))
+    n_fixed = 0
+    if flag == 1 and ad is not None and len(ad):
+        for (code, lag), g in ad.groupby(["codigo_usina", "lag"]):
+            k = int(lag) - 1
+            if code in tab.columns and 0 <= k < len(months):
+                tab.iloc[k, tab.columns.get_loc(code)] = float(g.valor.mean())
+                n_fixed += 1
+    nz = float(ad.valor.abs().sum()) if ad is not None and len(ad) else 0.0
+    return tab, dict(flag=flag, plants=int(ad.codigo_usina.nunique()) if ad is not None and len(ad) else 0,
+                     lags=int(ad.lag.max()) if ad is not None and len(ad) else 0, sum_abs_MW=nz, fixed_plant_months=n_fixed)
+
+
+# ONS 'geracao_termica_despacho_2_ho' (hourly, MWmed, per plant: generation by dispatch reason, programmed and verified)
+OOM_DATASET = "geracao_termica_despacho_2_ho"
+OOM_COLS = {"verifrazaoeletrica": "electrical reason", "verifgarantiaenergetica": "energy security (CMSE)",
+            "verifgfom": "GFOM (fuel-shortfall compensation)", "verifreposicaoperdas": "replacement of losses",
+            "verifreservapotencia": "power reserve", "verifgsub": "substitution of a plant short of fuel",
+            "verifunitcommitment": "unit commitment (DESSEM ramps/min times)"}
+OOM_FIXED = ["verifrazaoeletrica", "verifgarantiaenergetica", "verifgfom", "verifreposicaoperdas", "verifreservapotencia"]
+
+
+def ons_dispatch_month(y, m, cache_dir=None):
+    """One month of ONS thermal dispatch by reason (per plant, hourly), or None."""
+    return ons_parquet(OOM_DATASET, f"GERACAO_TERMICA_DESPACHO-2_{y}_{m:02d}", cache_dir)
+
+
+def out_of_merit_known(as_of, days=28, cache_dir=None, columns=None):
+    """Thermal generation ONS dispatched outside the merit order for electrical / energy-security reasons, as known
+    at `as_of`: per plant (deck code), the mean MW of the `days` full days BEFORE as_of (verified generation by reason,
+    the hourly open data, nothing on or after as_of). Used only as an optional, labelled fixed inflexible generation:
+    NEWAVE itself does not dispatch such plants, so it never sets the price. Returns (Series MW by plant, info)."""
+    columns = columns or OOM_FIXED
+    end = pd.Timestamp(as_of).normalize()
+    start = end - pd.Timedelta(days=days)
+    frames = []
+    for per in sorted({(start.year, start.month), ((end - pd.Timedelta(days=1)).year, (end - pd.Timedelta(days=1)).month)}):
+        d = ons_dispatch_month(per[0], per[1], cache_dir)
+        if d is not None:
+            frames.append(d)
+    if not frames:
+        return pd.Series(dtype=float), dict(days=0)
+    d = pd.concat(frames)
+    d = d[(pd.to_datetime(d.din_instante) >= start) & (pd.to_datetime(d.din_instante) < end)]
+    if d.empty:
+        return pd.Series(dtype=float), dict(days=0)
+    cols = ["val_" + c for c in columns]
+    for c in cols:
+        d[c] = pd.to_numeric(d[c].astype(str), errors="coerce").fillna(0.0)
+    hrs = d.din_instante.nunique()
+    s = d.groupby("cod_usinaplanejamento")[cols].sum().sum(axis=1) / hrs
+    return s[s > 0], dict(days=round(hrs / 24, 1), window=f"{start:%Y-%m-%d} to {(end - pd.Timedelta(days=1)):%Y-%m-%d}",
+                          total_MW=round(float(s.sum()), 1), plants=int((s > 0).sum()))
+
+
 # ------------------------------------------------------------------ PDE 2035 (EPE) expansion
-PDE = os.path.join(HERE, "pde2035")
+PDE =os.path.join(HERE, "pde2035")
 # PDE 2035 decks use 11 planning subsystems; mapped to the PMO's 4 submarkets (Madeira = AC RO, Itaipu, Parana and
 # Teles Pires are in SE/CO in the PMO deck; Manaus-Amapa-Boa Vista, Belo Monte and Tapajos are in the North)
 PDE_SUB = {1: 1, 5: 1, 6: 1, 9: 1, 10: 1, 2: 2, 3: 3, 4: 4, 7: 4, 8: 4, 11: 4}

@@ -1,0 +1,4 @@
+start,variant,lead,month,iterations,model thermal MW (all),model avail MW,model gmin MW,lower bound,"ONS thermal MW (all plants, excl. export)","ONS thermal MW (deck plants, excl. export)",SE/CO model CMO,SE/CO ONS weekly CMO,S model CMO,S ONS weekly CMO,NE model CMO,NE ONS weekly CMO,N model CMO,N ONS weekly CMO
+2025-09-01,baseline_seed2,0,2025-09-01,40,6656.0,22975.0,4718.0,90652.9,8516.0,8157.0,156.2,311.9,156.2,311.9,156.2,311.9,156.2,311.9
+2025-09-01,baseline_seed2,1,2025-10-01,40,6427.0,22975.0,4718.0,90652.9,10666.0,10364.0,135.5,296.5,135.5,296.5,133.9,263.0,135.5,327.6
+2025-09-01,baseline_seed2,2,2025-11-01,40,6419.0,22975.0,4718.0,90652.9,11573.0,11269.0,102.5,326.4,102.5,326.4,100.7,326.4,102.5,326.4

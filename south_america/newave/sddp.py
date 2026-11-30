@@ -4,7 +4,8 @@ One linear problem per month with B representative-day load blocks (durations w_
 reservoirs (monthly water balance, turbining per block), thermal plants, submarkets with per-block interchange and
 group limits, deficit, and daily-cycling batteries per submarket (charge/discharge per block, a day's discharge <=
 efficiency x its charge and <= the energy capacity). State = stored energy and the standardised inflow of the
-previous month (periodic AR(1)); uncertainty = a fixed set of inflow openings per stage (historical residual
+previous 12 months (PAR(p)-A: p['par'][month] = R x 12 equivalent lag coefficients, the AR lags plus the annual-mean
+term; cuts carry a gradient per lag); uncertainty = a fixed set of inflow openings per stage (historical residual
 vectors, so the REEs stay correlated); risk measure = (1 - lambda) E + lambda CVaR_alpha (NEWAVE's CVaR mix);
 Benders cuts on the cost-to-go built in the backward pass. With p["nw"] (NEWAVE REE functions of the stored energy at
 the start of the month: controllable-energy correction, GHmax, minimum-outflow energy, evaporation; run-of-river loss
@@ -41,8 +42,10 @@ class Stage:
             c.extend(np.broadcast_to(cc, shape).ravel().tolist())
             self.col[name] = idx
 
-        add("s", (R,), 0.0, np.asarray(p["smax"], float), 0.0)
+        add("s", (R,), 0.0, np.asarray(p["smax_t"][t] if "smax_t" in p else p["smax"], float), 0.0)
         add("z", (R,), -INF, INF, 0.0)
+        self.NL = p["par"][m].shape[1] if "par" in p else 1       # lags carried in the state (PAR(p)-A: 12)
+        add("zl", (R, self.NL - 1), -INF, INF, 0.0)             # outgoing lags 2..NL = incoming lags 1..NL-1
         add("v", (R,), 0.0, INF, 0.0)
         add("u", (R,), 0.0, INF, p["slack_cost"] * cost)
         add("fio", (R,), 0.0, INF, 0.0)                         # run-of-river inflow used in the month
@@ -83,7 +86,7 @@ class Stage:
             return len(rows_lo) - 1
 
         C = self.col
-        # rows 0..R-1: z_r = phi * z_prev + eps   (bounds set per solve)
+        # rows 0..R-1: z_r = sum_j beta_j z_{t-j} + eps   (PAR(p)-A lag coefficients, bounds set per solve)
         for r in range(R):
             row([C["z"][r]], [1.0], 0.0, 0.0)
         # rows R..2R-1: storable inflow into storage; generation beyond the run-of-river inflow used comes from it:
@@ -99,6 +102,10 @@ class Stage:
         for r in range(R):
             row([C["s"][r], C["z"][r], *C["g"][r], C["fio"][r], C["v"][r], C["u"][r]],
                 [1.0, -a[r] * p["sd"][m][r], *w, -1.0, 1.0, -1.0], 0.0, 0.0)
+        # lag shift rows (state): zl[r, k] = incoming lag k+1 (bounds set per solve); carry the older lags forward
+        for r in range(R):
+            for k in range(self.NL - 1):
+                row([C["zl"][r, k]], [1.0], 0.0, 0.0)
         # run-of-river inflow: fio <= (1-a)(mu + sd*z) + ena_add_fio  (the rest is spilled; constant RHS per stage)
         for r in range(R):
             row([C["fio"][r], C["z"][r], C["uf"][r]], [1.0, -a_fio[r] * p["sd"][m][r], -1.0], -INF,
@@ -118,11 +125,13 @@ class Stage:
         self.r_ev = np.full(R, -1, dtype=int)
         if nwf is not None:
             smax = np.asarray(p["smax"], float)
-            self.c_fc = np.asarray(nwf["fc"][m], float)
-            self.c_gh = np.asarray(nwf["gh"][m], float).copy()
+            # month-by-month functions (deck dates) when given, else by calendar month
+            pick = (lambda k: nwf[f"{k}_t"][t]) if "fc_t" in nwf else (lambda k: nwf[k][m])
+            self.c_fc = np.asarray(pick("fc"), float)
+            self.c_gh = np.asarray(pick("gh"), float).copy()
             self.c_gh[:, 0] += np.asarray(p.get("gh_add", [np.zeros(R)] * p["T"])[t], float)
-            self.c_ev = np.asarray(nwf["evmin"][m], float)
-            self.c_evap = np.asarray(nwf["evap"][m], float)
+            self.c_ev = np.asarray(pick("evmin"), float)
+            self.c_evap = np.asarray(pick("evap"), float)
             for r in range(R):
                 for a_k, b_k in nwf["fio_lines"][r]:
                     if a_k <= 0 and b_k >= 0:
@@ -184,7 +193,7 @@ class Stage:
         h.addRows(self.nrow, np.array(rows_lo), np.array(rows_hi), len(idx), np.array(starts, dtype=np.int32),
                   np.array(idx, dtype=np.int32), np.array(val))
         self.h = h
-        self.state_rows = np.arange(2 * R, dtype=np.int32)
+        self.state_rows = np.arange(2 * R + R * (self.NL - 1), dtype=np.int32)
         self.gh_rows = self.r_gh[self.r_gh >= 0].astype(np.int32)
         self.gh_ree = np.repeat(np.arange(R), B).reshape(R, B)[self.r_gh >= 0]
         self.ev_ree = np.where(self.r_ev >= 0)[0]
@@ -192,19 +201,45 @@ class Stage:
         self.ncuts = 0
         self.retries = 0
         self.c_theta = int(C["theta"][0])
+        self.cut_row0 = self.nrow                  # cuts are the rows after the structural rows, in insertion order
+        self.cut_I, self.cut_S, self.cut_Z, self.cut_it = [], [], [], []
+        h.setOptionValue("threads", 1)
 
-    def add_cut(self, intercept, pi_s, pi_z):
-        """theta >= intercept + pi_s . s + pi_z . z   (s, z = this stage's outgoing state)."""
+    def add_cut(self, intercept, pi_s, pi_z, it=0):
+        """theta >= intercept + pi_s . s + sum pi_z[r, k] zlag[r, k]   (outgoing state; pi_z is R x NL, column 0 =
+        this month's z, column k = z of k months earlier). Stored flattened (r-major) for cut selection."""
         C = self.col
-        cols = [self.c_theta, *C["s"], *C["z"]]
-        coefs = [1.0, *(-np.asarray(pi_s)), *(-np.asarray(pi_z))]
+        pz = np.asarray(pi_z, float).reshape(self.R, self.NL)
+        self.cut_I.append(float(intercept)); self.cut_S.append(np.asarray(pi_s, float))
+        self.cut_Z.append(pz.ravel()); self.cut_it.append(it)
+        cols = [self.c_theta, *C["s"], *C["z"], *C["zl"].ravel()]
+        coefs = [1.0, *(-np.asarray(pi_s)), *(-pz[:, 0]), *(-pz[:, 1:].ravel())]
         self.h.addRow(intercept, INF, len(cols), np.array(cols, dtype=np.int32), np.array(coefs, dtype=float))
         self.ncuts += 1
 
+    def cut_values(self, X):
+        """Value of every stored cut at the states X (n x (R + R*NL), columns s then the z lags flattened r-major)."""
+        R = self.R
+        G = np.hstack([np.array(self.cut_S), np.array(self.cut_Z)])
+        return np.array(self.cut_I)[None, :] + X @ G.T
+
+    def keep_cuts(self, keep):
+        """Delete the cuts whose mask entry is False (rows after the structural rows)."""
+        keep = np.asarray(keep, bool)
+        drop = np.where(~keep)[0]
+        if len(drop) == 0:
+            return
+        self.h.deleteRows(len(drop), (self.cut_row0 + drop).astype(np.int32))
+        for name in ("cut_I", "cut_S", "cut_Z", "cut_it"):
+            old = getattr(self, name)
+            setattr(self, name, [x for x, k in zip(old, keep) if k])
+        self.ncuts = len(self.cut_I)
+
     def solve(self, s_prev, z_prev, eps):
         p, m, R = self.p, self.p["month"][self.t], self.R
-        phi = p["phi"][m]
-        zr = phi * z_prev + eps
+        beta = p["par"][m]                                      # R x NL equivalent lag coefficients
+        z_prev = np.asarray(z_prev, float).reshape(R, self.NL)
+        zr = (beta * z_prev).sum(axis=1) + eps
         # storable inflow + new PDE hydro energy - withdrawals (losses)
         wr = s_prev + self.alpha * p["mu"][m] + p["ena_add"][self.t] - p["losses"][self.t]
         d_ws, d_wz = np.ones(R), np.zeros(R)        # d(water RHS)/d(s_prev), d(water RHS)/d(zr)
@@ -232,8 +267,8 @@ class Stage:
                 ev, self.dev = val(self.c_ev)
                 self.h.changeRowsBounds(len(self.ev_rows), self.ev_rows, np.maximum(ev[self.ev_ree], 0.0),
                                         np.full(len(self.ev_rows), INF))
-        b = np.concatenate([zr, wr])
-        self.h.changeRowsBounds(2 * R, self.state_rows, b, b)
+        b = np.concatenate([zr, wr, z_prev[:, :self.NL - 1].ravel()])
+        self.h.changeRowsBounds(len(b), self.state_rows, b, b)
         self.h.run()
         st = self.h.getModelStatus()
         if st != highspy.HighsModelStatus.kOptimal:
@@ -256,13 +291,25 @@ class Stage:
         obj = self.h.getInfo().objective_function_value
         # cut gradients: every row whose RHS depends on the incoming state contributes dual x d(RHS)/d(state)
         ds = y[R:2 * R] * d_ws
-        dz = phi * (y[:R] + y[R:2 * R] * d_wz)
+        # incoming lag k feeds z through beta_k (z row and, via the controllable inflow, the water row) and, for
+        # k < NL-1, the outgoing lag k+1 through the shift row
+        g_zr = y[:R] + y[R:2 * R] * d_wz
+        dz = beta * g_zr[:, None]
+        dz[:, :self.NL - 1] += y[2 * R:2 * R + R * (self.NL - 1)].reshape(R, self.NL - 1)
         if self.nwf is not None:
             if len(self.gh_rows):
                 np.add.at(ds, self.gh_ree, y[self.gh_rows] * self.dgh[self.gh_ree])
             if len(self.ev_rows):
                 ds[self.ev_ree] += y[self.ev_rows] * self.dev[self.ev_ree]
-        return obj, x[self.col["s"]], x[self.col["z"]], ds, dz, x, y
+        zo = np.column_stack([x[self.col["z"]], x[self.col["zl"]]])
+        return obj, x[self.col["s"]], zo, ds, dz, x, y
+
+
+def first_eps(p, rng):
+    """First-stage inflow shock: a random draw of the first-month forecast openings (their mean is the forecast),
+    else the single expected shock p['eps_first']."""
+    fo = p.get("first_openings")
+    return p["eps_first"] if fo is None else fo[rng.integers(len(fo))]
 
 
 def risk_weights(values, lam, alpha):
@@ -279,58 +326,200 @@ def risk_weights(values, lam, alpha):
     return w
 
 
+def _forward_path(stages, p, eps_list, s0, z0):
+    """One forward scenario with the current cuts: eps_list[t] = inflow shock of stage t. Returns (states, cost, cmo0)."""
+    s, z, tot, path = s0.copy(), z0.copy(), 0.0, []
+    for t, st in enumerate(stages):
+        obj, s, z, *_rest, x, _y = st.solve(s, z, eps_list[t])
+        tot += obj - x[st.c_theta]
+        path.append((s.copy(), z.copy()))
+    return path, tot
+
+
+def _backward_cut(st, p, s_hat, z_hat, eps_mat):
+    """Cut of stage t at the trial state (s_hat, z_hat) of stage t-1 over the openings eps_mat (risk-weighted)."""
+    vals, gs, gz = [], [], []
+    for eps in eps_mat:
+        obj, _s, _z, ds, dz, _x, _y = st.solve(s_hat, z_hat, eps)
+        vals.append(obj); gs.append(ds); gz.append(dz)
+    w = risk_weights(vals, p["cvar_lambda"], p["cvar_alpha"])
+    v = float(np.dot(w, vals))
+    pis = np.average(np.array(gs), axis=0, weights=w)
+    piz = np.average(np.array(gz), axis=0, weights=w)
+    return v - pis @ s_hat - float((piz * z_hat).sum()), pis, piz
+
+
+def _worker(conn, p):
+    """Persistent worker process: own copy of every stage LP, kept in step with the master by cut / keep messages."""
+    stages = [Stage(p, t) for t in range(p["T"])]
+    conn.send("ready")
+    while True:
+        msg = conn.recv()
+        op = msg[0]
+        if op == "cut":
+            stages[msg[1]].add_cut(*msg[2])
+        elif op == "keep":
+            stages[msg[1]].keep_cuts(msg[2])
+        elif op == "fwd":
+            conn.send([_forward_path(stages, p, e, p["s0"], p["z0"]) for e in msg[1]])
+        elif op == "bwd":
+            conn.send([_backward_cut(stages[msg[1]], p, s_hat, z_hat, msg[3]) for s_hat, z_hat in msg[2]])
+        elif op == "stop":
+            return
+
+
 class SDDP:
-    def __init__(self, p, seed=1):
+    """workers > 1 starts that many persistent processes (fork) that share the forward and backward work."""
+
+    def __init__(self, p, seed=1, workers=1):
         self.p = p
-        self.stages = [Stage(p, t) for t in range(p["T"])]
         self.rng = np.random.default_rng(seed)
         self.log = []
+        self.stop_reason = ""
+        self.workers = []
+        if workers > 1:
+            import multiprocessing as mp
+            ctx = mp.get_context("fork")
+            for _ in range(workers):
+                a, b = ctx.Pipe()
+                pr = ctx.Process(target=_worker, args=(b, p), daemon=True)
+                pr.start()
+                self.workers.append((pr, a))
+            for _pr, a in self.workers:
+                a.recv()
+        self.stages = [Stage(p, t) for t in range(p["T"])]
 
-    def train(self, max_iter=200, passes=8, budget_s=1800, verbose=True):
+    def close(self):
+        for pr, a in self.workers:
+            try:
+                a.send(("stop",)); pr.join(5)
+            except Exception:
+                pass
+        self.workers = []
+
+    def __del__(self):
+        self.close()
+
+    # ---- cut bookkeeping: every change is applied to the master's stages and mirrored on the workers
+    def _add_cut(self, t, c, it):
+        self.stages[t].add_cut(*c, it=it)
+        for _pr, a in self.workers:
+            a.send(("cut", t, (*c, it)))
+
+    def _keep(self, t, keep):
+        self.stages[t].keep_cuts(keep)
+        for _pr, a in self.workers:
+            a.send(("keep", t, keep))
+
+    def _map(self, op, items, *args):
+        """Split items over the workers (or run here); results come back in item order."""
+        if not self.workers:
+            if op == "fwd":
+                return [_forward_path(self.stages, self.p, e, self.p["s0"], self.p["z0"]) for e in items]
+            t, eps = args
+            return [_backward_cut(self.stages[t], self.p, sh, zh, eps) for sh, zh in items]
+        n = len(self.workers)
+        chunks = [items[i::n] for i in range(n)]
+        for (_pr, a), ch in zip(self.workers, chunks):
+            if ch:
+                a.send((op, ch) if op == "fwd" else (op, args[0], ch, args[1]))
+        out = [None] * len(items)
+        for i, ((_pr, a), ch) in enumerate(zip(self.workers, chunks)):
+            if ch:
+                for j, r in zip(range(i, len(items), n), a.recv()):
+                    out[j] = r
+        return out
+
+    def _select(self, t, states, k, it):
+        """Level-k dominance selection: keep a cut only if it is among the k highest at some visited state of stage t
+        (k = 1: level-1 dominance); the cuts of the current iteration are always kept (NEWAVE selcor: 'considera
+        cortes da propria iteracao')."""
+        st = self.stages[t]
+        n = st.ncuts
+        if n <= 12 or len(states) < 4:
+            return 0
+        V = st.cut_values(np.array(states))
+        kk = min(k, n)
+        top = np.argpartition(-V, kk - 1, axis=1)[:, :kk]
+        keep = np.zeros(n, bool)
+        keep[np.unique(top)] = True
+        keep |= np.array(st.cut_it) >= it
+        self._keep(t, keep)
+        return n - int(keep.sum())
+
+    def train(self, max_iter=200, passes=8, budget_s=1800, verbose=True, forwards=None, sel=0, sel_start=2,
+              stop=0, min_iter=10, consec=5, tol=1e-4, fwd_pool=0, resample=0, n_open=None):
+        """Iterate until a stop rule fires. Options (defaults reproduce the earlier behaviour):
+        forwards  forward scenarios per iteration (default = passes); each iteration's trial states feed the backward pass
+        sel       0 = keep every cut; k >= 1 = level-k dominance selection from iteration sel_start
+        stop      0 = lower bound within tol (1e-4) of 5 iterations earlier (from iteration 10);
+                  1 = NEWAVE-style: from iteration min_iter, |dZinf|/Zinf <= tol for `consec` consecutive iterations
+                  (dger: INICIO TESTE CONVERG, DELTA ZINF 0.1 %, DELTAS CONSECUT 6)
+        fwd_pool  1 = forward scenarios draw from the whole residual pool p['pool'] instead of the stage's openings
+        resample  1 = backward openings drawn afresh from the pool every iteration (n_open per stage)
+        Also logs the risk-neutral forward mean (Zsup estimate) with its standard error."""
         p, T = self.p, self.p["T"]
+        nf = forwards or passes
         t0 = time.time()
+        states = [[] for _ in range(T)]
+        n_open = n_open or len(p["openings"][1])
+        pool = p.get("pool")
         for it in range(1, max_iter + 1):
-            trials, costs = [], []
-            for _ in range(passes):
-                s, z, tot, path = p["s0"].copy(), p["z0"].copy(), 0.0, []
+            scen = []
+            for _ in range(nf):
+                e = [first_eps(p, self.rng)]
+                for t in range(1, T):
+                    src = pool[t] if (fwd_pool and pool is not None) else p["openings"][t]
+                    e.append(src[self.rng.integers(len(src))])
+                scen.append(e)
+            res = self._map("fwd", scen)
+            trials, costs = [r[0] for r in res], np.array([r[1] for r in res])
+            for path in trials:
                 for t in range(T):
-                    eps = p["eps_first"] if t == 0 else p["openings"][t][self.rng.integers(len(p["openings"][t]))]
-                    obj, s, z, *_rest, x, _y = self.stages[t].solve(s, z, eps)
-                    tot += obj - x[self.stages[t].c_theta]
-                    path.append((s.copy(), z.copy()))
-                trials.append(path)
-                costs.append(tot)
+                    states[t].append(np.concatenate([np.ravel(path[t][0]), np.ravel(path[t][1])]))
+            n_cut_new = 0
             for t in range(T - 1, 0, -1):
-                st = self.stages[t]
-                for path in trials:
-                    s_hat, z_hat = path[t - 1]
-                    vals, gs, gz = [], [], []
-                    for eps in p["openings"][t]:
-                        obj, _s, _z, ds, dz, _x, _y = st.solve(s_hat, z_hat, eps)
-                        vals.append(obj); gs.append(ds); gz.append(dz)
-                    w = risk_weights(vals, p["cvar_lambda"], p["cvar_alpha"])
-                    v = float(np.dot(w, vals))
-                    pis = np.average(np.array(gs), axis=0, weights=w)
-                    piz = np.average(np.array(gz), axis=0, weights=w)
-                    self.stages[t - 1].add_cut(v - pis @ s_hat - piz @ z_hat, pis, piz)
-            lb, *_ = self.stages[0].solve(p["s0"], p["z0"], p["eps_first"])
+                eps = p["openings"][t]
+                if resample and pool is not None:
+                    eps = pool[t][self.rng.choice(len(pool[t]), size=min(n_open, len(pool[t])), replace=False)]
+                cuts = self._map("bwd", [(path[t - 1][0], path[t - 1][1]) for path in trials], t, eps)
+                for c in cuts:
+                    self._add_cut(t - 1, c, it)
+                n_cut_new += len(cuts)
+                if sel and it >= sel_start:
+                    self._select(t - 1, states[t - 1][-1500:], sel, it)
+            lb, _s, _z, _ds, _dz, _x, y0 = self.stages[0].solve(p["s0"], p["z0"], p["eps_first"])
+            if p.get("first_openings") is not None:   # risk-adjusted value of stage 1 over the first-month openings
+                v0 = [self.stages[0].solve(p["s0"], p["z0"], e)[0] for e in p["first_openings"]]
+                lb = float(np.dot(risk_weights(v0, p["cvar_lambda"], p["cvar_alpha"]), v0))
+            st0 = self.stages[0]
+            cmo0 = float(y0[st0.r_bal[0]].sum() / st0.cost)       # SE/CO first-month CMO (R$/MWh)
             el = time.time() - t0
-            self.log.append(dict(iteration=it, lower_bound=lb, forward_mean=float(np.mean(costs)),
-                                 forward_sd=float(np.std(costs)), seconds=round(el, 1)))
+            self.log.append(dict(iteration=it, lower_bound=lb, forward_mean=float(costs.mean()),
+                                 forward_sd=float(costs.std()), forward_se=float(costs.std(ddof=1) / math.sqrt(nf)) if nf > 1 else 0.0,
+                                 cmo0=cmo0, seconds=round(el, 1), cuts=sum(s.ncuts for s in self.stages)))
             if verbose:
-                print(f"  iter {it:3d}  LB {lb:12.1f}  fwd mean {np.mean(costs):12.1f}  ({el:6.0f}s, "
-                      f"{sum(s.ncuts for s in self.stages)} cuts)", flush=True)
+                print(f"  iter {it:3d}  LB {lb:12.1f}  fwd mean {costs.mean():12.1f} +- {self.log[-1]['forward_se']:8.1f} "
+                      f"cmo0 {cmo0:7.1f} ({el:6.0f}s, {self.log[-1]['cuts']} cuts)", flush=True)
             if el > budget_s:
+                self.stop_reason = "time budget"
                 print(f"  time budget reached after {it} iterations", flush=True)
                 break
-            if it >= 10:
+            if stop == 0 and it >= 10:
                 prev = self.log[-6]["lower_bound"]
                 if abs(lb - prev) <= 1e-4 * max(1.0, abs(lb)):
+                    self.stop_reason = "lower bound stable (5 iterations within 0.01%)"
                     print(f"  lower bound stable (5 iterations within 0.01%) at iteration {it}", flush=True)
+                    break
+            if stop == 1 and it >= max(min_iter, consec + 1):
+                lbs = [r["lower_bound"] for r in self.log[-(consec + 1):]]
+                if all(abs(b - a) <= tol * max(1.0, abs(b)) for a, b in zip(lbs[:-1], lbs[1:])):
+                    self.stop_reason = f"|dZinf| <= {tol:g} for {consec} consecutive iterations"
+                    print(f"  converged: {self.stop_reason} at iteration {it}", flush=True)
                     break
         return self.log
 
-    def simulate(self, n=200, seed=7):
+    def simulate(self, n=200, seed=7, from_pool=False):
         """Forward simulation with the trained cuts. Per scenario and stage: CMO per block and submarket, monthly
         values (block-weighted) of hydro, thermal, deficit, flows, battery discharge."""
         p, T = self.p, self.p["T"]
@@ -346,7 +535,8 @@ class SDDP:
             for t in range(T):
                 st = self.stages[t]
                 C = st.col
-                eps = p["eps_first"] if t == 0 else p["openings"][t][rng.integers(len(p["openings"][t]))]
+                src = p["pool"][t] if (from_pool and p.get("pool") is not None) else (p["openings"][t] if t else None)
+                eps = first_eps(p, rng) if t == 0 else src[rng.integers(len(src))]
                 m = p["month"][t]
                 obj, s, z, _ds, _dz, x, y = st.solve(s, z, eps)
                 cb = y[st.r_bal] / (st.cost * w[None, :])      # R$/MWh per submarket and block
@@ -356,8 +546,8 @@ class SDDP:
                 out["hydro"][i, t] = x[C["g"]] @ w
                 out["spill"][i, t] = x[C["v"]]
                 out["slack"][i, t] = x[C["u"]]
-                out["ena"][i, t] = p["mu"][m] + p["sd"][m] * z + p["ena_add"][t] - p["losses"][t]
-                out["ena_usable"][i, t] = (st.alpha + st.a_fio) * (p["mu"][m] + p["sd"][m] * z) + p["ena_add"][t] \
+                out["ena"][i, t] = p["mu"][m] + p["sd"][m] * z[:, 0] + p["ena_add"][t] - p["losses"][t]
+                out["ena_usable"][i, t] = (st.alpha + st.a_fio) * (p["mu"][m] + p["sd"][m] * z[:, 0]) + p["ena_add"][t] \
                     - p["losses"][t]
                 out["viol"][i, t] = x[C["viol"]]
                 if st.nwf is not None:      # energy lost (+) or gained (-) against the 65% valuation of the inflow

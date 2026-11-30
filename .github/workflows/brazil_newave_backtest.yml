@@ -11,6 +11,9 @@ on:
       budget_min:
         description: "Training minutes per start"
         default: "12"
+      extra:
+        description: "Extra back-test flags, e.g. --sel 1 --forwards 12 --stop 1 --min-iter 30 --consec 6 --tol 1e-3 --post-months 36 --seed 2"
+        default: ""
       tag:
         description: "Output name suffix (brazil_newave_backtest_<tag>.xlsx); blank = brazil_newave_backtest.xlsx"
         default: ""
@@ -21,7 +24,7 @@ permissions:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +35,8 @@ jobs:
       - name: Run
         env:
           PYTHONUNBUFFERED: "1"
-        run: timeout 9600 python3 discovery_archive/south_america/NEWAVE_BACKTEST.py --starts "${{ github.event.inputs.starts }}" --budget-min "${{ github.event.inputs.budget_min }}" --tag "${{ github.event.inputs.tag }}"
+          EXTRA: ${{ github.event.inputs.extra }}
+        run: timeout 20400 python3 discovery_archive/south_america/NEWAVE_BACKTEST.py --starts "${{ github.event.inputs.starts }}" --budget-min "${{ github.event.inputs.budget_min }}" --tag "${{ github.event.inputs.tag }}" $EXTRA
       - name: Commit
         if: always()
         run: |

@@ -20,7 +20,8 @@ hidr.dat, confhd.dat, modif.dat and vazoes.dat:
       n x min(P_nominal, specific productivity x net head x q_nominal x (net head / nominal head)^k),
       k = 0.5 Francis / Pelton, 0.2 Kaplan and others (turbine limit below the nominal head, generator above)
   minimum-outflow energy                                 EVMIN(x) = sum_i Qmin_i x (rho_i(x) + run-of-river plants
-      between i and the next reservoir)                  (Qmin: hidr historical minimum, modif VAZMIN / VAZMINT)
+      between i and the next reservoir)                  (Qmin: hidr historical minimum, modif VAZMIN / VAZMINT;
+      with slots also TURBMINT and ghmin.dat / productivity)
   evaporated energy                                      EVAP(x) = sum_i coefficient [mm/month] x area_i(x) x acc_i(x)
   run-of-river energy lost to turbine limits             per historical month and plant: productivity x the part of the
       inflow between the reservoirs above and the plant that exceeds (turbine flow - minimum outflow of those
@@ -43,14 +44,15 @@ I65 = int(np.where(X == 0.65)[0][0])
 TURBINE_K = {1: 0.5, 3: 0.5, 2: 0.2}          # Francis, Pelton, Kaplan
 TURBINE_K_OTHER = 0.2                          # ASSUMPTION for other turbine types (bulb, ...)
 NOT_REPRESENTED = [
-    "modif VMINT / VMAXT (dated operating volume limits, flood-control volumes): the functions use the static "
-    "useful volume (hidr, modif VOLMIN / VOLMAX)",
-    "modif TURBMAXT / TURBMINT / VAZMAXT (dated turbine and outflow limits)",
     "tailrace polynomials vs outflow (hidr, polinjus.csv): the mean tailrace level is used, as in NEWAVE's REE "
     "productivities",
-    "expansion plants of exph.dat (not yet existing; only ESTRELA in this deck)",
     "the individual-plant stages of the hybrid NEWAVE (ree.dat: plants individualised to Mar 2027, FPHA cuts)",
-    "minimum outflow of run-of-river plants (only reservoirs enter the minimum-outflow energy)",
+    "minimum outflow of run-of-river plants (only reservoirs enter the minimum-outflow energy; the TURBMINT of a "
+    "run-of-river plant - Teles Pires, Piraju - and Itaipu's ghmin.dat are not added: Itaipu's minimum generation is "
+    "carried by Porto Primavera's dated VAZMINT)",
+    "dated limits are applied by REE and month through ree_functions(slots) (VAZMINT, TURBMAXT, CFUGA, CMONT, "
+    "TURBMINT and ghmin.dat of reservoir plants as minimum outflows, VMAXT / VMINT as stored-energy limits); the static "
+    "ree_functions() still averages them by calendar month",
 ]
 
 _CACHE = {}
@@ -117,7 +119,7 @@ def plant_data():
             p["sets"][int(d[1]) - 1][1] = float(d[0])
         elif kind == "VAZMIN":
             p["qmin"] = np.full(12, float(d[0]))
-        elif kind in ("CFUGA", "CMONT", "VAZMINT"):
+        elif kind in ("CFUGA", "CMONT", "VAZMINT", "VMAXT", "VMINT", "TURBMINT", "TURBMAXT"):
             dated.setdefault((cur, kind), []).append((pd.Timestamp(int(d[1]), int(d[0]), 1), float(d[2])))
     for p in P.values():
         v0, v1 = p["vmin"], p["vmax"]
@@ -125,8 +127,27 @@ def plant_data():
             if key in p:
                 val, unit = p.pop(key)
                 p[tgt] = v0 + val / 100 * (v1 - v0) if "%" in unit else val
+    gm = {}
+    for ln in open(os.path.join(DECK, "ghmin.dat"), encoding="latin-1"):
+        t = ln.split()
+        if len(t) >= 5 and t[0].isdigit() and t[1].isdigit() and int(t[0]) in P and t[3] == "0":
+            if t[2].isdigit():
+                gm.setdefault(int(t[0]), {})[pd.Timestamp(int(t[2]), int(t[1]), 1)] = float(t[4])
+            elif t[2] == "POS":                       # months after the study: the same calendar month, held
+                for y in range(2031, 2046):
+                    gm.setdefault(int(t[0]), {})[pd.Timestamp(y, int(t[1]), 1)] = float(t[4])
+    for p in P.values():
+        p["dyn"] = {}                                   # dated modif.dat entries (step functions by month)
+        p["base"] = dict(cfuga=p["cfuga"].copy(), qmin=p["qmin"].copy())
+    for i, rows in gm.items():
+        P[i]["dyn"]["GHMIN"] = pd.Series(rows).sort_index()
     for (i, kind), rows in dated.items():
-        s = pd.Series(dict(rows)).sort_index().reindex(months).ffill()
+        full = pd.Series(dict(rows)).sort_index()
+        P[i]["dyn"][kind] = full
+        if kind in ("VMAXT", "VMINT", "TURBMINT", "TURBMAXT"):
+            continue                                    # step functions used per month (plant_view), no calendar mean
+        # an entry dated before the first study month (e.g. Jan 2026) stays in force: carry it forward
+        s = full.reindex(full.index.union(months)).ffill().reindex(months)
         base = {"CFUGA": P[i]["cfuga"], "VAZMINT": P[i]["qmin"]}.get(kind)
         if base is not None:
             s = s.fillna(pd.Series(base[months.month - 1], index=months))
@@ -166,6 +187,42 @@ def productivity(p, x, m):
     return p["rho_esp"] * net_head(p, x, m)
 
 
+def _step(series, date, default):
+    """Value in force at `date` of a dated modif.dat series (last entry on or before it), else default."""
+    if series is None or len(series) == 0:
+        return default
+    s = series[series.index <= date]
+    return float(s.iloc[-1]) if len(s) else default
+
+
+def plant_view(p, date, fr=1.0):
+    """The plant as it stands in the deck month `date` (Timestamp): dated modif.dat entries (CFUGA, CMONT, VAZMINT,
+    TURBMAXT) at their value in force that month instead of the calendar-month mean, and `fr` = fraction of the plant
+    in service (0 = not built yet: the plant is dropped from the chain, the stored energy and the generation limit;
+    between 0 and 1 = only part of its units, scales the availability)."""
+    v = dict(p)
+    d = p["dyn"]
+    if "CFUGA" in d:
+        v["cfuga"] = np.full(12, _step(d["CFUGA"], date, float(p["base"]["cfuga"][0])))
+    if "CMONT" in d:
+        v["cmont"] = np.full(12, _step(d["CMONT"], date, float(d["CMONT"].iloc[0])))
+    if "VAZMINT" in d:
+        v["qmin"] = np.full(12, _step(d["VAZMINT"], date, float(p["base"]["qmin"][0])))
+    cap = _step(d.get("TURBMAXT"), date, None)
+    v["qcap"] = None if cap is None or cap >= 99998 else cap
+    v["turbmin"] = _step(d.get("TURBMINT"), date, 0.0)
+    v["fr"] = float(fr)
+    if fr <= 0:
+        v["absent"] = True
+        v["reservoir"] = False
+        v["avail"] = 0.0
+        v["vutil"] = 0.0
+    else:
+        v["absent"] = False
+        v["avail"] = p["avail"] * min(float(fr), 1.0)
+    return v
+
+
 def max_power(p, x, m):
     """Available MW of plant p at fractions x: per machine set, the turbine limit q_nominal (h / h_nominal)^k below
     the generator limit P_nominal."""
@@ -177,6 +234,8 @@ def max_power(p, x, m):
             out += n * np.minimum(pw, p["rho_esp"] * hn * q_nom * (hn / h_nom) ** k)
         else:
             out += n * pw
+    if p.get("qcap") is not None and p["rho_esp"] > 0:      # modif TURBMAXT: dated maximum turbined flow
+        out = np.minimum(out, p["rho_esp"] * hn * p["qcap"])
     return out * p["avail"]
 
 
@@ -241,44 +300,67 @@ def line(e3, f3):
     return np.array([c0, c1, 0.0])
 
 
-def ree_functions(ree_codes):
-    """Storage-dependent functions per REE and calendar month, from the deck.
+def ree_functions(ree_codes, slots=None):
+    """Storage-dependent functions per REE and month, from the deck.
+
+    slots = None: the 12 calendar months at the deck's static plant state (dated modif entries averaged by calendar
+    month; every existing plant in service). slots = list of dicts {'date': deck month (Timestamp), 'm': calendar
+    month, 'fr': {plant code: fraction in service}}: one state per model month (see deck_dates.slots), with the dated
+    modif.dat entries at their value in force that month and plants not built yet left out.
 
     Returns dict:
-      'grid'   {name: array [12, R, len(X)]} for EA_frac (stored energy / maximum at each X), FC, GHMAX (MW), EVMIN
-               (MW), EVAP (MW)
-      'coef'   {name: array [12, R, 3]} c0 + c1 e + c2 e^2 in e = stored energy / maximum: NEWAVE's three-point
+      'grid'   {name: array [S, R, len(X)]} for EA_frac (stored energy / maximum at each X), FC, GHMAX (MW), EVMIN
+               (MW), EVAP (MW)  (S = 12 calendar months or the number of slots)
+      'coef'   {name: array [S, R, 3]} c0 + c1 e + c2 e^2 in e = stored energy / maximum: NEWAVE's three-point
                parabola (minimum, 65% of the useful volume, maximum) for FC, GHMAX, EVMIN, EVAP
-      'earmax' array [R] maximum stored energy (MWmonth, mean of the calendar months)
+      'earmax' array [R] maximum stored energy (MWmonth, mean of the slots)
       'e65'    array [R] stored-energy fraction at 65% of the useful volume
+      'limits' {'vmax': [S, R], 'vmin': [S, R]}: stored energy allowed by the dated modif VMAXT (flood-control
+               volume) and required by VMINT as a fraction of the REE's maximum stored energy (the plants' own
+               volumes at their own productivities, summed); slots only
       'table'  DataFrame per REE (annual means) for the workbook / report
     """
-    P = plant_data()
-    inc = incremental_flows(P)
+    P0 = plant_data()
+    inc = incremental_flows(P0)
     R, G = len(ree_codes), len(X)
-    grid = {k: np.zeros((12, R, G)) for k in ("EA", "FC", "GHMAX", "EVMIN", "EVAP")}
+    if slots is None:
+        slots = [dict(date=None, m=mi + 1, fr={}) for mi in range(12)]
+    S = len(slots)
+    grid = {k: np.zeros((S, R, G)) for k in ("EA", "FC", "GHMAX", "EVMIN", "EVAP")}
+    lim = {k: np.zeros((S, R)) for k in ("vmax", "vmin")}
     secs = MWMONTH * 1e6
-    for mi in range(12):
-        m = mi + 1
-        rho = {i: productivity(p, X, m) for i, p in P.items()}
+    for mi, sl in enumerate(slots):
+        m = sl["m"]
+        if sl["date"] is None:
+            P = P0
+        else:
+            P = {i: plant_view(p, sl["date"], sl["fr"].get(i, 1.0)) for i, p in P0.items()}
+        rho = {i: (np.zeros(G) if p.get("absent") else productivity(p, X, m)) for i, p in P.items()}
         acc = {i: sum(rho[j] for j in chain(P, i)) for i in P}
         qinc = {i: max(float(inc.loc[inc.index.month == m, i].mean()), 0.0) if i in inc.columns else 0.0 for i in P}
         for ri, r in enumerate(ree_codes):
             num = np.zeros(G)
+            full = lo_ea = hi_ea = 0.0
             for i, p in P.items():
-                if p["ree"] != r:
+                if p["ree"] != r or p.get("absent"):
                     continue
                 grid["GHMAX"][mi, ri] += max_power(p, X, m)
                 # evaporation: coefficient (mm/month) x area (km2) -> m3/s, x accumulated productivity
-                if p["evap"][mi] != 0:
+                if p["evap"][m - 1] != 0:
                     level = _poly(p["vc"], p["vmin"] + X * p["vutil"])
                     area = np.maximum(_poly(p["ca"], level), 0.0)
-                    grid["EVAP"][mi, ri] += p["evap"][mi] / 1000 * area * 1e6 / secs * acc[i]
+                    grid["EVAP"][mi, ri] += p["evap"][m - 1] / 1000 * area * 1e6 / secs * acc[i]
                 if not p["reservoir"]:
                     continue
                 # stored energy: integral of the accumulated productivity over the useful volume (trapezoid)
                 seg = (acc[i][1:] + acc[i][:-1]) / 2 * np.diff(X)
-                grid["EA"][mi, ri] += p["vutil"] / MWMONTH * np.concatenate([[0.0], np.cumsum(seg)])
+                ea_i = p["vutil"] / MWMONTH * np.concatenate([[0.0], np.cumsum(seg)])
+                grid["EA"][mi, ri] += ea_i
+                full += ea_i[-1]
+                if sl["date"] is not None:
+                    d = p["dyn"]
+                    hi_ea += float(np.interp(_step(d.get("VMAXT"), sl["date"], 100.0) / 100, X, ea_i))
+                    lo_ea += float(np.interp(_step(d.get("VMINT"), sl["date"], 0.0) / 100, X, ea_i))
                 num += qinc[i] * acc[i]
                 # minimum outflow: own productivity + run-of-river plants down to the next reservoir
                 fio = 0.0
@@ -286,16 +368,26 @@ def ree_functions(ree_codes):
                     if P[j]["reservoir"]:
                         break
                     fio = fio + rho[j]
-                grid["EVMIN"][mi, ri] += p["qmin"][mi] * (rho[i] + fio)
+                qm = float(p["qmin"][m - 1])
+                if sl["date"] is not None:
+                    # dated minimum turbined flow (TURBMINT) and minimum generation (ghmin.dat, at the 65%
+                    # productivity) of a reservoir plant are minimum outflows too
+                    qm = max(qm, p.get("turbmin", 0.0))
+                    gmin_mw = float(p["dyn"]["GHMIN"].get(sl["date"], 0.0)) if "GHMIN" in p["dyn"] else 0.0
+                    if gmin_mw > 0 and rho[i][I65] > 0:
+                        qm = max(qm, gmin_mw / float(rho[i][I65]))
+                grid["EVMIN"][mi, ri] += qm * (rho[i] + fio)
             grid["FC"][mi, ri] = num / num[I65] if num[I65] > 0 else 1.0
+            lim["vmax"][mi, ri] = hi_ea / full if full > 0 else 1.0
+            lim["vmin"][mi, ri] = lo_ea / full if full > 0 else 0.0
     earmax = grid["EA"][:, :, -1]
-    efrac = np.divide(grid["EA"], earmax[:, :, None], out=np.tile(X, (12, R, 1)).astype(float),
+    efrac = np.divide(grid["EA"], earmax[:, :, None], out=np.tile(X, (S, R, 1)).astype(float),
                       where=earmax[:, :, None] > 0)
     grid["EA_frac"] = efrac
     coef = {}
     for name in ("FC", "GHMAX", "EVMIN", "EVAP"):
-        coef[name] = np.zeros((12, R, 3))
-        for mi in range(12):
+        coef[name] = np.zeros((S, R, 3))
+        for mi in range(S):
             for ri in range(R):
                 f = grid[name][mi, ri]
                 if earmax[mi, ri] <= 0 or np.ptp(f) < 1e-9 * max(1.0, abs(f).max()):
@@ -312,7 +404,7 @@ def ree_functions(ree_codes):
             for lab, k in (("min", 0), ("65%", I65), ("max", G - 1)):
                 row[f"{name} {lab}"] = round(float(g[name][k]), nd)
         rows.append(row)
-    return dict(grid=grid, coef=coef, earmax=earmax.mean(axis=0), e65=efrac[:, :, I65].mean(axis=0),
+    return dict(grid=grid, coef=coef, earmax=earmax.mean(axis=0), e65=efrac[:, :, I65].mean(axis=0), limits=lim,
                 table=pd.DataFrame(rows).set_index("ree"))
 
 

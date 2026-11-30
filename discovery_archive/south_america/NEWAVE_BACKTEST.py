@@ -104,8 +104,21 @@ def main():
     ap.add_argument("--sims", type=int, default=50)
     ap.add_argument("--system", default="historic", choices=["historic", "deck"],
                     help="historic = scale load, wind and solar to the 12 months before each start; deck = 2026 deck")
+    ap.add_argument("--workers", type=int, default=1, help="parallel worker processes")
+    ap.add_argument("--forwards", type=int, default=None, help="forward scenarios per iteration (default = --passes)")
+    ap.add_argument("--sel", type=int, default=0, help="cut selection (level-k dominance), 0 = off")
+    ap.add_argument("--stop", type=int, default=0, choices=[0, 1])
+    ap.add_argument("--seed", type=int, default=1)
+    ap.add_argument("--post-months", type=int, default=None, help="post-study months (model default 12; deck 60)")
+    ap.add_argument("--min-iter", type=int, default=10)
+    ap.add_argument("--consec", type=int, default=5)
+    ap.add_argument("--tol", type=float, default=1e-4)
     ap.add_argument("--tag", default="", help="suffix for the output workbook name, e.g. 2022_24")
+    ap.add_argument("--no-first-inflow", action="store_true", help="first month on the PAR expectation (old behaviour)")
     args = ap.parse_args()
+    if args.post_months is not None:
+        M.POST_MONTHS = args.post_months
+    M.FIRST_INFLOW = not args.no_first_inflow
     global OUT
     if args.tag:
         OUT = OUT.replace(".xlsx", f"_{args.tag}.xlsx")
@@ -122,12 +135,16 @@ def main():
         p, meta = M.build("committed", start=S, horizon_end=S + pd.DateOffset(months=35), system_scale=sc)
         print(f"\n=== start {S:%b %Y}: storage as of {pd.Timestamp(meta['ear_day']).date()}, CVU {meta['cvu_info']}",
               flush=True)
-        model = sddp.SDDP(p)
-        log = model.train(max_iter=args.iterations, passes=args.passes, budget_s=args.budget_min * 60, verbose=False)
+        model = sddp.SDDP(p, seed=args.seed, workers=args.workers)
+        log = model.train(max_iter=args.iterations, passes=args.passes, budget_s=args.budget_min * 60, verbose=False,
+                          forwards=args.forwards, sel=args.sel, stop=args.stop, min_iter=args.min_iter,
+                          consec=args.consec, tol=args.tol)
+        model.close()
         sim = model.simulate(n=args.sims)
         runs.append(dict(start=S.date(), storage_as_of=pd.Timestamp(meta["ear_day"]).date(), cvu=meta["cvu_info"],
                          iterations=len(log), lower_bound=round(log[-1]["lower_bound"], 1),
-                         minutes=round((time.time() - t0) / 60, 1), system=args.system, **sc_info))
+                         minutes=round((time.time() - t0) / 60, 1), system=args.system,
+                         settings=" ".join(sys.argv[1:]), stop_reason=getattr(model, "stop_reason", ""), **sc_info))
         for h in range(3):
             m = p["months"][h]
             per = m.to_period("M")
