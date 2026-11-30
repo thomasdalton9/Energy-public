@@ -310,6 +310,45 @@ def inflow_use(share, mu, alpha_t, losses_m, ree):
     return fio_u, sto_u
 
 
+HEAD_X = [0.0, 0.2, 0.4, 0.65, 0.8, 1.0]     # storage fractions (of the useful volume) for the head curve
+
+
+def head_factors(plants, ree_codes, xs=HEAD_X):
+    """Storage-dependent hydro (NEWAVE: GHmax and the energy of water depend on storage). For every regulating plant
+    (hidr.dat tipo_regulacao 'M') the net head at useful-volume fraction x = cota(V) [volume-elevation polynomial
+    a0..a4] - mean tailrace level - head losses (tipo_perda 2 = metres, else %), V = Vmin + x (Vmax - Vmin),
+    relative to its head at 65% (the storage at which ONS/NEWAVE value ENA and stored energy). Run-of-river and
+    weekly plants keep factor 1. REE factor = installed-MW x availability weighted mean over the REE's plants, all
+    reservoirs at the same % (NEWAVE's parallel-operation assumption). Returns DataFrame xs x REE."""
+    nw = _nw()
+    h = nw.Hidr.read(os.path.join(DECK, "hidr.dat")).cadastro
+
+    def net_head(r, x):
+        v = r.volume_minimo + x * (r.volume_maximo - r.volume_minimo)
+        cota = sum(float(r[f"a{k}_volume_cota"] or 0) * v ** k for k in range(5))
+        gross = cota - float(r.canal_fuga_medio or 0)
+        return gross - float(r.perdas or 0) if int(r.tipo_perda or 0) == 2 else gross * (1 - float(r.perdas or 0) / 100)
+
+    out = {}
+    for ree_code in ree_codes:
+        num, den = np.zeros(len(xs)), 0.0
+        for i in plants.index[plants.ree == ree_code]:
+            wgt = float(plants.at[i, "mw"] * plants.at[i, "avail"])
+            if wgt <= 0:
+                continue
+            f = np.ones(len(xs))
+            if i in h.index:
+                r = h.loc[i]
+                if str(r.tipo_regulacao).strip() == "M" and r.volume_maximo > r.volume_minimo + 1:
+                    h65 = net_head(r, 0.65)
+                    if h65 > 1:
+                        f = np.array([max(net_head(r, x), 0.0) / h65 for x in xs])
+            num += wgt * f
+            den += wgt
+        out[ree_code] = num / den if den > 0 else np.ones(len(xs))
+    return pd.DataFrame(out, index=pd.Index(xs, name="storage fraction"))
+
+
 def vminop(months, ree_codes):
     """curva.dat: VminOp safety curve (% of EARmax) per REE and month, and its penalty (R$/MWh). Months after the
     deck repeat its last year; REEs without a curve get NaN. Returns (penalty dict, DataFrame months x REE)."""

@@ -47,6 +47,7 @@ class Stage:
         add("uf", (R,), 0.0, INF, p["slack_cost"] * cost)       # slack: negative sampled run-of-river inflow
         vmin = np.asarray(p["vmin"][t], float)                  # VminOp (MWmonth), NaN = no curve
         add("viol", (R,), 0.0, np.where(np.isnan(vmin), 0.0, INF), p["vmin_cost"] * cost)
+        add("hl", (R,), -INF, INF, 0.0)                          # head effect on water used (+ loss, - gain)
         ghmax = np.asarray(p["ghmax"][t], float)
         add("g", (R, B), 0.0, np.repeat(ghmax[:, None], B, 1), 0.0)
         gmax = np.asarray(p["gmax"][t], float)
@@ -91,8 +92,8 @@ class Stage:
         a = a * su
         self.alpha, self.a_fio = a, a_fio
         for r in range(R):
-            row([C["s"][r], C["z"][r], *C["g"][r], C["fio"][r], C["v"][r], C["u"][r]],
-                [1.0, -a[r] * p["sd"][m][r], *w, -1.0, 1.0, -1.0], 0.0, 0.0)
+            row([C["s"][r], C["z"][r], *C["g"][r], C["fio"][r], C["v"][r], C["u"][r], C["hl"][r]],
+                [1.0, -a[r] * p["sd"][m][r], *w, -1.0, 1.0, -1.0, 1.0], 0.0, 0.0)
         # run-of-river inflow: fio <= (1-a)(mu + sd*z) + ena_add_fio  (the rest is spilled; constant RHS per stage)
         for r in range(R):
             row([C["fio"][r], C["z"][r], C["uf"][r]], [1.0, -a_fio[r] * p["sd"][m][r], -1.0], -INF,
@@ -101,6 +102,29 @@ class Stage:
         for r in range(R):
             if not np.isnan(vmin[r]):
                 row([C["s"][r], C["viol"][r]], [1.0, 1.0], float(vmin[r]), INF)
+        # storage-dependent hydro (ni.head_factors; F = head relative to 65% storage, concave piecewise in x = s/smax):
+        #   GHmax:  sum_b w_b g_b <= ghmax * F(x)             (one row per segment; min of the lines = the curve)
+        #   energy: hl >= q * (1 - F(x)), q = expected hydro throughput (usable mean inflow, at most ghmax); hl is
+        #           taken from storage in the water row, so water used at low storage yields less (more above 65%)
+        hd = p.get("head")
+        if hd is not None:
+            xs, Fh = np.asarray(hd["x"], float), np.asarray(hd["F"], float)      # Fh: R x len(xs)
+            smax = np.asarray(p["smax"], float)
+            q = np.minimum(ghmax, (a + a_fio) * np.asarray(p["mu"][m], float) + np.asarray(p["ena_add"][t], float))
+            for r in range(R):
+                if smax[r] <= 0 or np.allclose(Fh[r], 1.0):
+                    row([C["hl"][r]], [1.0], 0.0, 0.0)               # no reservoir / no head effect: hl = 0
+                    continue
+                for i in range(len(xs) - 1):
+                    b = (Fh[r, i + 1] - Fh[r, i]) / (xs[i + 1] - xs[i])
+                    c0 = Fh[r, i] - b * xs[i]                              # F(x) = c0 + b x on this segment
+                    row([*C["g"][r], C["s"][r]], [*w, -ghmax[r] * b / smax[r]], -INF, float(ghmax[r] * c0))
+                    row([C["hl"][r], C["s"][r]], [1.0, q[r] * b / smax[r]], float(q[r] * (1 - c0)), INF)
+            self.q_head = q
+        else:
+            # without the head curve hl is fixed at 0
+            for r in range(R):
+                row([C["hl"][r]], [1.0], 0.0, 0.0)
         # demand balance per node and block
         nodes = p["nodes"]
         self.r_bal = np.zeros((K, B), dtype=int)
@@ -270,7 +294,7 @@ class SDDP:
         R, J, K, B, F = p["n_ree"], p["n_th"], p["n_sub"], p["B"], p["n_flow"]
         w = np.asarray(p["w"])
         out = {"cmo_b": np.zeros((n, T, K, B)), "cmo": np.zeros((n, T, K)), "storage": np.zeros((n, T, R)),
-               "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)), "ena_usable": np.zeros((n, T, R)),
+               "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)), "head_loss": np.zeros((n, T, R)), "ena_usable": np.zeros((n, T, R)),
                "thermal": np.zeros((n, T, J)), "deficit": np.zeros((n, T, K)), "flow": np.zeros((n, T, F)),
                "slack": np.zeros((n, T, R)), "viol": np.zeros((n, T, R)), "bat_dc": np.zeros((n, T, K)), "cost": np.zeros((n, T))}
         for i in range(n):
@@ -292,6 +316,7 @@ class SDDP:
                 out["ena_usable"][i, t] = (st.alpha + st.a_fio) * (p["mu"][m] + p["sd"][m] * z) + p["ena_add"][t] \
                     - p["losses"][t]
                 out["viol"][i, t] = x[C["viol"]]
+                out["head_loss"][i, t] = x[C["hl"]]
                 out["thermal"][i, t] = x[C["gt"]] @ w
                 out["deficit"][i, t] = x[C["d"]] @ w
                 out["flow"][i, t] = x[C["f"]] @ w

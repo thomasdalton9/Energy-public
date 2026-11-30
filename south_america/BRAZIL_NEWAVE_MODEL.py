@@ -226,6 +226,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None)
     LOSS, LOSS_DETAIL = ni.water_losses(plants, months)
     LOSS = LOSS.reindex(columns=rees, fill_value=0.0)
     # inflow that never becomes generation or storage (EMPIRICAL CALIBRATION on ONS data, ni.unusable_inflow)
+    HEAD = ni.head_factors(plants, rees)                 # storage-dependent head (hidr.dat), xs x REE
     UNUSE, UNUSE_TAB = ni.unusable_inflow(ree, CACHE)
     loss_m = LOSS.groupby(LOSS.index.month).mean().reindex(range(1, 13)).ffill().bfill()
     fio_u, sto_u = ni.inflow_use(UNUSE, {mm: mu.loc[mm, rees].values for mm in range(1, 13)}, alpha_t, loss_m, ree)
@@ -251,6 +252,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None)
         losses=[LOSS.loc[m, rees].values for m in months],
         alpha={mm: alpha_t.loc[mm, rees].values for mm in range(1, 13)},
         fio_use=fio_u, sto_use=sto_u,
+        head={"x": list(HEAD.index), "F": HEAD[rees].T.values},
         vmin=[vmin_abs.loc[m, rees].values for m in months],
         vmin_cost=float(max(vmin_pen.values())) if vmin_pen else 0.0,
         # PMO plants: deck availability, term minimum (months 1-12 = 2026, 13 = later); PDE plants: their monthly
@@ -273,7 +275,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None)
                 cvu_info=cvu_info, L=L, N=N, N_small=N_small, WS=WS, WS_detail=WS_detail, lim=lim_m, scenario=scenario,
                 PDE_ADD=PDE_ADD, PDE_DETAIL=PDE_DETAIL, load_factor=load_factor,
                 hyd_tab=hyd_tab, BAT=BAT, blk_names=blk_names, LOSS_DETAIL=LOSS_DETAIL, alpha_t=alpha_t,
-                UNUSE=UNUSE, UNUSE_TAB=UNUSE_TAB, fio_u=fio_u, sto_u=sto_u,
+                UNUSE=UNUSE, UNUSE_TAB=UNUSE_TAB, HEAD=HEAD, fio_u=fio_u, sto_u=sto_u,
                 vmin_pct=vmin_pct, rees=rees, th_list=th_list, deficit=deficit)
     return p, meta
 
@@ -387,6 +389,8 @@ def report(p, meta, log, sim, out_path, run_s):
         "VminOp % of EARmax (first month)": meta["vmin_pct"].iloc[0][rees].values,
         "usable run-of-river share (mean of months)": np.round(np.mean([meta["fio_u"][mm] for mm in range(1, 13)],
                                                                        axis=0), 3),
+        "hydro factor at empty (head vs 65% storage)": np.round(meta["HEAD"][rees].iloc[0].values, 3),
+        "hydro factor at full": np.round(meta["HEAD"][rees].iloc[-1].values, 3),
         "usable storable share (mean of months)": np.round(np.mean([meta["sto_u"][mm] for mm in range(1, 13)],
                                                                    axis=0), 3),
     }, index=pd.Index(rees, name="deck REE code"))
@@ -481,7 +485,12 @@ def report(p, meta, log, sim, out_path, run_s):
         "ENA's 65%-storage productivity vs actual output). NEWAVE caps run-of-river energy plant by plant; this REE "
         "model pools turbine capacity across a REE, so the share of ENA lost per calendar month (SIN, 'Unusable "
         "inflow') less the modelled withdrawals and evaporation is taken off each REE's run-of-river inflow (excess off "
-        "the storable inflow) ('REEs': usable run-of-river share). Still left out: storage-dependent productivity, minimum "
+        "the storable inflow) ('REEs': usable run-of-river share). STORAGE-DEPENDENT HYDRO (as NEWAVE): each REE's net "
+        "head as a function of its storage, from hidr.dat (volume-elevation polynomial, mean tailrace, head losses) "
+        "for its regulating reservoirs, all at the same % (parallel operation), MW-weighted, relative to 65% storage "
+        "('REEs': factor at empty / full); maximum hydro output = installed x availability x that factor, and water "
+        "used at lower storage yields less energy (expected throughput x (1 - factor) taken from storage, a gain "
+        "above 65%); both as straight-line segments on end-of-month storage. Still left out: minimum "
         "outflows, hydro minimum generation; no GNL dispatch lag; every deck plant available from "
         "the first month (expansion dates in expt/exph not applied); AR order 1 (NEWAVE PAR(p) up to 6); first month at "
         "the expected inflow (no DECOMP weeks); no PLD floor/cap; inflow slack (cost 2 x deficit) allowed where a "
