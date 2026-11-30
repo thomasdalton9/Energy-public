@@ -1,0 +1,339 @@
+"""
+Brazil NEWAVE-style long-term hydrothermal model (approximation of CEPEL's NEWAVE as run in the ONS/CCEE PMO).
+
+WHAT IT IS
+  A monthly stochastic dual dynamic programming (SDDP) model of the Brazilian interconnected system built on the
+  structure of a real NEWAVE deck (PMO March 2026, CC0 copy in south_america/newave/deck_pmo_2026_03/, read with the
+  open-source `inewave` parser) and refreshed every run from ONS open data:
+    - 12 equivalent reservoirs (REEs) in 4 submarkets (SE/CO, S, NE, N) + the fictitious Imperatriz node;
+    - stored energy now and its maximum per REE (ONS ear_ree_di, latest day);
+    - energy inflows per REE: 1931-2017 rebuilt from the deck's natural flows (vazoes.dat) x plant productivities,
+      scaled per REE to ONS's own ENA (ena_ree_di) on the overlap, ONS's monthly ENA from 2018; periodic AR(1) on
+      the standardised series, 20 historical residual vectors per stage as openings (REEs stay correlated);
+    - thermal plants: deck availability and minimum generation, variable cost (CVU) from ONS's latest PMO revision
+      (cvu_usitermica_se, plant code = deck code);
+    - load, non-simulated generation (small hydro, biomass, wind, solar, distributed generation), interchange limits
+      and the deficit cost (R$/MWh) from the deck's sistema.dat (months after 2030 repeat 2030);
+    - NEWAVE's risk aversion: (1 - lambda) E + lambda CVaR_alpha with the deck's alpha 15%, lambda 40%; 12% a year
+      discount rate.
+  Output: the marginal operating cost (CMO, R$/MWh = the dual of each submarket's demand balance), storage,
+  hydro/thermal generation and deficit, from a simulation of the trained policy over sampled inflow scenarios.
+
+WHAT IT IS NOT (simplifications, all deliberate - listed on the workbook's Units sheet)
+  One load block per month (NEWAVE: 3 blocks; this deck 24), REE energy balance without NEWAVE's storage-dependent
+  productivity corrections, evaporation, minimum outflows, hydro minimum generation, the GNL dispatch lag,
+  plant-by-plant expansion dates (all deck plants available from the start) and PAR(p) order > 1. The first month
+  uses the expected inflow (no DECOMP week-by-week detail). It is not CCEE's PLD (no floor/cap) and not ONS's CMO;
+  the workbook sets its first months beside ONS's published weekly CMO for comparison.
+
+Output: output/Data and Chart Outputs/brazil_newave_model.xlsx (native charts drawn here).
+Usage: python3 south_america/BRAZIL_NEWAVE_MODEL.py [--iterations N] [--passes K] [--budget-min M] [--sims S]
+"""
+import argparse
+import os
+import sys
+import time
+from datetime import date
+
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.join(HERE, "newave"))
+
+import newave_inputs as ni  # noqa: E402
+import sddp  # noqa: E402
+import xlsx_charts  # noqa: E402
+import xlsx_notes  # noqa: E402
+
+OUT = os.path.join(REPO, "output", "Data and Chart Outputs", "brazil_newave_model.xlsx")
+CACHE = os.environ.get("NEWAVE_CACHE")          # optional local cache of ONS parquet files
+POST_MONTHS = 12                                # post-study months (end effect), not reported
+N_OPEN = 20                                     # openings per stage, as in the deck (dger: 20 aberturas)
+CVAR_ALPHA, CVAR_LAMBDA = 0.15, 0.40            # deck cvar.dat
+DISCOUNT = 0.12                                 # deck dger.dat
+SLACK_COST = 2 * 8291.25                        # R$/MWh for inflow slack (negative synthetic inflow), above deficit
+
+
+def build(start=None):
+    ree = ni.ree_table()
+    plants = ni.hydro_plants()
+    state, ear_day = ni.ree_state(ree, CACHE)
+    hist, cal = ni.ena_history(ree, plants, CACHE)
+    mu, sd, phi, resid = ni.par1(hist)
+    load, nonsim, lim, deficit = ni.system_tables()
+    th, cvu_info = ni.thermals(CACHE)
+    if start is None:
+        start = (pd.Timestamp(ear_day) + pd.offsets.MonthBegin(1)).normalize()
+    deck_end = max(i for i in load.index if pd.Timestamp(i).year < 2100)
+    n_report = (deck_end.year - start.year) * 12 + deck_end.month - start.month + 1
+    T = n_report + POST_MONTHS
+    months = ni.model_months(start, T)
+
+    rees = list(ree.index)
+    R = len(rees)
+    nodes = [1, 2, 3, 4, ni.FICT]
+    K = 4
+    L = ni.by_month(load, months)
+    N = ni.by_month(nonsim, months).reindex(columns=L.columns, fill_value=0)
+    lim_m = ni.by_month(lim, months)
+    flows = [c for c in lim_m.columns if c[0] in nodes and c[1] in nodes]
+    ghmax_ree = (plants.mw * plants.avail).groupby(plants.ree).sum().reindex(rees).fillna(0).values
+
+    # initial standardised inflow = the month before the start (mean of the days ONS has published)
+    _, daily = ni.ons_ena_monthly(CACHE)
+    prev = start - pd.offsets.MonthBegin(1)
+    prev_days = daily[(daily.index >= prev) & (daily.index < start)]
+    z0 = np.zeros(R)
+    for i, r in enumerate(rees):
+        x = prev_days[ree.at[r, "ons_name"]].mean()
+        z0[i] = (x - mu.at[prev.month, r]) / sd.at[prev.month, r] if pd.notna(x) else 0.0
+
+    rng = np.random.default_rng(20261)
+    openings = []
+    for t, m in enumerate(months):
+        pool = resid[resid.index.month == m.month][rees].values
+        pick = rng.choice(len(pool), size=min(N_OPEN, len(pool)), replace=False)
+        openings.append(pool[pick])
+
+    th_list = list(th.index)
+    p = dict(
+        T=T, n_report=n_report, months=months, month=[m.month for m in months], hours=[sddp.month_hours(m) for m in months],
+        discount=sddp.discount_factors(T, DISCOUNT), n_ree=R, n_th=len(th_list), n_sub=K, nodes=nodes,
+        n_flow=len(flows), flows=flows, ree_sub=[int(ree.at[r, "submarket"]) for r in rees],
+        th_sub=[int(th.at[j, "submarket"]) for j in th_list],
+        smax=state.loc[rees, "ear_max"].values, s0=np.minimum(state.loc[rees, "ear_now"].values,
+                                                              state.loc[rees, "ear_max"].values),
+        z0=z0, eps_first=np.zeros(R),
+        ghmax=[ghmax_ree for _ in months],
+        gmax=[th.loc[th_list, "mw_avail"].values for _ in months],
+        # term.dat minimum generation: months 1-12 = the deck's first calendar year (2026), 13 = every later month
+        gmin=[th.loc[th_list, f"gmin_{m.month}" if m.year == 2026 else "gmin_13"].values for m in months],
+        cvu=th.loc[th_list, "cvu"].values,
+        deficit_cost=deficit, slack_cost=SLACK_COST,
+        net_load=[[L.at[m, k] - N.at[m, k] for k in nodes[:K]] for m in months],
+        flow_max=[[float(lim_m.at[m, f]) for f in flows] for m in months],
+        mu={mm: mu.loc[mm, rees].values for mm in range(1, 13)},
+        sd={mm: sd.loc[mm, rees].values for mm in range(1, 13)},
+        phi={mm: phi.loc[mm, rees].values for mm in range(1, 13)},
+        openings=openings, cvar_alpha=CVAR_ALPHA, cvar_lambda=CVAR_LAMBDA,
+        groups=ni.interchange_groups(months),
+    )
+    meta = dict(ree=ree, plants=plants, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, phi=phi, th=th,
+                cvu_info=cvu_info, L=L, N=N, lim=lim_m, rees=rees, th_list=th_list, deficit=deficit)
+    return p, meta
+
+
+def ons_cmo_weekly():
+    out = []
+    for y in (date.today().year - 1, date.today().year):
+        d = ni.ons_parquet("cmo_se", f"CMO_SEMANAL_{y}", CACHE)
+        if d is not None:
+            out.append(d)
+    d = pd.concat(out)
+    d["week"] = pd.to_datetime(d.din_instante)
+    d["cmo"] = pd.to_numeric(d.val_cmomediasemanal.astype(str), errors="coerce")
+    w = d.pivot_table(index="week", columns="id_subsistema", values="cmo", aggfunc="mean")
+    return w.rename(columns={"SE": "SE/CO", "S": "S", "NE": "NE", "N": "N"})
+
+
+def pct(a, q):
+    return np.percentile(a, q, axis=0)
+
+
+def report(p, meta, log, sim, out_path, run_s):
+    months = p["months"][:p["n_report"]]
+    n = p["n_report"]
+    subs = ["SE/CO", "S", "NE", "N"]
+    rees = meta["rees"]
+    ree = meta["ree"]
+
+    cmo = sim["cmo"][:, :n, :]
+    cmo_tab = pd.DataFrame(index=months)
+    for k, s in enumerate(subs):
+        cmo_tab[f"{s} mean"] = cmo[:, :, k].mean(axis=0).round(1)
+    for k, s in enumerate(subs):
+        cmo_tab[f"{s} P10"] = pct(cmo[:, :, k], 10).round(1)
+        cmo_tab[f"{s} P50"] = pct(cmo[:, :, k], 50).round(1)
+        cmo_tab[f"{s} P90"] = pct(cmo[:, :, k], 90).round(1)
+    cmo_tab.index.name = "month"
+
+    # storage by submarket (% of max)
+    st = sim["storage"][:, :n, :]
+    smax = p["smax"]
+    sto = pd.DataFrame(index=months)
+    for k, s in enumerate(subs):
+        idx = [i for i, r in enumerate(rees) if ree.at[r, "submarket"] == k + 1]
+        tot = smax[idx].sum()
+        v = st[:, :, idx].sum(axis=2) / tot * 100 if tot > 0 else np.zeros(st.shape[:2])
+        sto[f"{s} mean %"] = v.mean(axis=0).round(1)
+        sto[f"{s} P10 %"] = pct(v, 10).round(1)
+        sto[f"{s} P90 %"] = pct(v, 90).round(1)
+    sin = st.sum(axis=2) / smax.sum() * 100
+    sto.insert(0, "SIN mean %", sin.mean(axis=0).round(1))
+    sto.insert(1, "SIN P10 %", pct(sin, 10).round(1))
+    sto.insert(2, "SIN P90 %", pct(sin, 90).round(1))
+    sto.index.name = "month"
+
+    # generation (average MW, mean over scenarios)
+    gen = pd.DataFrame(index=months)
+    th = meta["th"]
+    for k, s in enumerate(subs):
+        hidx = [i for i, r in enumerate(rees) if ree.at[r, "submarket"] == k + 1]
+        tidx = [i for i, j in enumerate(meta["th_list"]) if th.at[j, "submarket"] == k + 1]
+        gen[f"{s} hydro MW"] = sim["hydro"][:, :n, hidx].sum(axis=2).mean(axis=0).round(0)
+        gen[f"{s} thermal MW"] = sim["thermal"][:, :n, tidx].sum(axis=2).mean(axis=0).round(0)
+        gen[f"{s} deficit MW"] = sim["deficit"][:, :n, k].mean(axis=0).round(1)
+        gen[f"{s} non-simulated MW"] = [round(meta["N"].at[m, k + 1], 0) for m in months]
+        gen[f"{s} load MW"] = [round(meta["L"].at[m, k + 1], 0) for m in months]
+    gen["SIN thermal MW"] = sim["thermal"][:, :n, :].sum(axis=2).mean(axis=0).round(0)
+    gen["Deficit risk SIN % of scenarios"] = ((sim["deficit"][:, :n, :].sum(axis=2) > 1).mean(axis=0) * 100).round(1)
+    gen.index.name = "month"
+
+    thp = pd.DataFrame({
+        "name": th.loc[meta["th_list"], "name"].values,
+        "submarket": [subs[int(x) - 1] for x in th.loc[meta["th_list"], "submarket"]],
+        "CVU R$/MWh": th.loc[meta["th_list"], "cvu"].round(2).values,
+        "CVU source": th.loc[meta["th_list"], "cvu_source"].values,
+        "available MW": th.loc[meta["th_list"], "mw_avail"].round(1).values,
+        "mean MW first 12 months": sim["thermal"][:, :min(12, n), :].mean(axis=(0, 1)).round(1),
+        "mean MW whole horizon": sim["thermal"][:, :n, :].mean(axis=(0, 1)).round(1),
+    }, index=pd.Index(meta["th_list"], name="deck code")).sort_values("CVU R$/MWh")
+
+    rtab = pd.DataFrame({
+        "REE": ree.loc[rees, "name"].values, "ONS name": ree.loc[rees, "ons_name"].values,
+        "submarket": [subs[int(x) - 1] for x in ree.loc[rees, "submarket"]],
+        "EAR max MWmonth": meta["state"].loc[rees, "ear_max"].round(0).values,
+        "EAR start MWmonth": meta["state"].loc[rees, "ear_now"].round(0).values,
+        "hydro max MW": np.round(p["ghmax"][0], 0),
+        "ENA mean MWmed (history)": meta["mu"][rees].mean().round(0).values,
+        "rebuilt-ENA scale vs ONS": meta["cal"].loc[rees, "scale"].values,
+        "R2 vs ONS (overlap)": meta["cal"].loc[rees, "r2_overlap"].values,
+        "z0 (std. inflow, month before start)": np.round(p["z0"], 2),
+    }, index=pd.Index(rees, name="deck REE code"))
+
+    # ONS weekly CMO beside the model's first months
+    try:
+        w = ons_cmo_weekly()
+        wm = w.resample("MS").mean()
+        cmp_ = pd.DataFrame(index=months[:6])
+        for s in subs:
+            cmp_[f"{s} model mean"] = cmo_tab.loc[months[:6], f"{s} mean"].values
+            cmp_[f"{s} ONS weekly CMO (month mean)"] = wm.reindex(months[:6])[s].round(2).values if s in wm else np.nan
+        cmp_.index.name = "month"
+        weekly = w[w.index >= months[0] - pd.Timedelta(days=60)].round(2)
+        weekly.index.name = "week (ONS operating week start)"
+    except Exception as e:   # noqa: BLE001
+        print("ONS CMO comparison skipped:", e)
+        cmp_, weekly = pd.DataFrame(), pd.DataFrame()
+
+    conv = pd.DataFrame(log).set_index("iteration")
+    summary = pd.DataFrame({"value": [
+        str(months[0].date()), str(months[-1].date()), p["T"], len(p["openings"][0]), len(rees), p["n_th"],
+        str(pd.Timestamp(meta["ear_day"]).date()), meta["cvu_info"], meta["deficit"], CVAR_ALPHA, CVAR_LAMBDA, DISCOUNT,
+        len(log), round(log[-1]["lower_bound"], 1) if log else None, sim["cmo"].shape[0], round(run_s / 60, 1)]},
+        index=["first month", "last reported month", "stages incl. post-study", "openings per stage", "REEs",
+               "thermal plants", "storage as of (ONS)", "thermal CVU", "deficit cost R$/MWh", "CVaR alpha",
+               "CVaR lambda", "discount rate (annual)", "SDDP iterations", "lower bound (million R$, discounted)",
+               "simulated scenarios", "run time (min)"])
+    summary.index.name = "item"
+
+    notes = [
+        "WHAT THIS IS",
+        "An approximation of CEPEL's NEWAVE (the long-term model behind ONS's monthly operation programme, PMO): monthly "
+        "stochastic dual dynamic programming over 12 equivalent reservoirs (REEs) in 4 submarkets, solved with an "
+        "open-source SDDP written on HiGHS. Structure from a real NEWAVE deck (PMO March 2026, CC0 copy of "
+        "github.com/henriquengmail/newave-horario); storage, inflows and thermal costs refreshed from ONS open data "
+        "every run. It is NOT ONS's CMO nor CCEE's PLD: compare with the 'vs ONS CMO' sheet.",
+        "",
+        "UNITS",
+        "CMO = marginal operating cost, R$/MWh (dual of each submarket's monthly demand balance, undiscounted). Storage "
+        "= stored energy, % of the REE maximum (ONS EAR max). Generation, load, deficit = average MW over the month. "
+        "Costs in the convergence table = million R$, discounted at 12% a year.",
+        "",
+        "INPUTS AND SOURCES",
+        f"Stored energy per REE: ONS ear_ree_di as of {pd.Timestamp(meta['ear_day']).date()}. Inflows (ENA) per REE: ONS "
+        "ena_ree_di monthly means from 2018; 1931-2017 rebuilt from the deck's natural flows (vazoes.dat, m3/s per gauge) "
+        "x each plant's incremental flow x the productivity (MW per m3/s at nominal head, hidr.dat) of the plant and the "
+        "plants below it in the same REE, scaled per REE to ONS's ENA on the overlap (scale and R2 on 'REEs'). Inflow "
+        "model: periodic AR(1) on the standardised series; 20 historical residual vectors per stage (fixed seed) as "
+        f"openings. Thermal CVU: {meta['cvu_info']} (plant code = deck code), deck clast.dat where ONS lists none. "
+        "Thermal availability = installed x max capacity factor x (1 - TEIF) x (1 - planned unavailability), minimum "
+        "generation from term.dat. Load, non-simulated generation (small hydro, biomass, wind, solar, distributed "
+        "generation), interchange limits and deficit cost from the deck's sistema.dat; months after 2030 repeat 2030. "
+        "Hydro maximum per REE = sum of the deck plants' installed MW x availability.",
+        "",
+        "SIMPLIFICATIONS (vs NEWAVE)",
+        "One load block per month (NEWAVE 3; this deck 24); REE storage without storage-dependent productivity, "
+        "evaporation, minimum outflow or hydro minimum generation; no GNL dispatch lag; every deck plant available from "
+        "the first month (expansion dates in expt/exph not applied); AR order 1 (NEWAVE PAR(p) up to 6); first month at "
+        "the expected inflow (no DECOMP weeks); no PLD floor/cap; inflow slack (cost 2 x deficit) allowed where a "
+        "sampled inflow is negative. Interchange group limits (agrint.dat: NE imports, NE exports, Imperatriz exports, "
+        "N + NE + Imperatriz -> SE/CO) ARE applied, monthly limit = mean of the deck's 24 block limits; the deck's "
+        "electrical constraints (restricao-eletrica.csv) are written on individual hydro plants and are NOT applied "
+        "(REE model). Known gap: ONS's weekly CMO for the North (R$289/MWh through Nov-Dec 2026 while the other "
+        "submarkets were near R$10) is not reproduced - no deck interchange or group limit restricts imports into the "
+        "North, so the cause is a short-term (DECOMP/plant-level) restriction outside this model.",
+        "",
+        "METHOD",
+        f"SDDP with Benders cuts on stored energy and the standardised inflow of the previous month; risk measure "
+        f"(1 - {CVAR_LAMBDA}) E + {CVAR_LAMBDA} CVaR_{CVAR_ALPHA} on each stage's openings (deck cvar.dat); {POST_MONTHS} "
+        "post-study months against the end effect (not reported); training stops when the lower bound is stable "
+        "(5 iterations within 0.01%), at the iteration cap or the time budget. Results = simulation of the trained "
+        "policy over sampled scenarios (mean and P10/P50/P90).",
+    ]
+    sheets = {"Summary": summary, "CMO": cmo_tab, "vs ONS CMO": cmp_, "ONS CMO weekly": weekly, "Storage": sto,
+              "Generation": gen, "Thermals": thp, "REEs": rtab, "Convergence": conv}
+    sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
+    xlsx_notes.write_workbook(out_path, sheets, notes,
+                              {"WHAT THIS IS", "UNITS", "INPUTS AND SOURCES", "SIMPLIFICATIONS (vs NEWAVE)", "METHOD"})
+
+    from openpyxl import load_workbook
+    wb = load_workbook(out_path)
+    xlsx_charts.add_chart_sheet(out_path, cmo_tab[[f"{s} mean" for s in subs]].rename(columns=lambda c: c[:-5]),
+                                "Brazil NEWAVE-style model: CMO by submarket, mean of scenarios (R$/MWh)", "R$/MWh",
+                                sheet_name="Chart - CMO", wb=wb)
+    xlsx_charts.add_chart_sheet(out_path, cmo_tab[["SE/CO P10", "SE/CO P50", "SE/CO mean", "SE/CO P90"]],
+                                "Brazil NEWAVE-style model: SE/CO CMO range across scenarios (R$/MWh)", "R$/MWh",
+                                sheet_name="Chart - CMO SE range", wb=wb)
+    xlsx_charts.add_chart_sheet(out_path, sto[["SIN P10 %", "SIN mean %", "SIN P90 %"] +
+                                              [f"{s} mean %" for s in subs]],
+                                "Brazil NEWAVE-style model: stored energy, % of maximum", "% of maximum",
+                                sheet_name="Chart - Storage", wb=wb)
+    xlsx_charts.add_chart_sheet(out_path, gen[[f"{s} thermal MW" for s in subs]].rename(columns=lambda c: c[:-3]),
+                                "Brazil NEWAVE-style model: thermal generation by submarket, mean (average MW)",
+                                "MW", kind="stacked_bar", sheet_name="Chart - Thermal", wb=wb)
+    xlsx_charts.save_atomic(wb, out_path)
+    return cmo_tab, sto, gen
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--iterations", type=int, default=150)
+    ap.add_argument("--passes", type=int, default=8, help="forward passes per iteration")
+    ap.add_argument("--budget-min", type=float, default=40)
+    ap.add_argument("--sims", type=int, default=200)
+    ap.add_argument("--out", default=OUT)
+    args = ap.parse_args()
+    t0 = time.time()
+    p, meta = build()
+    print(f"Model: {p['months'][0]:%b %Y} to {p['months'][p['n_report'] - 1]:%b %Y} (+{POST_MONTHS} post-study), "
+          f"{p['n_ree']} REEs, {p['n_th']} thermal plants, {p['n_flow']} interchange links; CVU {meta['cvu_info']}; "
+          f"storage as of {pd.Timestamp(meta['ear_day']).date()}", flush=True)
+    model = sddp.SDDP(p)
+    log = model.train(max_iter=args.iterations, passes=args.passes, budget_s=args.budget_min * 60)
+    print("Simulating ...", flush=True)
+    sim = model.simulate(n=args.sims)
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    cmo, sto, gen = report(p, meta, log, sim, args.out, time.time() - t0)
+    print(f"\nSaved {args.out}")
+    print("\nCMO R$/MWh, mean of scenarios (first 6 months):")
+    print(cmo.iloc[:6, :4].to_string())
+    print("\nStored energy SIN % (mean, P10, P90), first 6 months:")
+    print(sto.iloc[:6, :3].to_string())
+
+
+if __name__ == "__main__":
+    main()
