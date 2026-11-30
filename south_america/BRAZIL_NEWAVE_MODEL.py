@@ -543,6 +543,8 @@ def report(p, meta, log, sim, out_path, run_s):
     if "modelled" in ut.columns.get_level_values(0):
         unuse["of which removed by the deck functions MWmed"] = ut["modelled"].sum(axis=1).round(0)
     unuse["share of ENA"] = (unuse["SIN unusable (residual) MWmed"] / unuse["SIN ENA MWmed"]).round(3)
+    if ("basis", "in share") in ut.columns:
+        unuse["in share (month at or below its calendar-month median ENA)"] = ut[("basis", "in share")].astype(bool)
     unuse["calibrated share for this calendar month (after the deck functions)"] = [round(float(meta["UNUSE"].iloc[:, 0][d.month]), 3)
                                                          for d in unuse.index]
     unuse.index.name = "month"
@@ -672,7 +674,10 @@ def report(p, meta, log, sim, out_path, run_s):
         "stored energy). The deck functions above, evaluated at the observed inflow and storage, remove 2-4 GW of it "
         "('Unusable inflow'); the rest (spill at plants below reservoirs, which the REE balance - NEWAVE's too - "
         "does not see, spill at full reservoirs, operation within the month) is taken as a share of ENA per calendar "
-        "month (SIN) less the modelled withdrawals off each REE's run-of-river inflow (excess off the controllable "
+        "month (SIN), formed ONLY over the months whose SIN ENA was at or below that calendar month's median (wetter "
+        "months are mostly spill at full reservoirs, which the model's own spill variable produces; measured over all "
+        "months the share took that spill off every scenario and the back-test prices came out 2-3x ONS's; "
+        "'in share' column on 'Unusable inflow'), less the modelled withdrawals off each REE's run-of-river inflow (excess off the controllable "
         "inflow) ('REEs': usable shares). DECK DATES (newave/deck_dates.py): the functions above are rebuilt for EVERY "
         "MODEL MONTH with the deck's dated entries in force that month - modif CFUGA / CMONT (tailrace and forebay "
         "levels), VAZMINT (minimum outflow), TURBMAXT (maximum turbined flow), TURBMINT (minimum turbined flow of a "
@@ -694,8 +699,9 @@ def report(p, meta, log, sim, out_path, run_s):
         "of the hybrid model; plants retired before Mar 2026 and absent from the deck are not added to earlier "
         "starts; a unit-register date is not used for a plant outside the hand-checked list; "
         "no GNL dispatch lag; PAR(p)-A fitted on the ENA history ('Inflow model'), not the deck's own estimate; first "
-        "month from the last-week ENA regression (FIRST-MONTH INFLOW), not ONS's DECOMP forecast; no PLD floor/cap; inflow slack (cost 2 x deficit) allowed where a "
-        "sampled inflow is negative. Interchange group limits (agrint.dat: NE imports, NE exports, Imperatriz exports, "
+        "month from the last-week ENA regression (FIRST-MONTH INFLOW), not ONS's DECOMP forecast; no PLD floor/cap; a negative sampled inflow is TRUNCATED at zero "
+        "(free water up to its negative part, the cut gradient adjusted; NEWAVE generates non-negative inflows), and a "
+        "water-balance slack (cost 2 x deficit) remains only for withdrawals and losses that exceed the water there is. Interchange group limits (agrint.dat: NE imports, NE exports, Imperatriz exports, "
         "N + NE + Imperatriz -> SE/CO) ARE applied, monthly limit = mean of the deck's 24 block limits; the deck's "
         "electrical constraints (restricao-eletrica.csv) are written on individual hydro plants and are NOT applied "
         "(REE model). Known gap: ONS's weekly CMO for the North (R$289/MWh through Nov-Dec 2026 while the other "

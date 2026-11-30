@@ -378,7 +378,10 @@ BYPLANT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "output", "Data a
                        "brazil_power_generation_by_plant.xlsx")
 
 
-def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None):
+UNUSABLE_BASIS = "dry"           # see unusable_inflow
+
+
+def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None, basis=None):
     """EMPIRICAL CALIBRATION (ONS data, not a NEWAVE input): the share of the inflow energy that never became hydro
     generation or stored energy, by submarket and calendar month. Per month: residual = ENA bruta (ONS ena_ree_di,
     REEs summed by submarket) - hydro generation of ONS-dispatched plants (brazil_power_generation_by_plant.xlsx,
@@ -395,6 +398,11 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None):
     taken off the residual before the share is formed, so nothing is counted twice: (1 - FC) x controllable inflow
     (inflow valued at 65% storage vs the actual head), evaporated energy, and run-of-river energy above the turbine
     limits (loss lines on the gross run-of-river inflow).
+    basis (default UNUSABLE_BASIS = 'dry'): 'dry' = the share is formed only over the months whose SIN ENA is at or
+    below the median of that calendar month in the sample (2-3 of the years): in wetter months most of the residual
+    is spill at full reservoirs, which the model produces itself with its spill variable when storage is full, so a
+    share measured over all months took that spill off every scenario, droughts included (it made the PAR(p)-A
+    back-test prices 2-3x ONS's). 'all' = every month (the earlier calibration, kept for comparison).
     Returns (share DataFrame 1-12 x submarket 1-4, monthly table by submarket [+ 'modelled' by REE code])."""
     frames = []
     for y in range(first_year - 1, date.today().year + 1):
@@ -444,7 +452,15 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None):
         mod = modelled_unusable(nwf, ena_ree.reindex(idx), efrac_end.shift(1).reindex(idx).clip(0, 1))
         tab = pd.concat([tab, pd.concat({"modelled": mod}, axis=1)], axis=1)
         net = net - mod.sum(axis=1)
-    cal = net.groupby(idx.month).sum() / ena.loc[idx].sum(axis=1).groupby(idx.month).sum()
+    tot = ena.loc[idx].sum(axis=1)
+    basis = basis or UNUSABLE_BASIS
+    if basis == "dry":
+        keep = tot <= tot.groupby(idx.month).transform("median")
+        net, tot, idx_ = net[keep], tot[keep], idx[keep.values]
+    else:
+        idx_ = idx
+    tab[("basis", "in share")] = pd.Series(idx.isin(idx_), index=idx)
+    cal = net.groupby(idx_.month).sum() / tot.groupby(idx_.month).sum()
     cal = cal.reindex(range(1, 13)).clip(0, 0.8).fillna(0.0)
     return pd.DataFrame({k: cal for k in ena.columns}), tab
 

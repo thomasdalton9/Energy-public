@@ -117,6 +117,9 @@ def main():
     ap.add_argument("--no-first-inflow", action="store_true", help="first month on the PAR expectation (old behaviour)")
     ap.add_argument("--inflow", default=None, choices=["parp", "par1"], help="inflow model (ablation; default parp)")
     ap.add_argument("--deck-off", default="", help="ablation: comma list of thermal,hydrofn,vmaxt deck-date features off")
+    ap.add_argument("--vmin-month-only", action="store_true", help="VminOp penalised only in curva.dat's penalty month")
+    ap.add_argument("--unusable-basis", default="dry", choices=["dry", "all"], help="unusable-inflow calibration months")
+    ap.add_argument("--no-truncate", action="store_true", help="negative sampled inflow at the slack cost (old)")
     ap.add_argument("--deck-schedules", default="auto", choices=["auto", "always", "never"],
                     help="deck expt/manutt thermal schedules (ablation)")
     args = ap.parse_args()
@@ -126,6 +129,7 @@ def main():
     if args.inflow:
         M.INFLOW_MODEL = args.inflow
     M.DECK_DATES_OFF = set(filter(None, args.deck_off.split(",")))
+    ni.UNUSABLE_BASIS = args.unusable_basis
     global OUT
     if args.tag:
         OUT = OUT.replace(".xlsx", f"_{args.tag}.xlsx")
@@ -140,7 +144,8 @@ def main():
         t0 = time.time()
         sc, sc_info = system_scale(S, act) if args.system == "historic" else (None, {})
         p, meta = M.build("committed", start=S, horizon_end=S + pd.DateOffset(months=35), system_scale=sc,
-                          deck_schedules=args.deck_schedules)
+                          deck_schedules=args.deck_schedules, vmin_month_only=args.vmin_month_only)
+        p["truncate"] = not args.no_truncate
         print(f"\n=== start {S:%b %Y}: storage as of {pd.Timestamp(meta['ear_day']).date()}, CVU {meta['cvu_info']}",
               flush=True)
         model = sddp.SDDP(p, seed=args.seed, workers=args.workers)

@@ -50,6 +50,11 @@ class Stage:
         add("u", (R,), 0.0, INF, p["slack_cost"] * cost)
         add("fio", (R,), 0.0, INF, 0.0)                         # run-of-river inflow used in the month
         add("uf", (R,), 0.0, INF, p["slack_cost"] * cost)       # slack: negative sampled run-of-river inflow
+        # truncation of negative sampled inflow at zero (NEWAVE generates non-negative inflows): free water up to the
+        # negative part of the sampled storable / run-of-river inflow, bounds set per solve (0 when the inflow >= 0)
+        self.truncate = bool(p.get("truncate", True))
+        add("ut", (R,), 0.0, 0.0, 0.0)
+        add("uft", (R,), 0.0, 0.0, 0.0)
         vmin = np.asarray(p["vmin"][t], float)                  # VminOp (MWmonth), NaN = no curve
         add("viol", (R,), 0.0, np.where(np.isnan(vmin), 0.0, INF), p["vmin_cost"] * cost)
         ghmax = np.asarray(p["ghmax"][t], float)                # static upper bound (maximum storage)
@@ -100,15 +105,15 @@ class Stage:
         a = a * su
         self.alpha, self.a_fio = a, a_fio
         for r in range(R):
-            row([C["s"][r], C["z"][r], *C["g"][r], C["fio"][r], C["v"][r], C["u"][r]],
-                [1.0, -a[r] * p["sd"][m][r], *w, -1.0, 1.0, -1.0], 0.0, 0.0)
+            row([C["s"][r], C["z"][r], *C["g"][r], C["fio"][r], C["v"][r], C["u"][r], C["ut"][r]],
+                [1.0, -a[r] * p["sd"][m][r], *w, -1.0, 1.0, -1.0, -1.0], 0.0, 0.0)
         # lag shift rows (state): zl[r, k] = incoming lag k+1 (bounds set per solve); carry the older lags forward
         for r in range(R):
             for k in range(self.NL - 1):
                 row([C["zl"][r, k]], [1.0], 0.0, 0.0)
         # run-of-river inflow: fio <= (1-a)(mu + sd*z) + ena_add_fio  (the rest is spilled; constant RHS per stage)
         for r in range(R):
-            row([C["fio"][r], C["z"][r], C["uf"][r]], [1.0, -a_fio[r] * p["sd"][m][r], -1.0], -INF,
+            row([C["fio"][r], C["z"][r], C["uf"][r], C["uft"][r]], [1.0, -a_fio[r] * p["sd"][m][r], -1.0, -1.0], -INF,
                 float(a_fio[r] * p["mu"][m][r]))
         # VminOp: s + viol >= curve x EARmax (curva.dat; penalty per MWh below it)
         for r in range(R):
@@ -136,7 +141,8 @@ class Stage:
                 for a_k, b_k in nwf["fio_lines"][r]:
                     if a_k <= 0 and b_k >= 0:
                         continue
-                    row([C["fio"][r], C["z"][r], C["uf"][r]], [1.0, -a_fio[r] * (1 - a_k) * p["sd"][m][r], -1.0],
+                    row([C["fio"][r], C["z"][r], C["uf"][r], C["uft"][r]],
+                        [1.0, -a_fio[r] * (1 - a_k) * p["sd"][m][r], -1.0, -max(1.0 - a_k, 0.0)],
                         -INF, float(a_fio[r] * (1 - a_k) * p["mu"][m][r] - fu[r] * b_k))
                 if smax[r] > 0 and (self.c_gh[r, 1] != 0 or self.c_gh[r, 2] != 0):
                     for b in range(B):
@@ -267,6 +273,12 @@ class Stage:
                 ev, self.dev = val(self.c_ev)
                 self.h.changeRowsBounds(len(self.ev_rows), self.ev_rows, np.maximum(ev[self.ev_ree], 0.0),
                                         np.full(len(self.ev_rows), INF))
+        # truncation at zero: free water = negative part of the sampled inflow (storable, run-of-river)
+        q = p["mu"][m] + p["sd"][m] * zr
+        neg_s = np.maximum(-self.alpha * q, 0.0) if self.truncate else np.zeros(R)
+        neg_f = np.maximum(-self.a_fio * q, 0.0) if self.truncate else np.zeros(R)
+        tc = np.concatenate([self.col["ut"], self.col["uft"]])
+        self.h.changeColsBounds(len(tc), tc, np.zeros(2 * R), np.concatenate([neg_s, neg_f]))
         b = np.concatenate([zr, wr, z_prev[:, :self.NL - 1].ravel()])
         self.h.changeRowsBounds(len(b), self.state_rows, b, b)
         self.h.run()
@@ -294,6 +306,10 @@ class Stage:
         # incoming lag k feeds z through beta_k (z row and, via the controllable inflow, the water row) and, for
         # k < NL-1, the outgoing lag k+1 through the shift row
         g_zr = y[:R] + y[R:2 * R] * d_wz
+        if self.truncate:       # an active truncation bound moves with z: d(ub)/dz = -share x sd where truncated
+            rc = np.array(sol.col_dual)
+            g_zr = g_zr - np.where(neg_s > 0, rc[self.col["ut"]] * self.alpha * p["sd"][m], 0.0) \
+                - np.where(neg_f > 0, rc[self.col["uft"]] * self.a_fio * p["sd"][m], 0.0)
         dz = beta * g_zr[:, None]
         dz[:, :self.NL - 1] += y[2 * R:2 * R + R * (self.NL - 1)].reshape(R, self.NL - 1)
         if self.nwf is not None:
