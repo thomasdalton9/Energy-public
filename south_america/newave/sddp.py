@@ -121,7 +121,7 @@ class Stage:
         p, m, R = self.p, self.p["month"][self.t], self.R
         phi = p["phi"][m]
         zr = phi * z_prev + eps
-        wr = s_prev + p["mu"][m]
+        wr = s_prev + p["mu"][m] + p["ena_add"][self.t]   # + run-of-river energy of new (PDE) hydro plants
         b = np.concatenate([zr, wr])
         self.h.changeRowsBounds(2 * R, self.state_rows, b, b)
         self.h.run()

@@ -60,8 +60,13 @@ SCENARIO_NOTE = {
            "NEWAVE deck that the PMO deck lacks (generic gas 'GN 70%/100%' blocks, demand response, Manaus plants...) "
            "from their expt.d35 dates, and the growth of centralised wind and solar (after 2027) and biomass (after "
            "2028) generation of the PDE 2035 dashboard (TWh -> MWmed, split by submarket with the PMO deck's shares). "
-           "Indicative hydro (about 3.6 GW) and batteries (6.6 GW by 2035) are not added. This is EPE's plan, not "
-           "committed projects: never sum it with the committed scenario.",
+           "New hydro plants of the reference deck are added from their machines' dates in exph.d35 (run-of-river energy, "
+           "sheet 'PDE hydro': Telemaco Borba 118 MW from Jun 2034, Bem Querer 650 MW from Aug 2035; the deck's other "
+           "new plants enter 2036-38, after the horizon). NOT added: batteries (dashboard 6.6 GW by 2035) and the rest "
+           "of the dashboard's hydro capacity growth (+2.9 GW by 2035) - EPE's NEWAVE deck carries neither as energy "
+           "(they are power-only additions counted in EPE's power-balance study), and a one-block monthly energy model "
+           "cannot represent within-day shifting or peak capacity. This is EPE's plan, not committed projects: never "
+           "sum it with the committed scenario.",
 }
 OUT = os.path.join(REPO, "output", "Data and Chart Outputs", "brazil_newave_model.xlsx")
 CACHE = os.environ.get("NEWAVE_CACHE")          # optional local cache of ONS parquet files
@@ -126,6 +131,9 @@ def build(scenario="committed", start=None):
     # reference deck (contracted + indicative) in the PDE scenario
     extra, x_av, x_gm = ni.pde_thermals("deck_caso_base" if scenario == "committed" else "deck_referencia", th.name,
                                         months)
+    # new hydro plants of the same PDE deck (machines from exph.d35, run-of-river energy, see ni.pde_hydro)
+    hyd_tab, hyd_ena, hyd_gh = ni.pde_hydro("deck_caso_base" if scenario == "committed" else "deck_referencia",
+                                            plants.name, months, list(ree.index))
     th = th.assign(start=pd.Timestamp("2000-01-01"))
     if len(extra):
         extra = extra[extra.cvu.notna()]
@@ -159,7 +167,8 @@ def build(scenario="committed", start=None):
         smax=state.loc[rees, "ear_max"].values, s0=np.minimum(state.loc[rees, "ear_now"].values,
                                                               state.loc[rees, "ear_max"].values),
         z0=z0, eps_first=np.zeros(R),
-        ghmax=[ghmax_ree for _ in months],
+        ghmax=[ghmax_ree + hyd_gh.loc[m, rees].values for m in months],
+        ena_add=[hyd_ena.loc[m, rees].values for m in months],
         # PMO plants: deck availability, term minimum (months 1-12 = 2026, 13 = later); PDE plants: their monthly
         # expt.d35 schedule
         gmax=[np.array([x_av.at[m, j] if j in x_av.columns else th.at[j, "mw_avail"] for j in th_list]) for m in months],
@@ -177,7 +186,8 @@ def build(scenario="committed", start=None):
     )
     meta = dict(ree=ree, plants=plants, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, phi=phi, th=th,
                 cvu_info=cvu_info, L=L, N=N, N_small=N_small, WS=WS, WS_detail=WS_detail, lim=lim_m, scenario=scenario,
-                PDE_ADD=PDE_ADD, PDE_DETAIL=PDE_DETAIL, load_factor=load_factor, rees=rees, th_list=th_list, deficit=deficit)
+                PDE_ADD=PDE_ADD, PDE_DETAIL=PDE_DETAIL, load_factor=load_factor,
+                hyd_tab=hyd_tab, rees=rees, th_list=th_list, deficit=deficit)
     return p, meta
 
 
@@ -352,7 +362,7 @@ def report(p, meta, log, sim, out_path, run_s):
         "(5 iterations within 0.01%), at the iteration cap or the time budget. Results = simulation of the trained "
         "policy over sampled scenarios (mean and P10/P50/P90).",
     ]
-    sheets = {"Summary": summary, "CMO": cmo_tab, "vs ONS CMO": cmp_, "ONS CMO weekly": weekly, "Storage": sto,
+    sheets = {"Summary": summary, "PDE hydro": meta["hyd_tab"], "CMO": cmo_tab, "vs ONS CMO": cmp_, "ONS CMO weekly": weekly, "Storage": sto,
               "Generation": gen, "Thermals": thp, "REEs": rtab, "Convergence": conv}
     sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
     xlsx_notes.write_workbook(out_path, sheets, notes,

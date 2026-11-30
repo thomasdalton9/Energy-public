@@ -395,6 +395,64 @@ def pde_thermals(deck, pmo_names, months):
     return tab, pd.DataFrame(avail, index=months), pd.DataFrame(gmin, index=months)
 
 
+def pde_hydro(deck, pmo_names, months, ree_codes):
+    """New hydro plants (usina_existente NE, not fictitious 'FIC', not in the PMO deck by name) of a PDE 2035 deck:
+    machines entering per exph.d35 (date, MW); productivity (hidr.dat, MW per m3/s at nominal head) x the mean natural
+    flow of the plant's gauge by calendar month (vazoes.dat), capped by the machines in service x availability, added
+    as run-of-river energy (MWmed) and turbine capacity to the plant's REE (same codes as the PMO deck; Tapajos, code
+    13, has no PMO REE and goes to Norte, code 4). Returns (table, ENA add months x REE, max-generation add months x REE)."""
+    nw = _nw()
+    d = os.path.join(PDE, deck)
+    c = nw.Confhd.read(os.path.join(d, "confhd.d35")).usinas.set_index("codigo_usina")
+    h = nw.Hidr.read(os.path.join(d, "hidr.dat")).cadastro
+    eh = nw.Exph.read(os.path.join(d, "exph.d35")).expansoes
+    # vazoes.dat: little-endian int32, one record per month of every gauge (the PDE deck has 600 gauges, the
+    # inewave reader expects 320), from January 1931
+    raw = np.fromfile(os.path.join(d, "vazoes.dat"), dtype="<i4")
+    n_post = 600 if raw.size % 600 == 0 and (raw.size // 600) % 12 == 0 else 320
+    raw = raw.reshape(-1, n_post)
+    v = pd.DataFrame(raw, index=pd.date_range("1931-01-01", periods=raw.shape[0], freq="MS"),
+                     columns=range(1, n_post + 1)).astype(float)
+    v = v[v.sum(axis=1) > 0]
+    names = {str(n).strip().upper() for n in pmo_names}
+    ena = pd.DataFrame(0.0, index=months, columns=ree_codes)
+    gh = pd.DataFrame(0.0, index=months, columns=ree_codes)
+    rows = []
+    for i in c.index:
+        nm = str(c.at[i, "nome_usina"]).strip()
+        if c.at[i, "usina_existente"] != "NE" or nm.upper().startswith("FIC") or nm.upper() in names:
+            continue
+        mach = eh[(eh.codigo_usina == i) & eh.data_entrada_operacao.notna()]
+        if mach.empty:
+            continue
+        r = h.loc[i]
+        n = int(r.numero_conjuntos_maquinas or 0)
+        heads = [r[f"queda_nominal_conjunto_{k}"] for k in range(1, 6) if k <= n and (r[f"maquinas_conjunto_{k}"] or 0) > 0]
+        rho = float((r.produtibilidade_especifica or 0) * (np.mean(heads) if heads else 0))
+        avail = (1 - (r.teif or 0) / 100) * (1 - (r.ip or 0) / 100)
+        posto = int(c.at[i, "posto"])
+        qm = v[posto].groupby(v.index.month).mean() if posto in v.columns else pd.Series(0.0, index=range(1, 13))
+        ree = int(c.at[i, "ree"])
+        ree = ree if ree in ree_codes else 4
+        cap_series, en_series = [], []
+        for m in months:
+            cap = float(mach[mach.data_entrada_operacao <= m].potencia_instalada.sum()) * avail
+            en = min(cap, rho * float(qm.get(m.month, 0.0))) if cap > 0 else 0.0
+            cap_series.append(cap)
+            en_series.append(en)
+        if max(cap_series) <= 0:
+            continue
+        ena[ree] += en_series
+        gh[ree] += cap_series
+        first = mach.data_entrada_operacao.min()
+        rows.append(dict(plant=f"PDE{deck[5:9]}-H{i}", name=nm, ree=ree, first_machine=first.date(),
+                         mw_installed=float(mach.potencia_instalada.sum()), mw_in_horizon=round(max(cap_series), 1),
+                         mean_energy_MWmed=round(float(np.mean([e for e in en_series if e > 0])) if any(en_series) else 0, 1),
+                         productivity=round(rho, 3), gauge=posto, source=f"PDE 2035 {deck.replace('deck_', '')}"))
+    tab = pd.DataFrame(rows).set_index("plant") if rows else pd.DataFrame()
+    return tab, ena, gh
+
+
 def pde_generation():
     """PDE 2035 dashboard 'Geracao eletrica' (TWh per year, reference scenario) as average MW by item."""
     g = pd.read_excel(os.path.join(PDE, "PDE2035_Painel_de_Resultados_Dados_Abertos.xlsx"), sheet_name="Geração eletrica")
