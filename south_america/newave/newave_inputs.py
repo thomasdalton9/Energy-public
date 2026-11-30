@@ -199,6 +199,128 @@ def ree_state(ree, cache_dir=None):
     return out, d.day.max()
 
 
+def storable_share(cache_dir=None):
+    """ONS ENA armazenavel / ENA bruta per REE and calendar month (median of the daily ratios, 2016 on): the part of
+    the inflow that can be stored; the rest is run-of-river (use it in the month or spill it)."""
+    frames = []
+    for y in range(2016, date.today().year + 1):
+        d = ons_parquet("ena_ree_di", f"ENA_DIARIO_REE_{y}", cache_dir)
+        if d is not None:
+            frames.append(d)
+    d = pd.concat(frames)
+    d["day"] = pd.to_datetime(d.ena_data)
+    if AS_OF is not None:
+        d = d[d.day < AS_OF]
+    b, a = _num(d.ena_bruta_ree_mwmed), _num(d.ena_armazenavel_ree_mwmed)
+    d["ratio"] = np.where(b > 0, np.clip(a / np.where(b > 0, b, 1), 0, 1), np.nan)
+    d["m"] = d.day.dt.month
+    t = d.groupby(["m", "nom_reservatorioee"]).ratio.median().unstack()
+    inv = {v: k for k, v in REE_ONS.items()}
+    return t.rename(columns=inv)
+
+
+def vminop(months, ree_codes):
+    """curva.dat: VminOp safety curve (% of EARmax) per REE and month, and its penalty (R$/MWh). Months after the
+    deck repeat its last year; REEs without a curve get NaN. Returns (penalty dict, DataFrame months x REE)."""
+    lines = open(os.path.join(DECK, "curva.dat"), encoding="latin-1").read().splitlines()
+    pen, curve, cur, sec = {}, {}, None, 0
+    for ln in lines:
+        s = ln.strip()
+        if s.startswith("999"):
+            sec = 1
+            continue
+        toks = s.split()
+        if sec == 0 and len(toks) == 2 and toks[0].isdigit():
+            try:
+                pen[int(toks[0])] = float(toks[1])
+            except ValueError:
+                pass
+        elif sec == 1 and len(toks) == 1 and toks[0].isdigit():
+            cur = int(toks[0])
+        elif sec == 1 and cur is not None and len(toks) == 13 and toks[0].isdigit():
+            curve.setdefault(cur, {})[int(toks[0])] = [float(x) for x in toks[1:]]
+    out = pd.DataFrame(np.nan, index=months, columns=ree_codes)
+    for r in ree_codes:
+        if r not in curve:
+            continue
+        ys = curve[r]
+        for m in months:
+            y = m.year if m.year in ys else (min(ys) if m.year < min(ys) else max(ys))
+            out.at[m, r] = ys[y][m.month - 1]
+    return pen, out
+
+
+def _acc_productivity(plants):
+    """Productivity of each plant plus the plants below it in the same REE (MW per m3/s)."""
+    def acc(i):
+        tot, j, seen, r0 = 0.0, i, set(), plants.at[i, "ree"]
+        while j in plants.index and j not in seen:
+            seen.add(j)
+            if plants.at[j, "ree"] == r0:
+                tot += plants.at[j, "rho"]
+            j = plants.at[j, "downstream"]
+        return tot
+    return pd.Series({i: acc(i) for i in plants.index})
+
+
+def water_losses(plants, months):
+    """MW lost per REE and month: (a) dsvagua.dat withdrawals for consumptive uses (m3/s per plant, negative =
+    withdrawal, years after the deck repeat its last year) and (b) reservoir evaporation (hidr.dat monthly
+    coefficient, mm, x surface area at 65% of the useful volume from the volume-height and height-area polynomials),
+    each x the accumulated productivity of the plant and those below it in its REE. Positive = lost."""
+    nw = _nw()
+    acc = _acc_productivity(plants)
+    out = pd.DataFrame(0.0, index=months, columns=sorted(plants.ree.unique()))
+    detail = pd.DataFrame(0.0, index=months, columns=["withdrawals MW", "evaporation MW"])
+    # (a) withdrawals
+    rows = {}
+    for ln in open(os.path.join(DECK, "dsvagua.dat"), encoding="latin-1").read().splitlines()[2:]:
+        toks = ln.split()
+        if len(toks) < 14 or not toks[0].isdigit():
+            continue
+        y, plant = int(toks[0]), int(toks[1])
+        try:
+            vals = [float(x) for x in toks[2:14]]
+        except ValueError:
+            continue
+        rows.setdefault(plant, {}).setdefault(y, [0.0] * 12)
+        rows[plant][y] = [a + b for a, b in zip(rows[plant][y], vals)]
+    for plant, ys in rows.items():
+        if plant not in plants.index:
+            continue
+        r, k = plants.at[plant, "ree"], acc.get(plant, 0.0)
+        for m in months:
+            y = m.year if m.year in ys else (min(ys) if m.year < min(ys) else max(ys))
+            v = ys[y][m.month - 1]
+            if y == min(ys) and v == 0.0 and m.month <= 2:     # the deck's first months before the study start
+                same = [ys[yy][m.month - 1] for yy in sorted(ys) if yy > y]
+                v = same[0] if same else v
+            mw = -v * k
+            out.at[m, r] += mw
+            detail.at[m, "withdrawals MW"] += mw
+    # (b) evaporation
+    h = nw.Hidr.read(os.path.join(DECK, "hidr.dat")).cadastro
+    mon = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
+    for i in plants.index:
+        hr = h.loc[i]
+        vmin, vmax = float(hr.volume_minimo or 0), float(hr.volume_maximo or 0)
+        if vmax <= vmin:
+            continue
+        vol = vmin + 0.65 * (vmax - vmin)
+        cota = sum(float(hr[f"a{k}_volume_cota"] or 0) * vol ** k for k in range(5))
+        area = sum(float(hr[f"a{k}_cota_area"] or 0) * cota ** k for k in range(5))   # km2
+        if not np.isfinite(area) or area <= 0:
+            continue
+        r, k = plants.at[i, "ree"], acc.get(i, 0.0)
+        for m in months:
+            mm = float(hr[f"evaporacao_{mon[m.month - 1]}"] or 0)
+            q = mm / 1000 * area * 1e6 / (m.days_in_month * 86400)        # m3/s
+            mw = q * k
+            out.at[m, r] += mw
+            detail.at[m, "evaporation MW"] += mw
+    return out, detail
+
+
 # ------------------------------------------------------------------ system
 def system_tables():
     nw = _nw()
@@ -211,7 +333,41 @@ def system_tables():
     lim["to"] = np.where(lim.sentido == 0, lim.submercado_para, lim.submercado_de)
     lim = lim.pivot_table(index="data", columns=["frm", "to"], values="valor", aggfunc="max")
     deficit = float(s.custo_deficit.query("patamar_deficit == 1 and custo > 0").custo.max())
+    has = load.sum(axis=1) > 0      # only months the deck has a market for (empty pre-study rows stay empty)
+    load = load.add(additional_loads().reindex(index=load.index, columns=load.columns).fillna(0).mul(has, axis=0))
     return load, nonsim, lim, deficit
+
+
+def additional_loads(detail=False):
+    """c_adic.dat additional loads (MWmed), added to sistema.dat's market as NEWAVE does: ANDE (Paraguay's Itaipu
+    share, SE), CONS.ITAIPU and the MMGD load blocks (the global-load convention: MMGD is in the load here and in the
+    non-simulated generation of sistema.dat, so leaving it out double counts it as supply). Months before the deck
+    start (zeros in the first year) take the same month of the next year (detail only; system_tables adds them
+    only where sistema.dat has a market). Returns months x submarket (or detail)."""
+    rows, cur = [], None
+    for line in open(os.path.join(DECK, "c_adic.dat"), encoding="latin-1"):
+        f = line.split()
+        if not f or f[0] in ("XXX",) or f[0].startswith("XXX") or f[0] == "999":
+            continue
+        if f[0].isdigit() and len(f[0]) <= 2 and not f[0].startswith("20"):
+            cur = (int(f[0]), " ".join(f[2:]))
+            continue
+        if cur and (f[0].isdigit() or f[0] == "POS") and len(f) == 13:
+            if f[0] == "POS":
+                continue
+            y = int(f[0])
+            for mth, v in enumerate(f[1:], 1):
+                rows.append((cur[0], cur[1], pd.Timestamp(y, mth, 1), float(v)))
+    df = pd.DataFrame(rows, columns=["sub", "name", "data", "valor"])
+    y0 = df.data.dt.year.min()
+    for (sub, nm), g in df.groupby(["sub", "name"]):
+        for i, r in g[(g.data.dt.year == y0) & (g.valor == 0)].iterrows():
+            nxt = g[(g.data == r.data + pd.DateOffset(years=1))].valor
+            if len(nxt):
+                df.at[i, "valor"] = float(nxt.iloc[0])
+    if detail:
+        return df.pivot_table(index="data", columns="name", values="valor", aggfunc="sum")
+    return df.pivot_table(index="data", columns="sub", values="valor", aggfunc="sum")
 
 
 def wind_solar(months):

@@ -43,6 +43,10 @@ class Stage:
         add("z", (R,), -INF, INF, 0.0)
         add("v", (R,), 0.0, INF, 0.0)
         add("u", (R,), 0.0, INF, p["slack_cost"] * cost)
+        add("fio", (R,), 0.0, INF, 0.0)                         # run-of-river inflow used in the month
+        add("uf", (R,), 0.0, INF, p["slack_cost"] * cost)       # slack: negative sampled run-of-river inflow
+        vmin = np.asarray(p["vmin"][t], float)                  # VminOp (MWmonth), NaN = no curve
+        add("viol", (R,), 0.0, np.where(np.isnan(vmin), 0.0, INF), p["vmin_cost"] * cost)
         ghmax = np.asarray(p["ghmax"][t], float)
         add("g", (R, B), 0.0, np.repeat(ghmax[:, None], B, 1), 0.0)
         gmax = np.asarray(p["gmax"][t], float)
@@ -76,10 +80,21 @@ class Stage:
         # rows 0..R-1: z_r = phi * z_prev + eps   (bounds set per solve)
         for r in range(R):
             row([C["z"][r]], [1.0], 0.0, 0.0)
-        # rows R..2R-1: s - sd*z + sum_b w_b g_b + v - u = s_prev + mu + ena_add   (bounds set per solve)
+        # rows R..2R-1: storable inflow into storage; generation beyond the run-of-river inflow used comes from it:
+        #   s - a*sd*z + sum_b w_b g_b - fio + v - u = s_prev + a*mu + ena_add     (bounds set per solve)
+        a = np.asarray(p["alpha"][m], float)                    # storable share of the inflow, by REE
+        self.alpha = a
         for r in range(R):
-            row([C["s"][r], C["z"][r], *C["g"][r], C["v"][r], C["u"][r]],
-                [1.0, -p["sd"][m][r], *w, 1.0, -1.0], 0.0, 0.0)
+            row([C["s"][r], C["z"][r], *C["g"][r], C["fio"][r], C["v"][r], C["u"][r]],
+                [1.0, -a[r] * p["sd"][m][r], *w, -1.0, 1.0, -1.0], 0.0, 0.0)
+        # run-of-river inflow: fio <= (1-a)(mu + sd*z) + ena_add_fio  (the rest is spilled; constant RHS per stage)
+        for r in range(R):
+            row([C["fio"][r], C["z"][r], C["uf"][r]], [1.0, -(1 - a[r]) * p["sd"][m][r], -1.0], -INF,
+                float((1 - a[r]) * p["mu"][m][r]))
+        # VminOp: s + viol >= curve x EARmax (curva.dat; penalty per MWh below it)
+        for r in range(R):
+            if not np.isnan(vmin[r]):
+                row([C["s"][r], C["viol"][r]], [1.0, 1.0], float(vmin[r]), INF)
         # demand balance per node and block
         nodes = p["nodes"]
         self.r_bal = np.zeros((K, B), dtype=int)
@@ -147,7 +162,8 @@ class Stage:
         p, m, R = self.p, self.p["month"][self.t], self.R
         phi = p["phi"][m]
         zr = phi * z_prev + eps
-        wr = s_prev + p["mu"][m] + p["ena_add"][self.t]   # + run-of-river energy of new (PDE) hydro plants
+        # storable inflow + new PDE hydro energy - withdrawals and evaporation (losses)
+        wr = s_prev + self.alpha * p["mu"][m] + p["ena_add"][self.t] - p["losses"][self.t]
         b = np.concatenate([zr, wr])
         self.h.changeRowsBounds(2 * R, self.state_rows, b, b)
         self.h.run()
@@ -250,7 +266,7 @@ class SDDP:
         out = {"cmo_b": np.zeros((n, T, K, B)), "cmo": np.zeros((n, T, K)), "storage": np.zeros((n, T, R)),
                "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)),
                "thermal": np.zeros((n, T, J)), "deficit": np.zeros((n, T, K)), "flow": np.zeros((n, T, F)),
-               "slack": np.zeros((n, T, R)), "bat_dc": np.zeros((n, T, K)), "cost": np.zeros((n, T))}
+               "slack": np.zeros((n, T, R)), "viol": np.zeros((n, T, R)), "bat_dc": np.zeros((n, T, K)), "cost": np.zeros((n, T))}
         for i in range(n):
             s, z = p["s0"].copy(), p["z0"].copy()
             for t in range(T):
@@ -266,7 +282,8 @@ class SDDP:
                 out["hydro"][i, t] = x[C["g"]] @ w
                 out["spill"][i, t] = x[C["v"]]
                 out["slack"][i, t] = x[C["u"]]
-                out["ena"][i, t] = p["mu"][m] + p["sd"][m] * z + p["ena_add"][t]
+                out["ena"][i, t] = p["mu"][m] + p["sd"][m] * z + p["ena_add"][t] - p["losses"][t]
+                out["viol"][i, t] = x[C["viol"]]
                 out["thermal"][i, t] = x[C["gt"]] @ w
                 out["deficit"][i, t] = x[C["d"]] @ w
                 out["flow"][i, t] = x[C["f"]] @ w

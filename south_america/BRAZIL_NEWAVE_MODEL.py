@@ -202,6 +202,13 @@ def build(scenario="committed", start=None, horizon_end=None):
     BAT = ni.pde_batteries(months, load_share) if scenario == "pde" else pd.DataFrame(0.0, index=months,
                                                                                       columns=[1, 2, 3, 4])
 
+    # ---------- hydro operating limits (deck curva.dat, dsvagua.dat, hidr.dat evaporation; ONS storable share)
+    alpha_t = ni.storable_share(CACHE).reindex(index=range(1, 13), columns=rees).fillna(1.0)
+    vmin_pen, vmin_pct = ni.vminop(months, rees)
+    vmin_abs = vmin_pct.mul(state.loc[rees, "ear_max"].values, axis=1) / 100
+    LOSS, LOSS_DETAIL = ni.water_losses(plants, months)
+    LOSS = LOSS.reindex(columns=rees, fill_value=0.0)
+
     rng = np.random.default_rng(20261)
     openings = []
     for t, m in enumerate(months):
@@ -220,6 +227,10 @@ def build(scenario="committed", start=None, horizon_end=None):
         z0=z0, eps_first=np.zeros(R),
         ghmax=[ghmax_ree + hyd_gh.loc[m, rees].values for m in months],
         ena_add=[hyd_ena.loc[m, rees].values for m in months],
+        losses=[LOSS.loc[m, rees].values for m in months],
+        alpha={mm: alpha_t.loc[mm, rees].values for mm in range(1, 13)},
+        vmin=[vmin_abs.loc[m, rees].values for m in months],
+        vmin_cost=float(max(vmin_pen.values())) if vmin_pen else 0.0,
         # PMO plants: deck availability, term minimum (months 1-12 = 2026, 13 = later); PDE plants: their monthly
         # expt.d35 schedule
         gmax=[np.array([x_av.at[m, j] if j in x_av.columns else th.at[j, "mw_avail"] for j in th_list]) for m in months],
@@ -239,7 +250,8 @@ def build(scenario="committed", start=None, horizon_end=None):
     meta = dict(ree=ree, plants=plants, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, phi=phi, th=th,
                 cvu_info=cvu_info, L=L, N=N, N_small=N_small, WS=WS, WS_detail=WS_detail, lim=lim_m, scenario=scenario,
                 PDE_ADD=PDE_ADD, PDE_DETAIL=PDE_DETAIL, load_factor=load_factor,
-                hyd_tab=hyd_tab, BAT=BAT, blk_names=blk_names, rees=rees, th_list=th_list, deficit=deficit)
+                hyd_tab=hyd_tab, BAT=BAT, blk_names=blk_names, LOSS_DETAIL=LOSS_DETAIL, alpha_t=alpha_t,
+                vmin_pct=vmin_pct, rees=rees, th_list=th_list, deficit=deficit)
     return p, meta
 
 
@@ -299,6 +311,8 @@ def report(p, meta, log, sim, out_path, run_s):
     sto.insert(0, "SIN mean %", sin.mean(axis=0).round(1))
     sto.insert(1, "SIN P10 %", pct(sin, 10).round(1))
     sto.insert(2, "SIN P90 %", pct(sin, 90).round(1))
+    sto["VminOp shortfall SIN MWmonth (mean)"] = sim["viol"][:, :n, :].sum(axis=2).mean(axis=0).round(0)
+    sto["Scenarios below VminOp %"] = ((sim["viol"][:, :n, :].sum(axis=2) > 1).mean(axis=0) * 100).round(1)
     sto.index.name = "month"
 
     # generation (average MW, mean over scenarios)
@@ -319,6 +333,8 @@ def report(p, meta, log, sim, out_path, run_s):
         gen[f"{s_} battery MW"] = [round(meta["BAT"].at[m, k + 1], 0) for m in months]
         gen[f"{s_} battery discharge MW (month avg)"] = sim["bat_dc"][:, :n, k].mean(axis=0).round(1)
     gen["SIN thermal MW"] = sim["thermal"][:, :n, :].sum(axis=2).mean(axis=0).round(0)
+    gen["SIN withdrawals MW"] = [round(meta["LOSS_DETAIL"].at[m, "withdrawals MW"], 0) for m in months]
+    gen["SIN evaporation MW"] = [round(meta["LOSS_DETAIL"].at[m, "evaporation MW"], 0) for m in months]
     gen["Deficit risk SIN % of scenarios"] = ((sim["deficit"][:, :n, :].sum(axis=2) > 1).mean(axis=0) * 100).round(1)
     gen.index.name = "month"
 
@@ -344,6 +360,8 @@ def report(p, meta, log, sim, out_path, run_s):
         "rebuilt-ENA scale vs ONS": meta["cal"].loc[rees, "scale"].values,
         "R2 vs ONS (overlap)": meta["cal"].loc[rees, "r2_overlap"].values,
         "z0 (std. inflow, month before start)": np.round(p["z0"], 2),
+        "storable share of inflow (mean of months)": np.round(meta["alpha_t"][rees].mean().values, 3),
+        "VminOp % of EARmax (first month)": meta["vmin_pct"].iloc[0][rees].values,
     }, index=pd.Index(rees, name="deck REE code"))
 
     # ONS weekly CMO beside the model's first months
@@ -387,6 +405,8 @@ def report(p, meta, log, sim, out_path, run_s):
         "UNITS",
         "CMO = marginal operating cost, R$/MWh (dual of each submarket's monthly demand balance, undiscounted). Storage "
         "= stored energy, % of the REE maximum (ONS EAR max). Generation, load, deficit = average MW over the month. "
+        "Load = sistema.dat market + c_adic.dat additional loads (ANDE, CONS.ITAIPU, MMGD - the MMGD load offsets the "
+        "MMGD in the non-simulated generation, as in NEWAVE). "
         "Costs in the convergence table = million R$, discounted at 12% a year.",
         "",
         "INPUTS AND SOURCES",
@@ -410,8 +430,14 @@ def report(p, meta, log, sim, out_path, run_s):
         "17-22h (5 h) - built from the deck's 24 hourly blocks (patamar.dat load, interchange and non-simulated shapes; "
         "pee.csv hourly wind and solar; agrint.dat hourly group limits): mean of each block's hours (NEWAVE groups "
         "hours by load level instead); the CMO is given per block ('CMO by block') and as the duration-weighted month "
-        "mean ('CMO'); REE storage without storage-dependent productivity, "
-        "evaporation, minimum outflow or hydro minimum generation; no GNL dispatch lag; every deck plant available from "
+        "mean ('CMO'). HYDRO OPERATING LIMITS (added after the Nov 2026 back-test showed CMO near zero): only "
+        "the storable share of each REE's inflow (ONS ena_armazenavel / ena_bruta, median by REE and calendar month, "
+        "'REEs') can be stored, the run-of-river rest is generated in the month or spilled; consumptive withdrawals "
+        "(dsvagua.dat) and reservoir evaporation (hidr.dat coefficients x surface area at 65% of the useful volume) are "
+        "subtracted, both x the accumulated productivity of the plant and those below it ('Generation': SIN losses); "
+        "storage below the VminOp safety curve (curva.dat, % of EARmax per REE) costs the deck's penalty "
+        "(R$3,179.35/MWh) ('Storage': VminOp shortfall). Still left out: storage-dependent productivity, minimum "
+        "outflows, hydro minimum generation; no GNL dispatch lag; every deck plant available from "
         "the first month (expansion dates in expt/exph not applied); AR order 1 (NEWAVE PAR(p) up to 6); first month at "
         "the expected inflow (no DECOMP weeks); no PLD floor/cap; inflow slack (cost 2 x deficit) allowed where a "
         "sampled inflow is negative. Interchange group limits (agrint.dat: NE imports, NE exports, Imperatriz exports, "
