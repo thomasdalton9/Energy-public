@@ -49,8 +49,24 @@ import sddp  # noqa: E402
 import xlsx_charts  # noqa: E402
 import xlsx_notes  # noqa: E402
 
+SCENARIO_LABEL = {"committed": "Committed (PMO Mar 2026 deck + PDE 2035 base-case additions)",
+                  "pde": "PDE 2035 reference (committed + EPE's INDICATIVE expansion = plan, not committed)"}
+SCENARIO_NOTE = {
+    "committed": "Supply = the PMO deck's plants and its wind/solar parks (flat after 2027 = contracted), plus new thermal "
+                 "plants of EPE's PDE 2035 BASE-case NEWAVE deck that the PMO deck lacks (e.g. Angra 3 from Feb 2033), "
+                 "plus distributed solar (MMGD) growth after 2030 from the PDE 2035 dashboard (a forecast). No indicative "
+                 "expansion: with load growing to 2035 this shows the system without EPE's planned additions.",
+    "pde": "Committed scenario PLUS EPE's PDE 2035 reference-scenario expansion: the new thermal plants of the reference "
+           "NEWAVE deck that the PMO deck lacks (generic gas 'GN 70%/100%' blocks, demand response, Manaus plants...) "
+           "from their expt.d35 dates, and the growth of centralised wind and solar (after 2027) and biomass (after "
+           "2028) generation of the PDE 2035 dashboard (TWh -> MWmed, split by submarket with the PMO deck's shares). "
+           "Indicative hydro (about 3.6 GW) and batteries (6.6 GW by 2035) are not added. This is EPE's plan, not "
+           "committed projects: never sum it with the committed scenario.",
+}
 OUT = os.path.join(REPO, "output", "Data and Chart Outputs", "brazil_newave_model.xlsx")
 CACHE = os.environ.get("NEWAVE_CACHE")          # optional local cache of ONS parquet files
+HORIZON_END = "2035-12-01"                       # last reported month (PDE 2035 horizon)
+SCENARIOS = {"committed": "brazil_newave_model.xlsx", "pde": "brazil_newave_model_pde2035.xlsx"}
 POST_MONTHS = 12                                # post-study months (end effect), not reported
 N_OPEN = 20                                     # openings per stage, as in the deck (dger: 20 aberturas)
 CVAR_ALPHA, CVAR_LAMBDA = 0.15, 0.40            # deck cvar.dat
@@ -58,7 +74,7 @@ DISCOUNT = 0.12                                 # deck dger.dat
 SLACK_COST = 2 * 8291.25                        # R$/MWh for inflow slack (negative synthetic inflow), above deficit
 
 
-def build(start=None):
+def build(scenario="committed", start=None):
     ree = ni.ree_table()
     plants = ni.hydro_plants()
     state, ear_day = ni.ree_state(ree, CACHE)
@@ -68,7 +84,7 @@ def build(start=None):
     th, cvu_info = ni.thermals(CACHE)
     if start is None:
         start = (pd.Timestamp(ear_day) + pd.offsets.MonthBegin(1)).normalize()
-    deck_end = max(i for i in load.index if pd.Timestamp(i).year < 2100)
+    deck_end = pd.Timestamp(HORIZON_END)          # PMO deck ends Dec 2030; 2031-35 from the PDE 2035 growth
     n_report = (deck_end.year - start.year) * 12 + deck_end.month - start.month + 1
     T = n_report + POST_MONTHS
     months = ni.model_months(start, T)
@@ -78,10 +94,42 @@ def build(start=None):
     nodes = [1, 2, 3, 4, ni.FICT]
     K = 4
     L = ni.by_month(load, months)
+    # after the PMO deck (2030): the same calendar month of 2030 x PDE 2035 national load growth (base deck)
+    pde_load = ni.pde_load_index()
+    pmo_last = max(i for i in load.index if pd.Timestamp(i).year < 2100)
+    load_factor = pd.Series(1.0, index=months)
+    for m in months:
+        if m > pmo_last:
+            ref = pd.Timestamp(pmo_last.year, m.month, 1)
+            yr = min(m.year, pd.Timestamp(pde_load.index.max()).year)
+            load_factor[m] = float(pde_load[pd.Timestamp(yr, m.month, 1)] / pde_load[ref])
+    L = L.mul(load_factor, axis=0)
     N_small = ni.by_month(nonsim, months).reindex(columns=L.columns, fill_value=0)
     WS, WS_detail = ni.wind_solar(months)          # pee.csv equivalent wind and solar parks
     WS = WS.reindex(columns=L.columns, fill_value=0)
-    N = N_small + WS
+    # PDE 2035 additions (MWmed) split by submarket with the PMO deck's own shares of each source
+    g = __import__("inewave.newave", fromlist=["Sistema"]).Sistema.read(
+        os.path.join(ni.DECK, "sistema.dat")).geracao_usinas_nao_simuladas
+    g = g[pd.to_datetime(g.data).dt.year == 2026].groupby(["fonte", "codigo_submercado"]).valor.sum()
+    def share(fonte):
+        s_ = g.loc[fonte] if fonte in g.index.get_level_values(0) else pd.Series(dtype=float)
+        return (s_ / s_.sum()) if s_.sum() else s_
+    wsd = WS_detail.mean()
+    def park_share(prefix):
+        cols = [c for c in WS_detail.columns if c.startswith(prefix)]
+        v = pd.Series({int({"SE": 1, "S": 2, "NE": 3, "N": 4}[c.split("_")[1]]): wsd[c] for c in cols})
+        return v / v.sum()
+    shares = {"mmgd": share("UFV MMGD"), "biomass": share("PCT"), "wind": park_share("EOL"), "solar": park_share("UFV")}
+    PDE_ADD, PDE_DETAIL = ni.pde_renewables(months, shares, scenario)
+    N = N_small + WS + PDE_ADD.reindex(columns=L.columns, fill_value=0)
+    # thermal plants added from the PDE 2035 decks: base deck (contracted, e.g. Angra 3) in both scenarios,
+    # reference deck (contracted + indicative) in the PDE scenario
+    extra, x_av, x_gm = ni.pde_thermals("deck_caso_base" if scenario == "committed" else "deck_referencia", th.name,
+                                        months)
+    th = th.assign(start=pd.Timestamp("2000-01-01"))
+    if len(extra):
+        extra = extra[extra.cvu.notna()]
+        th = pd.concat([th, extra])
     lim_m = ni.by_month(lim, months)
     flows = [c for c in lim_m.columns if c[0] in nodes and c[1] in nodes]
     ghmax_ree = (plants.mw * plants.avail).groupby(plants.ree).sum().reindex(rees).fillna(0).values
@@ -112,9 +160,11 @@ def build(start=None):
                                                               state.loc[rees, "ear_max"].values),
         z0=z0, eps_first=np.zeros(R),
         ghmax=[ghmax_ree for _ in months],
-        gmax=[th.loc[th_list, "mw_avail"].values for _ in months],
-        # term.dat minimum generation: months 1-12 = the deck's first calendar year (2026), 13 = every later month
-        gmin=[th.loc[th_list, f"gmin_{m.month}" if m.year == 2026 else "gmin_13"].values for m in months],
+        # PMO plants: deck availability, term minimum (months 1-12 = 2026, 13 = later); PDE plants: their monthly
+        # expt.d35 schedule
+        gmax=[np.array([x_av.at[m, j] if j in x_av.columns else th.at[j, "mw_avail"] for j in th_list]) for m in months],
+        gmin=[np.array([x_gm.at[m, j] if j in x_gm.columns else
+                        th.at[j, f"gmin_{m.month}" if m.year == 2026 else "gmin_13"] for j in th_list]) for m in months],
         cvu=th.loc[th_list, "cvu"].values,
         deficit_cost=deficit, slack_cost=SLACK_COST,
         net_load=[[L.at[m, k] - N.at[m, k] for k in nodes[:K]] for m in months],
@@ -126,7 +176,8 @@ def build(start=None):
         groups=ni.interchange_groups(months),
     )
     meta = dict(ree=ree, plants=plants, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, phi=phi, th=th,
-                cvu_info=cvu_info, L=L, N=N, N_small=N_small, WS=WS, WS_detail=WS_detail, lim=lim_m, rees=rees, th_list=th_list, deficit=deficit)
+                cvu_info=cvu_info, L=L, N=N, N_small=N_small, WS=WS, WS_detail=WS_detail, lim=lim_m, scenario=scenario,
+                PDE_ADD=PDE_ADD, PDE_DETAIL=PDE_DETAIL, load_factor=load_factor, rees=rees, th_list=th_list, deficit=deficit)
     return p, meta
 
 
@@ -192,6 +243,8 @@ def report(p, meta, log, sim, out_path, run_s):
         gen[f"{s} deficit MW"] = sim["deficit"][:, :n, k].mean(axis=0).round(1)
         gen[f"{s} wind + solar parks MW"] = [round(meta["WS"].at[m, k + 1], 0) for m in months]
         gen[f"{s} other non-simulated MW"] = [round(meta["N_small"].at[m, k + 1], 0) for m in months]
+        gen[f"{s} PDE 2035 additions (wind/solar/biomass/MMGD) MW"] = [round(meta["PDE_ADD"].at[m, k + 1], 0)
+                                                                       for m in months]
         gen[f"{s} load MW"] = [round(meta["L"].at[m, k + 1], 0) for m in months]
     gen["SIN thermal MW"] = sim["thermal"][:, :n, :].sum(axis=2).mean(axis=0).round(0)
     gen["Deficit risk SIN % of scenarios"] = ((sim["deficit"][:, :n, :].sum(axis=2) > 1).mean(axis=0) * 100).round(1)
@@ -201,7 +254,9 @@ def report(p, meta, log, sim, out_path, run_s):
         "name": th.loc[meta["th_list"], "name"].values,
         "submarket": [subs[int(x) - 1] for x in th.loc[meta["th_list"], "submarket"]],
         "CVU R$/MWh": th.loc[meta["th_list"], "cvu"].round(2).values,
-        "CVU source": th.loc[meta["th_list"], "cvu_source"].values,
+        "CVU / plant source": th.loc[meta["th_list"], "cvu_source"].values,
+        "available from": [str(pd.Timestamp(x).date()) if pd.Timestamp(x).year > 2000 else "start"
+                           for x in th.loc[meta["th_list"], "start"]],
         "available MW": th.loc[meta["th_list"], "mw_avail"].round(1).values,
         "mean MW first 12 months": sim["thermal"][:, :min(12, n), :].mean(axis=(0, 1)).round(1),
         "mean MW whole horizon": sim["thermal"][:, :n, :].mean(axis=(0, 1)).round(1),
@@ -235,17 +290,21 @@ def report(p, meta, log, sim, out_path, run_s):
         cmp_, weekly = pd.DataFrame(), pd.DataFrame()
 
     conv = pd.DataFrame(log).set_index("iteration")
+    label = SCENARIO_LABEL[meta["scenario"]]
     summary = pd.DataFrame({"value": [
-        str(months[0].date()), str(months[-1].date()), p["T"], len(p["openings"][0]), len(rees), p["n_th"],
+        label, str(months[0].date()), str(months[-1].date()), p["T"], len(p["openings"][0]), len(rees), p["n_th"],
         str(pd.Timestamp(meta["ear_day"]).date()), meta["cvu_info"], meta["deficit"], CVAR_ALPHA, CVAR_LAMBDA, DISCOUNT,
         len(log), round(log[-1]["lower_bound"], 1) if log else None, sim["cmo"].shape[0], round(run_s / 60, 1)]},
-        index=["first month", "last reported month", "stages incl. post-study", "openings per stage", "REEs",
+        index=["scenario", "first month", "last reported month", "stages incl. post-study", "openings per stage", "REEs",
                "thermal plants", "storage as of (ONS)", "thermal CVU", "deficit cost R$/MWh", "CVaR alpha",
                "CVaR lambda", "discount rate (annual)", "SDDP iterations", "lower bound (million R$, discounted)",
                "simulated scenarios", "run time (min)"])
     summary.index.name = "item"
 
     notes = [
+        "SCENARIO",
+        label + ". " + SCENARIO_NOTE[meta["scenario"]],
+        "",
         "WHAT THIS IS",
         "An approximation of CEPEL's NEWAVE (the long-term model behind ONS's monthly operation programme, PMO): monthly "
         "stochastic dual dynamic programming over 12 equivalent reservoirs (REEs) in 4 submarkets, solved with an "
@@ -270,7 +329,8 @@ def report(p, meta, log, sim, out_path, run_s):
         "other blocks of sistema.dat), interchange limits and deficit cost from the deck's sistema.dat; centralised wind "
         "and solar from the deck's equivalent parks (pee.csv: EOL/UFV per submarket, deterministic generation per month "
         "and block, as the deck's GER.EOLICA = 3), monthly mean of the 24 equal blocks; both are must-run injections "
-        "(surplus absorbed); months after 2030 repeat 2030. "
+        "(surplus absorbed); months after 2030 repeat 2030, except load = the same month of 2030 x the PDE 2035 base "
+        "deck's national load growth (all 11 planning subsystems) and the PDE 2035 additions in 'SCENARIO'. "
         "Hydro maximum per REE = sum of the deck plants' installed MW x availability.",
         "",
         "SIMPLIFICATIONS (vs NEWAVE)",
@@ -296,22 +356,22 @@ def report(p, meta, log, sim, out_path, run_s):
               "Generation": gen, "Thermals": thp, "REEs": rtab, "Convergence": conv}
     sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
     xlsx_notes.write_workbook(out_path, sheets, notes,
-                              {"WHAT THIS IS", "UNITS", "INPUTS AND SOURCES", "SIMPLIFICATIONS (vs NEWAVE)", "METHOD"})
+                              {"SCENARIO", "WHAT THIS IS", "UNITS", "INPUTS AND SOURCES", "SIMPLIFICATIONS (vs NEWAVE)", "METHOD"})
 
     from openpyxl import load_workbook
     wb = load_workbook(out_path)
     xlsx_charts.add_chart_sheet(out_path, cmo_tab[[f"{s} mean" for s in subs]].rename(columns=lambda c: c[:-5]),
-                                "Brazil NEWAVE-style model: CMO by submarket, mean of scenarios (R$/MWh)", "R$/MWh",
+                                f"Brazil NEWAVE-style model: CMO by submarket, mean of scenarios (R$/MWh) - {label}", "R$/MWh",
                                 sheet_name="Chart - CMO", wb=wb)
     xlsx_charts.add_chart_sheet(out_path, cmo_tab[["SE/CO P10", "SE/CO P50", "SE/CO mean", "SE/CO P90"]],
-                                "Brazil NEWAVE-style model: SE/CO CMO range across scenarios (R$/MWh)", "R$/MWh",
+                                f"Brazil NEWAVE-style model: SE/CO CMO range across scenarios (R$/MWh) - {label}", "R$/MWh",
                                 sheet_name="Chart - CMO SE range", wb=wb)
     xlsx_charts.add_chart_sheet(out_path, sto[["SIN P10 %", "SIN mean %", "SIN P90 %"] +
                                               [f"{s} mean %" for s in subs]],
-                                "Brazil NEWAVE-style model: stored energy, % of maximum", "% of maximum",
+                                f"Brazil NEWAVE-style model: stored energy, % of maximum - {label}", "% of maximum",
                                 sheet_name="Chart - Storage", wb=wb)
     xlsx_charts.add_chart_sheet(out_path, gen[[f"{s} thermal MW" for s in subs]].rename(columns=lambda c: c[:-3]),
-                                "Brazil NEWAVE-style model: thermal generation by submarket, mean (average MW)",
+                                f"Brazil NEWAVE-style model: thermal generation by submarket, mean (average MW) - {label}",
                                 "MW", kind="stacked_bar", sheet_name="Chart - Thermal", wb=wb)
     xlsx_charts.save_atomic(wb, out_path)
     return cmo_tab, sto, gen
@@ -323,10 +383,13 @@ def main():
     ap.add_argument("--passes", type=int, default=8, help="forward passes per iteration")
     ap.add_argument("--budget-min", type=float, default=40)
     ap.add_argument("--sims", type=int, default=200)
-    ap.add_argument("--out", default=OUT)
+    ap.add_argument("--scenario", choices=list(SCENARIOS), default="committed",
+                    help="committed = PMO deck + PDE 2035 base-case additions; pde = + PDE 2035 indicative expansion")
+    ap.add_argument("--out", default=None)
     args = ap.parse_args()
     t0 = time.time()
-    p, meta = build()
+    args.out = args.out or os.path.join(os.path.dirname(OUT), SCENARIOS[args.scenario])
+    p, meta = build(args.scenario)
     print(f"Model: {p['months'][0]:%b %Y} to {p['months'][p['n_report'] - 1]:%b %Y} (+{POST_MONTHS} post-study), "
           f"{p['n_ree']} REEs, {p['n_th']} thermal plants, {p['n_flow']} interchange links; CVU {meta['cvu_info']}; "
           f"storage as of {pd.Timestamp(meta['ear_day']).date()}", flush=True)
