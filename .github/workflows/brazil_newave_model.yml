@@ -12,9 +12,9 @@ on:
         required: false
         default: "150"
       budget_min:
-        description: "Training time budget (minutes)"
+        description: "Training time budget per scenario (minutes)"
         required: false
-        default: "40"
+        default: "50"
       sims:
         description: "Simulated scenarios"
         required: false
@@ -26,7 +26,11 @@ permissions:
 jobs:
   model:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [committed, pde]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -38,9 +42,9 @@ jobs:
         env:
           PYTHONUNBUFFERED: "1"
         run: |
-          timeout 4800 python3 south_america/BRAZIL_NEWAVE_MODEL.py \
+          timeout 5400 python3 south_america/BRAZIL_NEWAVE_MODEL.py --scenario "${{ matrix.scenario }}" \
             --iterations "${{ github.event.inputs.iterations || '150' }}" \
-            --budget-min "${{ github.event.inputs.budget_min || '40' }}" \
+            --budget-min "${{ github.event.inputs.budget_min || '50' }}" \
             --sims "${{ github.event.inputs.sims || '200' }}"
       - name: Copy scripts
         if: always()
@@ -50,12 +54,12 @@ jobs:
       - name: Commit
         if: always()
         run: |
-          F="output/Data and Chart Outputs/brazil_newave_model.xlsx"
+          if [ "${{ matrix.scenario }}" = pde ]; then F="output/Data and Chart Outputs/brazil_newave_model_pde2035.xlsx"; else F="output/Data and Chart Outputs/brazil_newave_model.xlsx"; fi
           [ -f "$F" ] || { echo "No workbook (run failed before writing it)."; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f "$F" "output/Python Scripts" || true
-          git diff --cached --quiet || git commit -m "Brazil NEWAVE-style model: automated update"
+          git diff --cached --quiet || git commit -m "Brazil NEWAVE-style model (${{ matrix.scenario }}): automated update"
           for i in 1 2 3 4 5; do
             { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
             sleep $((i * 5))

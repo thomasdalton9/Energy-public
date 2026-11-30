@@ -330,5 +330,111 @@ def thermals(cache_dir=None):
     return th, cvu_info
 
 
+# ------------------------------------------------------------------ PDE 2035 (EPE) expansion
+PDE = os.path.join(HERE, "pde2035")
+# PDE 2035 decks use 11 planning subsystems; mapped to the PMO's 4 submarkets (Madeira = AC RO, Itaipu, Parana and
+# Teles Pires are in SE/CO in the PMO deck; Manaus-Amapa-Boa Vista, Belo Monte and Tapajos are in the North)
+PDE_SUB = {1: 1, 5: 1, 6: 1, 9: 1, 10: 1, 2: 2, 3: 3, 4: 4, 7: 4, 8: 4, 11: 4}
+
+
+def pde_thermals(deck, pmo_names, months):
+    """New thermal plants (usina_existente NE) of a PDE 2035 deck that are not in the PMO deck (by name), with their
+    expt.d35 schedule applied month by month: POTEF (MW), FCMAX (%), TEIFT / IPTER (%), GTMIN (MW), each valid from
+    data_inicio to data_fim (open-ended when blank); before a plant's first POTEF/FCMAX date it is not available.
+    Returns (table, available MW months x plant, minimum MW months x plant). deck = 'deck_caso_base' / 'deck_referencia'."""
+    nw = _nw()
+    d = os.path.join(PDE, deck)
+    ct = nw.Conft.read(os.path.join(d, "conft.d35")).usinas.set_index("codigo_usina")
+    t = nw.Term.read(os.path.join(d, "term.d35")).usinas
+    base = t.groupby("codigo_usina").first()
+    g13 = t[t.mes == 13].set_index("codigo_usina").geracao_minima
+    cl = nw.Clast.read(os.path.join(d, "clast.d35")).usinas
+    cl = cl.sort_values("indice_ano_estudo").groupby("codigo_usina").first()
+    ex = nw.Expt.read(os.path.join(d, "expt.d35")).expansoes
+    names = {str(n).strip().upper() for n in pmo_names}
+
+    def sched(e, kind, default, m, before=None):
+        r = e[e.tipo == kind]
+        if r.empty:
+            return default
+        hit = r[(r.data_inicio <= m) & (r.data_fim.isna() | (r.data_fim >= m))]
+        if len(hit):
+            return float(hit.sort_values("data_inicio").modificacao.iloc[-1])
+        if m < r.data_inicio.min():
+            return default if before is None else before
+        return float(r.sort_values("data_inicio").modificacao.iloc[-1])
+
+    rows, avail, gmin = [], {}, {}
+    for i in ct.index:
+        if ct.at[i, "usina_existente"] != "NE" or str(ct.at[i, "nome_usina"]).strip().upper() in names or i not in base.index:
+            continue
+        b = base.loc[i]
+        e = ex[ex.codigo_usina == i]
+        key = f"PDE{deck[5:9]}-{i}"
+        a_s, g_s = [], []
+        for m in months:
+            pot = sched(e, "POTEF", b.potencia_instalada, m, before=0.0)
+            fc = sched(e, "FCMAX", b.fator_capacidade_maximo, m, before=0.0 if b.fator_capacidade_maximo == 0 else None)
+            teif = sched(e, "TEIFT", b.teif, m)
+            ip = sched(e, "IPTER", b.indisponibilidade_programada, m)
+            av = max(0.0, pot * fc / 100 * (1 - teif / 100) * (1 - ip / 100))
+            gm = sched(e, "GTMIN", float(g13.get(i, 0.0)), m, before=0.0)
+            a_s.append(av)
+            g_s.append(min(gm, av))
+        if max(a_s) <= 0:
+            continue
+        avail[key], gmin[key] = a_s, g_s
+        first = next(m for m, v in zip(months, a_s) if v > 0)
+        rows.append(dict(plant=key, name=str(ct.at[i, "nome_usina"]).strip(),
+                         submarket=PDE_SUB.get(int(ct.at[i, "submercado"]), 1), status="NE",
+                         mw_installed=float(max(a_s)), mw_avail=float(max(a_s)),
+                         cvu=float(cl.at[i, "valor"]) if i in cl.index else np.nan,
+                         fuel=str(cl.at[i, "tipo_combustivel"]).strip() if i in cl.index else "",
+                         cvu_source=f"PDE 2035 {deck.replace('deck_', '')}", start=first))
+    tab = pd.DataFrame(rows).set_index("plant") if rows else pd.DataFrame()
+    return tab, pd.DataFrame(avail, index=months), pd.DataFrame(gmin, index=months)
+
+
+def pde_generation():
+    """PDE 2035 dashboard 'Geracao eletrica' (TWh per year, reference scenario) as average MW by item."""
+    g = pd.read_excel(os.path.join(PDE, "PDE2035_Painel_de_Resultados_Dados_Abertos.xlsx"), sheet_name="Geração eletrica")
+    g.columns = ["year", "type", "source", "twh"]
+    g["key"] = g["type"].str.strip() + " " + g["source"].str.strip()
+    t = g.pivot_table(index="year", columns="key", values="twh", aggfunc="sum")
+    hours = pd.Series([8784 if (y % 4 == 0) else 8760 for y in t.index], index=t.index)
+    return t.mul(1e6).div(hours, axis=0)          # MWmed
+
+
+def pde_load_index():
+    """National load of the PDE 2035 base deck (all 11 subsystems), MWmed by month."""
+    nw = _nw()
+    m = nw.Sistema.read(os.path.join(PDE, "deck_caso_base", "sistema.d35")).mercado_energia
+    m = m[[pd.Timestamp(x).year < 2100 for x in m.data]]
+    return m.groupby("data").valor.sum()
+
+
+def pde_renewables(months, shares, scenario):
+    """Extra MWmed by month x submarket added to the PMO-deck values, from the PDE 2035 dashboard generation:
+       both scenarios: distributed solar (MMGD) growth after 2030 (the PMO deck grows it to 2030), a forecast;
+       'pde' only: centralised wind and solar growth after 2027 (PMO deck wind/solar parks flat after 2027 =
+       contracted only) and centralised biomass growth after 2028 (PMO deck flat after 2028).
+    shares = {item: Series submarket -> share} from the PMO deck."""
+    gen = pde_generation()
+    items = [("MMGD SOLAR", 2030, "both", "mmgd")]
+    if scenario == "pde":
+        items += [("Centralizada EÓLICA", 2027, "pde", "wind"), ("Centralizada SOLAR", 2027, "pde", "solar"),
+                  ("Centralizada BIOMASSA", 2028, "pde", "biomass")]
+    out = pd.DataFrame(0.0, index=months, columns=[1, 2, 3, 4])
+    detail = {}
+    for key, base_year, _sc, short in items:
+        ser = gen[key]
+        add = pd.Series([max(0.0, ser.get(min(m.year, ser.index.max()), np.nan) - ser[base_year]) if m.year > base_year
+                         else 0.0 for m in months], index=months)
+        detail[short] = add
+        for k in out.columns:
+            out[k] += add * float(shares[short].get(k, 0.0))
+    return out, pd.DataFrame(detail)
+
+
 def model_months(start, n):
     return pd.date_range(start, periods=n, freq="MS")
