@@ -115,10 +115,17 @@ def main():
     ap.add_argument("--tol", type=float, default=1e-4)
     ap.add_argument("--tag", default="", help="suffix for the output workbook name, e.g. 2022_24")
     ap.add_argument("--no-first-inflow", action="store_true", help="first month on the PAR expectation (old behaviour)")
+    ap.add_argument("--inflow", default=None, choices=["parp", "par1"], help="inflow model (ablation; default parp)")
+    ap.add_argument("--deck-off", default="", help="ablation: comma list of thermal,hydrofn,vmaxt deck-date features off")
+    ap.add_argument("--deck-schedules", default="auto", choices=["auto", "always", "never"],
+                    help="deck expt/manutt thermal schedules (ablation)")
     args = ap.parse_args()
     if args.post_months is not None:
         M.POST_MONTHS = args.post_months
     M.FIRST_INFLOW = not args.no_first_inflow
+    if args.inflow:
+        M.INFLOW_MODEL = args.inflow
+    M.DECK_DATES_OFF = set(filter(None, args.deck_off.split(",")))
     global OUT
     if args.tag:
         OUT = OUT.replace(".xlsx", f"_{args.tag}.xlsx")
@@ -132,7 +139,8 @@ def main():
         ni.AS_OF = S
         t0 = time.time()
         sc, sc_info = system_scale(S, act) if args.system == "historic" else (None, {})
-        p, meta = M.build("committed", start=S, horizon_end=S + pd.DateOffset(months=35), system_scale=sc)
+        p, meta = M.build("committed", start=S, horizon_end=S + pd.DateOffset(months=35), system_scale=sc,
+                          deck_schedules=args.deck_schedules)
         print(f"\n=== start {S:%b %Y}: storage as of {pd.Timestamp(meta['ear_day']).date()}, CVU {meta['cvu_info']}",
               flush=True)
         model = sddp.SDDP(p, seed=args.seed, workers=args.workers)
