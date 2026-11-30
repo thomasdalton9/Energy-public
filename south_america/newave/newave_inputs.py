@@ -376,6 +376,26 @@ def storable_share(cache_dir=None):
 
 BYPLANT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "output", "Data and Chart Outputs",
                        "brazil_power_generation_by_plant.xlsx")
+PARAGUAY = os.path.join(os.path.dirname(BYPLANT), "paraguay_power_generation_daily.xlsx")
+
+
+def itaipu_ande_mw(index):
+    """Itaipu energy delivered to ANDE (Paraguay), MWmed per month of index. ONS's plant generation (ITAIPU 60 HZ +
+    50 HZ) is only what Brazil receives, while the ENA holds Itaipu's whole inflow, so without this the Paraguayan
+    share sat in the unusable residual - and the model also serves it as load (c_adic.dat ANDE): counted twice.
+    Source: Itaipu monthly reports via paraguay_power_generation_daily.xlsx ('Full plants', Itaipu_to_ANDE_MWh);
+    months it lacks take c_adic.dat's ANDE for the same calendar month."""
+    out = pd.Series(np.nan, index=index, dtype=float)
+    if os.path.exists(PARAGUAY):
+        d = pd.read_excel(PARAGUAY, sheet_name="Full plants", parse_dates=["date"]).set_index("date")
+        v = d["Itaipu_to_ANDE_MWh"].resample("MS").sum(min_count=1)
+        v = v / (v.index.days_in_month * 24)
+        out = v.reindex(index)
+    if out.isna().any():
+        ande = additional_loads(detail=True)["ANDE"]
+        by_m = ande.groupby(ande.index.month).mean()
+        out = out.fillna(pd.Series(index.month.map(by_m).values, index=index))
+    return out
 
 
 UNUSABLE_BASIS = "dry"           # see unusable_inflow
@@ -385,7 +405,8 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None, basis=None):
     """EMPIRICAL CALIBRATION (ONS data, not a NEWAVE input): the share of the inflow energy that never became hydro
     generation or stored energy, by submarket and calendar month. Per month: residual = ENA bruta (ONS ena_ree_di,
     REEs summed by submarket) - hydro generation of ONS-dispatched plants (brazil_power_generation_by_plant.xlsx,
-    plants with an ONS id, by their subsystem; small-hydro aggregates left out as they are not in the ENA) - change
+    plants with an ONS id, by their subsystem; small-hydro aggregates left out as they are not in the ENA; plus Itaipu's
+    energy to ANDE, which ONS does not report but the ENA and the model's load both contain, itaipu_ande_mw) - change
     in stored energy (ONS ear_ree_di, last day of the month vs the month before). It holds turbine-limited
     run-of-river spill (Belo Monte, Madeira, Teles Pires in the wet season), spill at full reservoirs, evaporation,
     withdrawals and the gap between ENA (65% storage productivity) and actual output. Share = sum of residuals / sum
@@ -440,6 +461,7 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None, basis=None):
     gen.index = pd.to_datetime(gen.index)
     full = days.reindex(gen.index) >= pd.Series(gen.index.days_in_month, index=gen.index)
     gen = gen[full.values]
+    gen[1] = gen[1] + itaipu_ande_mw(gen.index)    # Paraguay's Itaipu share, absent from ONS's plant generation
     idx = ena.index.intersection(gen.index).intersection(d_ear.dropna().index)
     idx = idx[idx >= pd.Timestamp(first_year, 1, 1)]
     if AS_OF is not None:
