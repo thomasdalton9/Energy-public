@@ -12,8 +12,9 @@ WHAT IT IS
       the standardised series, 20 historical residual vectors per stage as openings (REEs stay correlated);
     - thermal plants: deck availability and minimum generation, variable cost (CVU) from ONS's latest PMO revision
       (cvu_usitermica_se, plant code = deck code);
-    - load, non-simulated generation (small hydro, biomass, wind, solar, distributed generation), interchange limits
-      and the deficit cost (R$/MWh) from the deck's sistema.dat (months after 2030 repeat 2030);
+    - load, non-simulated generation (small hydro, biomass, distributed generation), interchange limits, group
+      limits (agrint.dat) and the deficit cost (R$/MWh) from the deck; centralised wind and solar from the deck's
+      equivalent parks (pee.csv); months after 2030 repeat 2030;
     - NEWAVE's risk aversion: (1 - lambda) E + lambda CVaR_alpha with the deck's alpha 15%, lambda 40%; 12% a year
       discount rate.
   Output: the marginal operating cost (CMO, R$/MWh = the dual of each submarket's demand balance), storage,
@@ -77,7 +78,10 @@ def build(start=None):
     nodes = [1, 2, 3, 4, ni.FICT]
     K = 4
     L = ni.by_month(load, months)
-    N = ni.by_month(nonsim, months).reindex(columns=L.columns, fill_value=0)
+    N_small = ni.by_month(nonsim, months).reindex(columns=L.columns, fill_value=0)
+    WS, WS_detail = ni.wind_solar(months)          # pee.csv equivalent wind and solar parks
+    WS = WS.reindex(columns=L.columns, fill_value=0)
+    N = N_small + WS
     lim_m = ni.by_month(lim, months)
     flows = [c for c in lim_m.columns if c[0] in nodes and c[1] in nodes]
     ghmax_ree = (plants.mw * plants.avail).groupby(plants.ree).sum().reindex(rees).fillna(0).values
@@ -122,7 +126,7 @@ def build(start=None):
         groups=ni.interchange_groups(months),
     )
     meta = dict(ree=ree, plants=plants, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, phi=phi, th=th,
-                cvu_info=cvu_info, L=L, N=N, lim=lim_m, rees=rees, th_list=th_list, deficit=deficit)
+                cvu_info=cvu_info, L=L, N=N, N_small=N_small, WS=WS, WS_detail=WS_detail, lim=lim_m, rees=rees, th_list=th_list, deficit=deficit)
     return p, meta
 
 
@@ -186,7 +190,8 @@ def report(p, meta, log, sim, out_path, run_s):
         gen[f"{s} hydro MW"] = sim["hydro"][:, :n, hidx].sum(axis=2).mean(axis=0).round(0)
         gen[f"{s} thermal MW"] = sim["thermal"][:, :n, tidx].sum(axis=2).mean(axis=0).round(0)
         gen[f"{s} deficit MW"] = sim["deficit"][:, :n, k].mean(axis=0).round(1)
-        gen[f"{s} non-simulated MW"] = [round(meta["N"].at[m, k + 1], 0) for m in months]
+        gen[f"{s} wind + solar parks MW"] = [round(meta["WS"].at[m, k + 1], 0) for m in months]
+        gen[f"{s} other non-simulated MW"] = [round(meta["N_small"].at[m, k + 1], 0) for m in months]
         gen[f"{s} load MW"] = [round(meta["L"].at[m, k + 1], 0) for m in months]
     gen["SIN thermal MW"] = sim["thermal"][:, :n, :].sum(axis=2).mean(axis=0).round(0)
     gen["Deficit risk SIN % of scenarios"] = ((sim["deficit"][:, :n, :].sum(axis=2) > 1).mean(axis=0) * 100).round(1)
@@ -261,8 +266,11 @@ def report(p, meta, log, sim, out_path, run_s):
         "model: periodic AR(1) on the standardised series; 20 historical residual vectors per stage (fixed seed) as "
         f"openings. Thermal CVU: {meta['cvu_info']} (plant code = deck code), deck clast.dat where ONS lists none. "
         "Thermal availability = installed x max capacity factor x (1 - TEIF) x (1 - planned unavailability), minimum "
-        "generation from term.dat. Load, non-simulated generation (small hydro, biomass, wind, solar, distributed "
-        "generation), interchange limits and deficit cost from the deck's sistema.dat; months after 2030 repeat 2030. "
+        "generation from term.dat. Load, non-simulated generation (small hydro, biomass, distributed generation and the "
+        "other blocks of sistema.dat), interchange limits and deficit cost from the deck's sistema.dat; centralised wind "
+        "and solar from the deck's equivalent parks (pee.csv: EOL/UFV per submarket, deterministic generation per month "
+        "and block, as the deck's GER.EOLICA = 3), monthly mean of the 24 equal blocks; both are must-run injections "
+        "(surplus absorbed); months after 2030 repeat 2030. "
         "Hydro maximum per REE = sum of the deck plants' installed MW x availability.",
         "",
         "SIMPLIFICATIONS (vs NEWAVE)",
