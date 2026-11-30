@@ -204,6 +204,50 @@ def system_tables():
     return load, nonsim, lim, deficit
 
 
+def interchange_groups(months):
+    """agrint.dat group limits (sum of coef x flow <= limit), parsed directly because the deck has 24 load blocks
+    (inewave reads 3): the monthly limit = mean of the blocks' limits. Returns [(name, [(a, b, coef)], [limit per
+    month or None])]; a period with no end runs to the end of the study."""
+    import re
+    txt = open(os.path.join(DECK, "agrint.dat"), encoding="latin-1").read().splitlines()
+    members, limits, sec = {}, [], 0
+    for line in txt:
+        s = line.strip()
+        if s.startswith("999"):
+            sec += 1
+            continue
+        if not s or not re.match(r"^\d", s):
+            continue
+        parts = line.split()
+        if sec == 0 and len(parts) >= 4:
+            members.setdefault(int(parts[0]), []).append((int(parts[1]), int(parts[2]), float(parts[3])))
+        elif sec == 1:
+            nums = []
+            for x in parts:
+                if re.fullmatch(r"\d+\.?\d*", x):
+                    nums.append(x)
+                else:
+                    break
+            name = " ".join(parts[len(nums):])
+            head, vals = nums[:-24], [float(x) for x in nums[-24:]]
+            g, mi, ai = int(head[0]), int(head[1]), int(head[2])
+            end = pd.Timestamp(int(head[4]), int(head[3]), 1) if len(head) >= 5 else pd.Timestamp(2262, 1, 1)
+            limits.append(dict(g=g, start=pd.Timestamp(ai, mi, 1), end=end, lim=float(np.mean(vals)), name=name))
+    out = []
+    for g, mem in members.items():
+        rows = [x for x in limits if x["g"] == g]
+        series = []
+        for m in months:
+            hit = [x["lim"] for x in rows if x["start"] <= m <= x["end"]]
+            if not hit:   # after the deck: hold the last period
+                past = [x for x in rows if x["start"] <= m]
+                hit = [max(past, key=lambda x: x["start"])["lim"]] if past else [None]
+            series.append(hit[-1])
+        name = next((x["name"] for x in rows if x["name"]), f"group {g}")
+        out.append((f"{g} {name}", mem, series))
+    return out
+
+
 def by_month(tab, months):
     """Value for each model month: the deck's value for that month; months after the deck's last year use the same
     calendar month of the last year (held flat)."""

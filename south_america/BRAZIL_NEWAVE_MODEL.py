@@ -119,6 +119,7 @@ def build(start=None):
         sd={mm: sd.loc[mm, rees].values for mm in range(1, 13)},
         phi={mm: phi.loc[mm, rees].values for mm in range(1, 13)},
         openings=openings, cvar_alpha=CVAR_ALPHA, cvar_lambda=CVAR_LAMBDA,
+        groups=ni.interchange_groups(months),
     )
     meta = dict(ree=ree, plants=plants, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, phi=phi, th=th,
                 cvu_info=cvu_info, L=L, N=N, lim=lim_m, rees=rees, th_list=th_list, deficit=deficit)
@@ -269,7 +270,12 @@ def report(p, meta, log, sim, out_path, run_s):
         "evaporation, minimum outflow or hydro minimum generation; no GNL dispatch lag; every deck plant available from "
         "the first month (expansion dates in expt/exph not applied); AR order 1 (NEWAVE PAR(p) up to 6); first month at "
         "the expected inflow (no DECOMP weeks); no PLD floor/cap; inflow slack (cost 2 x deficit) allowed where a "
-        "sampled inflow is negative.",
+        "sampled inflow is negative. Interchange group limits (agrint.dat: NE imports, NE exports, Imperatriz exports, "
+        "N + NE + Imperatriz -> SE/CO) ARE applied, monthly limit = mean of the deck's 24 block limits; the deck's "
+        "electrical constraints (restricao-eletrica.csv) are written on individual hydro plants and are NOT applied "
+        "(REE model). Known gap: ONS's weekly CMO for the North (R$289/MWh through Nov-Dec 2026 while the other "
+        "submarkets were near R$10) is not reproduced - no deck interchange or group limit restricts imports into the "
+        "North, so the cause is a short-term (DECOMP/plant-level) restriction outside this model.",
         "",
         "METHOD",
         f"SDDP with Benders cuts on stored energy and the standardised inflow of the previous month; risk measure "

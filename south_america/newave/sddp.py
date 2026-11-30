@@ -89,6 +89,17 @@ class Stage:
                     cols.append(self.c_flow + f); coefs.append(-1.0)
             rhs = p["net_load"][t][n_i] if n_i < K else 0.0
             add(cols, coefs, rhs, rhs)
+        # interchange group limits (agrint.dat): sum of coef x flow <= limit
+        for _name, members, lims in p.get("groups", []):
+            lim = lims[t]
+            if lim is None:
+                continue
+            cols, coefs = [], []
+            for a, b, coef in members:
+                if (a, b) in p["flows"]:
+                    cols.append(self.c_flow + p["flows"].index((a, b))); coefs.append(coef)
+            if cols:
+                add(cols, coefs, -INF, float(lim))
         self.nrow = len(rows_lo)
         starts_a = np.array(starts, dtype=np.int32)
         h.addRows(self.nrow, np.array(rows_lo), np.array(rows_hi), len(idx), starts_a,
