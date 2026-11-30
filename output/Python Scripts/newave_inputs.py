@@ -229,10 +229,119 @@ def wind_solar(months):
     return total, detail
 
 
+# Representative-day load blocks built from the deck's 24 hourly blocks (patamar.dat: block i = hour i-1, each 1/24)
+BLOCKS = {"night 22-07h": [22, 23, 0, 1, 2, 3, 4, 5, 6], "solar day 07-17h": list(range(7, 17)),
+          "evening peak 17-22h": [17, 18, 19, 20, 21]}
+
+
+def _patamar_sections():
+    """Parse patamar.dat into {('load', sub): {year: 24x12}, ('flow', a, b): ..., ('nonsim', sub, block): ...}."""
+    import re
+    lines = open(os.path.join(DECK, "patamar.dat"), encoding="latin-1").read().splitlines()
+    out, sec, key, year, buf = {}, None, None, None, []
+
+    def flush():
+        if key is not None and year is not None and len(buf) >= 24 and all(len(r) == 12 for r in buf[:24]):
+            out.setdefault(key, {})[year] = np.array(buf[:24], dtype=float)
+
+    for ln in lines:
+        u = ln.upper()
+        if "CARGA(P.U" in u:
+            flush(); sec, key, year, buf = "load", None, None, []; continue
+        if "INTERCAMBIO(P.U" in u:
+            flush(); sec, key, year, buf = "flow", None, None, []; continue
+        if "USINAS NAO SIMULADAS" in u:
+            flush(); sec, key, year, buf = "nonsim", None, None, []; continue
+        if sec is None or not ln.strip() or ln.strip().startswith("X") or re.match(r"^\s*(SUBSISTEMA|SBM|A ->B|ANO)", u):
+            continue
+        toks = ln.split()
+        is_hdr = (not re.fullmatch(r"\d{4}", toks[0]) and re.fullmatch(r"\d+", toks[0])
+                  and not any("." in t for t in toks)
+                  and (sec == "load" or (len(toks) >= 2 and re.fullmatch(r"\d+", toks[1]))))
+        if is_hdr:
+            flush(); year, buf = None, []
+            if sec == "load":
+                key = ("load", int(toks[0]))
+            elif sec == "flow":
+                key = ("flow", int(toks[0]), int(toks[1]))
+            else:
+                key = ("nonsim", int(toks[0]), int(toks[1]))
+            continue
+        if re.fullmatch(r"\d{4}", toks[0]):
+            flush(); year, buf = int(toks[0]), [[float(x) for x in toks[1:13]]]
+        elif key is not None and year is not None:
+            try:
+                buf.append([float(x) for x in toks[:12]])
+            except ValueError:
+                pass
+    flush()
+    return out
+
+
+def block_shapes(months):
+    """Per model month: block durations (fractions), and for each block the mean hourly p.u. of load per submarket,
+    of interchange limits per (a, b) and of each non-simulated source block per submarket. Years after the deck repeat
+    its last year; a missing series is 1.0 (flat)."""
+    sec = _patamar_sections()
+    names = list(BLOCKS)
+    dur = np.array([len(h) / 24 for h in BLOCKS.values()])
+
+    def shape(key, m):
+        tab = sec.get(key)
+        if not tab:
+            return np.ones(len(names))
+        y = m.year if m.year in tab else max(tab)
+        a = tab[y][:, m.month - 1]
+        return np.array([a[[h for h in hrs]].mean() for hrs in BLOCKS.values()])
+
+    keys = list(sec)
+    res = {m: {k: shape(k, m) for k in keys} for m in months}
+    return names, dur, res
+
+
+def pee_block_shapes(months):
+    """Wind and solar parks (pee.csv): MWmed per park and block (mean of the block's hours) by month."""
+    rows, name, subm = [], {}, {}
+    for line in open(os.path.join(DECK, "pee.csv"), encoding="latin-1"):
+        f = [x.strip() for x in line.split(";")]
+        if f[0] == "PEE-CAD":
+            name[int(f[1])] = f[2]
+        elif f[0] == "PEE-SUBM":
+            subm[int(f[1])] = int(f[2])
+        elif f[0] == "PEE-GER-PER-PAT":
+            y0, m0 = map(int, f[2].split("/"))
+            y1, m1 = map(int, f[3].split("/"))
+            for t in pd.date_range(pd.Timestamp(y0, m0, 1), pd.Timestamp(y1, m1, 1), freq="MS"):
+                rows.append((int(f[1]), t, int(f[4]) - 1, float(f[5])))
+    d = pd.DataFrame(rows, columns=["park", "month", "hour", "mw"])
+    out = {}
+    for park, g in d.groupby("park"):
+        piv = g.pivot_table(index="month", columns="hour", values="mw", aggfunc="mean")
+        for m in months:
+            src = piv.loc[m] if m in piv.index else piv[piv.index.month == m.month].iloc[-1]
+            out[(park, m)] = np.array([src[hrs].mean() for hrs in BLOCKS.values()])
+    return out, name, subm
+
+
+def pde_batteries(months, shares):
+    """PDE 2035 dashboard 'Capacidade instalada total' battery GW (indicative expansion) by year, from January of that
+    year (ASSUMPTION), split by submarket with `shares` (ASSUMPTION: share of load). Returns MW months x submarket."""
+    c = pd.read_excel(os.path.join(PDE, "PDE2035_Painel_de_Resultados_Dados_Abertos.xlsx"),
+                      sheet_name="Capacidade instalada total")
+    c.columns = ["year", "source", "type", "gw"]
+    b = c[c.source.str.strip().str.lower() == "bateria"].groupby("year").gw.sum() * 1000
+    out = pd.DataFrame(0.0, index=months, columns=[1, 2, 3, 4])
+    for m in months:
+        mw = float(b.get(min(m.year, b.index.max()), 0.0))
+        for k in out.columns:
+            out.at[m, k] = mw * float(shares.get(k, 0.0))
+    return out
+
+
 def interchange_groups(months):
     """agrint.dat group limits (sum of coef x flow <= limit), parsed directly because the deck has 24 load blocks
     (inewave reads 3): the monthly limit = mean of the blocks' limits. Returns [(name, [(a, b, coef)], [limit per
-    month or None])]; a period with no end runs to the end of the study."""
+    month: per-block limits or None])]; a period with no end runs to the end of the study."""
     import re
     txt = open(os.path.join(DECK, "agrint.dat"), encoding="latin-1").read().splitlines()
     members, limits, sec = {}, [], 0
@@ -257,17 +366,20 @@ def interchange_groups(months):
             head, vals = nums[:-24], [float(x) for x in nums[-24:]]
             g, mi, ai = int(head[0]), int(head[1]), int(head[2])
             end = pd.Timestamp(int(head[4]), int(head[3]), 1) if len(head) >= 5 else pd.Timestamp(2262, 1, 1)
-            limits.append(dict(g=g, start=pd.Timestamp(ai, mi, 1), end=end, lim=float(np.mean(vals)), name=name))
+            # monthly mean and the mean over each representative-day block's hours (block i = hour i-1)
+            blk = [float(np.mean([vals[h] for h in hrs])) for hrs in BLOCKS.values()]
+            limits.append(dict(g=g, start=pd.Timestamp(ai, mi, 1), end=end, lim=float(np.mean(vals)), blk=blk,
+                               name=name))
     out = []
     for g, mem in members.items():
         rows = [x for x in limits if x["g"] == g]
         series = []
         for m in months:
-            hit = [x["lim"] for x in rows if x["start"] <= m <= x["end"]]
+            hit = [x["blk"] for x in rows if x["start"] <= m <= x["end"]]
             if not hit:   # after the deck: hold the last period
                 past = [x for x in rows if x["start"] <= m]
-                hit = [max(past, key=lambda x: x["start"])["lim"]] if past else [None]
-            series.append(hit[-1])
+                hit = [max(past, key=lambda x: x["start"])["blk"]] if past else [None]
+            series.append(hit[-1])   # list of per-block limits, or None
         name = next((x["name"] for x in rows if x["name"]), f"group {g}")
         out.append((f"{g} {name}", mem, series))
     return out

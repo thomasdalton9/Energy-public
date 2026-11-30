@@ -21,7 +21,8 @@ WHAT IT IS
   hydro/thermal generation and deficit, from a simulation of the trained policy over sampled inflow scenarios.
 
 WHAT IT IS NOT (simplifications, all deliberate - listed on the workbook's Units sheet)
-  One load block per month (NEWAVE: 3 blocks; this deck 24), REE energy balance without NEWAVE's storage-dependent
+  Three representative-day load blocks (night 22-07h, solar day 07-17h, evening peak 17-22h, built from the deck's
+  24 hourly blocks; NEWAVE: 3 load-level blocks, this deck 24), REE energy balance without NEWAVE's storage-dependent
   productivity corrections, evaporation, minimum outflows, hydro minimum generation, the GNL dispatch lag,
   plant-by-plant expansion dates (all deck plants available from the start) and PAR(p) order > 1. The first month
   uses the expected inflow (no DECOMP week-by-week detail). It is not CCEE's PLD (no floor/cap) and not ONS's CMO;
@@ -62,16 +63,20 @@ SCENARIO_NOTE = {
            "2028) generation of the PDE 2035 dashboard (TWh -> MWmed, split by submarket with the PMO deck's shares). "
            "New hydro plants of the reference deck are added from their machines' dates in exph.d35 (run-of-river energy, "
            "sheet 'PDE hydro': Telemaco Borba 118 MW from Jun 2034, Bem Querer 650 MW from Aug 2035; the deck's other "
-           "new plants enter 2036-38, after the horizon). NOT added: batteries (dashboard 6.6 GW by 2035) and the rest "
-           "of the dashboard's hydro capacity growth (+2.9 GW by 2035) - EPE's NEWAVE deck carries neither as energy "
-           "(they are power-only additions counted in EPE's power-balance study), and a one-block monthly energy model "
-           "cannot represent within-day shifting or peak capacity. This is EPE's plan, not committed projects: never "
-           "sum it with the committed scenario.",
+           "new plants enter 2036-38, after the horizon). Batteries: the dashboard's battery capacity (0.6 GW 2028 to "
+           "6.6 GW 2035; not in EPE's NEWAVE deck, which leaves them to its power-balance study) from January of each "
+           "year, split by submarket in proportion to load (ASSUMPTION), 4 hours of storage (ASSUMPTION) and 85% round "
+           "trip (ASSUMPTION), cycling within the representative day. NOT added: the rest of the dashboard's hydro "
+           "capacity growth (+2.9 GW by 2035, power-only - pumped storage / repowering are not in EPE's NEWAVE deck "
+           "and no plant list or location was found). This is EPE's plan, not committed projects: never sum it with "
+           "the committed scenario.",
 }
 OUT = os.path.join(REPO, "output", "Data and Chart Outputs", "brazil_newave_model.xlsx")
 CACHE = os.environ.get("NEWAVE_CACHE")          # optional local cache of ONS parquet files
 HORIZON_END = "2035-12-01"                       # last reported month (PDE 2035 horizon)
 SCENARIOS = {"committed": "brazil_newave_model.xlsx", "pde": "brazil_newave_model_pde2035.xlsx"}
+BAT_HOURS = 4.0                                  # battery energy / power (ASSUMPTION)
+BAT_EFF = 0.85                                   # round-trip efficiency (ASSUMPTION)
 POST_MONTHS = 12                                # post-study months (end effect), not reported
 N_OPEN = 20                                     # openings per stage, as in the deck (dger: 20 aberturas)
 CVAR_ALPHA, CVAR_LAMBDA = 0.15, 0.40            # deck cvar.dat
@@ -151,6 +156,52 @@ def build(scenario="committed", start=None):
         x = prev_days[ree.at[r, "ons_name"]].mean()
         z0[i] = (x - mu.at[prev.month, r]) / sd.at[prev.month, r] if pd.notna(x) else 0.0
 
+    # ---------- representative-day blocks (patamar.dat hourly shapes, pee.csv hourly wind/solar)
+    blk_names, w, shp = ni.block_shapes(months)
+    B = len(blk_names)
+    pee_b, pee_name, pee_sub = ni.pee_block_shapes(months)
+    nsim = __import__("inewave.newave", fromlist=["Sistema"]).Sistema.read(
+        os.path.join(ni.DECK, "sistema.dat")).geracao_usinas_nao_simuladas
+    nsim_t = ni.by_month(nsim.pivot_table(index="data", columns=["codigo_submercado", "indice_bloco"], values="valor",
+                                          aggfunc="sum"), months).fillna(0)
+
+    def pu(key, m):
+        return shp[m].get(key, np.ones(B))
+
+    def unit_shape(arr):
+        mean = float((arr * w).sum())
+        return arr / mean if mean > 0 else np.ones(B)
+
+    net_b, flow_b = [], []
+    for m in months:
+        rows = []
+        for k in nodes[:K]:
+            ld = L.at[m, k] * pu(("load", k), m)
+            gen = np.zeros(B)
+            for (sub, blk) in nsim_t.columns:
+                if sub == k:
+                    gen += nsim_t.at[m, (sub, blk)] * pu(("nonsim", k, blk), m)
+            for park, nm in pee_name.items():
+                if pee_sub.get(park) == k:
+                    gen += pee_b[(park, m)]
+            # PDE additions with the shape of the matching source in this submarket
+            eol = sum(pee_b[(pp, m)] for pp in pee_name if pee_sub.get(pp) == k and pee_name[pp].startswith("EOL"))
+            ufv = sum(pee_b[(pp, m)] for pp in pee_name if pee_sub.get(pp) == k and pee_name[pp].startswith("UFV"))
+            for item, shape in (("wind", unit_shape(np.asarray(eol, float)) if np.sum(eol) else np.ones(B)),
+                                ("solar", unit_shape(np.asarray(ufv, float)) if np.sum(ufv) else np.ones(B)),
+                                ("mmgd", unit_shape(pu(("nonsim", k, 8), m))),
+                                ("biomass", unit_shape(pu(("nonsim", k, 2), m)))):
+                if item in PDE_DETAIL.columns:
+                    gen += PDE_DETAIL.at[m, item] * float(shares[item].get(k, 0.0)) * shape
+            rows.append(ld - gen)
+        net_b.append(np.array(rows))
+        flow_b.append(np.array([float(lim_m.at[m, f]) * pu(("flow", f[0], f[1]), m) for f in flows]))
+    # batteries (PDE scenario): dashboard GW by year, split by submarket load share (ASSUMPTION), 4 h (ASSUMPTION),
+    # 85% round trip (ASSUMPTION)
+    load_share = (L.loc[months[0], [1, 2, 3, 4]] / L.loc[months[0], [1, 2, 3, 4]].sum())
+    BAT = ni.pde_batteries(months, load_share) if scenario == "pde" else pd.DataFrame(0.0, index=months,
+                                                                                      columns=[1, 2, 3, 4])
+
     rng = np.random.default_rng(20261)
     openings = []
     for t, m in enumerate(months):
@@ -176,8 +227,9 @@ def build(scenario="committed", start=None):
                         th.at[j, f"gmin_{m.month}" if m.year == 2026 else "gmin_13"] for j in th_list]) for m in months],
         cvu=th.loc[th_list, "cvu"].values,
         deficit_cost=deficit, slack_cost=SLACK_COST,
-        net_load=[[L.at[m, k] - N.at[m, k] for k in nodes[:K]] for m in months],
-        flow_max=[[float(lim_m.at[m, f]) for f in flows] for m in months],
+        net_load=net_b, flow_max=flow_b, B=B, w=w, block_names=blk_names,
+        bat_p=[BAT.loc[m, [1, 2, 3, 4]].values for m in months],
+        bat_e=[BAT.loc[m, [1, 2, 3, 4]].values * BAT_HOURS for m in months], bat_eff=BAT_EFF,
         mu={mm: mu.loc[mm, rees].values for mm in range(1, 13)},
         sd={mm: sd.loc[mm, rees].values for mm in range(1, 13)},
         phi={mm: phi.loc[mm, rees].values for mm in range(1, 13)},
@@ -187,7 +239,7 @@ def build(scenario="committed", start=None):
     meta = dict(ree=ree, plants=plants, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, phi=phi, th=th,
                 cvu_info=cvu_info, L=L, N=N, N_small=N_small, WS=WS, WS_detail=WS_detail, lim=lim_m, scenario=scenario,
                 PDE_ADD=PDE_ADD, PDE_DETAIL=PDE_DETAIL, load_factor=load_factor,
-                hyd_tab=hyd_tab, rees=rees, th_list=th_list, deficit=deficit)
+                hyd_tab=hyd_tab, BAT=BAT, blk_names=blk_names, rees=rees, th_list=th_list, deficit=deficit)
     return p, meta
 
 
@@ -224,6 +276,13 @@ def report(p, meta, log, sim, out_path, run_s):
         cmo_tab[f"{s} P50"] = pct(cmo[:, :, k], 50).round(1)
         cmo_tab[f"{s} P90"] = pct(cmo[:, :, k], 90).round(1)
     cmo_tab.index.name = "month"
+    # CMO by representative-day block (mean of scenarios)
+    cb = sim["cmo_b"][:, :n, :, :].mean(axis=0)            # month x submarket x block
+    cmo_blk = pd.DataFrame(index=months)
+    for k, s_ in enumerate(subs):
+        for b, bn in enumerate(meta["blk_names"]):
+            cmo_blk[f"{s_} {bn}"] = cb[:, k, b].round(1)
+    cmo_blk.index.name = "month"
 
     # storage by submarket (% of max)
     st = sim["storage"][:, :n, :]
@@ -256,6 +315,9 @@ def report(p, meta, log, sim, out_path, run_s):
         gen[f"{s} PDE 2035 additions (wind/solar/biomass/MMGD) MW"] = [round(meta["PDE_ADD"].at[m, k + 1], 0)
                                                                        for m in months]
         gen[f"{s} load MW"] = [round(meta["L"].at[m, k + 1], 0) for m in months]
+    for k, s_ in enumerate(subs):
+        gen[f"{s_} battery MW"] = [round(meta["BAT"].at[m, k + 1], 0) for m in months]
+        gen[f"{s_} battery discharge MW (month avg)"] = sim["bat_dc"][:, :n, k].mean(axis=0).round(1)
     gen["SIN thermal MW"] = sim["thermal"][:, :n, :].sum(axis=2).mean(axis=0).round(0)
     gen["Deficit risk SIN % of scenarios"] = ((sim["deficit"][:, :n, :].sum(axis=2) > 1).mean(axis=0) * 100).round(1)
     gen.index.name = "month"
@@ -344,7 +406,11 @@ def report(p, meta, log, sim, out_path, run_s):
         "Hydro maximum per REE = sum of the deck plants' installed MW x availability.",
         "",
         "SIMPLIFICATIONS (vs NEWAVE)",
-        "One load block per month (NEWAVE 3; this deck 24); REE storage without storage-dependent productivity, "
+        "Three representative-day load blocks per month - night 22-07h (9 h), solar day 07-17h (10 h), evening peak "
+        "17-22h (5 h) - built from the deck's 24 hourly blocks (patamar.dat load, interchange and non-simulated shapes; "
+        "pee.csv hourly wind and solar; agrint.dat hourly group limits): mean of each block's hours (NEWAVE groups "
+        "hours by load level instead); the CMO is given per block ('CMO by block') and as the duration-weighted month "
+        "mean ('CMO'); REE storage without storage-dependent productivity, "
         "evaporation, minimum outflow or hydro minimum generation; no GNL dispatch lag; every deck plant available from "
         "the first month (expansion dates in expt/exph not applied); AR order 1 (NEWAVE PAR(p) up to 6); first month at "
         "the expected inflow (no DECOMP weeks); no PLD floor/cap; inflow slack (cost 2 x deficit) allowed where a "
@@ -362,7 +428,7 @@ def report(p, meta, log, sim, out_path, run_s):
         "(5 iterations within 0.01%), at the iteration cap or the time budget. Results = simulation of the trained "
         "policy over sampled scenarios (mean and P10/P50/P90).",
     ]
-    sheets = {"Summary": summary, "PDE hydro": meta["hyd_tab"], "CMO": cmo_tab, "vs ONS CMO": cmp_, "ONS CMO weekly": weekly, "Storage": sto,
+    sheets = {"Summary": summary, "PDE hydro": meta["hyd_tab"], "CMO": cmo_tab, "CMO by block": cmo_blk, "vs ONS CMO": cmp_, "ONS CMO weekly": weekly, "Storage": sto,
               "Generation": gen, "Thermals": thp, "REEs": rtab, "Convergence": conv}
     sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
     xlsx_notes.write_workbook(out_path, sheets, notes,
