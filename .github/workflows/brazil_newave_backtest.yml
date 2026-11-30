@@ -11,6 +11,9 @@ on:
       budget_min:
         description: "Training minutes per start"
         default: "12"
+      tag:
+        description: "Output name suffix (brazil_newave_backtest_<tag>.xlsx); blank = brazil_newave_backtest.xlsx"
+        default: ""
 
 permissions:
   contents: write
@@ -29,11 +32,12 @@ jobs:
       - name: Run
         env:
           PYTHONUNBUFFERED: "1"
-        run: timeout 9600 python3 discovery_archive/south_america/NEWAVE_BACKTEST.py --starts "${{ github.event.inputs.starts }}" --budget-min "${{ github.event.inputs.budget_min }}"
+        run: timeout 9600 python3 discovery_archive/south_america/NEWAVE_BACKTEST.py --starts "${{ github.event.inputs.starts }}" --budget-min "${{ github.event.inputs.budget_min }}" --tag "${{ github.event.inputs.tag }}"
       - name: Commit
         if: always()
         run: |
-          F="output/Data and Chart Outputs/brazil_newave_backtest.xlsx"
+          T="${{ github.event.inputs.tag }}"
+          F="output/Data and Chart Outputs/brazil_newave_backtest${T:+_$T}.xlsx"
           [ -f "$F" ] || exit 0
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

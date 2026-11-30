@@ -38,7 +38,7 @@ SUBS = ["SE/CO", "S", "NE", "N"]
 
 def ons_weekly():
     out = []
-    for y in (2025, 2026):
+    for y in range(2021, 2027):
         d = ni.ons_parquet("cmo_se", f"CMO_SEMANAL_{y}")
         if d is not None:
             out.append(d)
@@ -63,7 +63,11 @@ def main():
     ap.add_argument("--iterations", type=int, default=80)
     ap.add_argument("--passes", type=int, default=6)
     ap.add_argument("--sims", type=int, default=50)
+    ap.add_argument("--tag", default="", help="suffix for the output workbook name, e.g. 2022_24")
     args = ap.parse_args()
+    global OUT
+    if args.tag:
+        OUT = OUT.replace(".xlsx", f"_{args.tag}.xlsx")
     weekly = ons_weekly()
     wk_m = weekly.groupby(weekly.index.to_period("M")).mean()
     hh = ons_halfhourly_monthly()
