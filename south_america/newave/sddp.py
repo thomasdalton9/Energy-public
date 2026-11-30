@@ -9,6 +9,14 @@ vectors, so the REEs stay correlated); risk measure = (1 - lambda) E + lambda CV
 Benders cuts on the cost-to-go built in the backward pass. With p["nw"] (NEWAVE REE functions of the stored energy at
 the start of the month: controllable-energy correction, GHmax, minimum-outflow energy, evaporation; run-of-river loss
 lines) the functions are constants of each solve and their derivatives are added to the cut gradients.
+
+Hybrid mode (p["hy"], built by hybrid.py; default OFF): the first hy["n_ind"] stages are individualised, plant by plant,
+for the REEs in hy["hree"]: state = useful volume (hm3) of every reservoir (columns hVp, fixed per solve, so the cut
+gradient is the column's reduced cost) + the inflow state z; water balance per reservoir with the cascade (outflow of the
+reservoirs above), FPHA planes of volume / turbined flow / spill, run-of-river plants limited by turbine and by the water
+reaching them, dated volume / outflow / turbine limits; the REE's block generation is tied to its plants' energy and its
+stored energy s_r = kappa . V is defined for the switch (the last individualised stage hands (s, z) to the first REE
+stage, so its Benders cuts live on s). Outside the individualised REEs and stages nothing changes.
 """
 import math
 import time
@@ -17,6 +25,7 @@ import highspy
 import numpy as np
 
 INF = highspy.kHighsInf
+MWM = 2.63                                   # hm3 per (m3/s x month), NEWAVE's month of 2.63e6 s (= ree_energy.MWMONTH)
 
 
 class Stage:
@@ -67,6 +76,13 @@ class Stage:
         add("dc", (K, B), 0.0, np.repeat(bp[:, None], B, 1), 0.0)
         last = t == p["T"] - 1
         add("theta", (1,), 0.0, 0.0 if last else INF, 1.0)
+        hy = p.get("hy")
+        self.hy = hy if (hy is not None and t < hy["n_ind"]) else None
+        self.H = hy["hree"] if self.hy is not None else np.zeros(R, bool)
+        self.nv_in = hy["nr"] if self.hy is not None else 0
+        self.nv_out = hy["nr"] if (self.hy is not None and t < hy["n_ind"] - 1) else 0
+        if self.hy is not None:
+            self._hyb_columns(add, cost, nwf)
         self.ncol = len(lb)
 
         h = highspy.Highs()
@@ -124,6 +140,8 @@ class Stage:
             self.c_ev = np.asarray(nwf["evmin"][m], float)
             self.c_evap = np.asarray(nwf["evap"][m], float)
             for r in range(R):
+                if self.H[r]:
+                    continue
                 for a_k, b_k in nwf["fio_lines"][r]:
                     if a_k <= 0 and b_k >= 0:
                         continue
@@ -132,7 +150,7 @@ class Stage:
                 if smax[r] > 0 and (self.c_gh[r, 1] != 0 or self.c_gh[r, 2] != 0):
                     for b in range(B):
                         self.r_gh[r, b] = row([C["g"][r, b]], [1.0], -INF, float(ghmax[r]))
-                if self.c_ev[r, 0] > 0 or self.c_ev[r, 1] != 0:
+                if not self.H[r] and (self.c_ev[r, 0] > 0 or self.c_ev[r, 1] != 0):
                     self.r_ev[r] = row([*C["g"][r], C["fio"][r], C["evs"][r]], [*w, -1.0, 1.0], 0.0, INF)
         # demand balance per node and block
         nodes = p["nodes"]
@@ -180,6 +198,8 @@ class Stage:
                 continue
             row([*C["dc"][k], *C["ch"][k]], [*hpd, *(-eff * hpd)], -INF, 0.0)     # discharge <= eff x charge
             row([*C["dc"][k]], [*hpd], -INF, float(bat_e[k]))                        # discharge <= energy (MWh/day)
+        if self.hy is not None:
+            self._hyb_rows(row)
         self.nrow = len(rows_lo)
         h.addRows(self.nrow, np.array(rows_lo), np.array(rows_hi), len(idx), np.array(starts, dtype=np.int32),
                   np.array(idx, dtype=np.int32), np.array(val))
@@ -190,28 +210,120 @@ class Stage:
         self.ev_ree = np.where(self.r_ev >= 0)[0]
         self.ev_rows = self.r_ev[self.ev_ree].astype(np.int32)
         self.ncuts = 0
+        self.cut_list = []
         self.retries = 0
         self.c_theta = int(C["theta"][0])
 
-    def add_cut(self, intercept, pi_s, pi_z):
+    # ------------------------------------------------------------------ hybrid (individualised) stages
+    def _hyb_columns(self, add, cost, nwf):
+        hy, t = self.hy, self.t
+        st = hy["stage"][t]
+        nr, nq = hy["nr"], hy["nq"]
+        pen = float(nwf["evmin_cost"]) if nwf is not None else float(hy.get("pen", 0.0))   # penalid.dat VAZMIN = TURBMN = GHMIN
+        acc = np.asarray(hy["acc65"], float)                           # MW per m3/s, whole cascade below, 65% volume
+        self.hy_pen_q = pen * cost * acc                                # R$ (discounted, million) per m3/s short
+        add("hV", (nr,), 0.0, np.maximum(st["vmax"], 0.0), 0.0)
+        add("hVp", (nr,), 0.0, np.asarray(hy["vutil"], float), 0.0)     # incoming volume, fixed per solve
+        add("hq", (nr,), 0.0, st["qmax"], 0.0)
+        add("hsp", (nr,), 0.0, INF, hy.get("spill_cost", 0.0) * cost * acc)
+        add("hg", (nr,), 0.0, np.maximum(st["pcap"], 0.0), 0.0)
+        add("hmq", (nr,), 0.0, INF, self.hy_pen_q)                      # minimum outflow shortfall
+        add("hmt", (nr,), 0.0, INF, self.hy_pen_q)                      # minimum turbined flow shortfall
+        add("hmv", (nr,), 0.0, INF, self.p["vmin_cost"] * cost * acc / MWM)   # VMINT shortfall, per hm3
+        add("hw", (nr,), 0.0, INF, self.p["slack_cost"] * cost * np.maximum(acc, 1.0) / MWM)   # unmet water loss, hm3
+        add("hqr", (nq,), 0.0, st["qmax_ror"], 0.0)
+        add("hur", (nq,), 0.0, INF, self.p["slack_cost"] * cost * np.maximum(st["rho_ror"], 1e-3))
+        add("hgs", (nr + nq,), 0.0, INF, pen * cost)                    # ghmin shortfall (MWmed)
+        nf = len(hy["fcap_k"])
+        add("hvf", (nf,), 0.0, hy["fcap_v"], 0.0)                       # bottom part of a reservoir held by a fictitious twin
+
+    def _hyb_rows(self, row):
+        hy, t, C = self.hy, self.t, self.col
+        st = hy["stage"][t]
+        nr, nq, R = hy["nr"], hy["nq"], self.R
+        w = self.w
+        up_res, up_ror = hy["up_res"], hy["up_ror"]
+        self.hr_w = np.zeros(nr, dtype=np.int32)
+        for k in range(nr):
+            cols = [C["hV"][k], C["hVp"][k], C["hq"][k], C["hsp"][k], C["hw"][k]]
+            co = [1.0, -1.0, MWM, MWM, -1.0]
+            for u in up_res[k]:
+                cols += [C["hq"][u], C["hsp"][u]]
+                co += [-MWM, -MWM]
+            self.hr_w[k] = row(cols, co, 0.0, 0.0)
+        self.hr_q = np.zeros(nq, dtype=np.int32)
+        for i in range(nq):
+            cols = [C["hqr"][i], C["hur"][i]]
+            co = [1.0, -1.0]
+            for u in up_ror[i]:
+                cols += [C["hq"][u], C["hsp"][u]]
+                co += [-1.0, -1.0]
+            self.hr_q[i] = row(cols, co, -INF, 0.0)
+        for k in range(nr):
+            for g0, gv, gq, gs in st["planes"][k]:
+                row([C["hg"][k], C["hV"][k], C["hVp"][k], C["hq"][k], C["hsp"][k]],
+                    [1.0, -gv / 2, -gv / 2, -gq, -gs], -INF, float(g0))
+            row([C["hq"][k], C["hsp"][k], C["hmq"][k]], [1.0, 1.0, 1.0], float(st["qmin"][k]), INF)
+            if st["tmin"][k] > 0:
+                row([C["hq"][k], C["hmt"][k]], [1.0, 1.0], float(st["tmin"][k]), INF)
+            if st["vmin"][k] > 0:
+                row([C["hV"][k], C["hmv"][k]], [1.0, 1.0], float(st["vmin"][k]), INF)
+            if st["ghmin_res"][k] > 0:
+                row([C["hg"][k], C["hgs"][k]], [1.0, 1.0], float(st["ghmin_res"][k]), INF)
+        for i in range(nq):
+            if st["ghmin_ror"][i] > 0:
+                row([C["hqr"][i], C["hgs"][nr + i]], [float(st["rho_ror"][i]), 1.0], float(st["ghmin_ror"][i]), INF)
+        # REE energy tie and stored energy at the switch
+        for r in range(R):
+            if not self.H[r]:
+                continue
+            ks = np.where(hy["res_ree"] == r)[0]
+            qs = np.where(hy["ror_ree"] == r)[0]
+            row([*C["g"][r], *[C["hg"][k] for k in ks], *[C["hqr"][i] for i in qs]],
+                [*w, *[-1.0] * len(ks), *[-float(st["rho_ror"][i]) for i in qs]], 0.0, 0.0)
+            kk = np.where(hy["kappa"][:, r] != 0)[0]
+            ff = np.where(hy["fcap_r"] == r)[0]
+            row([C["s"][r], *[C["hV"][k] for k in kk], *[C["hvf"][f] for f in ff]],
+                [1.0, *[-float(hy["kappa"][k, r]) for k in kk], *[-float(hy["fcap_kap"][f]) for f in ff]], 0.0, 0.0)
+        for f in range(len(hy["fcap_k"])):              # hvf = min(V, cap): the LP fills it as far as V allows
+            row([C["hvf"][f], C["hV"][hy["fcap_k"][f]]], [1.0, -1.0], -INF, 0.0)
+
+    def add_cut(self, intercept, pi_s, pi_z, pi_v=None):
         """theta >= intercept + pi_s . s + pi_z . z   (s, z = this stage's outgoing state)."""
         C = self.col
         cols = [self.c_theta, *C["s"], *C["z"]]
         coefs = [1.0, *(-np.asarray(pi_s)), *(-np.asarray(pi_z))]
+        if self.nv_out > 0:
+            cols += list(C["hV"])
+            coefs += list(-np.asarray(pi_v, float))
         self.h.addRow(intercept, INF, len(cols), np.array(cols, dtype=np.int32), np.array(coefs, dtype=float))
         self.ncuts += 1
+        self.cut_list.append((float(intercept), np.asarray(pi_s, float).copy(), np.asarray(pi_z, float).copy(),
+                              None if pi_v is None or self.nv_out == 0 else np.asarray(pi_v, float).copy()))
 
-    def solve(self, s_prev, z_prev, eps):
+    def solve(self, s_prev, z_prev, eps, v_prev=None):
+        """One stage. Individualised stages also take v_prev (useful volumes of the reservoirs at the start of the month, hm3);
+        after the solve self.v_out = end volumes (empty at the stage that hands over to the REE stages) and self.dv =
+        d objective / d v_prev (the reduced cost of the fixed incoming-volume columns plus the plants' effect on the REE
+        capacity rows)."""
         p, m, R = self.p, self.p["month"][self.t], self.R
         phi = p["phi"][m]
         zr = phi * z_prev + eps
+        hy = self.hy
         # storable inflow + new PDE hydro energy - withdrawals (losses)
         wr = s_prev + self.alpha * p["mu"][m] + p["ena_add"][self.t] - p["losses"][self.t]
         d_ws, d_wz = np.ones(R), np.zeros(R)        # d(water RHS)/d(s_prev), d(water RHS)/d(zr)
+        if hy is not None:
+            st_h = hy["stage"][self.t]
+            vp = np.asarray(v_prev, float)
+            vcap = np.minimum(vp[hy["fcap_k"]], hy["fcap_v"])
+            s_eq = hy["kappa"].T @ vp                # stored energy implied by the volumes, by REE
+            np.add.at(s_eq, hy["fcap_r"], hy["fcap_kap"] * vcap)
         if self.nwf is not None:
             smax = np.asarray(p["smax"], float)
             inv = np.divide(1.0, smax, out=np.zeros(R), where=smax > 0)
-            e = np.clip(s_prev * inv, 0.0, 1.0)
+            s_use = np.where(self.H, s_eq, s_prev) if hy is not None else s_prev
+            e = np.clip(s_use * inv, 0.0, 1.0)
 
             def val(c):
                 return c[:, 0] + c[:, 1] * e + c[:, 2] * e * e, (c[:, 1] + 2 * c[:, 2] * e) * inv
@@ -232,8 +344,21 @@ class Stage:
                 ev, self.dev = val(self.c_ev)
                 self.h.changeRowsBounds(len(self.ev_rows), self.ev_rows, np.maximum(ev[self.ev_ree], 0.0),
                                         np.full(len(self.ev_rows), INF))
-        b = np.concatenate([zr, wr])
-        self.h.changeRowsBounds(2 * R, self.state_rows, b, b)
+        lo = np.concatenate([zr, wr])
+        hi = lo.copy()
+        if hy is not None:
+            lo[R:][self.H] = -INF                    # the REE water row is replaced by the plants' own balances
+            hi[R:][self.H] = INF
+            C = self.col
+            self.h.changeColsBounds(hy["nr"], np.asarray(C["hVp"], dtype=np.int32), vp, vp)
+            ena = np.maximum(p["mu"][m] + p["sd"][m] * zr, 0.0)
+            ena_pos = (p["mu"][m] + p["sd"][m] * zr) > 0
+            infl_r = st_h["coef_res"] * ena[hy["res_ree"]]
+            infl_q = st_h["coef_ror"] * ena[hy["ror_ree"]]
+            rw = MWM * (infl_r - st_h["loss_res"])
+            self.h.changeRowsBounds(hy["nr"], self.hr_w, rw, rw)
+            self.h.changeRowsBounds(hy["nq"], self.hr_q, np.full(hy["nq"], -INF), infl_q - st_h["loss_ror"])
+        self.h.changeRowsBounds(2 * R, self.state_rows, lo, hi)
         self.h.run()
         st = self.h.getModelStatus()
         if st != highspy.HighsModelStatus.kOptimal:
@@ -262,6 +387,24 @@ class Stage:
                 np.add.at(ds, self.gh_ree, y[self.gh_rows] * self.dgh[self.gh_ree])
             if len(self.ev_rows):
                 ds[self.ev_ree] += y[self.ev_rows] * self.dev[self.ev_ree]
+        self.dv = np.zeros(0)
+        self.v_out = np.zeros(0)
+        if hy is not None:
+            cd = np.array(sol.col_dual)
+            C = self.col
+            dsH = np.where(self.H, ds, 0.0)
+            self.dv = cd[C["hVp"]] + hy["kappa"] @ dsH   # capacity rows act through s_eq = kappa.V (+ capped parts)
+            np.add.at(self.dv, hy["fcap_k"], hy["fcap_kap"] * dsH[hy["fcap_r"]] * (vp[hy["fcap_k"]] < hy["fcap_v"]))
+            ds = np.where(self.H, 0.0, ds)
+            # the plants' inflows depend on zr through the RHS of their balance rows
+            dzr = np.zeros(R)
+            np.add.at(dzr, hy["res_ree"], y[self.hr_w] * MWM * st_h["coef_res"] * p["sd"][m][hy["res_ree"]]
+                      * ena_pos[hy["res_ree"]])
+            np.add.at(dzr, hy["ror_ree"], y[self.hr_q] * st_h["coef_ror"] * p["sd"][m][hy["ror_ree"]]
+                      * ena_pos[hy["ror_ree"]])
+            dz = dz + phi * dzr
+            if self.nv_out > 0:
+                self.v_out = x[C["hV"]].copy()
         return obj, x[self.col["s"]], x[self.col["z"]], ds, dz, x, y
 
 
@@ -285,6 +428,7 @@ class SDDP:
         self.stages = [Stage(p, t) for t in range(p["T"])]
         self.rng = np.random.default_rng(seed)
         self.log = []
+        self.v0 = np.asarray(p["hy"]["v0"], float) if p.get("hy") is not None else np.zeros(0)
 
     def train(self, max_iter=200, passes=8, budget_s=1800, verbose=True):
         p, T = self.p, self.p["T"]
@@ -293,27 +437,33 @@ class SDDP:
             trials, costs = [], []
             for _ in range(passes):
                 s, z, tot, path = p["s0"].copy(), p["z0"].copy(), 0.0, []
+                v = self.v0.copy()
                 for t in range(T):
                     eps = p["eps_first"] if t == 0 else p["openings"][t][self.rng.integers(len(p["openings"][t]))]
-                    obj, s, z, *_rest, x, _y = self.stages[t].solve(s, z, eps)
-                    tot += obj - x[self.stages[t].c_theta]
-                    path.append((s.copy(), z.copy()))
+                    st = self.stages[t]
+                    obj, s, z, *_rest, x, _y = st.solve(s, z, eps, v if st.nv_in else None)
+                    v = st.v_out
+                    tot += obj - x[st.c_theta]
+                    path.append((s.copy(), z.copy(), v.copy()))
                 trials.append(path)
                 costs.append(tot)
             for t in range(T - 1, 0, -1):
                 st = self.stages[t]
                 for path in trials:
-                    s_hat, z_hat = path[t - 1]
-                    vals, gs, gz = [], [], []
+                    s_hat, z_hat, v_hat = path[t - 1]
+                    vals, gs, gz, gv = [], [], [], []
                     for eps in p["openings"][t]:
-                        obj, _s, _z, ds, dz, _x, _y = st.solve(s_hat, z_hat, eps)
-                        vals.append(obj); gs.append(ds); gz.append(dz)
+                        obj, _s, _z, ds, dz, _x, _y = st.solve(s_hat, z_hat, eps, v_hat if st.nv_in else None)
+                        vals.append(obj); gs.append(ds); gz.append(dz); gv.append(st.dv)
                     w = risk_weights(vals, p["cvar_lambda"], p["cvar_alpha"])
                     v = float(np.dot(w, vals))
                     pis = np.average(np.array(gs), axis=0, weights=w)
                     piz = np.average(np.array(gz), axis=0, weights=w)
-                    self.stages[t - 1].add_cut(v - pis @ s_hat - piz @ z_hat, pis, piz)
-            lb, *_ = self.stages[0].solve(p["s0"], p["z0"], p["eps_first"])
+                    prv = self.stages[t - 1]
+                    piv = np.average(np.array(gv), axis=0, weights=w) if prv.nv_out else None
+                    icpt = v - pis @ s_hat - piz @ z_hat - (piv @ v_hat if prv.nv_out else 0.0)
+                    prv.add_cut(icpt, pis, piz, piv)
+            lb, *_ = self.stages[0].solve(p["s0"], p["z0"], p["eps_first"], self.v0 if self.stages[0].nv_in else None)
             el = time.time() - t0
             self.log.append(dict(iteration=it, lower_bound=lb, forward_mean=float(np.mean(costs)),
                                  forward_sd=float(np.std(costs)), seconds=round(el, 1)))
@@ -342,13 +492,27 @@ class SDDP:
                "thermal": np.zeros((n, T, J)), "deficit": np.zeros((n, T, K)), "flow": np.zeros((n, T, F)),
                "slack": np.zeros((n, T, R)), "viol": np.zeros((n, T, R)), "bat_dc": np.zeros((n, T, K)), "cost": np.zeros((n, T))}
         for i in range(n):
-            s, z = p["s0"].copy(), p["z0"].copy()
+            s, z, v = p["s0"].copy(), p["z0"].copy(), self.v0.copy()
             for t in range(T):
                 st = self.stages[t]
                 C = st.col
                 eps = p["eps_first"] if t == 0 else p["openings"][t][rng.integers(len(p["openings"][t]))]
                 m = p["month"][t]
-                obj, s, z, _ds, _dz, x, y = st.solve(s, z, eps)
+                obj, s, z, _ds, _dz, x, y = st.solve(s, z, eps, v if st.nv_in else None)
+                if st.hy is not None:
+                    # individualised stage: plants' spill and shortfalls (energy at the 65% accumulated productivity)
+                    acc = np.asarray(st.hy["acc65"], float)
+                    out.setdefault("hyb_vol", np.zeros((n, st.hy["n_ind"], st.hy["nr"])))
+                    out.setdefault("hyb_q", np.zeros((n, st.hy["n_ind"], st.hy["nr"])))
+                    out["hyb_vol"][i, t] = x[C["hV"]] if st.nv_out else x[C["hV"]]
+                    out["hyb_q"][i, t] = x[C["hq"]] + x[C["hsp"]]
+                    sp_e = np.zeros(R)
+                    np.add.at(sp_e, st.hy["res_ree"], x[C["hsp"]] * acc)
+                    out["spill"][i, t] = np.where(st.H, sp_e, x[C["v"]])
+                    short = np.zeros(R)
+                    np.add.at(short, st.hy["res_ree"], (x[C["hmq"]] + x[C["hmt"]]) * acc)
+                    out["evmin_short"][i, t] = np.where(st.H, short, 0.0)
+                v = st.v_out
                 cb = y[st.r_bal] / (st.cost * w[None, :])      # R$/MWh per submarket and block
                 out["cmo_b"][i, t] = cb
                 out["cmo"][i, t] = (cb * w[None, :]).sum(axis=1)
@@ -361,9 +525,9 @@ class SDDP:
                     - p["losses"][t]
                 out["viol"][i, t] = x[C["viol"]]
                 if st.nwf is not None:      # energy lost (+) or gained (-) against the 65% valuation of the inflow
-                    out["head_loss"][i, t] = (1.0 - st.fc_now) * st.ec_now
-                    out["evap"][i, t] = st.evap_now
-                    out["evmin_short"][i, t] = x[C["evs"]]
+                    out["head_loss"][i, t] = np.where(st.H, 0.0, (1.0 - st.fc_now) * st.ec_now)
+                    out["evap"][i, t] = np.where(st.H, 0.0, st.evap_now)
+                    out["evmin_short"][i, t] = np.where(st.H, out["evmin_short"][i, t], x[C["evs"]])
                 out["thermal"][i, t] = x[C["gt"]] @ w
                 out["deficit"][i, t] = x[C["d"]] @ w
                 out["flow"][i, t] = x[C["f"]] @ w

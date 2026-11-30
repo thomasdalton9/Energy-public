@@ -23,7 +23,7 @@ WHAT IT IS
 WHAT IT IS NOT (simplifications, all deliberate - listed on the workbook's Units sheet)
   Three representative-day load blocks (night 22-07h, solar day 07-17h, evening peak 17-22h, built from the deck's
   24 hourly blocks; NEWAVE: 3 load-level blocks, this deck 24), every month on the REE energy balance (the deck's
-  hybrid NEWAVE runs individual plants to Mar 2027), no hydro minimum generation (ghmin.dat), no GNL dispatch lag,
+  hybrid NEWAVE runs individual plants to Mar 2027: optional --hybrid, newave/hybrid.py, default OFF), no hydro minimum generation (ghmin.dat), no GNL dispatch lag,
   no plant-by-plant expansion dates (all deck plants available from the start) and PAR(p) order 1. The REE balance
   carries NEWAVE's storage-dependent functions rebuilt from the deck (newave/ree_energy.py: controllable-energy
   correction, maximum hydro generation, minimum-outflow energy, evaporated energy, run-of-river losses to turbine
@@ -87,8 +87,11 @@ DISCOUNT = 0.12                                 # deck dger.dat
 SLACK_COST = 2 * 8291.25                        # R$/MWh for inflow slack (negative synthetic inflow), above deficit
 
 
-def build(scenario="committed", start=None, horizon_end=None, system_scale=None):
-    """system_scale (back-test only): {"load": {sub: f}, "wind": {sub: f}, "solar": {sub: f}} scales the deck's
+def build(scenario="committed", start=None, horizon_end=None, system_scale=None, hybrid=False, hybrid_months=None,
+          hybrid_rees=None):
+    """hybrid=True (default OFF) individualises the hydro plants of the REEs in hybrid_rees (default: all) for the first
+    hybrid_months stages (default: what the deck's ree.dat asks for, 12 months), see newave/hybrid.py.
+    system_scale (back-test only): {"load": {sub: f}, "wind": {sub: f}, "solar": {sub: f}} scales the deck's
     sistema.dat market (not the c_adic ANDE/MMGD loads), the wind parks + EOL non-simulated and the solar parks + UFV
     non-simulated by submarket, so a past start runs on the system of its time."""
     ree = ni.ree_table()
@@ -280,7 +283,26 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None)
         openings=openings, cvar_alpha=CVAR_ALPHA, cvar_lambda=CVAR_LAMBDA,
         groups=ni.interchange_groups(months),
     )
-    meta = dict(ree=ree, plants=plants, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, phi=phi, th=th,
+    hyb_meta = {}
+    if hybrid:
+        import hybrid as hb
+        import ree_energy as re2
+        dset = hb.deck_settings()
+        n_ind = int(hybrid_months or max(dset["n_ind"]))
+        h_rees = list(hybrid_rees) if hybrid_rees else list(rees)
+        raw = hb.natural_ena(re2.plant_data(), ni.AS_OF)        # whole natural flow x productivity (validation only)
+        rm = mu                                                  # plant inflow = deck mean incremental flow x ENA(t) / mean ENA
+        hy, hyb_meta = hb.build(re2.plant_data(), rees, h_rees, list(months[:n_ind]), mu, sd, rm,
+                                state.loc[rees, "ear_max"].values, state.loc[rees, "ear_now"].values,
+                                as_of=ni.AS_OF, cache=CACHE, hist_end=ni.AS_OF)
+        hy["v0"], hy["v0_day"], hyb_meta["v0"] = hb.initial_volumes(hy, re2.plant_data(), rees, state.loc[rees], CACHE,
+                                                                     ni.AS_OF)
+        ons_m, _ = ni.ons_ena_monthly(CACHE)
+        hyb_meta["ena_check"] = hb.ena_check(raw, ons_m, dict(ree["ons_name"]))
+        hyb_meta["deck"] = dset
+        hyb_meta["n_ind"] = n_ind
+        p["hy"] = hy
+    meta = dict(ree=ree, plants=plants, hyb=hyb_meta, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, phi=phi, th=th,
                 cvu_info=cvu_info, L=L, N=N, N_small=N_small, WS=WS, WS_detail=WS_detail, lim=lim_m, scenario=scenario,
                 PDE_ADD=PDE_ADD, PDE_DETAIL=PDE_DETAIL, load_factor=load_factor,
                 hyd_tab=hyd_tab, BAT=BAT, blk_names=blk_names, LOSS_DETAIL=LOSS_DETAIL, alpha_t=alpha_t,
@@ -304,6 +326,57 @@ def ons_cmo_weekly():
 
 def pct(a, q):
     return np.percentile(a, q, axis=0)
+
+
+HYBRID_NOTES = [
+    "",
+    "HYBRID NEWAVE - INDIVIDUALISED FIRST STAGES (this run; newave/hybrid.py, switch --hybrid, default OFF)",
+    "WHAT THE DECK ASKS FOR (read from the PMO March 2026 deck): ree.dat gives every REE 'mes/ano fim individualizado' = 3/2027, "
+    "i.e. Mar 2026 - Feb 2027 (12 months) are run plant by plant for all 12 REEs and the REE (equivalent reservoir) "
+    "representation starts in Mar 2027; REMOCAO DE FICT. = 0 (fictitious plants removed, real cascade); dger.dat "
+    "FUNCAO DE PROD. UHE = 0 (FPHA), REPRESENT.SUBMOT. = 2 (machine sets by plant), final simulation individualised "
+    "(NOT built: the final simulation here runs the trained policy as in the REE model); tratamento-fpha.csv "
+    "'reducao de cortes por angulo, padrao 1.0' (FPHA planes whose normals differ by < 1 degree are merged).",
+    "WHAT IS BUILT: per reservoir (monthly-regulation plant with a useful volume, 65 plants) a state in hm3 (Benders cuts "
+    "on every volume and on the inflow state), water balance with 2.63 hm3 per m3/s-month, the real cascade (outflow of "
+    "the reservoirs above, same month: no travel time), withdrawals (dsvagua.dat) and evaporation (hidr coefficient x "
+    "area at 65%), minimum outflow (hidr / modif VAZMIN / VAZMINT) and turbined-flow limits (modif TURBMINT / TURBMAXT, "
+    "machine sets) and dated end-of-month volume limits (modif VMAXT flood-control volumes, VMINT) as soft constraints at "
+    "penalid.dat's R$3,179.35/MWh (VMINT: the VminOp penalty), ghmin.dat minimum generation; 93 run-of-river plants "
+    "generate fixed productivity x turbined flow up to the water that reaches them; generation of each reservoir by FPHA: "
+    "planes in average volume, turbined flow and spill of the exact function productivity x q x (level(V) - tailrace(q + "
+    "spill) - losses) built from hidr.dat polynomials and polinjus.csv (tailrace curve 001), tangent planes at a 7x7x4 "
+    "grid raised to be upper bounds on the grid, merged below 1 degree and reduced to 4 per plant and month; because the "
+    "head x flow cross term makes the function non-concave the planes overestimate, so each plant's planes are scaled by "
+    "a CORRECTION FACTOR (mean exact / mean envelope over the operating region, 0.91-0.99; CALIBRATION to the physical "
+    "function, never to prices; residual mean absolute error 0.3-7% per plant, sheet 'Hybrid FPHA fit').",
+    "LINKS TO THE REST OF THE MODEL: the REE's block generation equals its plants' energy (hydro per block is limited by "
+    "GHmax(e) of the REE as before); the REE's stored energy s = kappa . V (MWmonth per hm3, the deck's accumulated "
+    "productivities integrated over the volume, plant by plant, scaled per REE so that all reservoirs full = ONS EARmax; "
+    "linear = the chord of NEWAVE's slightly convex EA(x), up to 2% high at 65% volume; a fictitious twin plant that "
+    "holds only the bottom part of a real reservoir - Serra da Mesa's Norte twin = bottom 55% (modif VOLMAX) - counts "
+    "min(V, cap)); at the last individualised stage s is handed to the first REE stage, whose Benders cuts live on s. "
+    "Initial volumes = ONS reservoir-level stored-energy % (ear_reservatorio_di, cod_resplanejamento = deck plant code) "
+    "x useful volume; they reproduce ONS's REE-level stored energy within 1-3% except Norte ('Hybrid initial volumes'). "
+    "INFLOWS (DERIVED, simplification): each plant's incremental natural flow (vazoes.dat, history before the run date, "
+    "calendar-month mean, between the plant and the reservoirs above it) x ENA_r(t) / mean ENA_r of that month: "
+    "all plants of an REE share the REE's relative inflow anomaly (NEWAVE's hybrid mode has plant-level PAR(p) series); "
+    "negative sampled ENA is clipped at 0. The anomaly is a ratio because ONS's ENA is NOT on the same scope as a REE's own "
+    "plants: whole natural flow x productivity of the REE's plants matches ONS ENA at scale 0.98-1.03 (R2 >= 0.999) for "
+    "SUDESTE, SUL, NORDESTE, NORTE, MANAUS-AMAPA, IGUACU but 1.39 / 1.78 for PARANA / PARANAPANEMA (ONS counts the "
+    "downstream Itaipu energy of their water there) and 0.37 for ITAIPU, so an ENA-based scale would inflate or deflate the "
+    "plants' water ('Hybrid ENA check').",
+    "NOT BUILT / DESIGN NOTE: (1) plant-level stochastic inflows (PAR(p) per gauging post with the deck's spatial "
+    "correlation) would replace the REE anomaly and add one inflow state per post; (2) the first month uses the REE's "
+    "expected inflow, not the DECOMP weekly detail / vazpast; (3) travel time between plants, backwater effect on the "
+    "tailrace (polinjus curves 002-005), maximum outflow limits (VAZMAXT, RHQ/RHV restrictions) and the electrical "
+    "restrictions written on plants (restricao-eletrica.csv) are not modelled; (4) the planes use the monthly mean "
+    "turbined flow (not per block); block generation is only limited at the REE level; (5) the individualised final "
+    "simulation (dger TIPO SIMUL. FINAL) and the NEWAVE conversion rule of plant volumes to REE energy at the switch "
+    "are approximated by kappa; (6) all plants of a REE share its stage count - the deck's per-REE end dates are all "
+    "Mar 2027, so a partial list would need one mixed stage layout per REE (the code individualises any closed set of "
+    "REEs, `hybrid_rees`).",
+]
 
 
 def report(p, meta, log, sim, out_path, run_s):
@@ -549,7 +622,20 @@ def report(p, meta, log, sim, out_path, run_s):
         "(5 iterations within 0.01%), at the iteration cap or the time budget. Results = simulation of the trained "
         "policy over sampled scenarios (mean and P10/P50/P90).",
     ]
-    sheets = {"Summary": summary, "PDE hydro": meta["hyd_tab"], "CMO": cmo_tab, "CMO by block": cmo_blk, "vs ONS CMO": cmp_, "ONS CMO weekly": weekly, "Storage": sto,
+    hyb = meta.get("hyb") or {}
+    hyb_sheets = {}
+    if hyb:
+        notes += HYBRID_NOTES
+        v0 = hyb["v0"].copy()
+        hyb_sheets["Hybrid initial volumes"] = v0.set_index("plant")
+        if "ena_check" in hyb:
+            hyb_sheets["Hybrid ENA check"] = hyb["ena_check"]
+        fp = hyb["fpha"]
+        if len(fp):
+            hyb_sheets["Hybrid FPHA fit"] = fp.groupby("plant").agg(
+                planes=("n_planes", "mean"), correction=("correction", "mean"), mean_abs_err_pct=("mean_abs_err_pct", "mean"),
+                max_over_pct=("max_over_pct", "max"), max_under_pct=("max_under_pct", "min")).round(3)
+    sheets = {"Summary": summary, "PDE hydro": meta["hyd_tab"], **hyb_sheets, "CMO": cmo_tab, "CMO by block": cmo_blk, "vs ONS CMO": cmp_, "ONS CMO weekly": weekly, "Storage": sto,
               "Generation": gen, "Thermals": thp, "REEs": rtab, "REE functions": ftab, "Run-of-river losses": ltab,
               "Unusable inflow": unuse, "Convergence": conv}
     sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
@@ -586,10 +672,13 @@ def main():
     ap.add_argument("--horizon-end", default=None,
                     help="last reported month YYYY-MM (default HORIZON_END); months after the PDE 2035 horizon hold 2035")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--hybrid", action="store_true",
+                    help="individualise the hydro plants of every REE for the deck's first 12 stages (default OFF)")
     args = ap.parse_args()
     t0 = time.time()
     args.out = args.out or os.path.join(os.path.dirname(OUT), SCENARIOS[args.scenario])
-    p, meta = build(args.scenario, horizon_end=(args.horizon_end + "-01") if args.horizon_end else None)
+    p, meta = build(args.scenario, horizon_end=(args.horizon_end + "-01") if args.horizon_end else None,
+                    hybrid=args.hybrid)
     print(f"Model: {p['months'][0]:%b %Y} to {p['months'][p['n_report'] - 1]:%b %Y} (+{POST_MONTHS} post-study), "
           f"{p['n_ree']} REEs, {p['n_th']} thermal plants, {p['n_flow']} interchange links; CVU {meta['cvu_info']}; "
           f"storage as of {pd.Timestamp(meta['ear_day']).date()}", flush=True)

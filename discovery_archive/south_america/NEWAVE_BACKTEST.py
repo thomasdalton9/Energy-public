@@ -105,6 +105,8 @@ def main():
     ap.add_argument("--system", default="historic", choices=["historic", "deck"],
                     help="historic = scale load, wind and solar to the 12 months before each start; deck = 2026 deck")
     ap.add_argument("--tag", default="", help="suffix for the output workbook name, e.g. 2022_24")
+    ap.add_argument("--hybrid", action="store_true",
+                    help="individualised hydro plants for the first 12 stages (newave/hybrid.py); default = REE only")
     args = ap.parse_args()
     global OUT
     if args.tag:
@@ -119,7 +121,8 @@ def main():
         ni.AS_OF = S
         t0 = time.time()
         sc, sc_info = system_scale(S, act) if args.system == "historic" else (None, {})
-        p, meta = M.build("committed", start=S, horizon_end=S + pd.DateOffset(months=35), system_scale=sc)
+        p, meta = M.build("committed", start=S, horizon_end=S + pd.DateOffset(months=35), system_scale=sc,
+                         hybrid=args.hybrid)
         print(f"\n=== start {S:%b %Y}: storage as of {pd.Timestamp(meta['ear_day']).date()}, CVU {meta['cvu_info']}",
               flush=True)
         model = sddp.SDDP(p)
@@ -127,7 +130,7 @@ def main():
         sim = model.simulate(n=args.sims)
         runs.append(dict(start=S.date(), storage_as_of=pd.Timestamp(meta["ear_day"]).date(), cvu=meta["cvu_info"],
                          iterations=len(log), lower_bound=round(log[-1]["lower_bound"], 1),
-                         minutes=round((time.time() - t0) / 60, 1), system=args.system, **sc_info))
+                         minutes=round((time.time() - t0) / 60, 1), system=args.system, hybrid=args.hybrid, **sc_info))
         for h in range(3):
             m = p["months"][h]
             per = m.to_period("M")
