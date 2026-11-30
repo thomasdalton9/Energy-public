@@ -50,7 +50,7 @@ jobs:
         if: always()
         run: |
           mkdir -p "output/Python Scripts"
-          cp south_america/BRAZIL_NEWAVE_MODEL.py south_america/newave/newave_inputs.py south_america/newave/sddp.py xlsx_charts.py xlsx_notes.py "output/Python Scripts/" || true
+          cp south_america/BRAZIL_NEWAVE_MODEL.py south_america/newave/newave_inputs.py south_america/newave/sddp.py south_america/newave/ree_energy.py xlsx_charts.py xlsx_notes.py "output/Python Scripts/" || true
       - name: Commit
         if: always()
         run: |

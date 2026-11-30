@@ -6,7 +6,9 @@ group limits, deficit, and daily-cycling batteries per submarket (charge/dischar
 efficiency x its charge and <= the energy capacity). State = stored energy and the standardised inflow of the
 previous month (periodic AR(1)); uncertainty = a fixed set of inflow openings per stage (historical residual
 vectors, so the REEs stay correlated); risk measure = (1 - lambda) E + lambda CVaR_alpha (NEWAVE's CVaR mix);
-Benders cuts on the cost-to-go built in the backward pass.
+Benders cuts on the cost-to-go built in the backward pass. With p["nw"] (NEWAVE REE functions of the stored energy at
+the start of the month: controllable-energy correction, GHmax, minimum-outflow energy, evaporation; run-of-river loss
+lines) the functions are constants of each solve and their derivatives are added to the cut gradients.
 """
 import math
 import time
@@ -47,8 +49,11 @@ class Stage:
         add("uf", (R,), 0.0, INF, p["slack_cost"] * cost)       # slack: negative sampled run-of-river inflow
         vmin = np.asarray(p["vmin"][t], float)                  # VminOp (MWmonth), NaN = no curve
         add("viol", (R,), 0.0, np.where(np.isnan(vmin), 0.0, INF), p["vmin_cost"] * cost)
-        add("hl", (R,), -INF, INF, 0.0)                          # head effect on water used (+ loss, - gain)
-        ghmax = np.asarray(p["ghmax"][t], float)
+        ghmax = np.asarray(p["ghmax"][t], float)                # static upper bound (maximum storage)
+        nwf = p.get("nw")                                       # NEWAVE storage functions (ree_energy), or None
+        self.nwf = nwf
+        add("evs", (R,), 0.0, INF if nwf is not None else 0.0,
+            (nwf["evmin_cost"] if nwf is not None else 0.0) * cost)   # minimum-outflow energy not met
         add("g", (R, B), 0.0, np.repeat(ghmax[:, None], B, 1), 0.0)
         gmax = np.asarray(p["gmax"][t], float)
         gmin = np.minimum(np.asarray(p["gmin"][t], float), gmax)
@@ -92,8 +97,8 @@ class Stage:
         a = a * su
         self.alpha, self.a_fio = a, a_fio
         for r in range(R):
-            row([C["s"][r], C["z"][r], *C["g"][r], C["fio"][r], C["v"][r], C["u"][r], C["hl"][r]],
-                [1.0, -a[r] * p["sd"][m][r], *w, -1.0, 1.0, -1.0, 1.0], 0.0, 0.0)
+            row([C["s"][r], C["z"][r], *C["g"][r], C["fio"][r], C["v"][r], C["u"][r]],
+                [1.0, -a[r] * p["sd"][m][r], *w, -1.0, 1.0, -1.0], 0.0, 0.0)
         # run-of-river inflow: fio <= (1-a)(mu + sd*z) + ena_add_fio  (the rest is spilled; constant RHS per stage)
         for r in range(R):
             row([C["fio"][r], C["z"][r], C["uf"][r]], [1.0, -a_fio[r] * p["sd"][m][r], -1.0], -INF,
@@ -102,29 +107,33 @@ class Stage:
         for r in range(R):
             if not np.isnan(vmin[r]):
                 row([C["s"][r], C["viol"][r]], [1.0, 1.0], float(vmin[r]), INF)
-        # storage-dependent hydro (ni.head_factors; F = head relative to 65% storage, concave piecewise in x = s/smax):
-        #   GHmax:  sum_b w_b g_b <= ghmax * F(x)             (one row per segment; min of the lines = the curve)
-        #   energy: hl >= q * (1 - F(x)), q = expected hydro throughput (usable mean inflow, at most ghmax); hl is
-        #           taken from storage in the water row, so water used at low storage yields less (more above 65%)
-        hd = p.get("head")
-        if hd is not None:
-            xs, Fh = np.asarray(hd["x"], float), np.asarray(hd["F"], float)      # Fh: R x len(xs)
+        # NEWAVE's storage-dependent REE functions (ree_energy.py; all in e = stored energy at the START of the month
+        # / maximum, so they are constants of each solve and the LP stays linear; their derivatives enter the cuts):
+        #   water row RHS  + (FC(e) - 1) x controllable inflow - EVAP(e)        (set in solve)
+        #   GHmax          g_b <= GHMAX(e) in every block
+        #   minimum outflow  sum_b w_b g_b - fio + evs >= EVMIN(e)   (generation from the reservoir; evs penalised)
+        #   run-of-river energy net of turbine limits: fio <= usable x (G - loss_k(G)), G = gross run-of-river
+        #   inflow, loss_k = slope_k G + constant_k (convex lines; static rows, G is linear in z)
+        self.r_gh = np.full((R, B), -1, dtype=int)
+        self.r_ev = np.full(R, -1, dtype=int)
+        if nwf is not None:
             smax = np.asarray(p["smax"], float)
-            q = np.minimum(ghmax, (a + a_fio) * np.asarray(p["mu"][m], float) + np.asarray(p["ena_add"][t], float))
+            self.c_fc = np.asarray(nwf["fc"][m], float)
+            self.c_gh = np.asarray(nwf["gh"][m], float).copy()
+            self.c_gh[:, 0] += np.asarray(p.get("gh_add", [np.zeros(R)] * p["T"])[t], float)
+            self.c_ev = np.asarray(nwf["evmin"][m], float)
+            self.c_evap = np.asarray(nwf["evap"][m], float)
             for r in range(R):
-                if smax[r] <= 0 or np.allclose(Fh[r], 1.0):
-                    row([C["hl"][r]], [1.0], 0.0, 0.0)               # no reservoir / no head effect: hl = 0
-                    continue
-                for i in range(len(xs) - 1):
-                    b = (Fh[r, i + 1] - Fh[r, i]) / (xs[i + 1] - xs[i])
-                    c0 = Fh[r, i] - b * xs[i]                              # F(x) = c0 + b x on this segment
-                    row([*C["g"][r], C["s"][r]], [*w, -ghmax[r] * b / smax[r]], -INF, float(ghmax[r] * c0))
-                    row([C["hl"][r], C["s"][r]], [1.0, q[r] * b / smax[r]], float(q[r] * (1 - c0)), INF)
-            self.q_head = q
-        else:
-            # without the head curve hl is fixed at 0
-            for r in range(R):
-                row([C["hl"][r]], [1.0], 0.0, 0.0)
+                for a_k, b_k in nwf["fio_lines"][r]:
+                    if a_k <= 0 and b_k >= 0:
+                        continue
+                    row([C["fio"][r], C["z"][r], C["uf"][r]], [1.0, -a_fio[r] * (1 - a_k) * p["sd"][m][r], -1.0],
+                        -INF, float(a_fio[r] * (1 - a_k) * p["mu"][m][r] - fu[r] * b_k))
+                if smax[r] > 0 and (self.c_gh[r, 1] != 0 or self.c_gh[r, 2] != 0):
+                    for b in range(B):
+                        self.r_gh[r, b] = row([C["g"][r, b]], [1.0], -INF, float(ghmax[r]))
+                if self.c_ev[r, 0] > 0 or self.c_ev[r, 1] != 0:
+                    self.r_ev[r] = row([*C["g"][r], C["fio"][r], C["evs"][r]], [*w, -1.0, 1.0], 0.0, INF)
         # demand balance per node and block
         nodes = p["nodes"]
         self.r_bal = np.zeros((K, B), dtype=int)
@@ -176,6 +185,10 @@ class Stage:
                   np.array(idx, dtype=np.int32), np.array(val))
         self.h = h
         self.state_rows = np.arange(2 * R, dtype=np.int32)
+        self.gh_rows = self.r_gh[self.r_gh >= 0].astype(np.int32)
+        self.gh_ree = np.repeat(np.arange(R), B).reshape(R, B)[self.r_gh >= 0]
+        self.ev_ree = np.where(self.r_ev >= 0)[0]
+        self.ev_rows = self.r_ev[self.ev_ree].astype(np.int32)
         self.ncuts = 0
         self.retries = 0
         self.c_theta = int(C["theta"][0])
@@ -192,8 +205,33 @@ class Stage:
         p, m, R = self.p, self.p["month"][self.t], self.R
         phi = p["phi"][m]
         zr = phi * z_prev + eps
-        # storable inflow + new PDE hydro energy - withdrawals and evaporation (losses)
+        # storable inflow + new PDE hydro energy - withdrawals (losses)
         wr = s_prev + self.alpha * p["mu"][m] + p["ena_add"][self.t] - p["losses"][self.t]
+        d_ws, d_wz = np.ones(R), np.zeros(R)        # d(water RHS)/d(s_prev), d(water RHS)/d(zr)
+        if self.nwf is not None:
+            smax = np.asarray(p["smax"], float)
+            inv = np.divide(1.0, smax, out=np.zeros(R), where=smax > 0)
+            e = np.clip(s_prev * inv, 0.0, 1.0)
+
+            def val(c):
+                return c[:, 0] + c[:, 1] * e + c[:, 2] * e * e, (c[:, 1] + 2 * c[:, 2] * e) * inv
+            fc, dfc = val(self.c_fc)
+            evap, devap = val(self.c_evap)
+            ec = self.alpha * (p["mu"][m] + p["sd"][m] * zr)            # controllable inflow at 65% productivity
+            pos = ec > 0
+            ecp = np.where(pos, ec, 0.0)
+            wr = wr + (fc - 1.0) * ecp - evap
+            d_ws = 1.0 + dfc * ecp - devap
+            d_wz = np.where(pos, (fc - 1.0) * self.alpha * p["sd"][m], 0.0)
+            self.fc_now, self.ec_now, self.evap_now = fc, ecp, evap
+            if len(self.gh_rows):
+                gh, self.dgh = val(self.c_gh)
+                self.h.changeRowsBounds(len(self.gh_rows), self.gh_rows, np.full(len(self.gh_rows), -INF),
+                                        np.maximum(gh[self.gh_ree], 0.0))
+            if len(self.ev_rows):
+                ev, self.dev = val(self.c_ev)
+                self.h.changeRowsBounds(len(self.ev_rows), self.ev_rows, np.maximum(ev[self.ev_ree], 0.0),
+                                        np.full(len(self.ev_rows), INF))
         b = np.concatenate([zr, wr])
         self.h.changeRowsBounds(2 * R, self.state_rows, b, b)
         self.h.run()
@@ -216,8 +254,14 @@ class Stage:
         x = np.array(sol.col_value)
         y = np.array(sol.row_dual)
         obj = self.h.getInfo().objective_function_value
-        ds = y[R:2 * R]
-        dz = phi * y[:R]
+        # cut gradients: every row whose RHS depends on the incoming state contributes dual x d(RHS)/d(state)
+        ds = y[R:2 * R] * d_ws
+        dz = phi * (y[:R] + y[R:2 * R] * d_wz)
+        if self.nwf is not None:
+            if len(self.gh_rows):
+                np.add.at(ds, self.gh_ree, y[self.gh_rows] * self.dgh[self.gh_ree])
+            if len(self.ev_rows):
+                ds[self.ev_ree] += y[self.ev_rows] * self.dev[self.ev_ree]
         return obj, x[self.col["s"]], x[self.col["z"]], ds, dz, x, y
 
 
@@ -294,7 +338,7 @@ class SDDP:
         R, J, K, B, F = p["n_ree"], p["n_th"], p["n_sub"], p["B"], p["n_flow"]
         w = np.asarray(p["w"])
         out = {"cmo_b": np.zeros((n, T, K, B)), "cmo": np.zeros((n, T, K)), "storage": np.zeros((n, T, R)),
-               "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)), "head_loss": np.zeros((n, T, R)), "ena_usable": np.zeros((n, T, R)),
+               "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)), "head_loss": np.zeros((n, T, R)), "evap": np.zeros((n, T, R)), "evmin_short": np.zeros((n, T, R)), "ena_usable": np.zeros((n, T, R)),
                "thermal": np.zeros((n, T, J)), "deficit": np.zeros((n, T, K)), "flow": np.zeros((n, T, F)),
                "slack": np.zeros((n, T, R)), "viol": np.zeros((n, T, R)), "bat_dc": np.zeros((n, T, K)), "cost": np.zeros((n, T))}
         for i in range(n):
@@ -316,7 +360,10 @@ class SDDP:
                 out["ena_usable"][i, t] = (st.alpha + st.a_fio) * (p["mu"][m] + p["sd"][m] * z) + p["ena_add"][t] \
                     - p["losses"][t]
                 out["viol"][i, t] = x[C["viol"]]
-                out["head_loss"][i, t] = x[C["hl"]]
+                if st.nwf is not None:      # energy lost (+) or gained (-) against the 65% valuation of the inflow
+                    out["head_loss"][i, t] = (1.0 - st.fc_now) * st.ec_now
+                    out["evap"][i, t] = st.evap_now
+                    out["evmin_short"][i, t] = x[C["evs"]]
                 out["thermal"][i, t] = x[C["gt"]] @ w
                 out["deficit"][i, t] = x[C["d"]] @ w
                 out["flow"][i, t] = x[C["f"]] @ w

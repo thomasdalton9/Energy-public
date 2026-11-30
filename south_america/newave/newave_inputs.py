@@ -223,7 +223,7 @@ BYPLANT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "output", "Data a
                        "brazil_power_generation_by_plant.xlsx")
 
 
-def unusable_inflow(ree, cache_dir=None, first_year=2021):
+def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None):
     """EMPIRICAL CALIBRATION (ONS data, not a NEWAVE input): the share of the inflow energy that never became hydro
     generation or stored energy, by submarket and calendar month. Per month: residual = ENA bruta (ONS ena_ree_di,
     REEs summed by submarket) - hydro generation of ONS-dispatched plants (brazil_power_generation_by_plant.xlsx,
@@ -234,7 +234,13 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021):
     of ENA over the years of that calendar month (from first_year, before AS_OF), clipped to 0-0.8, for the SIN as a
     whole (a few plants sit in one subsystem electrically and in another submarket's REE - Tocantins, upper Sao
     Francisco - so submarket residuals mix up; the same SIN share is applied to every submarket and inflow_use puts
-    it on the run-of-river inflow). Returns (share DataFrame 1-12 x submarket 1-4, monthly table by submarket)."""
+    it on the run-of-river inflow).
+    nwf (dict from ree_storage_functions) = what the model already represents with NEWAVE's deck functions; it is
+    evaluated month by month at the OBSERVED inflow and storage (ONS EAR at the end of the month before / EARmax) and
+    taken off the residual before the share is formed, so nothing is counted twice: (1 - FC) x controllable inflow
+    (inflow valued at 65% storage vs the actual head), evaporated energy, and run-of-river energy above the turbine
+    limits (loss lines on the gross run-of-river inflow).
+    Returns (share DataFrame 1-12 x submarket 1-4, monthly table by submarket [+ 'modelled' by REE code])."""
     frames = []
     for y in range(first_year - 1, date.today().year + 1):
         d = ons_parquet("ena_ree_di", f"ENA_DIARIO_REE_{y}", cache_dir)
@@ -247,6 +253,7 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021):
     d["sub"] = d.nom_reservatorioee.map(sub_of)
     d["m"] = d.day.dt.to_period("M").dt.to_timestamp()
     ena = d.groupby(["m", "day", "sub"]).v.sum().groupby(["m", "sub"]).mean().unstack()
+    ena_ree = d.groupby(["m", "nom_reservatorioee"]).v.mean().unstack()
     frames = []
     for y in range(first_year - 1, date.today().year + 1):
         e = ons_parquet("ear_ree_di", f"EAR_DIARIO_REE_{y}", cache_dir)
@@ -257,6 +264,8 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021):
     e["v"] = _num(e.ear_verif_ree_mwmes)
     e["sub"] = e.nom_ree.map(sub_of)
     ear = e.groupby(["day", "sub"]).v.sum().unstack()
+    e["frac"] = e.v / _num(e.ear_max_ree).clip(min=1e-9)
+    efrac_end = e.pivot_table(index="day", columns="nom_ree", values="frac", aggfunc="mean").resample("MS").last()
     ear_end = ear.resample("MS").last()                     # stored energy on the month's last published day
     d_ear = ear_end - ear_end.shift(1)
     pl = pd.read_excel(BYPLANT, sheet_name="Plants").set_index("plant_key")
@@ -275,9 +284,86 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021):
     resid = ena.loc[idx] - gen.loc[idx, ena.columns] - d_ear.loc[idx, ena.columns]
     tab = pd.concat({"ENA": ena.loc[idx], "hydro generation": gen.loc[idx, ena.columns],
                      "change in storage": d_ear.loc[idx, ena.columns], "residual": resid}, axis=1)
-    cal = resid.sum(axis=1).groupby(idx.month).sum() / ena.loc[idx].sum(axis=1).groupby(idx.month).sum()
+    net = resid.sum(axis=1)
+    if nwf is not None:
+        mod = modelled_unusable(nwf, ena_ree.reindex(idx), efrac_end.shift(1).reindex(idx).clip(0, 1))
+        tab = pd.concat([tab, pd.concat({"modelled": mod}, axis=1)], axis=1)
+        net = net - mod.sum(axis=1)
+    cal = net.groupby(idx.month).sum() / ena.loc[idx].sum(axis=1).groupby(idx.month).sum()
     cal = cal.reindex(range(1, 13)).clip(0, 0.8).fillna(0.0)
     return pd.DataFrame({k: cal for k in ena.columns}), tab
+
+
+def modelled_unusable(nwf, ena_ree, efrac):
+    """MW of inflow energy the NEWAVE deck functions already remove, per month (index) and REE code, at the given
+    monthly ENA (columns = ONS REE names) and start-of-month storage fraction: head correction of the controllable
+    inflow + evaporation + run-of-river energy above the turbine limits."""
+    out = pd.DataFrame(0.0, index=ena_ree.index, columns=nwf["rees"])
+    for ri, r in enumerate(nwf["rees"]):
+        n = REE_ONS[r]
+        if n not in ena_ree.columns:
+            continue
+        for t in ena_ree.index:
+            m, x = t.month, float(ena_ree.at[t, n])
+            e = float(efrac.at[t, n]) if n in efrac.columns and pd.notna(efrac.at[t, n]) else 0.65
+            if not np.isfinite(x):
+                continue
+            g = float(nwf["gamma"].at[m, r])
+            cf, ce = nwf["fc"][m][ri], nwf["evap"][m][ri]
+            fc = cf[0] + cf[1] * e + cf[2] * e * e
+            evap = ce[0] + ce[1] * e + ce[2] * e * e
+            gross = (1 - g) * x
+            loss = max([0.0] + [a * gross + b for a, b in nwf["fio_lines"][ri]])
+            out.at[t, r] = (1 - fc) * g * max(x, 0.0) + evap + loss
+    return out
+
+
+def ree_storage_functions(ree_codes):
+    """NEWAVE's storage-dependent REE functions for the SDDP, from the deck (ree_energy.py), as coefficients
+    c0 + c1 e + c2 e^2 in e = stored energy / maximum, by calendar month (1-12) and REE:
+      fc     correction of the controllable inflow energy (1 at 65% of the useful volume)   NEWAVE's 3-point parabola
+      gh     maximum hydro generation, MW                                                    NEWAVE's 3-point parabola
+      evmin  minimum-outflow energy, MW                       straight line (least squares through the three points)
+      evap   evaporated energy, MW                            straight line (least squares through the three points)
+    NEWAVE uses parabolas for all four. Here a parabola is kept only where it leaves the cost-to-go convex in the
+    stored energy, so the Benders cuts stay valid: FC and GHmax are concave and enter as 'more water / more capacity
+    with more storage'; the minimum-outflow requirement and the evaporation loss grow with storage, where only a
+    straight line keeps convexity (a concave FC or GHmax parabola that came out convex would also fall back to it).
+    Also: gamma (controllable share of the inflow, month x REE), fio_lines (run-of-river loss lines per REE),
+    evmin_cost (penalid.dat VAZMIN, R$/MWh) and the tables for the workbook."""
+    import ree_energy as re_
+    F = re_.ree_functions(ree_codes)
+    g, coef = F["grid"], F["coef"]
+    R = len(ree_codes)
+    out = {k: {} for k in ("fc", "gh", "evmin", "evap")}
+    dev = {k: 0.0 for k in out}
+    for mi in range(12):
+        for key, name, parab in (("fc", "FC", True), ("gh", "GHMAX", True), ("evmin", "EVMIN", False),
+                                 ("evap", "EVAP", False)):
+            c = np.zeros((R, 3))
+            for ri in range(R):
+                c3 = coef[name][mi, ri]
+                if c3[1] == 0 and c3[2] == 0:
+                    c[ri] = c3
+                elif parab and c3[2] <= 0:
+                    c[ri] = c3
+                else:
+                    e3 = [0.0, g["EA_frac"][mi, ri, re_.I65], 1.0]
+                    f3 = [g[name][mi, ri, 0], g[name][mi, ri, re_.I65], g[name][mi, ri, -1]]
+                    c[ri] = re_.line(e3, f3)
+                    fit = c[ri, 0] + c[ri, 1] * np.asarray(e3)
+                    dev[key] = max(dev[key], float(np.abs(fit - f3).max() / max(abs(f3[1]), 1e-9)))
+            out[key][mi + 1] = c
+    lines, lines_tab = re_.fio_loss_lines(ree_codes)
+    pen = 0.0
+    for ln in open(os.path.join(DECK, "penalid.dat"), encoding="latin-1").read().splitlines():
+        t = ln.split()
+        if len(t) >= 2 and t[0] == "VAZMIN":
+            pen = max(pen, float(t[1]))
+    return dict(rees=list(ree_codes), fc=out["fc"], gh=out["gh"], evmin=out["evmin"], evap=out["evap"],
+                gamma=re_.controllable_share(ree_codes), fio_lines=[lines[r] for r in ree_codes], evmin_cost=pen,
+                table=F["table"], lines_table=lines_tab, line_fit_deviation=dev, earmax=F["earmax"], e65=F["e65"],
+                grid=g)
 
 
 def inflow_use(share, mu, alpha_t, losses_m, ree):
@@ -308,45 +394,6 @@ def inflow_use(share, mu, alpha_t, losses_m, ree):
                 su[j] = max(0.0, 1 - rest / sto)
         fio_u[m], sto_u[m] = fu, su
     return fio_u, sto_u
-
-
-HEAD_X = [0.0, 0.2, 0.4, 0.65, 0.8, 1.0]     # storage fractions (of the useful volume) for the head curve
-
-
-def head_factors(plants, ree_codes, xs=HEAD_X):
-    """Storage-dependent hydro (NEWAVE: GHmax and the energy of water depend on storage). For every regulating plant
-    (hidr.dat tipo_regulacao 'M') the net head at useful-volume fraction x = cota(V) [volume-elevation polynomial
-    a0..a4] - mean tailrace level - head losses (tipo_perda 2 = metres, else %), V = Vmin + x (Vmax - Vmin),
-    relative to its head at 65% (the storage at which ONS/NEWAVE value ENA and stored energy). Run-of-river and
-    weekly plants keep factor 1. REE factor = installed-MW x availability weighted mean over the REE's plants, all
-    reservoirs at the same % (NEWAVE's parallel-operation assumption). Returns DataFrame xs x REE."""
-    nw = _nw()
-    h = nw.Hidr.read(os.path.join(DECK, "hidr.dat")).cadastro
-
-    def net_head(r, x):
-        v = r.volume_minimo + x * (r.volume_maximo - r.volume_minimo)
-        cota = sum(float(r[f"a{k}_volume_cota"] or 0) * v ** k for k in range(5))
-        gross = cota - float(r.canal_fuga_medio or 0)
-        return gross - float(r.perdas or 0) if int(r.tipo_perda or 0) == 2 else gross * (1 - float(r.perdas or 0) / 100)
-
-    out = {}
-    for ree_code in ree_codes:
-        num, den = np.zeros(len(xs)), 0.0
-        for i in plants.index[plants.ree == ree_code]:
-            wgt = float(plants.at[i, "mw"] * plants.at[i, "avail"])
-            if wgt <= 0:
-                continue
-            f = np.ones(len(xs))
-            if i in h.index:
-                r = h.loc[i]
-                if str(r.tipo_regulacao).strip() == "M" and r.volume_maximo > r.volume_minimo + 1:
-                    h65 = net_head(r, 0.65)
-                    if h65 > 1:
-                        f = np.array([max(net_head(r, x), 0.0) / h65 for x in xs])
-            num += wgt * f
-            den += wgt
-        out[ree_code] = num / den if den > 0 else np.ones(len(xs))
-    return pd.DataFrame(out, index=pd.Index(xs, name="storage fraction"))
 
 
 def vminop(months, ree_codes):
@@ -393,13 +440,15 @@ def _acc_productivity(plants):
     return pd.Series({i: acc(i) for i in plants.index})
 
 
-def water_losses(plants, months):
+def water_losses(plants, months, acc=None, evaporation=True):
     """MW lost per REE and month: (a) dsvagua.dat withdrawals for consumptive uses (m3/s per plant, negative =
     withdrawal, years after the deck repeat its last year) and (b) reservoir evaporation (hidr.dat monthly
     coefficient, mm, x surface area at 65% of the useful volume from the volume-height and height-area polynomials),
-    each x the accumulated productivity of the plant and those below it in its REE. Positive = lost."""
+    each x the accumulated productivity of the plant and those below it in its REE. Positive = lost.
+    acc = accumulated productivity per plant to use instead (NEWAVE's: the whole cascade below the plant at 65% of
+    the useful volume, ree_energy); evaporation=False leaves (b) out (then modelled as a function of storage)."""
     nw = _nw()
-    acc = _acc_productivity(plants)
+    acc = _acc_productivity(plants) if acc is None else acc
     out = pd.DataFrame(0.0, index=months, columns=sorted(plants.ree.unique()))
     detail = pd.DataFrame(0.0, index=months, columns=["withdrawals MW", "evaporation MW"])
     # (a) withdrawals
@@ -431,7 +480,7 @@ def water_losses(plants, months):
     # (b) evaporation
     h = nw.Hidr.read(os.path.join(DECK, "hidr.dat")).cadastro
     mon = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"]
-    for i in plants.index:
+    for i in (plants.index if evaporation else []):
         hr = h.loc[i]
         vmin, vmax = float(hr.volume_minimo or 0), float(hr.volume_maximo or 0)
         if vmax <= vmin:
