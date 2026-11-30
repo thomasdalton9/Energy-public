@@ -56,6 +56,45 @@ def ons_halfhourly_monthly():
     return b[list(cols)].rename(columns=cols).resample("MS").mean()
 
 
+CAPACITY = os.path.join(REPO, "output", "Data and Chart Outputs", "brazil_power_capacity.xlsx")
+SUBNUM = {"SE": 1, "S": 2, "NE": 3, "N": 4}
+DECK_START = pd.Timestamp("2026-03-01")
+
+
+def historic_actuals():
+    """Monthly ONS / ANEEL actuals: load by submarket (ONS carga_energia_me CARGA_MENSAL, MWmed) and centralised wind
+    and solar installed capacity (ANEEL SIGA, brazil_power_capacity.xlsx 'By source', national MW - used for every
+    submarket). Capacity, not ONS generation: ONS's plant coverage for solar widened in 2023 and generation carries
+    weather and curtailment."""
+    c = ni.ons_parquet("carga_energia_me", "CARGA_MENSAL", os.environ.get("NEWAVE_CACHE"))
+    c["v"] = pd.to_numeric(c.val_cargaenergiamwmed.astype(str), errors="coerce")
+    c["m"] = pd.to_datetime(c.din_instante).dt.to_period("M").dt.to_timestamp()
+    c["sub"] = c.id_subsistema.astype(str).str.strip()
+    load = c[c.v > 0].pivot_table(index="m", columns="sub", values="v", aggfunc="mean")
+    cap = pd.read_excel(CAPACITY, sheet_name="By source", index_col=0)
+    cap.index = pd.to_datetime(cap.index)
+    out = {"load": load}
+    for kind, col in (("wind", "Wind (SIGA)"), ("solar", "Solar (SIGA)")):
+        out[kind] = pd.DataFrame({k: cap[col] for k in SUBNUM})
+    return out
+
+
+def system_scale(S, act):
+    """Factors that put the PMO March 2026 deck on the system of start S: mean of the 12 complete months before S
+    over the mean of the 12 months before the deck (Mar 2025 - Feb 2026), by submarket. Uses nothing after S."""
+    if S >= DECK_START:
+        return None, {}
+    win = pd.date_range(S - pd.DateOffset(months=12), periods=12, freq="MS")
+    ref = pd.date_range(DECK_START - pd.DateOffset(months=12), periods=12, freq="MS")
+    sc, info = {}, {}
+    for kind, tab in act.items():
+        a, b = tab.reindex(win).mean(), tab.reindex(ref).mean()
+        sc[kind] = {SUBNUM[k]: float(a[k] / b[k]) for k in SUBNUM if k in a and b.get(k, 0) > 0 and pd.notna(a[k])}
+        for k, f in sc[kind].items():
+            info[f"{kind} factor {[x for x, n in SUBNUM.items() if n == k][0]}"] = round(f, 3)
+    return sc, info
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--starts", default="2025-03,2025-06,2025-09,2025-12,2026-03,2026-06")
@@ -63,6 +102,8 @@ def main():
     ap.add_argument("--iterations", type=int, default=80)
     ap.add_argument("--passes", type=int, default=6)
     ap.add_argument("--sims", type=int, default=50)
+    ap.add_argument("--system", default="historic", choices=["historic", "deck"],
+                    help="historic = scale load, wind and solar to the 12 months before each start; deck = 2026 deck")
     ap.add_argument("--tag", default="", help="suffix for the output workbook name, e.g. 2022_24")
     args = ap.parse_args()
     global OUT
@@ -72,11 +113,13 @@ def main():
     wk_m = weekly.groupby(weekly.index.to_period("M")).mean()
     hh = ons_halfhourly_monthly()
     rows, blk_rows, runs = [], [], []
+    act = historic_actuals() if args.system == "historic" else None
     for st in args.starts.split(","):
         S = pd.Timestamp(st + "-01")
         ni.AS_OF = S
         t0 = time.time()
-        p, meta = M.build("committed", start=S, horizon_end=S + pd.DateOffset(months=35))
+        sc, sc_info = system_scale(S, act) if args.system == "historic" else (None, {})
+        p, meta = M.build("committed", start=S, horizon_end=S + pd.DateOffset(months=35), system_scale=sc)
         print(f"\n=== start {S:%b %Y}: storage as of {pd.Timestamp(meta['ear_day']).date()}, CVU {meta['cvu_info']}",
               flush=True)
         model = sddp.SDDP(p)
@@ -84,7 +127,7 @@ def main():
         sim = model.simulate(n=args.sims)
         runs.append(dict(start=S.date(), storage_as_of=pd.Timestamp(meta["ear_day"]).date(), cvu=meta["cvu_info"],
                          iterations=len(log), lower_bound=round(log[-1]["lower_bound"], 1),
-                         minutes=round((time.time() - t0) / 60, 1)))
+                         minutes=round((time.time() - t0) / 60, 1), system=args.system, **sc_info))
         for h in range(3):
             m = p["months"][h]
             per = m.to_period("M")
@@ -127,6 +170,14 @@ def main():
         "refitted), that month's PMO thermal CVU (revision 0). Structure, load and expansion are the PMO March 2026 deck "
         "throughout (months before 2026 use the same calendar month of 2026/27), so earlier starts run today's "
         "configuration on past hydrology - the main source of error besides the model's own simplifications.",
+        "HISTORIC SYSTEM (--system historic, the default for starts before the deck): the deck's sistema.dat market "
+        "(not the c_adic ANDE / MMGD loads), its wind parks + EOL non-simulated and its solar parks + UFV non-simulated "
+        "are scaled by submarket to ONS actuals - mean of the 12 months before the start over the 12 months before the "
+        "deck (Mar 2025 - Feb 2026): load = ONS carga_energia_me by submarket; wind and solar = ANEEL SIGA centralised "
+        "installed capacity (brazil_power_capacity.xlsx, national ratio applied to every submarket; ONS generation is "
+        "not used because its solar plant coverage widened in 2023). Factors per start on 'Runs'. NOT scaled: hydro "
+        "and thermal fleet, small hydro and biomass, MMGD (its load and generation offset each other month by month; "
+        "only its within-day shape is 2026's), interchange limits (2026 values).",
         "",
         "RUN",
         f"3-year horizon + 12 post-study months, up to {args.budget_min:g} minutes / {args.iterations} SDDP iterations, "

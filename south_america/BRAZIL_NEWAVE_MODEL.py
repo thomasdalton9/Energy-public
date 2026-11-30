@@ -84,7 +84,10 @@ DISCOUNT = 0.12                                 # deck dger.dat
 SLACK_COST = 2 * 8291.25                        # R$/MWh for inflow slack (negative synthetic inflow), above deficit
 
 
-def build(scenario="committed", start=None, horizon_end=None):
+def build(scenario="committed", start=None, horizon_end=None, system_scale=None):
+    """system_scale (back-test only): {"load": {sub: f}, "wind": {sub: f}, "solar": {sub: f}} scales the deck's
+    sistema.dat market (not the c_adic ANDE/MMGD loads), the wind parks + EOL non-simulated and the solar parks + UFV
+    non-simulated by submarket, so a past start runs on the system of its time."""
     ree = ni.ree_table()
     plants = ni.hydro_plants()
     state, ear_day = ni.ree_state(ree, CACHE)
@@ -114,9 +117,22 @@ def build(scenario="committed", start=None, horizon_end=None):
             yr = min(m.year, pd.Timestamp(pde_load.index.max()).year)
             load_factor[m] = float(pde_load[pd.Timestamp(yr, m.month, 1)] / pde_load[ref])
     L = L.mul(load_factor, axis=0)
+    sc = system_scale or {}
+    def fac(kind, k):
+        return float(sc.get(kind, {}).get(k, 1.0))
+    if sc.get("load"):
+        adic = ni.by_month(ni.additional_loads(), months).reindex(columns=L.columns, fill_value=0)
+        for k in L.columns:
+            L[k] = adic[k] + (L[k] - adic[k]) * fac("load", k)
     N_small = ni.by_month(nonsim, months).reindex(columns=L.columns, fill_value=0)
     WS, WS_detail = ni.wind_solar(months)          # pee.csv equivalent wind and solar parks
     WS = WS.reindex(columns=L.columns, fill_value=0)
+    if sc:
+        for c in WS_detail.columns:
+            WS_detail[c] = WS_detail[c] * fac("wind" if c.startswith("EOL") else "solar",
+                                              {"SE": 1, "S": 2, "NE": 3, "N": 4}[c.split("_")[1]])
+        WS = WS_detail.T.groupby(lambda c: {"SE": 1, "S": 2, "NE": 3, "N": 4}[c.split("_")[1]]).sum().T.reindex(
+            columns=L.columns, fill_value=0)
     # PDE 2035 additions (MWmed) split by submarket with the PMO deck's own shares of each source
     g = __import__("inewave.newave", fromlist=["Sistema"]).Sistema.read(
         os.path.join(ni.DECK, "sistema.dat")).geracao_usinas_nao_simuladas
@@ -180,10 +196,11 @@ def build(scenario="committed", start=None, horizon_end=None):
             gen = np.zeros(B)
             for (sub, blk) in nsim_t.columns:
                 if sub == k:
-                    gen += nsim_t.at[m, (sub, blk)] * pu(("nonsim", k, blk), m)
+                    f_ = fac("wind", k) if blk == 3 else fac("solar", k) if blk == 4 else 1.0
+                    gen += nsim_t.at[m, (sub, blk)] * pu(("nonsim", k, blk), m) * f_
             for park, nm in pee_name.items():
                 if pee_sub.get(park) == k:
-                    gen += pee_b[(park, m)]
+                    gen += pee_b[(park, m)] * fac("wind" if nm.startswith("EOL") else "solar", k)
             # PDE additions with the shape of the matching source in this submarket
             eol = sum(pee_b[(pp, m)] for pp in pee_name if pee_sub.get(pp) == k and pee_name[pp].startswith("EOL"))
             ufv = sum(pee_b[(pp, m)] for pp in pee_name if pee_sub.get(pp) == k and pee_name[pp].startswith("UFV"))
