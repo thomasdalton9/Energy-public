@@ -1,10 +1,12 @@
 """Small stochastic dual dynamic programming (SDDP) solver for a NEWAVE-style hydrothermal model, on HiGHS (highspy).
 
-One linear stage problem per month (aggregated equivalent reservoirs, thermal plants, submarkets with interchange
-limits and deficit), state = stored energy and the standardised inflow of the previous month (periodic AR(1)),
-uncertainty = a fixed set of inflow openings per stage (historical residual vectors, so the REEs stay correlated),
-risk measure = NEWAVE's CVaR mix: (1 - lambda) * expectation + lambda * CVaR_alpha (lambda 0.40, alpha 0.15 in the
-PMO deck), Benders cuts on the expected-cost-to-go built in the backward pass.
+One linear problem per month with B representative-day load blocks (durations w_b, sum 1): aggregated equivalent
+reservoirs (monthly water balance, turbining per block), thermal plants, submarkets with per-block interchange and
+group limits, deficit, and daily-cycling batteries per submarket (charge/discharge per block, a day's discharge <=
+efficiency x its charge and <= the energy capacity). State = stored energy and the standardised inflow of the
+previous month (periodic AR(1)); uncertainty = a fixed set of inflow openings per stage (historical residual
+vectors, so the REEs stay correlated); risk measure = (1 - lambda) E + lambda CVaR_alpha (NEWAVE's CVaR mix);
+Benders cuts on the cost-to-go built in the backward pass.
 """
 import math
 import time
@@ -16,40 +18,45 @@ INF = highspy.kHighsInf
 
 
 class Stage:
-    """LP of one month. Columns: per REE s (storage out), g (turbined), v (spill), u (inflow slack), z (std. inflow),
-    then thermals, deficits, excess, flows, theta."""
+    """LP of one month. Column groups are recorded in self.col (name -> index array)."""
 
     def __init__(self, p, t):
         self.p, self.t = p, t
-        R, J, K, F = p["n_ree"], p["n_th"], p["n_sub"], p["n_flow"]
-        self.R, self.J, self.K, self.F = R, J, K, F
+        R, J, K, F, B = p["n_ree"], p["n_th"], p["n_sub"], p["n_flow"], p["B"]
+        self.R, self.J, self.K, self.F, self.B = R, J, K, F, B
         m = p["month"][t]
+        w = np.asarray(p["w"])
         cost = p["discount"][t] * p["hours"][t] / 1e6          # R$/MWh x MWmed -> million R$ (discounted)
-        self.cost = cost
+        self.cost, self.w = cost, w
         lb, ub, c = [], [], []
-        # REE blocks
-        for r in range(R):
-            lb += [0.0, 0.0, 0.0, 0.0, -INF]
-            ub += [p["smax"][r], p["ghmax"][t][r], INF, INF, INF]
-            c += [0.0, 0.0, 0.0, p["slack_cost"] * cost, 0.0]
-        self.c_th = 5 * R
-        for j in range(J):
-            lo = min(p["gmin"][t][j], p["gmax"][t][j])
-            lb.append(lo)
-            ub.append(p["gmax"][t][j])
-            c.append(p["cvu"][j] * cost)
-        self.c_def = self.c_th + J
-        for k in range(K):
-            lb.append(0.0); ub.append(INF); c.append(p["deficit_cost"] * cost)
-        self.c_exc = self.c_def + K
-        for k in range(K):
-            lb.append(0.0); ub.append(INF); c.append(0.0)
-        self.c_flow = self.c_exc + K
-        for f in range(F):
-            lb.append(0.0); ub.append(p["flow_max"][t][f]); c.append(0.0)
-        self.c_theta = self.c_flow + F
+        self.col = {}
+
+        def add(name, shape, lo, hi, cc):
+            n = int(np.prod(shape))
+            idx = np.arange(len(lb), len(lb) + n).reshape(shape)
+            lb.extend(np.broadcast_to(lo, shape).ravel().tolist())
+            ub.extend(np.broadcast_to(hi, shape).ravel().tolist())
+            c.extend(np.broadcast_to(cc, shape).ravel().tolist())
+            self.col[name] = idx
+
+        add("s", (R,), 0.0, np.asarray(p["smax"], float), 0.0)
+        add("z", (R,), -INF, INF, 0.0)
+        add("v", (R,), 0.0, INF, 0.0)
+        add("u", (R,), 0.0, INF, p["slack_cost"] * cost)
+        ghmax = np.asarray(p["ghmax"][t], float)
+        add("g", (R, B), 0.0, np.repeat(ghmax[:, None], B, 1), 0.0)
+        gmax = np.asarray(p["gmax"][t], float)
+        gmin = np.minimum(np.asarray(p["gmin"][t], float), gmax)
+        add("gt", (J, B), np.repeat(gmin[:, None], B, 1), np.repeat(gmax[:, None], B, 1),
+            np.outer(np.asarray(p["cvu"], float), w) * cost)
+        add("d", (K, B), 0.0, INF, np.outer(np.full(K, p["deficit_cost"]), w) * cost)
+        add("e", (K, B), 0.0, INF, 0.0)
+        add("f", (F, B), 0.0, np.asarray(p["flow_max"][t], float), 0.0)
+        bp = np.asarray(p["bat_p"][t], float)
+        add("ch", (K, B), 0.0, np.repeat(bp[:, None], B, 1), 0.0)
+        add("dc", (K, B), 0.0, np.repeat(bp[:, None], B, 1), 0.0)
         last = t == p["T"] - 1
-        lb.append(0.0); ub.append(0.0 if last else INF); c.append(1.0)
+        add("theta", (1,), 0.0, 0.0 if last else INF, 1.0)
         self.ncol = len(lb)
 
         h = highspy.Highs()
@@ -60,61 +67,80 @@ class Stage:
         h.changeColsCost(self.ncol, np.arange(self.ncol, dtype=np.int32), np.array(c))
         rows_lo, rows_hi, starts, idx, val = [], [], [], [], []
 
-        def add(cols, coefs, lo, hi):
-            starts.append(len(idx)); idx.extend(cols); val.extend(coefs); rows_lo.append(lo); rows_hi.append(hi)
+        def row(cols, coefs, lo, hi):
+            starts.append(len(idx)); idx.extend(int(x) for x in cols); val.extend(float(x) for x in coefs)
+            rows_lo.append(lo); rows_hi.append(hi)
+            return len(rows_lo) - 1
 
-        # inflow rows: z_r = phi * z_prev + eps   (rows 0..R-1, bounds set per solve)
+        C = self.col
+        # rows 0..R-1: z_r = phi * z_prev + eps   (bounds set per solve)
         for r in range(R):
-            add([5 * r + 4], [1.0], 0.0, 0.0)
-        # water rows: s - sd*z + g + v - u = s_prev + mu   (rows R..2R-1)
+            row([C["z"][r]], [1.0], 0.0, 0.0)
+        # rows R..2R-1: s - sd*z + sum_b w_b g_b + v - u = s_prev + mu + ena_add   (bounds set per solve)
         for r in range(R):
-            add([5 * r, 5 * r + 4, 5 * r + 1, 5 * r + 2, 5 * r + 3], [1.0, -p["sd"][m][r], 1.0, 1.0, -1.0], 0.0, 0.0)
-        # demand balance per submarket (rows 2R..2R+K-1) and the fictitious node(s)
-        self.r_bal = 2 * R
-        nodes = p["nodes"]                       # list of node ids, first K are real submarkets
+            row([C["s"][r], C["z"][r], *C["g"][r], C["v"][r], C["u"][r]],
+                [1.0, -p["sd"][m][r], *w, 1.0, -1.0], 0.0, 0.0)
+        # demand balance per node and block
+        nodes = p["nodes"]
+        self.r_bal = np.zeros((K, B), dtype=int)
+        load = np.asarray(p["net_load"][t], float)          # K x B
         for n_i, node in enumerate(nodes):
-            cols, coefs = [], []
-            if n_i < K:
-                for r in range(R):
-                    if p["ree_sub"][r] == node:
-                        cols.append(5 * r + 1); coefs.append(1.0)
-                for j in range(J):
-                    if p["th_sub"][j] == node:
-                        cols.append(self.c_th + j); coefs.append(1.0)
-                cols += [self.c_def + n_i, self.c_exc + n_i]; coefs += [1.0, -1.0]
-            for f, (a, b) in enumerate(p["flows"]):
-                if b == node:
-                    cols.append(self.c_flow + f); coefs.append(1.0)
-                if a == node:
-                    cols.append(self.c_flow + f); coefs.append(-1.0)
-            rhs = p["net_load"][t][n_i] if n_i < K else 0.0
-            add(cols, coefs, rhs, rhs)
-        # interchange group limits (agrint.dat): sum of coef x flow <= limit
+            for b in range(B):
+                cols, coefs = [], []
+                if n_i < K:
+                    for r in range(R):
+                        if p["ree_sub"][r] == node:
+                            cols.append(C["g"][r, b]); coefs.append(1.0)
+                    for j in range(J):
+                        if p["th_sub"][j] == node:
+                            cols.append(C["gt"][j, b]); coefs.append(1.0)
+                    cols += [C["d"][n_i, b], C["e"][n_i, b], C["dc"][n_i, b], C["ch"][n_i, b]]
+                    coefs += [1.0, -1.0, 1.0, -1.0]
+                for f, (a, bb) in enumerate(p["flows"]):
+                    if bb == node:
+                        cols.append(C["f"][f, b]); coefs.append(1.0)
+                    if a == node:
+                        cols.append(C["f"][f, b]); coefs.append(-1.0)
+                rhs = float(load[n_i, b]) if n_i < K else 0.0
+                k = row(cols, coefs, rhs, rhs)
+                if n_i < K:
+                    self.r_bal[n_i, b] = k
+        # interchange group limits per block (agrint.dat): sum coef x flow <= limit
         for _name, members, lims in p.get("groups", []):
             lim = lims[t]
             if lim is None:
                 continue
-            cols, coefs = [], []
-            for a, b, coef in members:
-                if (a, b) in p["flows"]:
-                    cols.append(self.c_flow + p["flows"].index((a, b))); coefs.append(coef)
-            if cols:
-                add(cols, coefs, -INF, float(lim))
+            for b in range(B):
+                cols, coefs = [], []
+                for a, bb, coef in members:
+                    if (a, bb) in p["flows"]:
+                        cols.append(C["f"][p["flows"].index((a, bb)), b]); coefs.append(coef)
+                if cols:
+                    row(cols, coefs, -INF, float(lim[b]))
+        # batteries: a representative day; hpd_b = hours of block b in a day
+        hpd = 24 * w
+        eff = p.get("bat_eff", 0.85)
+        bat_e = np.asarray(p["bat_e"][t], float)
+        for k in range(K):
+            if bp[k] <= 0:
+                continue
+            row([*C["dc"][k], *C["ch"][k]], [*hpd, *(-eff * hpd)], -INF, 0.0)     # discharge <= eff x charge
+            row([*C["dc"][k]], [*hpd], -INF, float(bat_e[k]))                        # discharge <= energy (MWh/day)
         self.nrow = len(rows_lo)
-        starts_a = np.array(starts, dtype=np.int32)
-        h.addRows(self.nrow, np.array(rows_lo), np.array(rows_hi), len(idx), starts_a,
+        h.addRows(self.nrow, np.array(rows_lo), np.array(rows_hi), len(idx), np.array(starts, dtype=np.int32),
                   np.array(idx, dtype=np.int32), np.array(val))
         self.h = h
         self.state_rows = np.arange(2 * R, dtype=np.int32)
         self.ncuts = 0
         self.retries = 0
+        self.c_theta = int(C["theta"][0])
 
     def add_cut(self, intercept, pi_s, pi_z):
         """theta >= intercept + pi_s . s + pi_z . z   (s, z = this stage's outgoing state)."""
-        R = self.R
-        cols = [self.c_theta] + [5 * r for r in range(R)] + [5 * r + 4 for r in range(R)]
-        coefs = [1.0] + list(-np.asarray(pi_s)) + list(-np.asarray(pi_z))
-        self.h.addRow(intercept, INF, len(cols), np.array(cols, dtype=np.int32), np.array(coefs))
+        C = self.col
+        cols = [self.c_theta, *C["s"], *C["z"]]
+        coefs = [1.0, *(-np.asarray(pi_s)), *(-np.asarray(pi_z))]
+        self.h.addRow(intercept, INF, len(cols), np.array(cols, dtype=np.int32), np.array(coefs, dtype=float))
         self.ncuts += 1
 
     def solve(self, s_prev, z_prev, eps):
@@ -127,7 +153,7 @@ class Stage:
         self.h.run()
         st = self.h.getModelStatus()
         if st != highspy.HighsModelStatus.kOptimal:
-            # numerical stall with many cuts: re-solve from scratch, then with presolve and the dual simplex
+            # numerical stall with many cuts: re-solve from scratch, then with presolve
             self.retries += 1
             self.h.clearSolver()
             self.h.run()
@@ -144,12 +170,9 @@ class Stage:
         x = np.array(sol.col_value)
         y = np.array(sol.row_dual)
         obj = self.h.getInfo().objective_function_value
-        # d obj / d s_prev = dual of water row; d obj / d z_prev = phi * dual of inflow row
         ds = y[R:2 * R]
         dz = phi * y[:R]
-        s_out = x[[5 * r for r in range(R)]]
-        z_out = x[[5 * r + 4 for r in range(R)]]
-        return obj, s_out, z_out, ds, dz, x, y
+        return obj, x[self.col["s"]], x[self.col["z"]], ds, dz, x, y
 
 
 def risk_weights(values, lam, alpha):
@@ -177,7 +200,6 @@ class SDDP:
         p, T = self.p, self.p["T"]
         t0 = time.time()
         for it in range(1, max_iter + 1):
-            # forward
             trials, costs = [], []
             for _ in range(passes):
                 s, z, tot, path = p["s0"].copy(), p["z0"].copy(), 0.0, []
@@ -188,7 +210,6 @@ class SDDP:
                     path.append((s.copy(), z.copy()))
                 trials.append(path)
                 costs.append(tot)
-            # backward
             for t in range(T - 1, 0, -1):
                 st = self.stages[t]
                 for path in trials:
@@ -220,30 +241,36 @@ class SDDP:
         return self.log
 
     def simulate(self, n=200, seed=7):
-        """Forward simulation with the trained cuts: per scenario and stage, the outputs the workbook needs."""
+        """Forward simulation with the trained cuts. Per scenario and stage: CMO per block and submarket, monthly
+        values (block-weighted) of hydro, thermal, deficit, flows, battery discharge."""
         p, T = self.p, self.p["T"]
         rng = np.random.default_rng(seed)
-        R, J, K = p["n_ree"], p["n_th"], p["n_sub"]
-        out = {k: np.zeros((n, T, d)) for k, d in
-               [("cmo", K), ("storage", R), ("hydro", R), ("spill", R), ("ena", R), ("thermal", J), ("deficit", K),
-                ("flow", p["n_flow"]), ("slack", R)]}
-        out["cost"] = np.zeros((n, T))
+        R, J, K, B, F = p["n_ree"], p["n_th"], p["n_sub"], p["B"], p["n_flow"]
+        w = np.asarray(p["w"])
+        out = {"cmo_b": np.zeros((n, T, K, B)), "cmo": np.zeros((n, T, K)), "storage": np.zeros((n, T, R)),
+               "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)),
+               "thermal": np.zeros((n, T, J)), "deficit": np.zeros((n, T, K)), "flow": np.zeros((n, T, F)),
+               "slack": np.zeros((n, T, R)), "bat_dc": np.zeros((n, T, K)), "cost": np.zeros((n, T))}
         for i in range(n):
             s, z = p["s0"].copy(), p["z0"].copy()
             for t in range(T):
                 st = self.stages[t]
+                C = st.col
                 eps = p["eps_first"] if t == 0 else p["openings"][t][rng.integers(len(p["openings"][t]))]
                 m = p["month"][t]
                 obj, s, z, _ds, _dz, x, y = st.solve(s, z, eps)
-                out["cmo"][i, t] = y[st.r_bal:st.r_bal + K] / st.cost
+                cb = y[st.r_bal] / (st.cost * w[None, :])      # R$/MWh per submarket and block
+                out["cmo_b"][i, t] = cb
+                out["cmo"][i, t] = (cb * w[None, :]).sum(axis=1)
                 out["storage"][i, t] = s
-                out["hydro"][i, t] = x[[5 * r + 1 for r in range(R)]]
-                out["spill"][i, t] = x[[5 * r + 2 for r in range(R)]]
-                out["slack"][i, t] = x[[5 * r + 3 for r in range(R)]]
-                out["ena"][i, t] = p["mu"][m] + p["sd"][m] * z
-                out["thermal"][i, t] = x[st.c_th:st.c_th + J]
-                out["deficit"][i, t] = x[st.c_def:st.c_def + K]
-                out["flow"][i, t] = x[st.c_flow:st.c_flow + p["n_flow"]]
+                out["hydro"][i, t] = x[C["g"]] @ w
+                out["spill"][i, t] = x[C["v"]]
+                out["slack"][i, t] = x[C["u"]]
+                out["ena"][i, t] = p["mu"][m] + p["sd"][m] * z + p["ena_add"][t]
+                out["thermal"][i, t] = x[C["gt"]] @ w
+                out["deficit"][i, t] = x[C["d"]] @ w
+                out["flow"][i, t] = x[C["f"]] @ w
+                out["bat_dc"][i, t] = x[C["dc"]] @ w
                 out["cost"][i, t] = (obj - x[st.c_theta]) / max(st.cost, 1e-12)
         return out
 
@@ -255,9 +282,3 @@ def month_hours(ts):
 def discount_factors(n, annual_rate):
     r = (1 + annual_rate) ** (1 / 12) - 1
     return [1 / (1 + r) ** t for t in range(n)]
-
-
-def cvar_check():
-    w = risk_weights([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], 0.4, 0.15)
-    assert math.isclose(w.sum(), 1.0)
-    return w
