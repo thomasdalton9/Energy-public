@@ -16,7 +16,10 @@ Output brazil_power_generation_by_plant.xlsx:
   Monthly     MWh per calendar month per plant (complete days only, summed; months with missing days are
               still the sum of the days present - see the 'Days' column)
   Chart sheets (native Excel charts, drawn by this script): top 20 plants over the last 12 months (average
-              MW) and the monthly average MW of the top 8 plants
+              MW), the monthly average MW of the top 8 plants, and the daily and monthly prices by subsystem
+  Prices      daily price by subsystem (SE/CO, S, NE, N): ONS CMO in R$/MWh and US$/MWh with the PTAX rate,
+              COPIED from south_america_power_prices_daily.xlsx (SA_POWER_PRICES_DAILY.py; nothing downloaded here)
+  Prices monthly  mean of the daily prices per month, with the number of priced days
 
 Plant key = ONS id (id_ons) where ONS gives one, else 'NAME:<nom_usina>' (ONS's small-plant aggregates such as
 'PQU SPSP MMGD' have no id). A 'plant' is what ONS reports as one unit of dispatch: single plants (Tipo I/II),
@@ -56,6 +59,8 @@ BASE = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_h
 MONTH_FILE = BASE + "GERACAO_USINA-2_{y}_{m:02d}.parquet"
 YEAR_FILE = BASE + "GERACAO_USINA-2_{y}.parquet"
 DEFAULT_OUT = os.path.join(REPO, "output", "Data and Chart Outputs", "brazil_power_generation_by_plant.xlsx")
+PRICES_WB = os.path.join(REPO, "output", "Data and Chart Outputs", "south_america_power_prices_daily.xlsx")
+REGIONS = ["SE/CO", "S", "NE", "N"]   # ONS subsystems, as in the prices workbook and id_subsistema
 READ_COLS = ["din_instante", "nom_subsistema", "id_subsistema", "nom_estado", "id_estado", "cod_modalidadeoperacao",
              "nom_tipousina", "nom_tipocombustivel", "nom_usina", "id_ons", "ceg", "val_geracao"]
 ATTRS = ["nom_usina", "id_ons", "ceg", "nom_tipousina", "nom_tipocombustivel", "fuel", "cod_modalidadeoperacao",
@@ -102,12 +107,42 @@ NOTES = [
     "in (fewer plant rows than usual). A plant with no row on a day is left blank, never filled. Summing every "
     "plant gives the national totals of brazil_power_generation_daily.xlsx.",
     "",
+    "PRICES (sheets 'Prices', 'Prices monthly')",
+    "Daily price by ONS subsystem (region): SE/CO = Sudeste/Centro-Oeste, S = Sul, NE = Nordeste, N = Norte - the "
+    "same regions as the plants' id_subsistema. CMO = custo marginal de operacao from ONS's DESSEM day-ahead model, "
+    "the daily mean of its half-hourly values, R$/MWh, and in US$/MWh at the BCB PTAX rate of the day. It is ONS's "
+    "marginal cost, not CCEE's PLD settlement price (PLD = CMO bounded by ANEEL's floor and cap; every CCEE host "
+    "blocks GitHub's runners). Copied unchanged from south_america_power_prices_daily.xlsx (SA_POWER_PRICES_DAILY.py, "
+    "daily in Actions; source https://dados.ons.org.br/dataset/cmo-semi-horario) - days that workbook lacks are "
+    "blank here too. 'Prices monthly' = mean of the priced days in the month ('Days priced').",
+    "",
     "SOURCE",
     "ONS open data, dataset geracao_usina_2_ho (Geracao por usina em base horaria): "
     "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/geracao_usina_2_ho/GERACAO_USINA-2_YYYY_MM.parquet "
     "(monthly from 2022; GERACAO_USINA-2_YYYY.parquet for 2021). History from 2021-01-01.",
 ]
-NOTE_TITLES = {"UNITS", "TABS", "PLANT KEY", "STANDARD FUEL (column 'fuel')", "COMPLETENESS", "SOURCE"}
+NOTE_TITLES = {"UNITS", "TABS", "PLANT KEY", "STANDARD FUEL (column 'fuel')", "COMPLETENESS",
+               "PRICES (sheets 'Prices', 'Prices monthly')", "SOURCE"}
+
+
+def load_prices(path=PRICES_WB):
+    """Daily CMO by subsystem (R$ and US$/MWh) from the SA prices workbook, or None if it is missing."""
+    try:
+        b = pd.read_excel(path, sheet_name="Brazil", index_col=0)
+    except (FileNotFoundError, ValueError) as e:
+        print(f"Prices: {os.path.basename(path)} not readable ({type(e).__name__}) - no price sheets this run")
+        return None, None
+    b.index = pd.to_datetime(b.index)
+    b = b[b.index >= pd.Timestamp(START)].sort_index()
+    cols = [f"{r} CMO (BRL/MWh)" for r in REGIONS] + [f"{r} CMO (USD/MWh)" for r in REGIONS] + ["BRL per USD (PTAX)"]
+    daily = b[[c for c in cols if c in b.columns]].apply(pd.to_numeric, errors="coerce")
+    daily = daily.dropna(how="all", subset=[c for c in daily.columns if "CMO" in c])
+    daily.index.name = "date"
+    monthly = daily.drop(columns=["BRL per USD (PTAX)"], errors="ignore").resample("MS").mean().round(2)
+    monthly.insert(0, "Days priced", daily.iloc[:, 0].resample("MS").count())
+    monthly = monthly[monthly["Days priced"] > 0]
+    monthly.index.name = "month"
+    return daily, monthly
 
 
 def fetch(url):
@@ -218,7 +253,7 @@ def label(pl, key):
     return f"{n} ({pl.at[key, 'id_subsistema']})"
 
 
-def add_charts(path, daily, monthly, pl, window):
+def add_charts(path, daily, monthly, pl, window, prices=None, prices_m=None):
     wb = load_workbook(path)
     # 1) top 20 plants, last 12 months average MW, bars coloured by fuel
     top = pl.dropna(subset=["avg_MW_window"]).head(20)
@@ -271,6 +306,17 @@ def add_charts(path, daily, monthly, pl, window):
     avg.columns = [label(pl, k) for k in t10]
     xlsx_charts.add_chart_sheet(path, avg, "Brazil top 8 plants: monthly generation (average MW; ONS)",
                                 "Average MW", kind="line", sheet_name="Chart - Top 8 monthly", wb=wb)
+
+    # 3) prices by subsystem: daily R$/MWh and monthly mean US$/MWh
+    if prices is not None and not prices.empty:
+        d = prices[[f"{r} CMO (BRL/MWh)" for r in REGIONS if f"{r} CMO (BRL/MWh)" in prices.columns]]
+        d.columns = [c.split(" CMO")[0] for c in d.columns]
+        xlsx_charts.add_chart_sheet(path, d, "Brazil daily power price by region: ONS CMO (R$/MWh)",
+                                    "R$/MWh", kind="line", sheet_name="Chart - Prices daily", wb=wb)
+        m = prices_m[[f"{r} CMO (USD/MWh)" for r in REGIONS if f"{r} CMO (USD/MWh)" in prices_m.columns]]
+        m.columns = [c.split(" CMO")[0] for c in m.columns]
+        xlsx_charts.add_chart_sheet(path, m, "Brazil monthly average power price by region: ONS CMO (US$/MWh)",
+                                    "US$/MWh", kind="line", sheet_name="Chart - Prices monthly", wb=wb)
     xlsx_charts.save_atomic(wb, path)
 
 
@@ -335,8 +381,14 @@ def main():
     daily = daily[[k for k in pl.index if k in daily.columns]]   # columns in rank order
     monthly = monthly[["Days"] + list(daily.columns)].round(1)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-    xlsx_notes.write_workbook(args.out, {"Plants": pl, "Daily": daily, "Monthly": monthly}, NOTES, NOTE_TITLES)
-    add_charts(args.out, daily, monthly, pl, window)
+    prices, prices_m = load_prices()
+    sheets = {"Plants": pl, "Daily": daily, "Monthly": monthly}
+    if prices is not None:
+        sheets.update({"Prices": prices, "Prices monthly": prices_m})
+    xlsx_notes.write_workbook(args.out, sheets, NOTES, NOTE_TITLES)
+    add_charts(args.out, daily, monthly, pl, window, prices, prices_m)
+    if prices is not None:
+        print(f"Prices: {len(prices):,} days {prices.index.min():%Y-%m-%d} to {prices.index.max():%Y-%m-%d}")
 
     gaps = pd.date_range(daily.index.min(), daily.index.max()).difference(daily.index)
     print(f"\nSaved {args.out}: {len(daily):,} days x {daily.shape[1]:,} plants, "
