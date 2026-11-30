@@ -2,11 +2,14 @@ name: PDE expansion probe (one-off, manual)
 
 # One-off: where are EPE's PDE capacity-expansion tables and ANEEL RALIE committed additions?
 # Prints only. Move to discovery_archive/workflows/ when done.
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
     inputs:
       step:
-        description: "blank = probe 1, 2 = probe 2"
+        description: "blank = probe 1, 2 = probe 2, _FETCH = store the PDE 2035 files"
         default: "2"
 
 jobs:
@@ -23,4 +26,16 @@ jobs:
       - name: Run
         env:
           PYTHONUNBUFFERED: "1"
-        run: timeout 1500 python3 discovery_archive/south_america/PDE_EXPANSION_PROBE${{ github.event.inputs.step }}.py
+        run: timeout 1500 python3 discovery_archive/south_america/PDE_EXPANSION${{ github.event.inputs.step == '_FETCH' && '_FETCH' || format('_PROBE{0}', github.event.inputs.step) }}.py
+      - name: Commit fetched files
+        if: github.event.inputs.step == '_FETCH'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f south_america/newave/pde2035
+          git diff --cached --quiet || git commit -m "EPE PDE 2035 NEWAVE decks and dashboard open data (copied unchanged)"
+          for i in 1 2 3 4 5; do
+            { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
