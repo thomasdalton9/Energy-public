@@ -22,6 +22,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DECK = os.path.join(HERE, "deck_pmo_2026_03")
 S3 = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/"
 SUBMARKETS = {1: "SE/CO", 2: "S", 3: "NE", 4: "N"}
+# One-off back-test switch: a pd.Timestamp = run as of that date (ONS data before it only, that month's PMO CVU,
+# months before the deck take the same calendar month of its first year). None = normal run.
+AS_OF = None
 FICT = 11
 # deck REE code -> ONS REE name
 REE_ONS = {1: "SUDESTE", 6: "MADEIRA", 7: "TELES PIRES", 5: "ITAIPU", 10: "PARANA", 12: "PARANAPANEMA",
@@ -124,6 +127,8 @@ def ons_ena_monthly(cache_dir=None, first_year=2016):
     d["day"] = pd.to_datetime(d.ena_data)
     d["x"] = _num(d.ena_bruta_ree_mwmed)
     daily = d.pivot_table(index="day", columns="nom_reservatorioee", values="x", aggfunc="mean")
+    if AS_OF is not None:
+        daily = daily[daily.index < AS_OF]
     m = daily.resample("MS").mean()
     n = daily.resample("MS").count().min(axis=1)
     full = m.index.map(lambda t: t.days_in_month)
@@ -136,6 +141,9 @@ def ena_history(ree, plants, cache_dir=None):
     overlap), ONS's own monthly means from 2016. Returns (history, calibration table)."""
     raw = rebuilt_ena(plants)
     ons, _ = ons_ena_monthly(cache_dir)
+    if AS_OF is not None:
+        raw = raw[raw.index < AS_OF]
+        ons = ons[ons.index < AS_OF]
     hist, cal = {}, []
     for r in ree.index:
         n = ree.at[r, "ons_name"]
@@ -175,11 +183,13 @@ def par1(hist):
 
 def ree_state(ree, cache_dir=None):
     """EAR max and latest stored energy per REE from ONS (MWmonth)."""
-    y = date.today().year
+    y = date.today().year if AS_OF is None else AS_OF.year
     d = ons_parquet("ear_ree_di", f"EAR_DIARIO_REE_{y}", cache_dir)
-    if d is None or d.empty:
+    if d is None or d.empty or (AS_OF is not None and pd.to_datetime(d.ear_data).min() >= AS_OF):
         d = ons_parquet("ear_ree_di", f"EAR_DIARIO_REE_{y - 1}", cache_dir)
     d["day"] = pd.to_datetime(d.ear_data)
+    if AS_OF is not None:
+        d = d[d.day < AS_OF]
     last = d[d.day == d.day.max()]
     out = pd.DataFrame(index=ree.index)
     for r in ree.index:
@@ -290,7 +300,7 @@ def block_shapes(months):
         tab = sec.get(key)
         if not tab:
             return np.ones(len(names))
-        y = m.year if m.year in tab else max(tab)
+        y = m.year if m.year in tab else (min(tab) if m.year < min(tab) else max(tab))
         a = tab[y][:, m.month - 1]
         return np.array([a[[h for h in hrs]].mean() for hrs in BLOCKS.values()])
 
@@ -318,7 +328,8 @@ def pee_block_shapes(months):
     for park, g in d.groupby("park"):
         piv = g.pivot_table(index="month", columns="hour", values="mw", aggfunc="mean")
         for m in months:
-            src = piv.loc[m] if m in piv.index else piv[piv.index.month == m.month].iloc[-1]
+            same = piv[piv.index.month == m.month]
+            src = piv.loc[m] if m in piv.index else (same.iloc[0] if m < same.index.min() else same.iloc[-1])
             out[(park, m)] = np.array([src[hrs].mean() for hrs in BLOCKS.values()])
     return out, name, subm
 
@@ -378,7 +389,8 @@ def interchange_groups(months):
             hit = [x["blk"] for x in rows if x["start"] <= m <= x["end"]]
             if not hit:   # after the deck: hold the last period
                 past = [x for x in rows if x["start"] <= m]
-                hit = [max(past, key=lambda x: x["start"])["blk"]] if past else [None]
+                hit = ([max(past, key=lambda x: x["start"])["blk"]] if past else
+                       [min(rows, key=lambda x: x["start"])["blk"]] if rows else [None])
             series.append(hit[-1])   # list of per-block limits, or None
         name = next((x["name"] for x in rows if x["name"]), f"group {g}")
         out.append((f"{g} {name}", mem, series))
@@ -398,7 +410,10 @@ def by_month(tab, months):
             out.append(tab.loc[m])
         else:
             same = tab[tab.index.month == m.month]
-            out.append(same.iloc[-1] if len(same) else tab.iloc[-1])
+            if len(same) and m < same.index.min():
+                out.append(same.iloc[0])          # before the deck (back-test): same month of its first year
+            else:
+                out.append(same.iloc[-1] if len(same) else tab.iloc[-1])
     return pd.DataFrame(out, index=months)
 
 
@@ -412,10 +427,13 @@ def thermals(cache_dir=None):
     cl = cl[cl.indice_ano_estudo == 1].set_index("codigo_usina").valor
     base = t.groupby("codigo_usina").first()
     gmin = t.pivot_table(index="codigo_usina", columns="mes", values="geracao_minima", aggfunc="first")
-    y = date.today().year
+    y = date.today().year if AS_OF is None else AS_OF.year
     cvu_src, cvu_info = {}, "deck clast (PMO Mar 2026)"
     for yy in (y, y - 1):
         v = ons_parquet("cvu_usitermica_se", f"CVU_USINA_TERMICA_{yy}", cache_dir)
+        if v is not None and AS_OF is not None:
+            v = v[(v.ano_referencia * 100 + v.mes_referencia <= AS_OF.year * 100 + AS_OF.month)]
+            v = v[(v.ano_referencia * 100 + v.mes_referencia < AS_OF.year * 100 + AS_OF.month) | (v.num_revisao == 0)]
         if v is not None and len(v):
             v = v.sort_values(["ano_referencia", "mes_referencia", "num_revisao", "dat_iniciosemana"])
             lastkey = v[["ano_referencia", "mes_referencia", "num_revisao"]].iloc[-1]

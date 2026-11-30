@@ -1,0 +1,155 @@
+"""ONE-OFF back-test of the NEWAVE-style model (owner's exception to the no-back-test rule, 30 Nov 2026).
+
+For each start date, the committed scenario is rebuilt AS OF that date (newave_inputs.AS_OF): ONS stored energy of
+the day before, ONS inflow history before it (inflow model refitted on it), the thermal CVU of that month's PMO
+(revision 0); structure, load and expansion stay the PMO March 2026 deck (months before 2026 take the same calendar
+month of the deck's first year) - so the earlier the start, the more the configuration differs from what ONS ran.
+Reduced run: 3-year horizon + 12 post-study months, up to BUDGET_MIN minutes of training, 50 simulated scenarios.
+Compared with ONS's weekly CMO (DECOMP, cmo_se; mean of the weeks starting in the month) and ONS's half-hourly CMO
+(DESSEM; south_america_power_prices_daily.xlsx sheet 'Brazil', mean of the month's days), R$/MWh by submarket.
+Output: output/Data and Chart Outputs/brazil_newave_backtest.xlsx (+ chart). CCEE's PLD is not reachable from
+GitHub runners and is not compared.
+
+Usage: python3 discovery_archive/south_america/NEWAVE_BACKTEST.py [--starts 2025-03,2025-06,...] [--budget-min 12]
+"""
+import argparse
+import os
+import sys
+import time
+
+import numpy as np
+import pandas as pd
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.join(REPO, "south_america"))
+sys.path.insert(0, os.path.join(REPO, "south_america", "newave"))
+
+import BRAZIL_NEWAVE_MODEL as M  # noqa: E402
+import newave_inputs as ni  # noqa: E402
+import sddp  # noqa: E402
+import xlsx_charts  # noqa: E402
+import xlsx_notes  # noqa: E402
+
+OUT = os.path.join(REPO, "output", "Data and Chart Outputs", "brazil_newave_backtest.xlsx")
+PRICES = os.path.join(REPO, "output", "Data and Chart Outputs", "south_america_power_prices_daily.xlsx")
+SUBS = ["SE/CO", "S", "NE", "N"]
+
+
+def ons_weekly():
+    out = []
+    for y in (2025, 2026):
+        d = ni.ons_parquet("cmo_se", f"CMO_SEMANAL_{y}")
+        if d is not None:
+            out.append(d)
+    d = pd.concat(out)
+    d["week"] = pd.to_datetime(d.din_instante)
+    d["cmo"] = pd.to_numeric(d.val_cmomediasemanal.astype(str), errors="coerce")
+    w = d.pivot_table(index="week", columns="id_subsistema", values="cmo", aggfunc="mean")
+    return w.rename(columns={"SE": "SE/CO"})
+
+
+def ons_halfhourly_monthly():
+    b = pd.read_excel(PRICES, sheet_name="Brazil", index_col=0)
+    b.index = pd.to_datetime(b.index)
+    cols = {f"{s} CMO (BRL/MWh)": s for s in SUBS}
+    return b[list(cols)].rename(columns=cols).resample("MS").mean()
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--starts", default="2025-03,2025-06,2025-09,2025-12,2026-03,2026-06")
+    ap.add_argument("--budget-min", type=float, default=12)
+    ap.add_argument("--iterations", type=int, default=80)
+    ap.add_argument("--passes", type=int, default=6)
+    ap.add_argument("--sims", type=int, default=50)
+    args = ap.parse_args()
+    weekly = ons_weekly()
+    wk_m = weekly.groupby(weekly.index.to_period("M")).mean()
+    hh = ons_halfhourly_monthly()
+    rows, blk_rows, runs = [], [], []
+    for st in args.starts.split(","):
+        S = pd.Timestamp(st + "-01")
+        ni.AS_OF = S
+        t0 = time.time()
+        p, meta = M.build("committed", start=S, horizon_end=S + pd.DateOffset(months=35))
+        print(f"\n=== start {S:%b %Y}: storage as of {pd.Timestamp(meta['ear_day']).date()}, CVU {meta['cvu_info']}",
+              flush=True)
+        model = sddp.SDDP(p)
+        log = model.train(max_iter=args.iterations, passes=args.passes, budget_s=args.budget_min * 60, verbose=False)
+        sim = model.simulate(n=args.sims)
+        runs.append(dict(start=S.date(), storage_as_of=pd.Timestamp(meta["ear_day"]).date(), cvu=meta["cvu_info"],
+                         iterations=len(log), lower_bound=round(log[-1]["lower_bound"], 1),
+                         minutes=round((time.time() - t0) / 60, 1)))
+        for h in range(3):
+            m = p["months"][h]
+            per = m.to_period("M")
+            for k, s in enumerate(SUBS):
+                c = sim["cmo"][:, h, k]
+                rows.append({"start": S.date(), "lead (months)": h, "month": m.date(), "submarket": s,
+                             "model mean": round(float(c.mean()), 1),
+                             "model P10": round(float(np.percentile(c, 10)), 1),
+                             "model P90": round(float(np.percentile(c, 90)), 1),
+                             "ONS weekly CMO (DECOMP)": round(float(wk_m.at[per, s]), 1) if per in wk_m.index else np.nan,
+                             "ONS half-hourly CMO (DESSEM)": round(float(hh.at[m, s]), 1) if m in hh.index else np.nan})
+                for b, bn in enumerate(p["block_names"]):
+                    blk_rows.append({"start": S.date(), "lead (months)": h, "month": m.date(), "submarket": s,
+                                     "block": bn, "model mean": round(float(sim["cmo_b"][:, h, k, b].mean()), 1)})
+        print(pd.DataFrame([r for r in rows if r["start"] == S.date()]).to_string(index=False), flush=True)
+    ni.AS_OF = None
+    res = pd.DataFrame(rows)
+    res["model - ONS weekly"] = (res["model mean"] - res["ONS weekly CMO (DECOMP)"]).round(1)
+    res["inside P10-P90 (ONS weekly)"] = ((res["ONS weekly CMO (DECOMP)"] >= res["model P10"]) &
+                                          (res["ONS weekly CMO (DECOMP)"] <= res["model P90"]))
+    first = res[res["lead (months)"] == 0]
+    summ = first.groupby("submarket").agg(
+        n=("model mean", "size"),
+        mean_model=("model mean", "mean"), mean_ons_weekly=("ONS weekly CMO (DECOMP)", "mean"),
+        mean_abs_error=("model - ONS weekly", lambda x: x.abs().mean()),
+        mean_error=("model - ONS weekly", "mean"),
+        share_inside_P10_P90=("inside P10-P90 (ONS weekly)", "mean")).round(2)
+    # direction: does the model's first-month CMO move the same way as ONS's between consecutive starts?
+    dirs = []
+    for s in SUBS:
+        f = first[first.submarket == s].sort_values("start")
+        dm, do = np.sign(f["model mean"].diff()), np.sign(f["ONS weekly CMO (DECOMP)"].diff())
+        ok = dm.notna() & do.notna()
+        dirs.append((s, int((dm[ok] == do[ok]).sum()), int(ok.sum())))
+    summ["same direction as ONS (consecutive starts)"] = [f"{a} of {b}" for s, a, b in dirs]
+    notes = [
+        "WHAT THIS IS",
+        "A ONE-OFF back-test (owner's exception, 30 Nov 2026) of south_america/BRAZIL_NEWAVE_MODEL.py, committed "
+        "scenario, rebuilt as of each start date: ONS stored energy of the day before, ONS inflows before it (inflow model "
+        "refitted), that month's PMO thermal CVU (revision 0). Structure, load and expansion are the PMO March 2026 deck "
+        "throughout (months before 2026 use the same calendar month of 2026/27), so earlier starts run today's "
+        "configuration on past hydrology - the main source of error besides the model's own simplifications.",
+        "",
+        "RUN",
+        f"3-year horizon + 12 post-study months, up to {args.budget_min:g} minutes / {args.iterations} SDDP iterations, "
+        f"{args.passes} forward passes, {args.sims} simulated scenarios per start ('Runs'). The full model uses 2035, 150 "
+        "iterations and 200 scenarios.",
+        "",
+        "COMPARISON",
+        "ONS weekly CMO = DECOMP weekly mean CMO (ONS open data cmo_se), mean of the operating weeks starting in the "
+        "month. ONS half-hourly CMO = DESSEM (cmo-semi-horario via south_america_power_prices_daily.xlsx), mean of the "
+        "month. R$/MWh. 'Summary' = first month only (lead 0); 'Results' also has leads 1 and 2. CCEE's PLD (CMO "
+        "bounded by ANEEL's floor and cap) is not compared - CCEE blocks GitHub runners.",
+    ]
+    xlsx_notes.write_workbook(OUT, {"Summary": summ, "Results": res.set_index("start"),
+                                    "By block": pd.DataFrame(blk_rows).set_index("start"),
+                                    "Runs": pd.DataFrame(runs).set_index("start")},
+                              notes, {"WHAT THIS IS", "RUN", "COMPARISON"})
+    from openpyxl import load_workbook
+    wb = load_workbook(OUT)
+    se = first[first.submarket == "SE/CO"].set_index(pd.to_datetime(first[first.submarket == "SE/CO"]["month"]))
+    xlsx_charts.add_chart_sheet(OUT, se[["model P10", "model mean", "model P90", "ONS weekly CMO (DECOMP)",
+                                         "ONS half-hourly CMO (DESSEM)"]],
+                                "Back-test: SE/CO first-month CMO, model vs ONS (R$/MWh)", "R$/MWh",
+                                sheet_name="Chart - SE-CO", wb=wb)
+    xlsx_charts.save_atomic(wb, OUT)
+    print("\nSUMMARY (first month)\n", summ.to_string())
+    print("Saved", OUT)
+
+
+if __name__ == "__main__":
+    main()

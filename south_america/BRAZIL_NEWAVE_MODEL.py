@@ -84,7 +84,7 @@ DISCOUNT = 0.12                                 # deck dger.dat
 SLACK_COST = 2 * 8291.25                        # R$/MWh for inflow slack (negative synthetic inflow), above deficit
 
 
-def build(scenario="committed", start=None):
+def build(scenario="committed", start=None, horizon_end=None):
     ree = ni.ree_table()
     plants = ni.hydro_plants()
     state, ear_day = ni.ree_state(ree, CACHE)
@@ -94,7 +94,7 @@ def build(scenario="committed", start=None):
     th, cvu_info = ni.thermals(CACHE)
     if start is None:
         start = (pd.Timestamp(ear_day) + pd.offsets.MonthBegin(1)).normalize()
-    deck_end = pd.Timestamp(HORIZON_END)          # PMO deck ends Dec 2030; 2031-35 from the PDE 2035 growth
+    deck_end = pd.Timestamp(horizon_end or HORIZON_END)          # PMO deck ends Dec 2030; 2031-35 from the PDE 2035 growth
     n_report = (deck_end.year - start.year) * 12 + deck_end.month - start.month + 1
     T = n_report + POST_MONTHS
     months = ni.model_months(start, T)

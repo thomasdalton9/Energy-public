@@ -1,0 +1,46 @@
+name: Brazil NEWAVE-style model back-test (one-off, manual)
+
+# ONE-OFF (owner's exception to the no-back-test rule, 30 Nov 2026): discovery_archive/south_america/NEWAVE_BACKTEST.py.
+# Move to discovery_archive/workflows/ when done.
+on:
+  workflow_dispatch:
+    inputs:
+      starts:
+        description: "Start months (YYYY-MM, comma-separated)"
+        default: "2025-03,2025-06,2025-09,2025-12,2026-03,2026-06"
+      budget_min:
+        description: "Training minutes per start"
+        default: "12"
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install pandas requests openpyxl pyarrow highspy inewave
+      - name: Run
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: timeout 9600 python3 discovery_archive/south_america/NEWAVE_BACKTEST.py --starts "${{ github.event.inputs.starts }}" --budget-min "${{ github.event.inputs.budget_min }}"
+      - name: Commit
+        if: always()
+        run: |
+          F="output/Data and Chart Outputs/brazil_newave_backtest.xlsx"
+          [ -f "$F" ] || exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f "$F"
+          git diff --cached --quiet || git commit -m "Brazil NEWAVE-style model: one-off back-test"
+          for i in 1 2 3 4 5; do
+            { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
