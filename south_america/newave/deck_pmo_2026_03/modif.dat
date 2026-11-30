@@ -1,0 +1,1585 @@
+ P.CHAVE  MODIFICACOES E INDICES
+ XXXXXXXX XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+ USINA    1                                 CAMARGOS            
+ VAZMIN                      34
+ VMAXT    12 2026    80.600 '%'
+ VMAXT     1 2027    83.600 '%'
+ VMAXT     2 2027    98.500 '%'
+ VMAXT     3 2027   100.000 '%'
+ VMAXT    12 2027    80.600 '%'
+ VMAXT     1 2028    83.600 '%'
+ VMAXT     2 2028    98.500 '%'
+ VMAXT     3 2028   100.000 '%'
+ VMAXT    12 2028    80.600 '%'
+ VMAXT     1 2029    83.600 '%'
+ VMAXT     2 2029    98.500 '%'
+ VMAXT     3 2029   100.000 '%'
+ VMAXT    12 2029    80.600 '%'
+ VMAXT     1 2030    83.600 '%'
+ VMAXT     2 2030    98.500 '%'
+ VMAXT     3 2030   100.000 '%'
+ VMAXT    12 2030    80.600 '%'
+ USINA    2                                 ITUTINGA            
+ VAZMIN                      34
+ USINA    4                                 FUNIL-GRANDE        
+ VAZMIN                      70
+ USINA    6                                 FURNAS              
+ VAZMIN                     131
+ VMAXT     3 2026    90.000 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    94.400 '%'
+ VMAXT    12 2026    94.100 '%'
+ VMAXT     3 2027    96.400 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    94.400 '%'
+ VMAXT    12 2027    94.100 '%'
+ VMAXT     3 2028    96.400 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    94.400 '%'
+ VMAXT    12 2028    94.100 '%'
+ VMAXT     3 2029    96.400 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    94.400 '%'
+ VMAXT    12 2029    94.100 '%'
+ VMAXT     3 2030    96.400 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    94.400 '%'
+ VMAXT    12 2030    94.100 '%'
+ USINA    7                                 M. DE MORAES        
+ VAZMIN                     149
+ VMAXT     3 2026    93.100 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    82.900 '%'
+ VMAXT    12 2026    80.000 '%'
+ VMAXT     2 2027    84.800 '%'
+ VMAXT     3 2027    93.100 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    82.900 '%'
+ VMAXT    12 2027    80.000 '%'
+ VMAXT     2 2028    84.800 '%'
+ VMAXT     3 2028    93.100 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    82.900 '%'
+ VMAXT    12 2028    80.000 '%'
+ VMAXT     2 2029    84.800 '%'
+ VMAXT     3 2029    93.100 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    82.900 '%'
+ VMAXT    12 2029    80.000 '%'
+ VMAXT     2 2030    84.800 '%'
+ VMAXT     3 2030    93.100 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    82.900 '%'
+ VMAXT    12 2030    80.000 '%'
+ VMINT     3 2026    13.230 '%'
+ USINA    8                                 ESTREITO            
+ VAZMIN                     153
+ USINA    9                                 JAGUARA             
+ VAZMIN                     168
+ USINA    10                                IGARAPAVA           
+ VAZMIN                     172
+ USINA    11                                VOLTA GRANDE        
+ VAZMIN                     178
+ USINA    12                                P. COLOMBIA         
+ NUMCNJ     1
+ NUMMAQ     3   1
+ VAZMIN                     189
+ USINA    14                                CACONDE             
+ VMAXT    11 2026    94.000 '%'
+ VMAXT    12 2026    92.000 '%'
+ VMAXT     1 2027    96.000 '%'
+ VMAXT     2 2027    98.000 '%'
+ VMAXT     3 2027   100.000 '%'
+ VMAXT    11 2027    94.000 '%'
+ VMAXT    12 2027    92.000 '%'
+ VMAXT     1 2028    96.000 '%'
+ VMAXT     2 2028    98.000 '%'
+ VMAXT     3 2028   100.000 '%'
+ VMAXT    11 2028    94.000 '%'
+ VMAXT    12 2028    92.000 '%'
+ VMAXT     1 2029    96.000 '%'
+ VMAXT     2 2029    98.000 '%'
+ VMAXT     3 2029   100.000 '%'
+ VMAXT    11 2029    94.000 '%'
+ VMAXT    12 2029    92.000 '%'
+ VMAXT     1 2030    96.000 '%'
+ VMAXT     2 2030    98.000 '%'
+ VMAXT     3 2030   100.000 '%'
+ VMAXT    11 2030    94.000 '%'
+ VMAXT    12 2030    92.000 '%'
+ VAZMINT   3 2026    32.000
+ USINA    16                                A.S.OLIVEIRA        
+ VAZMIN                      19
+ USINA    17                                MARIMBONDO          
+ VAZMIN                     312
+ VMAXT     3 2026    87.500 '%'
+ VMAXT     4 2026    90.900 '%'
+ VMAXT    11 2026    78.600 '%'
+ VMAXT    12 2026    74.900 '%'
+ VMAXT     1 2027    77.700 '%'
+ VMAXT     2 2027    82.200 '%'
+ VMAXT     3 2027    86.000 '%'
+ VMAXT     4 2027    90.900 '%'
+ VMAXT    11 2027    78.600 '%'
+ VMAXT    12 2027    74.900 '%'
+ VMAXT     1 2028    77.700 '%'
+ VMAXT     2 2028    82.200 '%'
+ VMAXT     3 2028    86.000 '%'
+ VMAXT     4 2028    90.900 '%'
+ VMAXT    11 2028    78.600 '%'
+ VMAXT    12 2028    74.900 '%'
+ VMAXT     1 2029    77.700 '%'
+ VMAXT     2 2029    82.200 '%'
+ VMAXT     3 2029    86.000 '%'
+ VMAXT     4 2029    90.900 '%'
+ VMAXT    11 2029    78.600 '%'
+ VMAXT    12 2029    74.900 '%'
+ VMAXT     1 2030    77.700 '%'
+ VMAXT     2 2030    82.200 '%'
+ VMAXT     3 2030    86.000 '%'
+ VMAXT     4 2030    90.900 '%'
+ VMAXT    11 2030    78.600 '%'
+ VMAXT    12 2030    74.900 '%'
+ VMINT     3 2026    15.000 '%'
+ VMINT     5 2026     0.000 '%'
+ TURBMINT 11 2026   330.000
+ TURBMINT  3 2027     0.000
+ TURBMINT 11 2027   330.000
+ TURBMINT  3 2028     0.000
+ TURBMINT 11 2028   330.000
+ TURBMINT  3 2029     0.000
+ TURBMINT 11 2029   330.000
+ TURBMINT  3 2030     0.000
+ TURBMINT 11 2030   330.000
+ USINA    18                                A. VERMELHA         
+ VMAXT     3 2026    94.400 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    86.000 '%'
+ VMAXT    12 2026    68.000 '%'
+ VMAXT     1 2027    78.600 '%'
+ VMAXT     2 2027    90.000 '%'
+ VMAXT     3 2027    94.400 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    86.000 '%'
+ VMAXT    12 2027    68.000 '%'
+ VMAXT     1 2028    78.600 '%'
+ VMAXT     2 2028    90.000 '%'
+ VMAXT     3 2028    94.400 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    86.000 '%'
+ VMAXT    12 2028    68.000 '%'
+ VMAXT     1 2029    78.600 '%'
+ VMAXT     2 2029    90.000 '%'
+ VMAXT     3 2029    94.400 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    86.000 '%'
+ VMAXT    12 2029    68.000 '%'
+ VMAXT     1 2030    78.600 '%'
+ VMAXT     2 2030    90.000 '%'
+ VMAXT     3 2030    94.400 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    86.000 '%'
+ VMAXT    12 2030    68.000 '%'
+ VMINT     3 2026    15.000 '%'
+ VMINT     5 2026     0.000 '%'
+ TURBMINT  3 2026   400.000
+ USINA    20                                BATALHA             
+ VAZMINT   3 2026    30.100
+ VAZMINT   5 2026    23.000
+ VAZMINT  11 2026    30.100
+ VAZMINT   5 2027    23.000
+ VAZMINT  11 2027    30.100
+ VAZMINT   5 2028    23.000
+ VAZMINT  11 2028    30.100
+ VAZMINT   5 2029    23.000
+ VAZMINT  11 2029    30.100
+ VAZMINT   5 2030    23.000
+ VAZMINT  11 2030    30.100
+ USINA    24                                EMBORCACAO          
+ VAZMIN                      48
+ VMAXT     3 2026    90.000 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    97.100 '%'
+ VMAXT    12 2026    96.900 '%'
+ VMAXT     1 2027    97.400 '%'
+ VMAXT     2 2027    98.000 '%'
+ VMAXT     3 2027    98.600 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    97.100 '%'
+ VMAXT    12 2027    96.900 '%'
+ VMAXT     1 2028    97.400 '%'
+ VMAXT     2 2028    98.000 '%'
+ VMAXT     3 2028    98.600 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    97.100 '%'
+ VMAXT    12 2028    96.900 '%'
+ VMAXT     1 2029    97.400 '%'
+ VMAXT     2 2029    98.000 '%'
+ VMAXT     3 2029    98.600 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    97.100 '%'
+ VMAXT    12 2029    96.900 '%'
+ VMAXT     1 2030    97.400 '%'
+ VMAXT     2 2030    98.000 '%'
+ VMAXT     3 2030    98.600 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    97.100 '%'
+ VMAXT    12 2030    96.900 '%'
+ USINA    25                                NOVA PONTE          
+ VMAXT     3 2026    90.000 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    97.600 '%'
+ VMAXT    12 2026    97.500 '%'
+ VMAXT     1 2027    97.800 '%'
+ VMAXT     2 2027    98.300 '%'
+ VMAXT     3 2027    98.600 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    97.600 '%'
+ VMAXT    12 2027    97.500 '%'
+ VMAXT     1 2028    97.800 '%'
+ VMAXT     2 2028    98.300 '%'
+ VMAXT     3 2028    98.600 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    97.600 '%'
+ VMAXT    12 2028    97.500 '%'
+ VMAXT     1 2029    97.800 '%'
+ VMAXT     2 2029    98.300 '%'
+ VMAXT     3 2029    98.600 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    97.600 '%'
+ VMAXT    12 2029    97.500 '%'
+ VMAXT     1 2030    97.800 '%'
+ VMAXT     2 2030    98.300 '%'
+ VMAXT     3 2030    98.600 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    97.600 '%'
+ VMAXT    12 2030    97.500 '%'
+ USINA    26                                MIRANDA             
+ VAZMINT   3 2026   135.000
+ VAZMINT   5 2026    42.000
+ VAZMINT  11 2026   135.000
+ VAZMINT   5 2027    42.000
+ VAZMINT  11 2027   135.000
+ VAZMINT   5 2028    42.000
+ VAZMINT  11 2028   135.000
+ VAZMINT   5 2029    42.000
+ VAZMINT  11 2029   135.000
+ VAZMINT   5 2030    42.000
+ VAZMINT  11 2030   135.000
+ USINA    27                                CAPIM BRANC1        
+ VAZMIN                      72
+ USINA    28                                CAPIM BRANC2        
+ VAZMIN                      72
+ USINA    29                                CORUMBA IV          
+ VAZMINT   3 2026    13.700
+ USINA    30                                CORUMBA I           
+ VAZMIN                     120
+ USINA    31                                ITUMBIARA           
+ VAZMIN                      70
+ VMAXT     3 2026    97.300 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    93.000 '%'
+ VMAXT    12 2026    90.900 '%'
+ VMAXT     1 2027    93.800 '%'
+ VMAXT     2 2027    95.900 '%'
+ VMAXT     3 2027    97.300 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    93.000 '%'
+ VMAXT    12 2027    90.900 '%'
+ VMAXT     1 2028    93.800 '%'
+ VMAXT     2 2028    95.900 '%'
+ VMAXT     3 2028    97.300 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    93.000 '%'
+ VMAXT    12 2028    90.900 '%'
+ VMAXT     1 2029    93.800 '%'
+ VMAXT     2 2029    95.900 '%'
+ VMAXT     3 2029    97.300 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    93.000 '%'
+ VMAXT    12 2029    90.900 '%'
+ VMAXT     1 2030    93.800 '%'
+ VMAXT     2 2030    95.900 '%'
+ VMAXT     3 2030    97.300 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    93.000 '%'
+ VMAXT    12 2030    90.900 '%'
+ USINA    32                                CACH.DOURADA        
+ VAZMIN                      20
+ USINA    33                                SAO SIMAO           
+ VAZMIN                     450
+ VMAXT     3 2026    95.000 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    78.100 '%'
+ VMAXT    12 2026    65.100 '%'
+ VMAXT     1 2027    83.500 '%'
+ VMAXT     2 2027    89.200 '%'
+ VMAXT     3 2027    93.900 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    78.100 '%'
+ VMAXT    12 2027    65.100 '%'
+ VMAXT     1 2028    83.500 '%'
+ VMAXT     2 2028    89.200 '%'
+ VMAXT     3 2028    93.900 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    78.100 '%'
+ VMAXT    12 2028    65.100 '%'
+ VMAXT     1 2029    83.500 '%'
+ VMAXT     2 2029    89.200 '%'
+ VMAXT     3 2029    93.900 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    78.100 '%'
+ VMAXT    12 2029    65.100 '%'
+ VMAXT     1 2030    83.500 '%'
+ VMAXT     2 2030    89.200 '%'
+ VMAXT     3 2030    93.900 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    78.100 '%'
+ VMAXT    12 2030    65.100 '%'
+ VMINT     3 2026    15.000 '%'
+ VMINT     5 2026     0.000 '%'
+ TURBMINT 11 2026   296.000
+ TURBMINT  3 2027     0.000
+ TURBMINT 11 2027   296.000
+ TURBMINT  3 2028     0.000
+ TURBMINT 11 2028   296.000
+ TURBMINT  3 2029     0.000
+ TURBMINT 11 2029   296.000
+ TURBMINT  3 2030     0.000
+ TURBMINT 11 2030   296.000
+ USINA    47                                A.A. LAYDNER        
+ VMAXT     5 2026    89.600 '%'
+ VMAXT     6 2026    91.300 '%'
+ VMAXT     7 2026    95.300 '%'
+ VMAXT     8 2026    99.000 '%'
+ VMAXT     9 2026    92.700 '%'
+ VMAXT    10 2026    97.700 '%'
+ VMAXT    11 2026    97.200 '%'
+ VMAXT    12 2026    88.500 '%'
+ VMAXT     1 2027    89.500 '%'
+ VMAXT     3 2027   100.000 '%'
+ VMAXT     5 2027    89.600 '%'
+ VMAXT     6 2027    91.300 '%'
+ VMAXT     7 2027    95.300 '%'
+ VMAXT     8 2027    99.000 '%'
+ VMAXT     9 2027    92.700 '%'
+ VMAXT    10 2027    97.700 '%'
+ VMAXT    11 2027    97.200 '%'
+ VMAXT    12 2027    88.500 '%'
+ VMAXT     1 2028    89.500 '%'
+ VMAXT     3 2028   100.000 '%'
+ VMAXT     5 2028    89.600 '%'
+ VMAXT     6 2028    91.300 '%'
+ VMAXT     7 2028    95.300 '%'
+ VMAXT     8 2028    99.000 '%'
+ VMAXT     9 2028    92.700 '%'
+ VMAXT    10 2028    97.700 '%'
+ VMAXT    11 2028    97.200 '%'
+ VMAXT    12 2028    88.500 '%'
+ VMAXT     1 2029    89.500 '%'
+ VMAXT     3 2029   100.000 '%'
+ VMAXT     5 2029    89.600 '%'
+ VMAXT     6 2029    91.300 '%'
+ VMAXT     7 2029    95.300 '%'
+ VMAXT     8 2029    99.000 '%'
+ VMAXT     9 2029    92.700 '%'
+ VMAXT    10 2029    97.700 '%'
+ VMAXT    11 2029    97.200 '%'
+ VMAXT    12 2029    88.500 '%'
+ VMAXT     1 2030    89.500 '%'
+ VMAXT     3 2030   100.000 '%'
+ VMAXT     5 2030    89.600 '%'
+ VMAXT     6 2030    91.300 '%'
+ VMAXT     7 2030    95.300 '%'
+ VMAXT     8 2030    99.000 '%'
+ VMAXT     9 2030    92.700 '%'
+ VMAXT    10 2030    97.700 '%'
+ VMAXT    11 2030    97.200 '%'
+ VMAXT    12 2030    88.500 '%'
+ VAZMINT   3 2026    90.000
+ VAZMINT  10 2026   147.000
+ USINA    48                                PIRAJU              
+ TURBMINT  3 2026    90.000
+ USINA    49                                CHAVANTES           
+ VAZMIN                      85
+ VMAXT     5 2026    89.600 '%'
+ VMAXT     6 2026    91.200 '%'
+ VMAXT     7 2026    95.300 '%'
+ VMAXT     8 2026    99.000 '%'
+ VMAXT     9 2026    92.700 '%'
+ VMAXT    10 2026    97.700 '%'
+ VMAXT    11 2026    97.200 '%'
+ VMAXT    12 2026    88.500 '%'
+ VMAXT     1 2027    88.100 '%'
+ VMAXT     2 2027    89.500 '%'
+ VMAXT     3 2027   100.000 '%'
+ VMAXT     5 2027    89.600 '%'
+ VMAXT     6 2027    91.200 '%'
+ VMAXT     7 2027    95.300 '%'
+ VMAXT     8 2027    99.000 '%'
+ VMAXT     9 2027    92.700 '%'
+ VMAXT    10 2027    97.700 '%'
+ VMAXT    11 2027    97.200 '%'
+ VMAXT    12 2027    88.500 '%'
+ VMAXT     1 2028    88.100 '%'
+ VMAXT     2 2028    89.500 '%'
+ VMAXT     3 2028   100.000 '%'
+ VMAXT     5 2028    89.600 '%'
+ VMAXT     6 2028    91.200 '%'
+ VMAXT     7 2028    95.300 '%'
+ VMAXT     8 2028    99.000 '%'
+ VMAXT     9 2028    92.700 '%'
+ VMAXT    10 2028    97.700 '%'
+ VMAXT    11 2028    97.200 '%'
+ VMAXT    12 2028    88.500 '%'
+ VMAXT     1 2029    88.100 '%'
+ VMAXT     2 2029    89.500 '%'
+ VMAXT     3 2029   100.000 '%'
+ VMAXT     5 2029    89.600 '%'
+ VMAXT     6 2029    91.200 '%'
+ VMAXT     7 2029    95.300 '%'
+ VMAXT     8 2029    99.000 '%'
+ VMAXT     9 2029    92.700 '%'
+ VMAXT    10 2029    97.700 '%'
+ VMAXT    11 2029    97.200 '%'
+ VMAXT    12 2029    88.500 '%'
+ VMAXT     1 2030    88.100 '%'
+ VMAXT     2 2030    89.500 '%'
+ VMAXT     3 2030   100.000 '%'
+ VMAXT     5 2030    89.600 '%'
+ VMAXT     6 2030    91.200 '%'
+ VMAXT     7 2030    95.300 '%'
+ VMAXT     8 2030    99.000 '%'
+ VMAXT     9 2030    92.700 '%'
+ VMAXT    10 2030    97.700 '%'
+ VMAXT    11 2030    97.200 '%'
+ VMAXT    12 2030    88.500 '%'
+ TURBMAXT  3 2026   322.000
+ TURBMAXT  4 2026 99999.000
+ USINA    50                                L.N. GARCEZ         
+ VAZMIN                     127
+ USINA    51                                CANOAS II           
+ VAZMIN                     130
+ USINA    52                                CANOAS I            
+ VAZMIN                     137
+ USINA    37                                BARRA BONITA        
+ VMAXT     3 2026    96.800 '%'
+ VMAXT     4 2026    99.200 '%'
+ VMAXT     6 2026   100.000 '%'
+ VMAXT    11 2026    93.700 '%'
+ VMAXT    12 2026    92.000 '%'
+ VMAXT     1 2027    93.300 '%'
+ VMAXT     2 2027    95.400 '%'
+ VMAXT     3 2027    96.800 '%'
+ VMAXT     4 2027    99.200 '%'
+ VMAXT     6 2027   100.000 '%'
+ VMAXT    11 2027    93.700 '%'
+ VMAXT    12 2027    92.000 '%'
+ VMAXT     1 2028    93.300 '%'
+ VMAXT     2 2028    95.400 '%'
+ VMAXT     3 2028    96.800 '%'
+ VMAXT     4 2028    99.200 '%'
+ VMAXT     6 2028   100.000 '%'
+ VMAXT    11 2028    93.700 '%'
+ VMAXT    12 2028    92.000 '%'
+ VMAXT     1 2029    93.300 '%'
+ VMAXT     2 2029    95.400 '%'
+ VMAXT     3 2029    96.800 '%'
+ VMAXT     4 2029    99.200 '%'
+ VMAXT     6 2029   100.000 '%'
+ VMAXT    11 2029    93.700 '%'
+ VMAXT    12 2029    92.000 '%'
+ VMAXT     1 2030    93.300 '%'
+ VMAXT     2 2030    95.400 '%'
+ VMAXT     3 2030    96.800 '%'
+ VMAXT     4 2030    99.200 '%'
+ VMAXT     6 2030   100.000 '%'
+ VMAXT    11 2030    93.700 '%'
+ VMAXT    12 2030    92.000 '%'
+ VMINT     3 2026    48.290 '%'
+ USINA    40                                PROMISSAO           
+ VAZMIN                     160
+ VMAXT     3 2026    96.800 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    55.300 '%'
+ VMAXT     2 2027    92.100 '%'
+ VMAXT     3 2027    95.400 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    55.300 '%'
+ VMAXT     2 2028    92.100 '%'
+ VMAXT     3 2028    95.400 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    55.300 '%'
+ VMAXT     2 2029    92.100 '%'
+ VMAXT     3 2029    95.400 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    55.300 '%'
+ VMAXT     2 2030    92.100 '%'
+ VMAXT     3 2030    95.400 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    55.300 '%'
+ VMINT     3 2026    28.950 '%'
+ USINA    43                                TRES IRMAOS         
+ VMAXT     3 2026    98.900 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    65.860 '%'
+ VMAXT     2 2027    77.790 '%'
+ VMAXT     3 2027    91.250 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    65.860 '%'
+ VMAXT     2 2028    77.790 '%'
+ VMAXT     3 2028    91.250 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    65.860 '%'
+ VMAXT     2 2029    77.790 '%'
+ VMAXT     3 2029    91.250 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    65.860 '%'
+ VMAXT     2 2030    77.790 '%'
+ VMAXT     3 2030    91.250 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    65.860 '%'
+ VMINT     3 2026    45.570 '%'
+ TURBMINT  3 2026   180.000
+ USINA    117                               GUARAPIRANGA        
+ VMAXT     3 2026    85.850 '%'
+ VMAXT     4 2026    92.760 '%'
+ VMAXT     7 2026    95.390 '%'
+ VMAXT    11 2026    94.560 '%'
+ VMAXT    12 2026    89.020 '%'
+ VMAXT     1 2027    77.120 '%'
+ VMAXT     2 2027    85.720 '%'
+ VMAXT     3 2027    85.850 '%'
+ VMAXT     4 2027    92.760 '%'
+ VMAXT     7 2027    95.390 '%'
+ VMAXT    11 2027    94.560 '%'
+ VMAXT    12 2027    89.020 '%'
+ VMAXT     1 2028    77.120 '%'
+ VMAXT     2 2028    85.720 '%'
+ VMAXT     3 2028    85.850 '%'
+ VMAXT     4 2028    92.760 '%'
+ VMAXT     7 2028    95.390 '%'
+ VMAXT    11 2028    94.560 '%'
+ VMAXT    12 2028    89.020 '%'
+ VMAXT     1 2029    77.120 '%'
+ VMAXT     2 2029    85.720 '%'
+ VMAXT     3 2029    85.850 '%'
+ VMAXT     4 2029    92.760 '%'
+ VMAXT     7 2029    95.390 '%'
+ VMAXT    11 2029    94.560 '%'
+ VMAXT    12 2029    89.020 '%'
+ VMAXT     1 2030    77.120 '%'
+ VMAXT     2 2030    85.720 '%'
+ VMAXT     3 2030    85.850 '%'
+ VMAXT     4 2030    92.760 '%'
+ VMAXT     7 2030    95.390 '%'
+ VMAXT    11 2030    94.560 '%'
+ VMAXT    12 2030    89.020 '%'
+ USINA    118                               BILLINGS            
+ VAZMIN                       6
+ VMAXT     3 2026    87.150 '%'
+ VMAXT     4 2026    88.850 '%'
+ VMAXT     5 2026    89.960 '%'
+ VMAXT     6 2026    90.260 '%'
+ VMAXT     7 2026    91.670 '%'
+ VMAXT     8 2026    92.280 '%'
+ VMAXT     9 2026    91.370 '%'
+ VMAXT    10 2026    89.450 '%'
+ VMAXT    11 2026    87.950 '%'
+ VMAXT    12 2026    87.050 '%'
+ VMAXT     1 2027    80.990 '%'
+ VMAXT     2 2027    84.300 '%'
+ VMAXT     3 2027    87.150 '%'
+ VMAXT     4 2027    88.850 '%'
+ VMAXT     5 2027    89.960 '%'
+ VMAXT     6 2027    90.260 '%'
+ VMAXT     7 2027    91.670 '%'
+ VMAXT     8 2027    92.280 '%'
+ VMAXT     9 2027    91.370 '%'
+ VMAXT    10 2027    89.450 '%'
+ VMAXT    11 2027    87.950 '%'
+ VMAXT    12 2027    87.050 '%'
+ VMAXT     1 2028    80.990 '%'
+ VMAXT     2 2028    84.300 '%'
+ VMAXT     3 2028    87.150 '%'
+ VMAXT     4 2028    88.850 '%'
+ VMAXT     5 2028    89.960 '%'
+ VMAXT     6 2028    90.260 '%'
+ VMAXT     7 2028    91.670 '%'
+ VMAXT     8 2028    92.280 '%'
+ VMAXT     9 2028    91.370 '%'
+ VMAXT    10 2028    89.450 '%'
+ VMAXT    11 2028    87.950 '%'
+ VMAXT    12 2028    87.050 '%'
+ VMAXT     1 2029    80.990 '%'
+ VMAXT     2 2029    84.300 '%'
+ VMAXT     3 2029    87.150 '%'
+ VMAXT     4 2029    88.850 '%'
+ VMAXT     5 2029    89.960 '%'
+ VMAXT     6 2029    90.260 '%'
+ VMAXT     7 2029    91.670 '%'
+ VMAXT     8 2029    92.280 '%'
+ VMAXT     9 2029    91.370 '%'
+ VMAXT    10 2029    89.450 '%'
+ VMAXT    11 2029    87.950 '%'
+ VMAXT    12 2029    87.050 '%'
+ VMAXT     1 2030    80.990 '%'
+ VMAXT     2 2030    84.300 '%'
+ VMAXT     3 2030    87.150 '%'
+ VMAXT     4 2030    88.850 '%'
+ VMAXT     5 2030    89.960 '%'
+ VMAXT     6 2030    90.260 '%'
+ VMAXT     7 2030    91.670 '%'
+ VMAXT     8 2030    92.280 '%'
+ VMAXT     9 2030    91.370 '%'
+ VMAXT    10 2030    89.450 '%'
+ VMAXT    11 2030    87.950 '%'
+ VMAXT    12 2030    87.050 '%'
+ USINA    119                               HENRY BORDEN        
+ VAZMIN                       6
+ USINA    120                               JAGUARI             
+ VAZMIN                       4
+ VMINT     3 2026    20.000 '%'
+ USINA    121                               PARAIBUNA           
+ VAZMIN                      10
+ VMINT     3 2026     5.000 '%'
+ USINA    122                               SANTA BRANCA        
+ VAZMIN                      30
+ VMAXT     3 2026    96.700 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    96.700 '%'
+ VMAXT    12 2026    77.200 '%'
+ VMAXT     2 2027    90.200 '%'
+ VMAXT     3 2027    93.500 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    96.700 '%'
+ VMAXT    12 2027    77.200 '%'
+ VMAXT     2 2028    90.200 '%'
+ VMAXT     3 2028    93.500 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    96.700 '%'
+ VMAXT    12 2028    77.200 '%'
+ VMAXT     2 2029    90.200 '%'
+ VMAXT     3 2029    93.500 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    96.700 '%'
+ VMAXT    12 2029    77.200 '%'
+ VMAXT     2 2030    90.200 '%'
+ VMAXT     3 2030    93.500 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    96.700 '%'
+ VMAXT    12 2030    77.200 '%'
+ VMINT     3 2026    10.000 '%'
+ USINA    123                               FUNIL               
+ VAZMIN                      70
+ VMAXT     3 2026    83.400 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    85.100 '%'
+ VMAXT    12 2026    30.600 '%'
+ VMAXT     1 2027    38.900 '%'
+ VMAXT     2 2027    62.000 '%'
+ VMAXT     3 2027    80.100 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    85.100 '%'
+ VMAXT    12 2027    30.600 '%'
+ VMAXT     1 2028    38.900 '%'
+ VMAXT     2 2028    62.000 '%'
+ VMAXT     3 2028    80.100 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    85.100 '%'
+ VMAXT    12 2028    30.600 '%'
+ VMAXT     1 2029    38.900 '%'
+ VMAXT     2 2029    62.000 '%'
+ VMAXT     3 2029    80.100 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    85.100 '%'
+ VMAXT    12 2029    30.600 '%'
+ VMAXT     1 2030    38.900 '%'
+ VMAXT     2 2030    62.000 '%'
+ VMAXT     3 2030    80.100 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    85.100 '%'
+ VMAXT    12 2030    30.600 '%'
+ VMINT     3 2026    30.000 '%'
+ USINA    124                               LAJES               
+ VMAXT     3 2026    91.570 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT     6 2026    96.680 '%'
+ VMAXT     7 2026    93.080 '%'
+ VMAXT     8 2026    89.830 '%'
+ VMAXT     9 2026    86.690 '%'
+ VMAXT    10 2026    83.690 '%'
+ VMAXT     3 2027    91.570 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT     6 2027    96.680 '%'
+ VMAXT     7 2027    93.080 '%'
+ VMAXT     8 2027    89.830 '%'
+ VMAXT     9 2027    86.690 '%'
+ VMAXT    10 2027    83.690 '%'
+ VMAXT     3 2028    91.570 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT     6 2028    96.680 '%'
+ VMAXT     7 2028    93.080 '%'
+ VMAXT     8 2028    89.830 '%'
+ VMAXT     9 2028    86.690 '%'
+ VMAXT    10 2028    83.690 '%'
+ VMAXT     3 2029    91.570 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT     6 2029    96.680 '%'
+ VMAXT     7 2029    93.080 '%'
+ VMAXT     8 2029    89.830 '%'
+ VMAXT     9 2029    86.690 '%'
+ VMAXT    10 2029    83.690 '%'
+ VMAXT     3 2030    91.570 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT     6 2030    96.680 '%'
+ VMAXT     7 2030    93.080 '%'
+ VMAXT     8 2030    89.830 '%'
+ VMAXT     9 2030    86.690 '%'
+ VMAXT    10 2030    83.690 '%'
+ VMINT     3 2026    17.890 '%'
+ VAZMINT   3 2026     5.500
+ USINA    135                               P. ESTRELA          
+ VOLMIN      95.370 'h'
+ VOLMAX      95.370 'h'
+ VOLCOTA  256.72 0 0 0 0
+ USINA    148                               IRAPE               
+ VMAXT     3 2026    96.700 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    93.400 '%'
+ VMAXT    12 2026    86.700 '%'
+ VMAXT     1 2027    89.100 '%'
+ VMAXT     2 2027    93.400 '%'
+ VMAXT     3 2027    96.700 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    93.400 '%'
+ VMAXT    12 2027    86.700 '%'
+ VMAXT     1 2028    89.100 '%'
+ VMAXT     2 2028    93.400 '%'
+ VMAXT     3 2028    96.700 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    93.400 '%'
+ VMAXT    12 2028    86.700 '%'
+ VMAXT     1 2029    89.100 '%'
+ VMAXT     2 2029    93.400 '%'
+ VMAXT     3 2029    96.700 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    93.400 '%'
+ VMAXT    12 2029    86.700 '%'
+ VMAXT     1 2030    89.100 '%'
+ VMAXT     2 2030    93.400 '%'
+ VMAXT     3 2030    96.700 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    93.400 '%'
+ VMAXT    12 2030    86.700 '%'
+ VAZMINT   3 2026    23.400
+ USINA    155                               RETIRO BAIXO        
+ VAZMINT   3 2026    27.670
+ USINA    156                               TRES MARIAS         
+ VMAXT     3 2026    95.100 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    83.500 '%'
+ VMAXT    12 2026    68.100 '%'
+ VMAXT     1 2027    77.900 '%'
+ VMAXT     2 2027    89.500 '%'
+ VMAXT     3 2027    95.100 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    83.500 '%'
+ VMAXT    12 2027    68.100 '%'
+ VMAXT     1 2028    77.900 '%'
+ VMAXT     2 2028    89.500 '%'
+ VMAXT     3 2028    95.100 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    83.500 '%'
+ VMAXT    12 2028    68.100 '%'
+ VMAXT     1 2029    77.900 '%'
+ VMAXT     2 2029    89.500 '%'
+ VMAXT     3 2029    95.100 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    83.500 '%'
+ VMAXT    12 2029    68.100 '%'
+ VMAXT     1 2030    77.900 '%'
+ VMAXT     2 2030    89.500 '%'
+ VMAXT     3 2030    95.100 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    83.500 '%'
+ VMAXT    12 2030    68.100 '%'
+ VAZMINT   3 2026   150.000
+ USINA    162                               QUEIMADO            
+ VMAXT     3 2026    97.400 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    82.000 '%'
+ VMAXT    12 2026    84.500 '%'
+ VMAXT     1 2027    89.700 '%'
+ VMAXT     2 2027    92.200 '%'
+ VMAXT     3 2027    97.400 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    82.000 '%'
+ VMAXT    12 2027    84.500 '%'
+ VMAXT     1 2028    89.700 '%'
+ VMAXT     2 2028    92.200 '%'
+ VMAXT     3 2028    97.400 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    82.000 '%'
+ VMAXT    12 2028    84.500 '%'
+ VMAXT     1 2029    89.700 '%'
+ VMAXT     2 2029    92.200 '%'
+ VMAXT     3 2029    97.400 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    82.000 '%'
+ VMAXT    12 2029    84.500 '%'
+ VMAXT     1 2030    89.700 '%'
+ VMAXT     2 2030    92.200 '%'
+ VMAXT     3 2030    97.400 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    82.000 '%'
+ VMAXT    12 2030    84.500 '%'
+ VAZMINT   3 2026     8.800
+ VAZMINT   5 2026    17.000
+ VAZMINT  11 2026     8.800
+ VAZMINT   5 2027    17.000
+ VAZMINT  11 2027     8.800
+ VAZMINT   5 2028    17.000
+ VAZMINT  11 2028     8.800
+ VAZMINT   5 2029    17.000
+ VAZMINT  11 2029     8.800
+ VAZMINT   5 2030    17.000
+ VAZMINT  11 2030     8.800
+ USINA    133                               P. PASSOS           
+ VAZMIN                     120
+ USINA    285                               JIRAU               
+ CFUGA     3 2026    75.400
+ CFUGA     4 2026    74.830
+ CFUGA     5 2026    74.010
+ CFUGA     6 2026    72.840
+ CFUGA     7 2026    71.820
+ CFUGA     8 2026    71.140
+ CFUGA     9 2026    70.740
+ CFUGA    10 2026    70.760
+ CFUGA    11 2026    71.270
+ CFUGA    12 2026    72.220
+ CFUGA     1 2027    73.690
+ CFUGA     2 2027    74.510
+ CFUGA     3 2027    75.400
+ CFUGA     4 2027    74.830
+ CFUGA     5 2027    74.010
+ CFUGA     6 2027    72.840
+ CFUGA     7 2027    71.820
+ CFUGA     8 2027    71.140
+ CFUGA     9 2027    70.740
+ CFUGA    10 2027    70.760
+ CFUGA    11 2027    71.270
+ CFUGA    12 2027    72.220
+ CFUGA     1 2028    73.690
+ CFUGA     2 2028    74.510
+ CFUGA     3 2028    75.400
+ CFUGA     4 2028    74.830
+ CFUGA     5 2028    74.010
+ CFUGA     6 2028    72.840
+ CFUGA     7 2028    71.820
+ CFUGA     8 2028    71.140
+ CFUGA     9 2028    70.740
+ CFUGA    10 2028    70.760
+ CFUGA    11 2028    71.270
+ CFUGA    12 2028    72.220
+ CFUGA     1 2029    73.690
+ CFUGA     2 2029    74.510
+ CFUGA     3 2029    75.400
+ CFUGA     4 2029    74.830
+ CFUGA     5 2029    74.010
+ CFUGA     6 2029    72.840
+ CFUGA     7 2029    71.820
+ CFUGA     8 2029    71.140
+ CFUGA     9 2029    70.740
+ CFUGA    10 2029    70.760
+ CFUGA    11 2029    71.270
+ CFUGA    12 2029    72.220
+ CFUGA     1 2030    73.690
+ CFUGA     2 2030    74.510
+ CFUGA     3 2030    75.400
+ CFUGA     4 2030    74.830
+ CFUGA     5 2030    74.010
+ CFUGA     6 2030    72.840
+ CFUGA     7 2030    71.820
+ CFUGA     8 2030    71.140
+ CFUGA     9 2030    70.740
+ CFUGA    10 2030    70.760
+ CFUGA    11 2030    71.270
+ CFUGA    12 2030    72.770
+ USINA    287                               STO ANTONIO         
+ CFUGA     3 2026    59.220
+ CFUGA     4 2026    58.500
+ CFUGA     5 2026    56.350
+ CFUGA     6 2026    54.470
+ CFUGA     7 2026    51.350
+ CFUGA     8 2026    48.110
+ CFUGA     9 2026    46.600
+ CFUGA    10 2026    46.940
+ CFUGA    11 2026    49.170
+ CFUGA    12 2026    53.350
+ CFUGA     1 2027    56.150
+ CFUGA     2 2027    57.540
+ CFUGA     3 2027    59.220
+ CFUGA     4 2027    58.500
+ CFUGA     5 2027    56.350
+ CFUGA     6 2027    54.470
+ CFUGA     7 2027    51.350
+ CFUGA     8 2027    48.110
+ CFUGA     9 2027    46.600
+ CFUGA    10 2027    46.940
+ CFUGA    11 2027    49.170
+ CFUGA    12 2027    53.350
+ CFUGA     1 2028    56.150
+ CFUGA     2 2028    57.540
+ CFUGA     3 2028    59.220
+ CFUGA     4 2028    58.500
+ CFUGA     5 2028    56.350
+ CFUGA     6 2028    54.470
+ CFUGA     7 2028    51.350
+ CFUGA     8 2028    48.110
+ CFUGA     9 2028    46.600
+ CFUGA    10 2028    46.940
+ CFUGA    11 2028    49.170
+ CFUGA    12 2028    53.350
+ CFUGA     1 2029    56.150
+ CFUGA     2 2029    57.540
+ CFUGA     3 2029    59.220
+ CFUGA     4 2029    58.500
+ CFUGA     5 2029    56.350
+ CFUGA     6 2029    54.470
+ CFUGA     7 2029    51.350
+ CFUGA     8 2029    48.110
+ CFUGA     9 2029    46.600
+ CFUGA    10 2029    46.940
+ CFUGA    11 2029    49.170
+ CFUGA    12 2029    53.350
+ CFUGA     1 2030    56.150
+ CFUGA     2 2030    57.540
+ CFUGA     3 2030    59.220
+ CFUGA     4 2030    58.500
+ CFUGA     5 2030    56.350
+ CFUGA     6 2030    54.470
+ CFUGA     7 2030    51.350
+ CFUGA     8 2030    48.110
+ CFUGA     9 2030    46.600
+ CFUGA    10 2030    46.940
+ CFUGA    11 2030    49.170
+ CFUGA    12 2030    53.150
+ CMONT     3 2026    70.470
+ CMONT     4 2026    70.570
+ CMONT     5 2026    70.790
+ CMONT     6 2026    71.110
+ CMONT     7 2026    71.080
+ CMONT     8 2026    71.000
+ CMONT     9 2026    70.920
+ CMONT    10 2026    70.650
+ CMONT    11 2026    70.660
+ CMONT    12 2026    70.940
+ CMONT     1 2027    70.770
+ CMONT     2 2027    70.490
+ CMONT     3 2027    70.470
+ CMONT     4 2027    70.570
+ CMONT     5 2027    70.790
+ CMONT     6 2027    71.110
+ CMONT     7 2027    71.080
+ CMONT     8 2027    71.000
+ CMONT     9 2027    70.920
+ CMONT    10 2027    70.650
+ CMONT    11 2027    70.660
+ CMONT    12 2027    70.940
+ CMONT     1 2028    70.770
+ CMONT     2 2028    70.490
+ CMONT     3 2028    70.470
+ CMONT     4 2028    70.570
+ CMONT     5 2028    70.790
+ CMONT     6 2028    71.110
+ CMONT     7 2028    71.080
+ CMONT     8 2028    71.000
+ CMONT     9 2028    70.920
+ CMONT    10 2028    70.650
+ CMONT    11 2028    70.660
+ CMONT    12 2028    70.940
+ CMONT     1 2029    70.770
+ CMONT     2 2029    70.490
+ CMONT     3 2029    70.470
+ CMONT     4 2029    70.570
+ CMONT     5 2029    70.790
+ CMONT     6 2029    71.110
+ CMONT     7 2029    71.080
+ CMONT     8 2029    71.000
+ CMONT     9 2029    70.920
+ CMONT    10 2029    70.650
+ CMONT    11 2029    70.660
+ CMONT    12 2029    70.940
+ CMONT     1 2030    70.770
+ CMONT     2 2030    70.490
+ CMONT     3 2030    70.470
+ CMONT     4 2030    70.570
+ CMONT     5 2030    70.790
+ CMONT     6 2030    71.110
+ CMONT     7 2030    71.080
+ CMONT     8 2030    71.000
+ CMONT     9 2030    70.920
+ CMONT    10 2030    70.650
+ CMONT    11 2030    70.660
+ CMONT    12 2030    70.790
+ USINA    227                               SINOP               
+ VAZMIN                     173
+ VMAXT     7 2026    71.720 '%'
+ VMAXT    11 2026   100.000 '%'
+ VMAXT     7 2027    71.720 '%'
+ VMAXT    11 2027   100.000 '%'
+ VMAXT     7 2028    71.720 '%'
+ VMAXT    11 2028   100.000 '%'
+ VMAXT     7 2029    71.720 '%'
+ VMAXT    11 2029   100.000 '%'
+ VMAXT     7 2030    71.720 '%'
+ VMAXT    11 2030   100.000 '%'
+ USINA    229                               TELES PIRES         
+ TURBMINT  3 2026   390.000
+ USINA    251                               SERRA MESA          
+ VAZMINT   3 2026   300.000
+ VAZMINT  12 2026   100.000
+ VAZMINT   6 2027   300.000
+ VAZMINT  12 2027   100.000
+ VAZMINT   6 2028   300.000
+ VAZMINT  12 2028   100.000
+ VAZMINT   6 2029   300.000
+ VAZMINT  12 2029   100.000
+ VAZMINT   6 2030   300.000
+ VAZMINT  12 2030   100.000
+ USINA    252                               CANA BRAVA          
+ VAZMINT   3 2026    90.000
+ USINA    253                               SAO SALVADOR        
+ VAZMIN                      90
+ USINA    257                               PEIXE ANGIC         
+ VAZMINT   3 2026   360.000
+ USINA    261                               LAJEADO             
+ VAZMIN                     255
+ USINA    278                               MANSO               
+ VAZMIN                      80
+ USINA    311                               CACU                
+ VOLMIN     214.080 'h'
+ VOLMAX     214.080 'h'
+ VOLCOTA  476.18 0 0 0 0
+ USINA    34                                I. SOLTEIRA         
+ VOLMIN   15563.630 'h'
+ VAZMIN                    1450
+ VMAXT     3 2026    98.640 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    66.030 '%'
+ VMAXT     2 2027    77.830 '%'
+ VMAXT     3 2027    91.100 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    66.030 '%'
+ VMAXT     2 2028    77.830 '%'
+ VMAXT     3 2028    91.100 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    66.030 '%'
+ VMAXT     2 2029    77.830 '%'
+ VMAXT     3 2029    91.100 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    66.030 '%'
+ VMAXT     2 2030    77.830 '%'
+ VMAXT     3 2030    91.100 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    66.030 '%'
+ VMINT     3 2026    45.890 '%'
+ USINA    45                                JUPIA               
+ VAZMIN                    3300
+ USINA    46                                P. PRIMAVERA        
+ VAZMINT   3 2026  3900.000
+ VAZMINT  11 2026  4600.000
+ USINA    319                               FICT.MAUA           
+ VAZMIN                      60
+ USINA    57                                MAUA                
+ VAZMIN                      60
+ USINA    61                                CAPIVARA            
+ VAZMIN                     276
+ VMAXT    12 2026    93.800 '%'
+ VMAXT     1 2027    83.400 '%'
+ VMAXT     2 2027   100.000 '%'
+ VMAXT    12 2027    93.800 '%'
+ VMAXT     1 2028    83.400 '%'
+ VMAXT     2 2028   100.000 '%'
+ VMAXT    12 2028    93.800 '%'
+ VMAXT     1 2029    83.400 '%'
+ VMAXT     2 2029   100.000 '%'
+ VMAXT    12 2029    93.800 '%'
+ VMAXT     1 2030    83.400 '%'
+ VMAXT     2 2030   100.000 '%'
+ VMAXT    12 2030    93.800 '%'
+ USINA    62                                TAQUARUCU           
+ VAZMIN                     290
+ USINA    63                                ROSANA              
+ VAZMIN                     326
+ USINA    73                                JORDAO              
+ VAZMIN                      10
+ USINA    77                                SLT.SANTIAGO        
+ VMAXT     5 2026    85.800 '%'
+ VMAXT     7 2026    87.640 '%'
+ VMAXT     9 2026   100.000 '%'
+ VMAXT     5 2027    85.800 '%'
+ VMAXT     7 2027   100.000 '%'
+ VMAXT     5 2028    85.800 '%'
+ VMAXT     7 2028   100.000 '%'
+ VMAXT     5 2029    85.800 '%'
+ VMAXT     7 2029   100.000 '%'
+ VMAXT     5 2030    85.800 '%'
+ VMAXT     7 2030   100.000 '%'
+ USINA    78                                SALTO OSORIO        
+ VAZMINT   3 2026   200.000
+ USINA    82                                SALTO CAXIAS        
+ VAZMIN                     200
+ USINA    83                                BAIXO IGUACU        
+ VAZMIN                     350
+ USINA    88                                SAO ROQUE           
+ VAZMINT   3 2026    13.700
+ TURBMINT  3 2026    56.000
+ USINA    89                                GARIBALDI           
+ TURBMINT  3 2026   116.000
+ USINA    91                                MACHADINHO          
+ VAZMINT   3 2026   120.000
+ USINA    92                                ITA                 
+ VAZMIN                     150
+ USINA    103                               FOZ CHAPECO         
+ VAZMIN                     200
+ USINA    95                                QUEBRA QUEIX        
+ VAZMINT   3 2026     0.500
+ USINA    111                               PASSO REAL          
+ VMAXT     3 2026    88.300 '%'
+ VMAXT     4 2026    77.000 '%'
+ VMAXT     6 2026    82.100 '%'
+ VMAXT     7 2026    90.100 '%'
+ VMAXT     8 2026    78.200 '%'
+ VMAXT     9 2026    80.300 '%'
+ VMAXT    11 2026    88.300 '%'
+ VMAXT     1 2027    91.000 '%'
+ VMAXT     2 2027    88.300 '%'
+ VMAXT     4 2027    77.000 '%'
+ VMAXT     6 2027    82.100 '%'
+ VMAXT     7 2027    90.100 '%'
+ VMAXT     8 2027    78.200 '%'
+ VMAXT     9 2027    80.300 '%'
+ VMAXT    11 2027    88.300 '%'
+ VMAXT     1 2028    91.000 '%'
+ VMAXT     2 2028    88.300 '%'
+ VMAXT     4 2028    77.000 '%'
+ VMAXT     6 2028    82.100 '%'
+ VMAXT     7 2028    90.100 '%'
+ VMAXT     8 2028    78.200 '%'
+ VMAXT     9 2028    80.300 '%'
+ VMAXT    11 2028    88.300 '%'
+ VMAXT     1 2029    91.000 '%'
+ VMAXT     2 2029    88.300 '%'
+ VMAXT     4 2029    77.000 '%'
+ VMAXT     6 2029    82.100 '%'
+ VMAXT     7 2029    90.100 '%'
+ VMAXT     8 2029    78.200 '%'
+ VMAXT     9 2029    80.300 '%'
+ VMAXT    11 2029    88.300 '%'
+ VMAXT     1 2030    91.000 '%'
+ VMAXT     2 2030    88.300 '%'
+ VMAXT     4 2030    77.000 '%'
+ VMAXT     6 2030    82.100 '%'
+ VMAXT     7 2030    90.100 '%'
+ VMAXT     8 2030    78.200 '%'
+ VMAXT     9 2030    80.300 '%'
+ VMAXT    11 2030    88.300 '%'
+ USINA    114                               D. FRANCISCA        
+ VAZMINT   3 2026    14.800
+ USINA    115                               G.P. SOUZA          
+ VMAXT     3 2026    90.500 '%'
+ TURBMINT  3 2026     2.400
+ USINA    190                               B. ESPERANCA        
+ VAZMIN                     240
+ VMAXT     3 2026    66.500 '%'
+ VMAXT     4 2026    79.000 '%'
+ VMAXT     5 2026   100.000 '%'
+ VMAXT    11 2026    67.500 '%'
+ VMAXT    12 2026    64.900 '%'
+ VMAXT     1 2027    63.900 '%'
+ VMAXT     2 2027    64.900 '%'
+ VMAXT     3 2027    66.500 '%'
+ VMAXT     4 2027    79.000 '%'
+ VMAXT     5 2027   100.000 '%'
+ VMAXT    11 2027    67.500 '%'
+ VMAXT    12 2027    64.900 '%'
+ VMAXT     1 2028    63.900 '%'
+ VMAXT     2 2028    64.900 '%'
+ VMAXT     3 2028    66.500 '%'
+ VMAXT     4 2028    79.000 '%'
+ VMAXT     5 2028   100.000 '%'
+ VMAXT    11 2028    67.500 '%'
+ VMAXT    12 2028    64.900 '%'
+ VMAXT     1 2029    63.900 '%'
+ VMAXT     2 2029    64.900 '%'
+ VMAXT     3 2029    66.500 '%'
+ VMAXT     4 2029    79.000 '%'
+ VMAXT     5 2029   100.000 '%'
+ VMAXT    11 2029    67.500 '%'
+ VMAXT    12 2029    64.900 '%'
+ VMAXT     1 2030    63.900 '%'
+ VMAXT     2 2030    64.900 '%'
+ VMAXT     3 2030    66.500 '%'
+ VMAXT     4 2030    79.000 '%'
+ VMAXT     5 2030   100.000 '%'
+ VMAXT    11 2030    67.500 '%'
+ VMAXT    12 2030    64.900 '%'
+ USINA    294                               FICT.QUEIMAD        
+ VMAXT     3 2026    97.400 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    82.000 '%'
+ VMAXT    12 2026    84.500 '%'
+ VMAXT     1 2027    89.700 '%'
+ VMAXT     2 2027    92.200 '%'
+ VMAXT     3 2027    97.400 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    82.000 '%'
+ VMAXT    12 2027    84.500 '%'
+ VMAXT     1 2028    89.700 '%'
+ VMAXT     2 2028    92.200 '%'
+ VMAXT     3 2028    97.400 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    82.000 '%'
+ VMAXT    12 2028    84.500 '%'
+ VMAXT     1 2029    89.700 '%'
+ VMAXT     2 2029    92.200 '%'
+ VMAXT     3 2029    97.400 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    82.000 '%'
+ VMAXT    12 2029    84.500 '%'
+ VMAXT     1 2030    89.700 '%'
+ VMAXT     2 2030    92.200 '%'
+ VMAXT     3 2030    97.400 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    82.000 '%'
+ VMAXT    12 2030    84.500 '%'
+ VAZMINT   3 2026     8.800
+ VAZMINT   5 2026    17.000
+ VAZMINT  11 2026     8.800
+ VAZMINT   5 2027    17.000
+ VAZMINT  11 2027     8.800
+ VAZMINT   5 2028    17.000
+ VAZMINT  11 2028     8.800
+ VAZMINT   5 2029    17.000
+ VAZMINT  11 2029     8.800
+ VAZMINT   5 2030    17.000
+ VAZMINT  11 2030     8.800
+ USINA    298                               FICT.IRAPE          
+ VMAXT     3 2026    96.700 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    93.400 '%'
+ VMAXT    12 2026    86.700 '%'
+ VMAXT     1 2027    89.100 '%'
+ VMAXT     2 2027    93.400 '%'
+ VMAXT     3 2027    96.700 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    93.400 '%'
+ VMAXT    12 2027    86.700 '%'
+ VMAXT     1 2028    89.100 '%'
+ VMAXT     2 2028    93.400 '%'
+ VMAXT     3 2028    96.700 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    93.400 '%'
+ VMAXT    12 2028    86.700 '%'
+ VMAXT     1 2029    89.100 '%'
+ VMAXT     2 2029    93.400 '%'
+ VMAXT     3 2029    96.700 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    93.400 '%'
+ VMAXT    12 2029    86.700 '%'
+ VMAXT     1 2030    89.100 '%'
+ VMAXT     2 2030    93.400 '%'
+ VMAXT     3 2030    96.700 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    93.400 '%'
+ VMAXT    12 2030    86.700 '%'
+ VAZMINT   3 2026    23.400
+ USINA    154                               ITAPEBI             
+ VAZMIN                      40
+ USINA    308                               FICT.RETIRO         
+ VAZMINT   3 2026    27.670
+ USINA    295                               FICT.TRES MA        
+ VMAXT     3 2026    95.100 '%'
+ VMAXT     4 2026   100.000 '%'
+ VMAXT    11 2026    83.500 '%'
+ VMAXT    12 2026    68.100 '%'
+ VMAXT     1 2027    77.900 '%'
+ VMAXT     2 2027    89.500 '%'
+ VMAXT     3 2027    95.100 '%'
+ VMAXT     4 2027   100.000 '%'
+ VMAXT    11 2027    83.500 '%'
+ VMAXT    12 2027    68.100 '%'
+ VMAXT     1 2028    77.900 '%'
+ VMAXT     2 2028    89.500 '%'
+ VMAXT     3 2028    95.100 '%'
+ VMAXT     4 2028   100.000 '%'
+ VMAXT    11 2028    83.500 '%'
+ VMAXT    12 2028    68.100 '%'
+ VMAXT     1 2029    77.900 '%'
+ VMAXT     2 2029    89.500 '%'
+ VMAXT     3 2029    95.100 '%'
+ VMAXT     4 2029   100.000 '%'
+ VMAXT    11 2029    83.500 '%'
+ VMAXT    12 2029    68.100 '%'
+ VMAXT     1 2030    77.900 '%'
+ VMAXT     2 2030    89.500 '%'
+ VMAXT     3 2030    95.100 '%'
+ VMAXT     4 2030   100.000 '%'
+ VMAXT    11 2030    83.500 '%'
+ VMAXT    12 2030    68.100 '%'
+ VAZMINT   3 2026   150.000
+ USINA    169                               SOBRADINHO          
+ VAZMIN                     800
+ VMAXT     3 2026    89.200 '%'
+ VMAXT     4 2026    93.600 '%'
+ VMAXT     5 2026   100.000 '%'
+ VMAXT    11 2026    88.900 '%'
+ VMAXT    12 2026    78.300 '%'
+ VMAXT     1 2027    78.000 '%'
+ VMAXT     2 2027    83.500 '%'
+ VMAXT     3 2027    89.200 '%'
+ VMAXT     4 2027    93.600 '%'
+ VMAXT     5 2027   100.000 '%'
+ VMAXT    11 2027    88.900 '%'
+ VMAXT    12 2027    78.300 '%'
+ VMAXT     1 2028    78.000 '%'
+ VMAXT     2 2028    83.500 '%'
+ VMAXT     3 2028    89.200 '%'
+ VMAXT     4 2028    93.600 '%'
+ VMAXT     5 2028   100.000 '%'
+ VMAXT    11 2028    88.900 '%'
+ VMAXT    12 2028    78.300 '%'
+ VMAXT     1 2029    78.000 '%'
+ VMAXT     2 2029    83.500 '%'
+ VMAXT     3 2029    89.200 '%'
+ VMAXT     4 2029    93.600 '%'
+ VMAXT     5 2029   100.000 '%'
+ VMAXT    11 2029    88.900 '%'
+ VMAXT    12 2029    78.300 '%'
+ VMAXT     1 2030    78.000 '%'
+ VMAXT     2 2030    83.500 '%'
+ VMAXT     3 2030    89.200 '%'
+ VMAXT     4 2030    93.600 '%'
+ VMAXT     5 2030   100.000 '%'
+ VMAXT    11 2030    88.900 '%'
+ VMAXT    12 2030    78.300 '%'
+ USINA    172                               ITAPARICA           
+ VMAXT     3 2026    55.100 '%'
+ VMAXT     4 2026    90.900 '%'
+ VMAXT     5 2026   100.000 '%'
+ VMAXT    11 2026    77.700 '%'
+ VMAXT    12 2026    54.900 '%'
+ VMAXT     3 2027    55.100 '%'
+ VMAXT     4 2027    90.900 '%'
+ VMAXT     5 2027   100.000 '%'
+ VMAXT    11 2027    77.700 '%'
+ VMAXT    12 2027    54.900 '%'
+ VMAXT     3 2028    55.100 '%'
+ VMAXT     4 2028    90.900 '%'
+ VMAXT     5 2028   100.000 '%'
+ VMAXT    11 2028    77.700 '%'
+ VMAXT    12 2028    54.900 '%'
+ VMAXT     3 2029    55.100 '%'
+ VMAXT     4 2029    90.900 '%'
+ VMAXT     5 2029   100.000 '%'
+ VMAXT    11 2029    77.700 '%'
+ VMAXT    12 2029    54.900 '%'
+ VMAXT     3 2030    55.100 '%'
+ VMAXT     4 2030    90.900 '%'
+ VMAXT     5 2030   100.000 '%'
+ VMAXT    11 2030    77.700 '%'
+ VMAXT    12 2030    54.900 '%'
+ VMINT     3 2026    30.000 '%'
+ VMINT     5 2026     0.000 '%'
+ VAZMINT   3 2027   800.000
+ USINA    176                               COMP PAF-MOX        
+ POTEFE    1347.200   2
+ VAZMINT   3 2027   800.000
+ USINA    178                               XINGO               
+ VAZMINT   3 2026  1100.000
+ VAZMINT   5 2026   800.000
+ TURBMAXT  3 2026  2300.000
+ TURBMAXT  4 2026  1800.000
+ TURBMAXT  5 2026 99999.000
+ USINA    288                               BELO MONTE          
+ CMONT     3 2026    96.910
+ CMONT     4 2026    96.890
+ CMONT     5 2026    96.760
+ CMONT     6 2026    96.820
+ CMONT     7 2026    96.980
+ CMONT     8 2026    97.000
+ CMONT     9 2026    96.440
+ CMONT    10 2026    95.320
+ CMONT    11 2026    96.010
+ CMONT    12 2026    96.780
+ CMONT     1 2027    96.900
+ CMONT     2 2027    96.870
+ CMONT     3 2027    96.910
+ CMONT     4 2027    96.890
+ CMONT     5 2027    96.760
+ CMONT     6 2027    96.820
+ CMONT     7 2027    96.980
+ CMONT     8 2027    97.000
+ CMONT     9 2027    96.440
+ CMONT    10 2027    95.320
+ CMONT    11 2027    96.010
+ CMONT    12 2027    96.780
+ CMONT     1 2028    96.900
+ CMONT     2 2028    96.870
+ CMONT     3 2028    96.910
+ CMONT     4 2028    96.890
+ CMONT     5 2028    96.760
+ CMONT     6 2028    96.820
+ CMONT     7 2028    96.980
+ CMONT     8 2028    97.000
+ CMONT     9 2028    96.440
+ CMONT    10 2028    95.320
+ CMONT    11 2028    96.010
+ CMONT    12 2028    96.780
+ CMONT     1 2029    96.900
+ CMONT     2 2029    96.870
+ CMONT     3 2029    96.910
+ CMONT     4 2029    96.890
+ CMONT     5 2029    96.760
+ CMONT     6 2029    96.820
+ CMONT     7 2029    96.980
+ CMONT     8 2029    97.000
+ CMONT     9 2029    96.440
+ CMONT    10 2029    95.320
+ CMONT    11 2029    96.010
+ CMONT    12 2029    96.780
+ CMONT     1 2030    96.900
+ CMONT     2 2030    96.870
+ CMONT     3 2030    96.910
+ CMONT     4 2030    96.890
+ CMONT     5 2030    96.760
+ CMONT     6 2030    96.820
+ CMONT     7 2030    96.980
+ CMONT     8 2030    97.000
+ CMONT     9 2030    96.440
+ CMONT    10 2030    95.320
+ CMONT    11 2030    96.010
+ CMONT    12 2030    96.640
+ USINA    291                               FICT.SERRA M        
+ VOLMAX      55.000 '%'
+ VAZMINT   3 2026   300.000
+ VAZMINT  12 2026   100.000
+ VAZMINT   6 2027   300.000
+ VAZMINT  12 2027   100.000
+ VAZMINT   6 2028   300.000
+ VAZMINT  12 2028   100.000
+ VAZMINT   6 2029   300.000
+ VAZMINT  12 2029   100.000
+ VAZMINT   6 2030   300.000
+ VAZMINT  12 2030   100.000
+ USINA    292                               FICT.CANA BR        
+ VAZMINT   3 2026    90.000
+ USINA    306                               FICT.SAO SAL        
+ VAZMIN                      90
+ USINA    303                               FICT.PEIXE A        
+ VAZMINT   3 2026   360.000
+ USINA    302                               FICT.LAJEADO        
+ VAZMIN                     255
+ USINA    267                               ESTREITO TOC        
+ VAZMIN                     744
+ USINA    275                               TUCURUI             
+ NUMCNJ     3
+ NUMMAQ     2   1
+ NUMMAQ    12   2
+ NUMMAQ    10   3
+ VAZMIN                    2000
+ CFUGA     3 2026     7.510
+ CFUGA     4 2026     9.200
+ CFUGA     5 2026     9.990
+ CFUGA     6 2026     6.870
+ CFUGA     7 2026     5.450
+ CFUGA     1 2027     7.340
+ CFUGA     2 2027     9.150
+ CFUGA     3 2027    10.860
+ CFUGA     4 2027    11.490
+ CFUGA     5 2027     9.990
+ CFUGA     6 2027     6.870
+ CFUGA     7 2027     5.450
+ CFUGA     1 2028     7.340
+ CFUGA     2 2028     9.150
+ CFUGA     3 2028    10.860
+ CFUGA     4 2028    11.490
+ CFUGA     5 2028     9.990
+ CFUGA     6 2028     6.870
+ CFUGA     7 2028     5.450
+ CFUGA     1 2029     7.340
+ CFUGA     2 2029     9.150
+ CFUGA     3 2029    10.860
+ CFUGA     4 2029    11.490
+ CFUGA     5 2029     9.990
+ CFUGA     6 2029     6.870
+ CFUGA     7 2029     5.450
+ CFUGA     1 2030     7.340
+ CFUGA     2 2030     9.150
+ CFUGA     3 2030    10.860
+ CFUGA     4 2030    11.490
+ CFUGA     5 2030     9.990
+ CFUGA     6 2030     6.870
+ CFUGA     7 2030     5.450
+ CFUGA    12 2030     7.360
+ USINA    314                               PIMENTAL            
+ CMONT     3 2026    96.910
+ CMONT     4 2026    96.890
+ CMONT     5 2026    96.760
+ CMONT     6 2026    96.820
+ CMONT     7 2026    96.980
+ CMONT     8 2026    97.000
+ CMONT     9 2026    96.440
+ CMONT    10 2026    95.320
+ CMONT    11 2026    96.010
+ CMONT    12 2026    96.780
+ CMONT     1 2027    96.900
+ CMONT     2 2027    96.870
+ CMONT     3 2027    96.910
+ CMONT     4 2027    96.890
+ CMONT     5 2027    96.760
+ CMONT     6 2027    96.820
+ CMONT     7 2027    96.980
+ CMONT     8 2027    97.000
+ CMONT     9 2027    96.440
+ CMONT    10 2027    95.320
+ CMONT    11 2027    96.010
+ CMONT    12 2027    96.780
+ CMONT     1 2028    96.900
+ CMONT     2 2028    96.870
+ CMONT     3 2028    96.910
+ CMONT     4 2028    96.890
+ CMONT     5 2028    96.760
+ CMONT     6 2028    96.820
+ CMONT     7 2028    96.980
+ CMONT     8 2028    97.000
+ CMONT     9 2028    96.440
+ CMONT    10 2028    95.320
+ CMONT    11 2028    96.010
+ CMONT    12 2028    96.780
+ CMONT     1 2029    96.900
+ CMONT     2 2029    96.870
+ CMONT     3 2029    96.910
+ CMONT     4 2029    96.890
+ CMONT     5 2029    96.760
+ CMONT     6 2029    96.820
+ CMONT     7 2029    96.980
+ CMONT     8 2029    97.000
+ CMONT     9 2029    96.440
+ CMONT    10 2029    95.320
+ CMONT    11 2029    96.010
+ CMONT    12 2029    96.780
+ CMONT     1 2030    96.900
+ CMONT     2 2030    96.870
+ CMONT     3 2030    96.910
+ CMONT     4 2030    96.890
+ CMONT     5 2030    96.760
+ CMONT     6 2030    96.820
+ CMONT     7 2030    96.980
+ CMONT     8 2030    97.000
+ CMONT     9 2030    96.440
+ CMONT    10 2030    95.320
+ CMONT    11 2030    96.010
+ CMONT    12 2030    96.640

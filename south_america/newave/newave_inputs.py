@@ -1,0 +1,265 @@
+"""Inputs for the NEWAVE-style model (BRAZIL_NEWAVE_MODEL.py).
+
+Structure from the CC0 NEWAVE deck in deck_pmo_2026_03/ (PMO March 2026), read with the open-source `inewave`
+parser; fast-moving inputs from ONS open data (S3 bucket ons-aws-prod-opendata):
+  ear_ree_di             stored energy per REE (initial storage, maximum)            MWmonth
+  ena_ree_di             natural energy inflow per REE, daily, 2016 on               MWmed
+  cvu_usitermica_se      thermal variable cost per PMO revision (code = deck plant)  R$/MWh
+
+Everything is aggregated to NEWAVE's 12 equivalent reservoirs (REE) in 4 submarkets plus the fictitious node 11
+(Imperatriz), monthly. See the notes in BRAZIL_NEWAVE_MODEL.py for every simplification.
+"""
+import glob
+import io
+import os
+from datetime import date
+
+import numpy as np
+import pandas as pd
+import requests
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DECK = os.path.join(HERE, "deck_pmo_2026_03")
+S3 = "https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/"
+SUBMARKETS = {1: "SE/CO", 2: "S", 3: "NE", 4: "N"}
+FICT = 11
+# deck REE code -> ONS REE name
+REE_ONS = {1: "SUDESTE", 6: "MADEIRA", 7: "TELES PIRES", 5: "ITAIPU", 10: "PARANA", 12: "PARANAPANEMA",
+           2: "SUL", 11: "IGUACU", 3: "NORDESTE", 4: "NORTE", 8: "BELO MONTE", 9: "MANAUS-AMAPA"}
+
+
+def _nw():
+    import inewave.newave as nw   # noqa: WPS433 (imported here so the module loads without it)
+    return nw
+
+
+def _num(s):
+    return pd.to_numeric(pd.Series(s).astype(str), errors="coerce").values
+
+
+def ons_parquet(dataset, name, cache_dir=None):
+    """One ONS parquet; cached in cache_dir if given."""
+    if cache_dir:
+        p = os.path.join(cache_dir, f"{name}.parquet")
+        if os.path.exists(p):
+            return pd.read_parquet(p)
+    r = requests.get(f"{S3}{dataset}/{name}.parquet", timeout=300)
+    if r.status_code in (403, 404):
+        return None
+    r.raise_for_status()
+    if cache_dir:
+        os.makedirs(cache_dir, exist_ok=True)
+        with open(os.path.join(cache_dir, f"{name}.parquet"), "wb") as f:
+            f.write(r.content)
+    return pd.read_parquet(io.BytesIO(r.content))
+
+
+# ------------------------------------------------------------------ hydro
+def ree_table():
+    nw = _nw()
+    r = nw.Ree.read(os.path.join(DECK, "ree.dat")).rees
+    r = r.rename(columns={"codigo": "ree", "nome": "name", "submercado": "submarket"})[["ree", "name", "submarket"]]
+    r["ons_name"] = r.ree.map(REE_ONS)
+    return r.set_index("ree")
+
+
+def hydro_plants():
+    """confhd plants with productivity (MW per m3/s at nominal head), installed MW, availability."""
+    nw = _nw()
+    c = nw.Confhd.read(os.path.join(DECK, "confhd.dat")).usinas.set_index("codigo_usina")
+    h = nw.Hidr.read(os.path.join(DECK, "hidr.dat")).cadastro
+    rows = []
+    for i in c.index:
+        r = h.loc[i]
+        n = int(r.numero_conjuntos_maquinas or 0)
+        mw, heads = 0.0, []
+        for k in range(1, 6):
+            m = r[f"maquinas_conjunto_{k}"] or 0
+            if k <= n and m > 0:
+                mw += m * (r[f"potencia_nominal_conjunto_{k}"] or 0)
+                heads.append(r[f"queda_nominal_conjunto_{k}"] or 0)
+        head = float(np.mean(heads)) if heads else 0.0
+        avail = (1 - (r.teif or 0) / 100) * (1 - (r.ip or 0) / 100)
+        rows.append(dict(plant=i, name=c.at[i, "nome_usina"], ree=c.at[i, "ree"], posto=c.at[i, "posto"],
+                         downstream=c.at[i, "codigo_usina_jusante"], status=c.at[i, "usina_existente"],
+                         rho=float((r.produtibilidade_especifica or 0) * head), mw=float(mw), avail=float(avail)))
+    return pd.DataFrame(rows).set_index("plant")
+
+
+def rebuilt_ena(plants):
+    """Monthly REE energy inflow 1931 on from the deck's natural flows (vazoes.dat): each plant's incremental
+    natural flow x the productivity of that plant and the plants below it in the same REE (MWmed, uncalibrated)."""
+    nw = _nw()
+    v = nw.Vazoes.read(os.path.join(DECK, "vazoes.dat")).vazoes
+    v.index = pd.date_range("1931-01-01", periods=len(v), freq="MS")
+    v = v[v.sum(axis=1) > 0].astype(float)
+
+    def acc(i):
+        tot, j, seen, r0 = 0.0, i, set(), plants.at[i, "ree"]
+        while j in plants.index and j not in seen:
+            seen.add(j)
+            if plants.at[j, "ree"] == r0:
+                tot += plants.at[j, "rho"]
+            j = plants.at[j, "downstream"]
+        return tot
+
+    up = {i: [k for k in plants.index if plants.at[k, "downstream"] == i] for i in plants.index}
+    ena = pd.DataFrame(0.0, index=v.index, columns=sorted(plants.ree.unique()))
+    for i in plants.index:
+        p = plants.at[i, "posto"]
+        if p not in v.columns:
+            continue
+        inc = v[p] - sum(v[plants.at[k, "posto"]] for k in up[i] if plants.at[k, "posto"] in v.columns)
+        ena[plants.at[i, "ree"]] += inc * acc(i)
+    return ena
+
+
+def ons_ena_monthly(cache_dir=None, first_year=2016):
+    frames = []
+    for y in range(first_year, date.today().year + 1):
+        d = ons_parquet("ena_ree_di", f"ENA_DIARIO_REE_{y}", cache_dir)
+        if d is not None:
+            frames.append(d)
+    d = pd.concat(frames)
+    d["day"] = pd.to_datetime(d.ena_data)
+    d["x"] = _num(d.ena_bruta_ree_mwmed)
+    daily = d.pivot_table(index="day", columns="nom_reservatorioee", values="x", aggfunc="mean")
+    m = daily.resample("MS").mean()
+    n = daily.resample("MS").count().min(axis=1)
+    full = m.index.map(lambda t: t.days_in_month)
+    m = m[n.values >= full - 1]   # complete months only (one missing day allowed)
+    return m, daily
+
+
+def ena_history(ree, plants, cache_dir=None):
+    """Calibrated monthly ENA history per REE (MWmed): rebuilt 1931-2015 x (least-squares scale vs ONS on the
+    overlap), ONS's own monthly means from 2016. Returns (history, calibration table)."""
+    raw = rebuilt_ena(plants)
+    ons, _ = ons_ena_monthly(cache_dir)
+    hist, cal = {}, []
+    for r in ree.index:
+        n = ree.at[r, "ons_name"]
+        o = ons[n].dropna()
+        j = pd.concat([raw[r], o], axis=1, join="inner").dropna()
+        j = j[j.iloc[:, 0] != 0]
+        k = float((j.iloc[:, 0] * j.iloc[:, 1]).sum() / (j.iloc[:, 0] ** 2).sum())
+        fit = k * j.iloc[:, 0]
+        r2 = 1 - ((j.iloc[:, 1] - fit) ** 2).sum() / ((j.iloc[:, 1] - j.iloc[:, 1].mean()) ** 2).sum()
+        s = (raw[r] * k)[raw.index < o.index.min()]
+        hist[r] = pd.concat([s, o])
+        cal.append(dict(ree=r, ree_name=n, scale=round(k, 4), r2_overlap=round(float(r2), 3), overlap_months=len(j),
+                        ons_from=o.index.min().date(), ons_to=o.index.max().date()))
+    h = pd.DataFrame(hist).sort_index()
+    return h, pd.DataFrame(cal).set_index("ree")
+
+
+def par1(hist):
+    """Periodic AR(1) per REE on standardised monthly ENA: z_t = phi_m z_{t-1} + e_t; residuals kept by year so
+    the openings keep the spatial correlation between REEs. Returns mu, sd (month x ree), phi (month x ree),
+    residuals (DataFrame indexed by date)."""
+    h = hist.dropna()
+    mu = h.groupby(h.index.month).mean()
+    sd = h.groupby(h.index.month).std()
+    z = (h - mu.reindex(h.index.month).values) / sd.reindex(h.index.month).values
+    zl = z.shift(1)
+    phi = pd.DataFrame(index=range(1, 13), columns=h.columns, dtype=float)
+    for m in range(1, 13):
+        idx = z.index.month == m
+        for r in h.columns:
+            a, b = zl.loc[idx, r], z.loc[idx, r]
+            ok = a.notna() & b.notna()
+            phi.at[m, r] = float((a[ok] * b[ok]).sum() / (a[ok] ** 2).sum())
+    resid = z - zl * phi.reindex(z.index.month).values
+    return mu, sd, phi.clip(-0.95, 0.95), resid.dropna()
+
+
+def ree_state(ree, cache_dir=None):
+    """EAR max and latest stored energy per REE from ONS (MWmonth)."""
+    y = date.today().year
+    d = ons_parquet("ear_ree_di", f"EAR_DIARIO_REE_{y}", cache_dir)
+    if d is None or d.empty:
+        d = ons_parquet("ear_ree_di", f"EAR_DIARIO_REE_{y - 1}", cache_dir)
+    d["day"] = pd.to_datetime(d.ear_data)
+    last = d[d.day == d.day.max()]
+    out = pd.DataFrame(index=ree.index)
+    for r in ree.index:
+        row = last[last.nom_ree == ree.at[r, "ons_name"]]
+        out.at[r, "ear_max"] = float(_num(row.ear_max_ree)[0])
+        out.at[r, "ear_now"] = float(_num(row.ear_verif_ree_mwmes)[0])
+    return out, d.day.max()
+
+
+# ------------------------------------------------------------------ system
+def system_tables():
+    nw = _nw()
+    s = nw.Sistema.read(os.path.join(DECK, "sistema.dat"))
+    load = s.mercado_energia.pivot_table(index="data", columns="codigo_submercado", values="valor", aggfunc="sum")
+    nonsim = s.geracao_usinas_nao_simuladas.pivot_table(index="data", columns="codigo_submercado", values="valor",
+                                                        aggfunc="sum")
+    lim = s.limites_intercambio.copy()
+    lim["frm"] = np.where(lim.sentido == 0, lim.submercado_de, lim.submercado_para)
+    lim["to"] = np.where(lim.sentido == 0, lim.submercado_para, lim.submercado_de)
+    lim = lim.pivot_table(index="data", columns=["frm", "to"], values="valor", aggfunc="max")
+    deficit = float(s.custo_deficit.query("patamar_deficit == 1 and custo > 0").custo.max())
+    return load, nonsim, lim, deficit
+
+
+def by_month(tab, months):
+    """Value for each model month: the deck's value for that month; months after the deck's last year use the same
+    calendar month of the last year (held flat)."""
+    tab = tab.copy()
+    tab = tab[[pd.Timestamp(i).year < 2100 for i in tab.index]]   # the deck's year 9999 = post-study rows
+    tab.index = pd.to_datetime(tab.index)
+    tab = tab[(tab.sum(axis=1) > 0)]
+    out = []
+    for m in months:
+        if m in tab.index:
+            out.append(tab.loc[m])
+        else:
+            same = tab[tab.index.month == m.month]
+            out.append(same.iloc[-1] if len(same) else tab.iloc[-1])
+    return pd.DataFrame(out, index=months)
+
+
+def thermals(cache_dir=None):
+    """Thermal plants: submarket, available MW, minimum MW by deck month index (1-12 first year, 13 after), CVU
+    from the latest ONS PMO revision (deck clast where ONS has none)."""
+    nw = _nw()
+    ct = nw.Conft.read(os.path.join(DECK, "conft.dat")).usinas.set_index("codigo_usina")
+    t = nw.Term.read(os.path.join(DECK, "term.dat")).usinas
+    cl = nw.Clast.read(os.path.join(DECK, "clast.dat")).usinas
+    cl = cl[cl.indice_ano_estudo == 1].set_index("codigo_usina").valor
+    base = t.groupby("codigo_usina").first()
+    gmin = t.pivot_table(index="codigo_usina", columns="mes", values="geracao_minima", aggfunc="first")
+    y = date.today().year
+    cvu_src, cvu_info = {}, "deck clast (PMO Mar 2026)"
+    for yy in (y, y - 1):
+        v = ons_parquet("cvu_usitermica_se", f"CVU_USINA_TERMICA_{yy}", cache_dir)
+        if v is not None and len(v):
+            v = v.sort_values(["ano_referencia", "mes_referencia", "num_revisao", "dat_iniciosemana"])
+            lastkey = v[["ano_referencia", "mes_referencia", "num_revisao"]].iloc[-1]
+            v = v[(v.ano_referencia == lastkey.iloc[0]) & (v.mes_referencia == lastkey.iloc[1])
+                  & (v.num_revisao == lastkey.iloc[2])]
+            cvu_src = v.groupby("cod_usinaplanejamento").val_cvu.last().to_dict()
+            cvu_info = f"ONS {v.nom_semanaoperativa.iloc[-1]} rev {int(lastkey.iloc[2])}"
+            break
+    rows = []
+    for i in base.index:
+        if i not in ct.index:
+            continue
+        b = base.loc[i]
+        avail = b.potencia_instalada * b.fator_capacidade_maximo / 100 * (1 - b.teif / 100) * \
+            (1 - b.indisponibilidade_programada / 100)
+        cvu = cvu_src.get(i, cl.get(i, np.nan))
+        rows.append(dict(plant=i, name=ct.at[i, "nome_usina"].strip(), submarket=int(ct.at[i, "submercado"]),
+                         status=ct.at[i, "usina_existente"], mw_installed=float(b.potencia_instalada),
+                         mw_avail=float(avail), cvu=float(cvu) if pd.notna(cvu) else np.nan,
+                         cvu_source="ONS" if i in cvu_src else "deck",
+                         **{f"gmin_{m}": float(gmin.at[i, m]) if m in gmin.columns else 0.0 for m in range(1, 14)}))
+    th = pd.DataFrame(rows).set_index("plant")
+    th = th[th.cvu.notna()]
+    return th, cvu_info
+
+
+def model_months(start, n):
+    return pd.date_range(start, periods=n, freq="MS")

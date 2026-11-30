@@ -1,0 +1,63 @@
+name: Brazil NEWAVE-style model (SDDP)
+
+# NEWAVE approximation (south_america/BRAZIL_NEWAVE_MODEL.py): monthly SDDP over the 12 REEs of the PMO March 2026
+# deck (CC0 copy in south_america/newave/), storage / inflows / thermal CVU refreshed from ONS open data each run.
+# 1st and 15th (ONS publishes the new PMO CVU at the start of each month and storage daily), after the ONS pulls.
+# Manual only until the first full run is validated (planned schedule: cron "53 10 1,15 * *").
+on:
+  workflow_dispatch:
+    inputs:
+      iterations:
+        description: "Maximum SDDP iterations"
+        required: false
+        default: "150"
+      budget_min:
+        description: "Training time budget (minutes)"
+        required: false
+        default: "40"
+      sims:
+        description: "Simulated scenarios"
+        required: false
+        default: "200"
+
+permissions:
+  contents: write
+
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install pandas requests openpyxl pyarrow highspy inewave
+      - name: Run
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: |
+          timeout 4800 python3 south_america/BRAZIL_NEWAVE_MODEL.py \
+            --iterations "${{ github.event.inputs.iterations || '150' }}" \
+            --budget-min "${{ github.event.inputs.budget_min || '40' }}" \
+            --sims "${{ github.event.inputs.sims || '200' }}"
+      - name: Copy scripts
+        if: always()
+        run: |
+          mkdir -p "output/Python Scripts"
+          cp south_america/BRAZIL_NEWAVE_MODEL.py south_america/newave/newave_inputs.py south_america/newave/sddp.py xlsx_charts.py xlsx_notes.py "output/Python Scripts/" || true
+      - name: Commit
+        if: always()
+        run: |
+          F="output/Data and Chart Outputs/brazil_newave_model.xlsx"
+          [ -f "$F" ] || { echo "No workbook (run failed before writing it)."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f "$F" "output/Python Scripts" || true
+          git diff --cached --quiet || git commit -m "Brazil NEWAVE-style model: automated update"
+          for i in 1 2 3 4 5; do
+            { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

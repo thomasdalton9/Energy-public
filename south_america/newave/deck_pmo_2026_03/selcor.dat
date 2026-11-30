@@ -1,0 +1,9 @@
+PARAMETROS UTILIZADO NA SELECAO DE CORTES DE BENDERS
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX   XXXX  XXXX
+ITERACAO INICIAL APLICACAO DA SELECAO DE CORTES                   2
+TAMANHO DA JANELA DE CORTES ATIVOS (k2)                           0
+QDE DE CORTES A SEREM ADICIONADOS POR ITERACAO (NADIC)           12
+CONSIDERA CORTES DA PROPRIA ITERACAO                              1
+IMPRIME RELATORIO DE SAIDA (selcor-xxxx.log)                      0
+PERIODO INICIAL E FINAL PARA IMPRESSAO                            7    15    (campo 1 vazio ou zero: todo o horizonte)
+SERIE INICIAL E FINAL PARA IMPRESSAO                              2    15    (campo 1 vazio ou zero: todas as series da politica)

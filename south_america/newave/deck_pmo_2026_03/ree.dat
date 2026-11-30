@@ -1,0 +1,17 @@
+ SUBSISTEMAS X SUBMERCADOS
+ NUM|NOME SSIS. | SUBM|MES ANO
+ XXX|XXXXXXXXXX | XXX |XX XXXX
+   1 SUDESTE        1   3 2027 
+   6 MADEIRA        1   3 2027 
+   7 TPIRES         1   3 2027 
+   5 ITAIPU         1   3 2027 
+  10 PARANA         1   3 2027 
+  12 PRNPANEMA      1   3 2027 
+   2 SUL            2   3 2027 
+  11 IGUACU         2   3 2027 
+   3 NORDESTE       3   3 2027 
+   4 NORTE          4   3 2027 
+   8 BMONTE         4   3 2027 
+   9 MAN-AP         4   3 2027 
+ 999
+REMOCAO DE FICT.        0  (0=REMOVE; 1=NAO REMOVE)
