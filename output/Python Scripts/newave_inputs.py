@@ -204,6 +204,31 @@ def system_tables():
     return load, nonsim, lim, deficit
 
 
+def wind_solar(months):
+    """Equivalent wind (EOL) and solar (UFV) parks of pee.csv (deck: GER.EOLICA = 3, deterministic generation per
+    period and load block). Monthly MWmed = mean of the 24 equal-length blocks (patamar.dat: 1/24 each). Returns
+    (total by submarket, detail by park name), months x submarket; months after the file hold the same calendar
+    month of its last year."""
+    rows, name, subm = [], {}, {}
+    for line in open(os.path.join(DECK, "pee.csv"), encoding="latin-1"):
+        f = [x.strip() for x in line.split(";")]
+        if f[0] == "PEE-CAD":
+            name[int(f[1])] = f[2]
+        elif f[0] == "PEE-SUBM":
+            subm[int(f[1])] = int(f[2])
+        elif f[0] == "PEE-GER-PER-PAT":
+            y0, m0 = map(int, f[2].split("/"))
+            y1, m1 = map(int, f[3].split("/"))
+            for t in pd.date_range(pd.Timestamp(y0, m0, 1), pd.Timestamp(y1, m1, 1), freq="MS"):
+                rows.append((int(f[1]), t, int(f[4]), float(f[5])))
+    d = pd.DataFrame(rows, columns=["park", "month", "block", "mw"])
+    park = d.groupby(["month", "park"]).mw.mean().unstack()
+    park = by_month(park, months)
+    detail = park.rename(columns=name)
+    total = park.T.groupby(park.columns.map(subm)).sum().T
+    return total, detail
+
+
 def interchange_groups(months):
     """agrint.dat group limits (sum of coef x flow <= limit), parsed directly because the deck has 24 load blocks
     (inewave reads 3): the monthly limit = mean of the blocks' limits. Returns [(name, [(a, b, coef)], [limit per
