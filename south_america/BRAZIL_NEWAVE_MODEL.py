@@ -486,7 +486,8 @@ def report(p, meta, log, sim, out_path, run_s):
         "and solar from the deck's equivalent parks (pee.csv: EOL/UFV per submarket, deterministic generation per month "
         "and block, as the deck's GER.EOLICA = 3), monthly mean of the 24 equal blocks; both are must-run injections "
         "(surplus absorbed); months after 2030 repeat 2030, except load = the same month of 2030 x the PDE 2035 base "
-        "deck's national load growth (all 11 planning subsystems) and the PDE 2035 additions in 'SCENARIO'. "
+        "deck's national load growth (all 11 planning subsystems) and the PDE 2035 additions in 'SCENARIO'; months after "
+        "Dec 2035 (when the horizon is extended) hold the 2035 system and load - no growth is assumed beyond the plan. "
         "Hydro maximum per REE = NEWAVE's GHmax function of storage ('REE functions').",
         "",
         "SIMPLIFICATIONS (vs NEWAVE)",
@@ -582,11 +583,13 @@ def main():
     ap.add_argument("--sims", type=int, default=200)
     ap.add_argument("--scenario", choices=list(SCENARIOS), default="committed",
                     help="committed = PMO deck + PDE 2035 base-case additions; pde = + PDE 2035 indicative expansion")
+    ap.add_argument("--horizon-end", default=None,
+                    help="last reported month YYYY-MM (default HORIZON_END); months after the PDE 2035 horizon hold 2035")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     t0 = time.time()
     args.out = args.out or os.path.join(os.path.dirname(OUT), SCENARIOS[args.scenario])
-    p, meta = build(args.scenario)
+    p, meta = build(args.scenario, horizon_end=(args.horizon_end + "-01") if args.horizon_end else None)
     print(f"Model: {p['months'][0]:%b %Y} to {p['months'][p['n_report'] - 1]:%b %Y} (+{POST_MONTHS} post-study), "
           f"{p['n_ree']} REEs, {p['n_th']} thermal plants, {p['n_flow']} interchange links; CVU {meta['cvu_info']}; "
           f"storage as of {pd.Timestamp(meta['ear_day']).date()}", flush=True)
