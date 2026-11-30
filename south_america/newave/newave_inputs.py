@@ -219,6 +219,97 @@ def storable_share(cache_dir=None):
     return t.rename(columns=inv)
 
 
+BYPLANT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "output", "Data and Chart Outputs",
+                       "brazil_power_generation_by_plant.xlsx")
+
+
+def unusable_inflow(ree, cache_dir=None, first_year=2021):
+    """EMPIRICAL CALIBRATION (ONS data, not a NEWAVE input): the share of the inflow energy that never became hydro
+    generation or stored energy, by submarket and calendar month. Per month: residual = ENA bruta (ONS ena_ree_di,
+    REEs summed by submarket) - hydro generation of ONS-dispatched plants (brazil_power_generation_by_plant.xlsx,
+    plants with an ONS id, by their subsystem; small-hydro aggregates left out as they are not in the ENA) - change
+    in stored energy (ONS ear_ree_di, last day of the month vs the month before). It holds turbine-limited
+    run-of-river spill (Belo Monte, Madeira, Teles Pires in the wet season), spill at full reservoirs, evaporation,
+    withdrawals and the gap between ENA (65% storage productivity) and actual output. Share = sum of residuals / sum
+    of ENA over the years of that calendar month (from first_year, before AS_OF), clipped to 0-0.8, for the SIN as a
+    whole (a few plants sit in one subsystem electrically and in another submarket's REE - Tocantins, upper Sao
+    Francisco - so submarket residuals mix up; the same SIN share is applied to every submarket and inflow_use puts
+    it on the run-of-river inflow). Returns (share DataFrame 1-12 x submarket 1-4, monthly table by submarket)."""
+    frames = []
+    for y in range(first_year - 1, date.today().year + 1):
+        d = ons_parquet("ena_ree_di", f"ENA_DIARIO_REE_{y}", cache_dir)
+        if d is not None:
+            frames.append(d)
+    d = pd.concat(frames)
+    d["day"] = pd.to_datetime(d.ena_data)
+    d["v"] = _num(d.ena_bruta_ree_mwmed)
+    sub_of = {REE_ONS[r]: int(ree.at[r, "submarket"]) for r in ree.index if r in REE_ONS}
+    d["sub"] = d.nom_reservatorioee.map(sub_of)
+    d["m"] = d.day.dt.to_period("M").dt.to_timestamp()
+    ena = d.groupby(["m", "day", "sub"]).v.sum().groupby(["m", "sub"]).mean().unstack()
+    frames = []
+    for y in range(first_year - 1, date.today().year + 1):
+        e = ons_parquet("ear_ree_di", f"EAR_DIARIO_REE_{y}", cache_dir)
+        if e is not None:
+            frames.append(e)
+    e = pd.concat(frames)
+    e["day"] = pd.to_datetime(e.ear_data)
+    e["v"] = _num(e.ear_verif_ree_mwmes)
+    e["sub"] = e.nom_ree.map(sub_of)
+    ear = e.groupby(["day", "sub"]).v.sum().unstack()
+    ear_end = ear.resample("MS").last()                     # stored energy on the month's last published day
+    d_ear = ear_end - ear_end.shift(1)
+    pl = pd.read_excel(BYPLANT, sheet_name="Plants").set_index("plant_key")
+    mon = pd.read_excel(BYPLANT, sheet_name="Monthly", index_col=0)
+    days = mon.pop("Days")
+    ks = [k for k in mon.columns if not str(k).startswith("NAME:") and pl.fuel.get(k) == "Hydro"]
+    gen = mon[ks].div(days * 24, axis=0).T.groupby(
+        pl.id_subsistema.reindex(ks).map({"SE": 1, "S": 2, "NE": 3, "N": 4})).sum().T
+    gen.index = pd.to_datetime(gen.index)
+    full = days.reindex(gen.index) >= pd.Series(gen.index.days_in_month, index=gen.index)
+    gen = gen[full.values]
+    idx = ena.index.intersection(gen.index).intersection(d_ear.dropna().index)
+    idx = idx[idx >= pd.Timestamp(first_year, 1, 1)]
+    if AS_OF is not None:
+        idx = idx[idx < AS_OF]
+    resid = ena.loc[idx] - gen.loc[idx, ena.columns] - d_ear.loc[idx, ena.columns]
+    tab = pd.concat({"ENA": ena.loc[idx], "hydro generation": gen.loc[idx, ena.columns],
+                     "change in storage": d_ear.loc[idx, ena.columns], "residual": resid}, axis=1)
+    cal = resid.sum(axis=1).groupby(idx.month).sum() / ena.loc[idx].sum(axis=1).groupby(idx.month).sum()
+    cal = cal.reindex(range(1, 13)).clip(0, 0.8).fillna(0.0)
+    return pd.DataFrame({k: cal for k in ena.columns}), tab
+
+
+def inflow_use(share, mu, alpha_t, losses_m, ree):
+    """Turns the unusable share into multipliers on each REE's run-of-river (fio) and storable inflow, by calendar
+    month: the submarket's unusable MW (share x mean ENA, less the withdrawals/evaporation already modelled) comes off
+    the run-of-river inflow of its REEs in proportion to it; any excess comes off the storable inflow. (With the SIN
+    share the total taken is the SIN residual less the modelled losses, placed submarket by submarket.)
+    mu = {month: array R}, alpha_t = DataFrame 1-12 x REE, losses_m = DataFrame 1-12 x REE (mean MW).
+    Returns ({month: fio multiplier array}, {month: storable multiplier array})."""
+    rees = list(ree.index)
+    sub = np.array([int(ree.at[r, "submarket"]) for r in rees])
+    fio_u, sto_u = {}, {}
+    for m in range(1, 13):
+        mu_m = np.asarray(mu[m], float)
+        a = alpha_t.loc[m, rees].values.astype(float)
+        fu, su = np.ones(len(rees)), np.ones(len(rees))
+        for k in np.unique(sub):
+            j = sub == k
+            want = float(share.at[m, k]) * mu_m[j].sum() - float(losses_m.loc[m, rees].values[j].sum())
+            if want <= 0:
+                continue
+            fio = ((1 - a[j]) * mu_m[j]).sum()
+            sto = (a[j] * mu_m[j]).sum()
+            take = min(want, fio)
+            fu[j] = 1 - (take / fio if fio > 0 else 0)
+            rest = want - take
+            if rest > 0 and sto > 0:
+                su[j] = max(0.0, 1 - rest / sto)
+        fio_u[m], sto_u[m] = fu, su
+    return fio_u, sto_u
+
+
 def vminop(months, ree_codes):
     """curva.dat: VminOp safety curve (% of EARmax) per REE and month, and its penalty (R$/MWh). Months after the
     deck repeat its last year; REEs without a curve get NaN. Returns (penalty dict, DataFrame months x REE)."""

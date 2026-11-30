@@ -225,6 +225,10 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None)
     vmin_abs = vmin_pct.mul(state.loc[rees, "ear_max"].values, axis=1) / 100
     LOSS, LOSS_DETAIL = ni.water_losses(plants, months)
     LOSS = LOSS.reindex(columns=rees, fill_value=0.0)
+    # inflow that never becomes generation or storage (EMPIRICAL CALIBRATION on ONS data, ni.unusable_inflow)
+    UNUSE, UNUSE_TAB = ni.unusable_inflow(ree, CACHE)
+    loss_m = LOSS.groupby(LOSS.index.month).mean().reindex(range(1, 13)).ffill().bfill()
+    fio_u, sto_u = ni.inflow_use(UNUSE, {mm: mu.loc[mm, rees].values for mm in range(1, 13)}, alpha_t, loss_m, ree)
 
     rng = np.random.default_rng(20261)
     openings = []
@@ -246,6 +250,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None)
         ena_add=[hyd_ena.loc[m, rees].values for m in months],
         losses=[LOSS.loc[m, rees].values for m in months],
         alpha={mm: alpha_t.loc[mm, rees].values for mm in range(1, 13)},
+        fio_use=fio_u, sto_use=sto_u,
         vmin=[vmin_abs.loc[m, rees].values for m in months],
         vmin_cost=float(max(vmin_pen.values())) if vmin_pen else 0.0,
         # PMO plants: deck availability, term minimum (months 1-12 = 2026, 13 = later); PDE plants: their monthly
@@ -268,6 +273,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None)
                 cvu_info=cvu_info, L=L, N=N, N_small=N_small, WS=WS, WS_detail=WS_detail, lim=lim_m, scenario=scenario,
                 PDE_ADD=PDE_ADD, PDE_DETAIL=PDE_DETAIL, load_factor=load_factor,
                 hyd_tab=hyd_tab, BAT=BAT, blk_names=blk_names, LOSS_DETAIL=LOSS_DETAIL, alpha_t=alpha_t,
+                UNUSE=UNUSE, UNUSE_TAB=UNUSE_TAB, fio_u=fio_u, sto_u=sto_u,
                 vmin_pct=vmin_pct, rees=rees, th_list=th_list, deficit=deficit)
     return p, meta
 
@@ -379,7 +385,22 @@ def report(p, meta, log, sim, out_path, run_s):
         "z0 (std. inflow, month before start)": np.round(p["z0"], 2),
         "storable share of inflow (mean of months)": np.round(meta["alpha_t"][rees].mean().values, 3),
         "VminOp % of EARmax (first month)": meta["vmin_pct"].iloc[0][rees].values,
+        "usable run-of-river share (mean of months)": np.round(np.mean([meta["fio_u"][mm] for mm in range(1, 13)],
+                                                                       axis=0), 3),
+        "usable storable share (mean of months)": np.round(np.mean([meta["sto_u"][mm] for mm in range(1, 13)],
+                                                                   axis=0), 3),
     }, index=pd.Index(rees, name="deck REE code"))
+    ut = meta["UNUSE_TAB"]
+    unuse = pd.DataFrame({
+        "SIN ENA MWmed": ut["ENA"].sum(axis=1).round(0),
+        "SIN hydro generation MWmed": ut["hydro generation"].sum(axis=1).round(0),
+        "SIN change in storage MWmed": ut["change in storage"].sum(axis=1).round(0),
+        "SIN unusable (residual) MWmed": ut["residual"].sum(axis=1).round(0),
+    })
+    unuse["share of ENA"] = (unuse["SIN unusable (residual) MWmed"] / unuse["SIN ENA MWmed"]).round(3)
+    unuse["calibrated share for this calendar month"] = [round(float(meta["UNUSE"].iloc[:, 0][d.month]), 3)
+                                                         for d in unuse.index]
+    unuse.index.name = "month"
 
     # ONS weekly CMO beside the model's first months
     try:
@@ -453,7 +474,14 @@ def report(p, meta, log, sim, out_path, run_s):
         "(dsvagua.dat) and reservoir evaporation (hidr.dat coefficients x surface area at 65% of the useful volume) are "
         "subtracted, both x the accumulated productivity of the plant and those below it ('Generation': SIN losses); "
         "storage below the VminOp safety curve (curva.dat, % of EARmax per REE) costs the deck's penalty "
-        "(R$3,179.35/MWh) ('Storage': VminOp shortfall). Still left out: storage-dependent productivity, minimum "
+        "(R$3,179.35/MWh) ('Storage': VminOp shortfall). UNUSABLE INFLOW (EMPIRICAL CALIBRATION on ONS data, not a "
+        "NEWAVE input; added after the same back-test): every year 10-15 GW of the SIN's ENA never became generation or "
+        "storage (2021-26: ENA - hydro generation of ONS-dispatched plants - change in stored energy; turbine-limited "
+        "run-of-river spill at Belo Monte, Madeira and Teles Pires, spill at full reservoirs, evaporation, withdrawals, "
+        "ENA's 65%-storage productivity vs actual output). NEWAVE caps run-of-river energy plant by plant; this REE "
+        "model pools turbine capacity across a REE, so the share of ENA lost per calendar month (SIN, 'Unusable "
+        "inflow') less the modelled withdrawals and evaporation is taken off each REE's run-of-river inflow (excess off "
+        "the storable inflow) ('REEs': usable run-of-river share). Still left out: storage-dependent productivity, minimum "
         "outflows, hydro minimum generation; no GNL dispatch lag; every deck plant available from "
         "the first month (expansion dates in expt/exph not applied); AR order 1 (NEWAVE PAR(p) up to 6); first month at "
         "the expected inflow (no DECOMP weeks); no PLD floor/cap; inflow slack (cost 2 x deficit) allowed where a "
@@ -472,7 +500,7 @@ def report(p, meta, log, sim, out_path, run_s):
         "policy over sampled scenarios (mean and P10/P50/P90).",
     ]
     sheets = {"Summary": summary, "PDE hydro": meta["hyd_tab"], "CMO": cmo_tab, "CMO by block": cmo_blk, "vs ONS CMO": cmp_, "ONS CMO weekly": weekly, "Storage": sto,
-              "Generation": gen, "Thermals": thp, "REEs": rtab, "Convergence": conv}
+              "Generation": gen, "Thermals": thp, "REEs": rtab, "Unusable inflow": unuse, "Convergence": conv}
     sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
     xlsx_notes.write_workbook(out_path, sheets, notes,
                               {"SCENARIO", "WHAT THIS IS", "UNITS", "INPUTS AND SOURCES", "SIMPLIFICATIONS (vs NEWAVE)", "METHOD"})

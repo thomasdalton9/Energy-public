@@ -82,15 +82,21 @@ class Stage:
             row([C["z"][r]], [1.0], 0.0, 0.0)
         # rows R..2R-1: storable inflow into storage; generation beyond the run-of-river inflow used comes from it:
         #   s - a*sd*z + sum_b w_b g_b - fio + v - u = s_prev + a*mu + ena_add     (bounds set per solve)
+        #   (a = storable share x its usable share; run-of-river row uses (1 - a) x its usable share)
         a = np.asarray(p["alpha"][m], float)                    # storable share of the inflow, by REE
-        self.alpha = a
+        # usable shares (empirical calibration, ni.unusable_inflow): multipliers on the run-of-river and storable parts
+        fu = np.asarray(p.get("fio_use", {}).get(m, np.ones(R)), float)
+        su = np.asarray(p.get("sto_use", {}).get(m, np.ones(R)), float)
+        a_fio = (1 - a) * fu
+        a = a * su
+        self.alpha, self.a_fio = a, a_fio
         for r in range(R):
             row([C["s"][r], C["z"][r], *C["g"][r], C["fio"][r], C["v"][r], C["u"][r]],
                 [1.0, -a[r] * p["sd"][m][r], *w, -1.0, 1.0, -1.0], 0.0, 0.0)
         # run-of-river inflow: fio <= (1-a)(mu + sd*z) + ena_add_fio  (the rest is spilled; constant RHS per stage)
         for r in range(R):
-            row([C["fio"][r], C["z"][r], C["uf"][r]], [1.0, -(1 - a[r]) * p["sd"][m][r], -1.0], -INF,
-                float((1 - a[r]) * p["mu"][m][r]))
+            row([C["fio"][r], C["z"][r], C["uf"][r]], [1.0, -a_fio[r] * p["sd"][m][r], -1.0], -INF,
+                float(a_fio[r] * p["mu"][m][r]))
         # VminOp: s + viol >= curve x EARmax (curva.dat; penalty per MWh below it)
         for r in range(R):
             if not np.isnan(vmin[r]):
@@ -264,7 +270,7 @@ class SDDP:
         R, J, K, B, F = p["n_ree"], p["n_th"], p["n_sub"], p["B"], p["n_flow"]
         w = np.asarray(p["w"])
         out = {"cmo_b": np.zeros((n, T, K, B)), "cmo": np.zeros((n, T, K)), "storage": np.zeros((n, T, R)),
-               "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)),
+               "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)), "ena_usable": np.zeros((n, T, R)),
                "thermal": np.zeros((n, T, J)), "deficit": np.zeros((n, T, K)), "flow": np.zeros((n, T, F)),
                "slack": np.zeros((n, T, R)), "viol": np.zeros((n, T, R)), "bat_dc": np.zeros((n, T, K)), "cost": np.zeros((n, T))}
         for i in range(n):
@@ -283,6 +289,8 @@ class SDDP:
                 out["spill"][i, t] = x[C["v"]]
                 out["slack"][i, t] = x[C["u"]]
                 out["ena"][i, t] = p["mu"][m] + p["sd"][m] * z + p["ena_add"][t] - p["losses"][t]
+                out["ena_usable"][i, t] = (st.alpha + st.a_fio) * (p["mu"][m] + p["sd"][m] * z) + p["ena_add"][t] \
+                    - p["losses"][t]
                 out["viol"][i, t] = x[C["viol"]]
                 out["thermal"][i, t] = x[C["gt"]] @ w
                 out["deficit"][i, t] = x[C["d"]] @ w
