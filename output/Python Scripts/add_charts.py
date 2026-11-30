@@ -3210,6 +3210,7 @@ REGISTRY = {
     "chile_gas_imports.xlsx": chile_imports,
     "chile_power_by_type.xlsx": chile_power,
     "brazil_power_generation_daily.xlsx": power_daily("Brazil power generation by type (ONS)"),
+    "brazil_power_generation_by_plant.xlsx": None,   # top-plant charts drawn by BRAZIL_ONS_GENERATION_BY_PLANT.py itself
     "colombia_power_generation_daily.xlsx": power_daily("Colombia power generation by type (XM)"),
     "panama_power_generation_daily.xlsx": power_daily("Panama power generation by type (CND)"),
     "costa_rica_power_generation_daily.xlsx": power_daily("Costa Rica power generation by type (CENCE)"),
