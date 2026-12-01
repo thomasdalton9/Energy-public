@@ -9,7 +9,8 @@ WHAT IT IS
     - stored energy now and its maximum per REE (ONS ear_ree_di, latest day);
     - energy inflows per REE: 1931-2017 rebuilt from the deck's natural flows (vazoes.dat) x plant productivities,
       scaled per REE to ONS's own ENA (ena_ree_di) on the overlap, ONS's monthly ENA from 2018; periodic PAR(p)-A (order
-      <= 6 by the partial-autocorrelation test, annual mean term, 12 lags in the state) on the standardised series, 20 historical residual vectors per stage as openings (REEs stay correlated);
+      <= 6 by the partial-autocorrelation test, annual mean term, 12 lags in the state) on the standardised series; openings per stage = the
+      month's historical residual vectors aggregated into 20 centroids with probabilities (deck: REP. AGREGACAO 1);
     - thermal plants: deck availability and minimum generation, variable cost (CVU) from ONS's latest PMO revision
       (cvu_usitermica_se, plant code = deck code);
     - load, non-simulated generation (small hydro, biomass, distributed generation), interchange limits, group
@@ -88,6 +89,7 @@ POST_MONTHS = 12                                # post-study months (end effect)
 INFLOW_MODEL = os.environ.get("NEWAVE_INFLOW", "parp")   # "parp" = PAR(p)-A (deck), "par1" = previous PAR(1)
 PARP_ORDER_MAX = 6                              # dger.dat ORDEM MAX. PAR(P)
 N_OPEN = 20                                     # openings per stage, as in the deck (dger: 20 aberturas)
+OPENINGS = os.environ.get("NEWAVE_OPENINGS", "centroid")   # "centroid" (deck: REP. AGREGACAO 1) or "sample" (previous)
 CVAR_ALPHA, CVAR_LAMBDA = 0.15, 0.40            # deck cvar.dat
 DISCOUNT = 0.12                                 # deck dger.dat
 DECK_DATES_OFF = set(filter(None, os.environ.get("DECK_DATES_OFF", "").split(",")))   # ablation: thermal,hydrofn,vmaxt
@@ -95,7 +97,7 @@ SLACK_COST = 2 * 8291.25                        # R$/MWh for inflow slack (negat
 
 
 def build(scenario="committed", start=None, horizon_end=None, system_scale=None, deck_schedules="auto",
-          out_of_merit=None, vmin_month_only=False):
+          out_of_merit=None, vmin_month_only=False, vmin_mode=None):
     """system_scale (back-test only): {"load": {sub: f}, "wind": {sub: f}, "solar": {sub: f}} scales the deck's
     sistema.dat market (not the c_adic ANDE/MMGD loads), the wind parks + EOL non-simulated and the solar parks + UFV
     non-simulated by submarket, so a past start runs on the system of its time.
@@ -103,7 +105,11 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
     'auto' = used unless the run is a back-test as of a date before the deck (ni.deck_schedules_active), 'always'/'never'.
     out_of_merit: None (default) or {"days": 28, "months": 1}: optional, LABELLED fixed inflexible generation = what ONS
     dispatched out of the merit order for electrical / energy-security reasons in the `days` days before the start
-    (ONS open data), held for the first `months` months. NEWAVE does not model it; it never sets the price in NEWAVE."""
+    (ONS open data), held for the first `months` months. NEWAVE does not model it; it never sets the price in NEWAVE.
+    vmin_mode: how the VminOp curve (curva.dat) is penalised. None (default) = as the deck's curva.dat says: TIPO DE
+    PENALIZACAO 1 -> 'max' (the largest shortfall below the curve since the last penalisation month, charged once in
+    MES PENALIZACAO), 0 -> 'all' (every month's shortfall charged that month). 'month' (= vmin_month_only=True, kept
+    as a switch) = only the shortfall of the penalisation month itself counts."""
     ree = ni.ree_table()
     plants = ni.hydro_plants()
     state, ear_day = ni.ree_state(ree, CACHE)
@@ -288,13 +294,24 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
     # controllable share of the inflow energy (deck: EC / ENA through the history, as NEWAVE; the rest is run-of-river)
     alpha_t = NWF["gamma"].reindex(index=range(1, 13), columns=rees).fillna(1.0)
     vmin_pen, vmin_pct = ni.vminop(months, rees)
-    # curva.dat's penalisation record (ni.vminop_config) names a month (MES PENALIZACAO = 11 in the PMO Mar 2026 deck).
-    # DEFAULT (vmin_month_only=False): the curve is penalised in every month, as before. vmin_month_only=True
-    # penalises it only in that month (INTERPRETATION of the field, not verified against the NEWAVE manual; an
-    # experiment for the South spike, see discovery_archive/south_america/NEWAVE_SOUTH_SPIKE_DIAG.py).
-    vmin_on = vmin_pct.copy()
+    # curva.dat's penalisation record (ni.vminop_config): TIPO DE PENALIZACAO 1 (MAXPEN, 'penalizacao da maxima
+    # violacao') and MES PENALIZACAO 11 in the PMO Mar 2026 deck - the settings of MME Portaria 74/2020 and 91/2024
+    # (the penalty there is MAXCVU x (1 + discount)^(11/12): one charge a year, up to 11 months after the shortfall).
+    # NEWAVE carries the largest violation as a state (MX_VMN in its states, PIMX_VMN in its cuts) and charges it in
+    # the penalisation month. vmin_mode (see the docstring): 'max' = that treatment (DEFAULT for TIPO 1), 'all' =
+    # every month's shortfall charged every month (the model's behaviour up to v4; right for TIPO 0), 'month' = only
+    # November's shortfall (the v3vmo experiment). The cycle's largest shortfall starts at 0 at the model start
+    # (ASSUMPTION: the deck has no input for a violation before the study). The CEPEL manual itself could not be
+    # opened from this environment; the window of the maximum (the months after one penalisation month up to the
+    # next) is the reading of 'maxima violacao' with a yearly penalisation month.
+    vmin_tipo, vmin_month, _saz = ni.vminop_config()
     if vmin_month_only:
-        _tipo, vmin_month, _saz = ni.vminop_config()
+        vmin_mode = "month"
+    vmin_mode = vmin_mode or ("max" if vmin_tipo == 1 else "all")
+    if vmin_mode not in ("max", "all", "month"):
+        raise ValueError(f"vmin_mode {vmin_mode!r}")
+    vmin_on = vmin_pct.copy()
+    if vmin_mode == "month":
         vmin_on[vmin_on.index.month != vmin_month] = np.nan
     vmin_abs = vmin_on.mul(state.loc[rees, "ear_max"].values, axis=1) / 100
     import ree_energy as re_
@@ -308,12 +325,24 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
     loss_m = LOSS.groupby(LOSS.index.month).mean().reindex(range(1, 13)).ffill().bfill()
     fio_u, sto_u = ni.inflow_use(UNUSE, {mm: mu.loc[mm, rees].values for mm in range(1, 13)}, alpha_t, loss_m, ree)
 
+    # backward openings per stage. 'centroid' (default; dger.dat REP. AGREGACAO 1 = centroide): the calendar month's
+    # historical residual vectors aggregated into N_OPEN clusters, centroids with the clusters' probabilities
+    # (ni.aggregate_openings); 'sample' = the earlier N_OPEN random historical vectors, equiprobable (fixed seed)
     rng = np.random.default_rng(20261)
-    openings = []
+    openings, open_prob, agg = [], [], {}
     for t, m in enumerate(months):
         pool = resid[resid.index.month == m.month][rees].values
-        pick = rng.choice(len(pool), size=min(N_OPEN, len(pool)), replace=False)
-        openings.append(pool[pick])
+        if OPENINGS == "sample":
+            pick = rng.choice(len(pool), size=min(N_OPEN, len(pool)), replace=False)
+            openings.append(pool[pick])
+            continue
+        if m.month not in agg:
+            agg[m.month] = ni.aggregate_openings(pool, N_OPEN)
+        openings.append(agg[m.month][0])
+        open_prob.append(agg[m.month][1])
+
+    # risk aversion: the deck's CVaR pair; a back-test as of a PMO before 2025 takes the pair in force then
+    cvar_alpha, cvar_lambda, cvar_src = ni.cvar_params((CVAR_ALPHA, CVAR_LAMBDA))
 
     th_list = list(th.index)
     # thermal availability and minimum generation by month: PMO plants from the deck (term.dat base, dated expt.dat
@@ -378,6 +407,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
         vmin=[np.fmax(vmin_abs.loc[m, rees].values, np.where(vmint_abs[t] > 0, vmint_abs[t], np.nan))
               for t, m in enumerate(months)],
         vmin_cost=float(max(vmin_pen.values())) if vmin_pen else 0.0,
+        vmin_mode=vmin_mode, vmin_pen_month=int(vmin_month),
         # PMO plants: deck availability, term minimum (months 1-12 = 2026, 13 = later); PDE plants: their monthly
         # expt.d35 schedule
         gmax=gmax_t, gmin=gmin_t,
@@ -389,7 +419,8 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
         mu={mm: mu.loc[mm, rees].values for mm in range(1, 13)},
         sd={mm: sd.loc[mm, rees].values for mm in range(1, 13)},
         par={mm: beta[mm] for mm in range(1, 13)},
-        openings=openings, pool=[resid[resid.index.month == m.month][rees].values for m in months], cvar_alpha=CVAR_ALPHA, cvar_lambda=CVAR_LAMBDA,
+        openings=openings, open_prob=open_prob if OPENINGS != "sample" else None, pool=[resid[resid.index.month == m.month][rees].values for m in months],
+        cvar_alpha=cvar_alpha, cvar_lambda=cvar_lambda,
         groups=ni.interchange_groups(months),
     )
     meta = dict(ree=ree, plants=plants, state=state, ear_day=ear_day, cal=cal, mu=mu, sd=sd, parm=parm, th=th,
@@ -397,8 +428,8 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
                 PDE_ADD=PDE_ADD, PDE_DETAIL=PDE_DETAIL, load_factor=load_factor,
                 FIRST_INFO=FIRST_INFO, hyd_tab=hyd_tab, BAT=BAT, blk_names=blk_names, LOSS_DETAIL=LOSS_DETAIL, alpha_t=alpha_t,
                 UNUSE=UNUSE, UNUSE_TAB=UNUSE_TAB, NWF=NWF, fio_u=fio_u, sto_u=sto_u,
-                vmin_pct=vmin_pct, rees=rees, th_list=th_list, deficit=deficit, sched_info=sched_info,
-                ad_info=ad_info, oom_info=oom_info)
+                vmin_pct=vmin_pct, vmin_mode=vmin_mode, vmin_month=int(vmin_month), rees=rees, th_list=th_list, deficit=deficit, sched_info=sched_info,
+                ad_info=ad_info, oom_info=oom_info, cvar=(cvar_alpha, cvar_lambda, cvar_src))
     return p, meta
 
 
@@ -542,11 +573,16 @@ def report(p, meta, log, sim, out_path, run_s):
     })
     if "modelled" in ut.columns.get_level_values(0):
         unuse["of which removed by the deck functions MWmed"] = ut["modelled"].sum(axis=1).round(0)
+    if "forced spill" in ut.columns.get_level_values(0):
+        unuse["of which spill the model makes itself (REE full, at GHmax) MWmed"] = ut["forced spill"].sum(axis=1).round(0)
     unuse["share of ENA"] = (unuse["SIN unusable (residual) MWmed"] / unuse["SIN ENA MWmed"]).round(3)
     if ("basis", "in share") in ut.columns:
         unuse["in share (month at or below its calendar-month median ENA)"] = ut[("basis", "in share")].astype(bool)
-    unuse["calibrated share for this calendar month (after the deck functions)"] = [round(float(meta["UNUSE"].iloc[:, 0][d.month]), 3)
-                                                         for d in unuse.index]
+    unuse["share APPLIED for this calendar month (0 = not applied, ni.UNUSABLE_BASIS 'none')"] = [
+        round(float(meta["UNUSE"].iloc[:, 0][d.month]), 3) for d in unuse.index]
+    if ("basis", "share not applied (dry-basis share shown)") in ut.columns:
+        unuse["dry-basis share of the calendar month (for information)"] = ut[
+            ("basis", "share not applied (dry-basis share shown)")].round(3)
     unuse.index.name = "month"
     # NEWAVE storage functions per REE (deck) and the run-of-river loss lines
     nwf = meta["NWF"]
@@ -613,8 +649,11 @@ def report(p, meta, log, sim, out_path, run_s):
         "component 3 = exact with 12 axes; order = largest lag with a significant partial autocorrelation "
         "(|phi_kk| > 1.96/sqrt(N)), then highest lags dropped while |t| < 1.96 - DERIVED reading of the deck flags; annual "
         "term = standardised mean of the 12 previous months, a linear form of the 12 lags; the SDDP state carries all 12 "
-        "lags and the cuts their gradients), fitted on the ENA history here; residuals (degrees-of-freedom scaled) as 20 "
-        "historical vectors per stage (fixed seed) as openings, REEs stay correlated. "
+        "lags and the cuts their gradients), fitted on the ENA history here. Openings: the calendar month's historical "
+        "residual vectors (degrees-of-freedom scaled, all REEs of a year together so they stay correlated) aggregated "
+        "into 20 clusters by k-means, each represented by its centroid with the cluster's probability (dger.dat: 20 "
+        "aberturas, REP. AGREGACAO 1 = centroide; NEWAVE clusters a synthetic lognormal sample, here the historical "
+        "residuals); the CVaR takes the worst openings up to a probability of alpha. "
         f"Thermal CVU: {meta['cvu_info']} (plant code = deck code), deck clast.dat where ONS lists none. "
         "Thermal availability = installed x max capacity factor x (1 - TEIF) x (1 - planned unavailability), minimum "
         "generation from term.dat. Load, non-simulated generation (small hydro, biomass, distributed generation and the "
@@ -668,17 +707,26 @@ def report(p, meta, log, sim, out_path, run_s):
         "deck inflow energy within 2.5% of ONS ENA for 9 of 12 REEs; plant levels, heads and MW per m3/s: "
         "discovery_archive/south_america/NEWAVE_REE_FUNCTIONS_VALIDATION.py). Consumptive withdrawals (dsvagua.dat x "
         "accumulated productivity at 65%) are subtracted ('Generation'); storage below the VminOp safety curve "
-        "(curva.dat, % of EARmax per REE) costs the deck's penalty (R$3,179.35/MWh) ('Storage': VminOp shortfall). "
-        "UNUSABLE INFLOW (EMPIRICAL CALIBRATION on ONS data, not a NEWAVE input): every year 7-21 GW of the SIN's ENA "
-        "never became generation or storage (2021-26: ENA - hydro generation of ONS-dispatched plants - change in "
-        "stored energy). The deck functions above, evaluated at the observed inflow and storage, remove 2-4 GW of it "
-        "('Unusable inflow'); the rest (spill at plants below reservoirs, which the REE balance - NEWAVE's too - "
-        "does not see, spill at full reservoirs, operation within the month) is taken as a share of ENA per calendar "
-        "month (SIN), formed ONLY over the months whose SIN ENA was at or below that calendar month's median (wetter "
-        "months are mostly spill at full reservoirs, which the model's own spill variable produces; measured over all "
-        "months the share took that spill off every scenario and the back-test prices came out 2-3x ONS's; "
-        "'in share' column on 'Unusable inflow'), less the modelled withdrawals off each REE's run-of-river inflow (excess off the controllable "
-        "inflow) ('REEs': usable shares). DECK DATES (newave/deck_dates.py): the functions above are rebuilt for EVERY "
+        "(curva.dat, % of EARmax per REE) costs the deck's penalty (R$3,179.35/MWh) ('Storage': VminOp shortfall) "
+        "the way the deck's curva.dat sets it (penalisation type 1 = maximum violation, penalisation month 11; MME "
+        "Portaria 74/2020 and 91/2024): the LARGEST shortfall of each REE since the previous November is carried as "
+        "a state and charged once, in November (build(vmin_mode='max'), the default; 'all' = every month's "
+        "shortfall charged every month, the treatment up to back-test v4; 'month' = only November's shortfall). "
+        "The largest shortfall starts at zero at the model start (ASSUMPTION); the CEPEL manual was not reachable, "
+        "the reading rests on the deck header, the Portaria parameters and NEWAVE's MX_VMN state / PIMX_VMN cut "
+        "coefficient. "
+        "UNUSABLE INFLOW (reported, NOT applied since Dec 2026): every year 7-21 GW of the SIN's ENA never became "
+        "generation or storage (2021-26: ENA - hydro generation of ONS-dispatched plants - change in stored energy; "
+        "sheet 'Unusable inflow'). The deck functions above, evaluated at the observed inflow and storage, remove 2-4 GW "
+        "of it and the model spills by itself what a full REE at maximum generation cannot use. Until Nov 2026 the rest "
+        "was also taken off the inflow as a share per calendar month (an empirical calibration, not a NEWAVE input). It "
+        "is no longer applied: NEWAVE has no such term (ONS's CMO sees only the deck functions), in the drought months "
+        "(SIN ENA at or below 85% of the long-term mean) the deck functions, withdrawals and own spill already explain "
+        "the observed loss within 0.2 GW while the share took another 2.2 GW off them, the residual sits in the North's "
+        "wet season (Tucurui, Belo Monte) while the SIN share was taken off the Southeast's inflow too, and the "
+        "back-test price for Sep 2025 moved from 423 to 280 R$/MWh against ONS's 312. In normal and wet months the model is therefore "
+        "optimistic by the spill at plants below reservoirs that an REE balance cannot see (as NEWAVE's is). "
+        "ni.UNUSABLE_BASIS = 'dry' restores the old share (ni.UNUSABLE_BY = 'submarket' then forms it per submarket). DECK DATES (newave/deck_dates.py): the functions above are rebuilt for EVERY "
         "MODEL MONTH with the deck's dated entries in force that month - modif CFUGA / CMONT (tailrace and forebay "
         "levels), VAZMINT (minimum outflow), TURBMAXT (maximum turbined flow), TURBMINT (minimum turbined flow of a "
         "reservoir plant = a minimum outflow) and ghmin.dat (minimum generation of a reservoir plant, Tucurui, taken "
