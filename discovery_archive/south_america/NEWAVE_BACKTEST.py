@@ -114,6 +114,8 @@ def main():
     ap.add_argument("--consec", type=int, default=5)
     ap.add_argument("--tol", type=float, default=1e-4)
     ap.add_argument("--tag", default="", help="suffix for the output workbook name, e.g. 2022_24")
+    ap.add_argument("--rain-forecast", action="store_true",
+                    help="first-month inflow also takes the weather-model rain term (newave/rain_inputs.py; default off)")
     ap.add_argument("--no-first-inflow", action="store_true", help="first month on the PAR expectation (old behaviour)")
     ap.add_argument("--inflow", default=None, choices=["parp", "par1"], help="inflow model (ablation; default parp)")
     ap.add_argument("--deck-off", default="", help="ablation: comma list of thermal,hydrofn,vmaxt deck-date features off")
@@ -145,6 +147,7 @@ def main():
     if args.post_months is not None:
         M.POST_MONTHS = args.post_months
     M.FIRST_INFLOW = not args.no_first_inflow
+    M.RAIN_FORECAST = args.rain_forecast
     if args.inflow:
         M.INFLOW_MODEL = args.inflow
     M.DECK_DATES_OFF = set(filter(None, args.deck_off.split(",")))

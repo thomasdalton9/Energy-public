@@ -79,6 +79,7 @@ SCENARIO_NOTE = {
            "the committed scenario.",
 }
 OUT = os.path.join(REPO, "output", "Data and Chart Outputs", "brazil_newave_model.xlsx")
+RAIN_FORECAST = False                           # add the forecast-rain term to the first-month inflow (newave/rain_inputs.py; off by default)
 FIRST_INFLOW = True                              # first month on the inflow forecast (False = PAR expectation)
 CACHE = os.environ.get("NEWAVE_CACHE")          # optional local cache of ONS parquet files
 HORIZON_END = "2035-12-01"                       # last reported month (PDE 2035 horizon)
@@ -239,7 +240,11 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
     # The regression's own predictor is the PAR(1) lag-1 term; the shock is taken against the inflow model's expectation.
     if FIRST_INFLOW:
         _mu1, _sd1, phi1, _r1 = ni.par1(hist)
-        z_first, res_first, FIRST_INFO = ni.first_month_inflow(daily, start, ree, rees, mu, sd, z0[:, 0], phi1)
+        rain_z = None
+        if RAIN_FORECAST:
+            import rain_inputs as ri  # noqa: WPS433
+            rain_z = ri.rain_z()
+        z_first, res_first, FIRST_INFO = ni.first_month_inflow(daily, start, ree, rees, mu, sd, z0[:, 0], phi1, rain=rain_z)
         eps_first = z_first - (beta[start.month] * z0).sum(axis=1)
     else:
         res_first, FIRST_INFO, eps_first = np.zeros((0, R)), None, np.zeros(R)

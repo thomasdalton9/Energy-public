@@ -136,7 +136,13 @@ def ons_ena_monthly(cache_dir=None, first_year=2016):
     return m, daily
 
 
-def first_month_inflow(daily, start, ree, rees, mu, sd, z0, phi, window=7, min_years=2):
+# REEs whose first-month inflow takes the forecast-rain term (rain_inputs.rain_z): the ones where adding it lowered the
+# leave-one-year-out RMSE AND held in both directions of the GEFSv12 (2016-19) <-> ECMWF (2023-26) cross-source test.
+RAIN_REES = ("SUDESTE", "ITAIPU", "PARANA", "NORDESTE", "MANAUS-AMAPA")
+RAIN_MIN_MONTHS = 12
+
+
+def first_month_inflow(daily, start, ree, rees, mu, sd, z0, phi, window=7, min_years=2, rain=None):
     """First-month inflow forecast from what ONS had published before `start` (CALIBRATION, not ONS's own forecast).
 
     ONS's PMO prices the first month on its DECOMP/PMO inflow forecast (rain-runoff models driven by weather-model
@@ -148,7 +154,13 @@ def first_month_inflow(daily, start, ree, rees, mu, sd, z0, phi, window=7, min_y
       a7 = mean anomaly of the last `window` days against a smoothed day-of-year climatology, in monthly sd units.
     Out-of-sample (leave-one-year-out, 2016-26) RMSE in z units, mean of the 12 REEs: PAR(1) 0.608, zp + a7 0.569.
     The regression residuals of every past month (one vector per month, so the REEs stay correlated) are the
-    first-stage openings: the first month gets a spread. Returns (z_first (R,), eps_first_openings (n, R), info)."""
+    first-stage openings: the first month gets a spread. Returns (z_first (R,), eps_first_openings (n, R), info).
+
+    rain (optional): DataFrame from rain_inputs.rain_z() (index = month start, columns = ONS REE names, standardised
+    anomaly of the weather-model rain of the first 15 days). For the REEs in RAIN_REES a second stage is added: the
+    residual of the regression above, over the months that have a rain forecast before `start` (>= RAIN_MIN_MONTHS), is
+    regressed through the origin on that rain z, and the start month's forecast gets + gamma x rain z of the start.
+    No rain row for the start month (or too few months) leaves the REE on the first-stage regression."""
     start = pd.Timestamp(start)
     d = daily[daily.index < start]
     names = [ree.at[r, "ons_name"] for r in rees]
@@ -191,12 +203,24 @@ def first_month_inflow(daily, start, ree, rees, mu, sd, z0, phi, window=7, min_y
         coef = np.linalg.lstsq(X, y, rcond=None)[0]
         res = (y - X @ coef) * np.sqrt(len(y) / max(len(y) - 2, 1))
         z_first[i] = float(np.array(pr0) @ coef)
+        g, rz0 = None, None
+        if rain is not None and c in RAIN_REES and c in rain.columns and start in rain.index and pd.notna(rain.at[start, c]):
+            rz = np.array([rain.at[S, c] if S in rain.index else np.nan for S, *_ in rows])
+            ok = ~np.isnan(rz)
+            if ok.sum() >= RAIN_MIN_MONTHS:
+                raw = y - X @ coef
+                g = float((raw[ok] * rz[ok]).sum() / (rz[ok] ** 2).sum())
+                rz0 = float(rain.at[start, c])
+                z_first[i] += g * rz0
+                res = (raw - np.where(ok, g * np.nan_to_num(rz), 0.0)) * np.sqrt(len(y) / max(len(y) - 2 - (1 if g is not None else 0), 1))
         for (S, *_), e in zip(rows, res):
             resid_by.setdefault(S, np.full(R, np.nan))[i] = e
         info.append(dict(ree=r, ree_name=c, n=len(rows), b_zp=round(float(coef[0]), 3), b_a7=round(float(coef[1]), 3),
                          zp=round(pr0[0], 2), a7=round(pr0[1], 2), z_forecast=round(z_first[i], 2),
                          z_par=round(float(phi.at[start.month, r] * z0[i]), 2), resid_sd=round(float(res.std()), 3),
-                         used="regression"))
+                         used="regression" if g is None else "regression + rain",
+                         b_rain=None if g is None else round(g, 3), rain_z=None if rz0 is None else round(rz0, 2),
+                         z_no_rain=round(float(np.array(pr0) @ coef), 2)))
     M = np.array([v for v in resid_by.values()]) if resid_by else np.zeros((0, R))
     # a REE without a regression (NaN) takes the PAR(1) residual scale: zero spread from this source
     M = np.where(np.isnan(M), 0.0, M)

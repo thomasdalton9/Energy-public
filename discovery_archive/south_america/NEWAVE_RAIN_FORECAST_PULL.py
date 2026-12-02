@@ -309,14 +309,21 @@ def gefs_init(init, tpool, ppool, nbox):
 
 # ---------------------------------------------------------------------------------------------- ECMWF open data
 def ecmwf_resolve(d, step_h):
-    """First of the directory layouts that has the index for this date -> (base url dir, index text)."""
+    """First of the directory layouts that has the index for this date -> (base url dir, index text).
+    S3 answers an absent key in the wrong layout with 404 or, intermittently through some proxies, 503: a layout that
+    errors is skipped, but if no layout answers 'absent' for all of them the error is a retryable failure, not 'missing'."""
     ymd = d.strftime("%Y%m%d")
+    errors = []
     for pat in ECMWF_DIRS:
         base = f"{ECMWF_URL}/{pat.format(d=ymd)}/{ymd}000000-{step_h}h-enfo-ef"
         try:
             return base, http_get(base + ".index", text=True, tries=3)
         except Missing:
             continue
+        except RuntimeError as exc:
+            errors.append(str(exc))
+    if errors:
+        raise RuntimeError(f"no ECMWF layout answered for {ymd} step {step_h}: {errors[0]}")
     raise Missing(f"no ECMWF enfo index for {ymd} step {step_h}")
 
 
