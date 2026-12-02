@@ -137,6 +137,8 @@ def main():
                          "submarket's own, or each submarket's own with none for the North (its cap is in the model)")
     ap.add_argument("--cvar", default="asof", choices=["asof", "deck"],
                     help="asof = the CVaR pair in force in each start's PMO (ni.CVAR_HISTORY); deck = the deck's pair")
+    ap.add_argument("--zero-cvu-free", action="store_true",
+                    help="ablation (before Dec 2026): a plant at CVU 0 (none declared) keeps its full availability, free")
     ap.add_argument("--deck-schedules", default="auto", choices=["auto", "always", "never"],
                     help="deck expt/manutt thermal schedules (ablation)")
     args = ap.parse_args()
@@ -156,6 +158,8 @@ def main():
     if args.unusable_by:
         ni.UNUSABLE_BY = args.unusable_by.split("-")[0]
         ni.UNUSABLE_SKIP = (4,) if args.unusable_by.endswith("ex-north") else ()
+    if args.zero_cvu_free:
+        M.ZERO_CVU_MIN_ONLY = False
     if args.cvar == "deck":
         ni.CVAR_HISTORY = []
     global OUT
@@ -184,6 +188,7 @@ def main():
         sim = model.simulate(n=args.sims)
         runs.append(dict(start=S.date(), storage_as_of=pd.Timestamp(meta["ear_day"]).date(), cvu=meta["cvu_info"],
                          cvar=f"alpha {p['cvar_alpha']:g}, lambda {p['cvar_lambda']:g} ({meta['cvar'][2]})",
+                         zero_cvu_MW_removed=(meta.get("zero_cvu") or {}).get("mw_removed_first_month"),
                          iterations=len(log), lower_bound=round(log[-1]["lower_bound"], 1),
                          minutes=round((time.time() - t0) / 60, 1), system=args.system,
                          settings=" ".join(sys.argv[1:]), stop_reason=getattr(model, "stop_reason", ""), **sc_info))
@@ -229,6 +234,11 @@ def main():
         "refitted), that month's PMO thermal CVU (revision 0). Structure, load and expansion are the PMO March 2026 deck "
         "throughout (months before 2026 use the same calendar month of 2026/27), so earlier starts run today's "
         "configuration on past hydrology - the main source of error besides the model's own simplifications.",
+        "ZERO CVU: ONS's CVU list gives 0 for plants without fuel or a contract in that PMO, and the deck's clast.dat 0 "
+        "for plants its expt.dat sets to FCMAX 0. Before the deck's dated schedules apply, such plants used to keep their "
+        "term.dat availability at zero cost (1.6-2.9 GW of free thermal in the 2023-25 starts, 2.6 GW in Sep 2024); "
+        "since Dec 2026 they keep only their minimum generation (column 'zero_cvu_MW_removed' on 'Runs'; "
+        "--zero-cvu-free = the old treatment).",
         "RISK AVERSION (--cvar asof, the default): each start uses the CVaR pair (alpha, lambda) in force in its PMO "
         "(newave_inputs.CVAR_HISTORY: 50%/35% to Dec 2022, 25%/35% Jan 2023 - Dec 2024, the deck's 15%/40% from Jan 2025, "
         "when the hybrid NEWAVE started; pairs to be verified against the CPAMP/CMSE documents) - column 'cvar' on 'Runs'.",

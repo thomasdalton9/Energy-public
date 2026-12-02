@@ -94,6 +94,7 @@ CVAR_ALPHA, CVAR_LAMBDA = 0.15, 0.40            # deck cvar.dat
 DISCOUNT = 0.12                                 # deck dger.dat
 DECK_DATES_OFF = set(filter(None, os.environ.get("DECK_DATES_OFF", "").split(",")))   # ablation: thermal,hydrofn,vmaxt
 SLACK_COST = 2 * 8291.25                        # R$/MWh for inflow slack (negative synthetic inflow), above deficit
+ZERO_CVU_MIN_ONLY = True                        # a plant at CVU 0 keeps only its minimum generation (see build)
 
 
 def build(scenario="committed", start=None, horizon_end=None, system_scale=None, deck_schedules="auto",
@@ -371,6 +372,20 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
         return d_gm.at[m, j] if d_gm is not None else th.at[j, f"gmin_{m.month}" if m.year == 2026 else "gmin_13"]
     gmax_t = [np.array([th_av(m, j) for j in th_list]) for m in months]
     gmin_t = [np.array([th_gm(m, j) for j in th_list]) for m in months]
+    # CVU 0 = no CVU declared. ONS's CVU list (cvu_usitermica_se) carries 0 for plants without fuel or a contract in
+    # that PMO (Sep 2024: Uruguaiana, Araucaria, Termope, Petrolina, T. Norte 2, W. Arjona, Xavantes, Daia, Potiguar,
+    # none of which ONS dispatched), and the deck's clast.dat has 0 for plants it sets to FCMAX 0 in expt.dat (Norteflu
+    # from Aug 2026, Uruguaiana, Petrolina, T. Norte 2 ...). With the deck's dated schedules on, those plants are already
+    # out; in a back-test before the deck (schedules off) they kept their term.dat availability at zero cost - 1.6 to
+    # 2.9 GW of free thermal energy in the 2023-25 starts (Sep 2024: 2.6 GW). Such a plant now keeps only its minimum
+    # (inflexible) generation, e.g. the Manaus plants and Atlantico, which run inflexibly at CVU 0.
+    zero_info = None
+    if ZERO_CVU_MIN_ONLY:
+        z_ = th.loc[th_list, "cvu"].values == 0
+        cut = [float((g - np.minimum(g, gm))[z_].sum()) for g, gm in zip(gmax_t, gmin_t)]
+        gmax_t = [np.where(z_, np.minimum(g, gm), g) for g, gm in zip(gmax_t, gmin_t)]
+        zero_info = dict(plants=int(z_.sum()), mw_removed_first_month=round(cut[0], 1),
+                         names=", ".join(str(th.at[j, "name"]) for j, zz in zip(th_list, z_) if zz))
     # GNL anticipated dispatch (adterm.dat): fixed generation of the first months, if the deck switches it on
     ad_tab, ad_info = ni.adterm_dispatch(months, th_list)
     for t_, m in enumerate(months):
@@ -429,7 +444,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
                 FIRST_INFO=FIRST_INFO, hyd_tab=hyd_tab, BAT=BAT, blk_names=blk_names, LOSS_DETAIL=LOSS_DETAIL, alpha_t=alpha_t,
                 UNUSE=UNUSE, UNUSE_TAB=UNUSE_TAB, NWF=NWF, fio_u=fio_u, sto_u=sto_u,
                 vmin_pct=vmin_pct, vmin_mode=vmin_mode, vmin_month=int(vmin_month), rees=rees, th_list=th_list, deficit=deficit, sched_info=sched_info,
-                ad_info=ad_info, oom_info=oom_info, cvar=(cvar_alpha, cvar_lambda, cvar_src))
+                ad_info=ad_info, oom_info=oom_info, cvar=(cvar_alpha, cvar_lambda, cvar_src), zero_cvu=zero_info)
     return p, meta
 
 
