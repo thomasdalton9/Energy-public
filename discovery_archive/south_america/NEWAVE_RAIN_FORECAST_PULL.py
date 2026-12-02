@@ -32,7 +32,7 @@ ONS's rain gauges (precipitacao_estacao_di) hold 5 files only and CPTEC / INMET 
 STORE (output/Data and Chart Outputs/newave_rain_store/, the committed files ARE the history store)
   gefs_reforecast_boxes.parquet, ecmwf_ifs_enfo_boxes.parquet: one row per (init, member, lead_day), columns = box ids,
         value = cumulative mm over days 1..lead_day after the init (day 1 = the init day, 00-24 UTC), mean over the grid
-        cells whose centre lies in the box. ECMWF member 0 = control, 1-50 = perturbed.
+        cells whose centre lies in the box. ECMWF member 0 = control, 1-50 = perturbed (no control from May 2026: open data dropped it).
   nasa_power_daily_points.parquet: date x point (mm/day), blank = NASA has not published it; nothing is filled.
   state.json: inits the source does not hold (HTTP 404) and failure counts, so they are not retried forever.
   Resume: an init is skipped when its rows are in the parquet. Progress is saved every 10 inits and when the time budget
@@ -341,11 +341,21 @@ def ecmwf_init(init, tpool, ppool):
         base, idx = ecmwf_resolve(init, 24 * d)
         if layout is None:
             layout = base
-        rec = ecmwf_tp_records(idx)
-        if len(rec) != ECMWF_MEMBERS:
+        rec = {m: (base + ".grib2", v) for m, v in ecmwf_tp_records(idx).items()}
+        if 0 not in rec:
+            # from about May 2026 the control forecast is in its own '-cf' file next to the '-ef' (perturbed) one
+            cbase = base[:-3] + "-cf"
+            try:
+                crec = ecmwf_tp_records(http_get(cbase + ".index", text=True, tries=3))
+                if 0 in crec:
+                    rec[0] = (cbase + ".grib2", crec[0])
+            except Missing:
+                pass
+        # from May 2026 the open-data ensemble file carries only the 50 perturbed members (no control on S3): accepted
+        if len(rec) < ECMWF_MEMBERS - 1:
             raise RuntimeError(f"{base}.index: {len(rec)} tp members")
-        for m, (off, ln) in rec.items():
-            jobs.append((m, d, base + ".grib2", (off, off + ln - 1)))
+        for m, (url, (off, ln)) in rec.items():
+            jobs.append((m, d, url, (off, off + ln - 1)))
 
     def run(job):
         m, d, url, rng = job
