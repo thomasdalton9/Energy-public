@@ -85,7 +85,7 @@ class Stage:
         gmax = np.asarray(p["gmax"][t], float)
         gmin = np.minimum(np.asarray(p["gmin"][t], float), gmax)
         add("gt", (J, B), np.repeat(gmin[:, None], B, 1), np.repeat(gmax[:, None], B, 1),
-            np.outer(np.asarray(p["cvu"], float), w) * cost)
+            np.outer(np.asarray(p["cvu_t"][t] if p.get("cvu_t") is not None else p["cvu"], float), w) * cost)
         add("d", (K, B), 0.0, INF, np.outer(np.full(K, p["deficit_cost"]), w) * cost)
         add("e", (K, B), 0.0, INF, 0.0)
         add("f", (F, B), 0.0, np.asarray(p["flow_max"][t], float), 0.0)
@@ -593,18 +593,27 @@ class SDDP:
                     break
         return self.log
 
-    def simulate(self, n=200, seed=7, from_pool=False):
+    def simulate(self, n=200, seed=7, from_pool=False, plants=None, dtype=np.float64):
         """Forward simulation with the trained cuts. Per scenario and stage: CMO per block and submarket, monthly
-        values (block-weighted) of hydro, thermal, deficit, flows, battery discharge."""
+        values (block-weighted) of hydro, thermal, deficit, flows, battery discharge.
+        plants: optional thermal column indices (positions in p['th_list']); their block-weighted monthly generation
+        is returned as out['plant_gen'] (n, T, len(plants)). dtype: storage type of the result arrays (float32 halves
+        the memory of long, many-scenario runs; the LPs themselves are solved in double precision)."""
         p, T = self.p, self.p["T"]
         rng = np.random.default_rng(seed)
         R, J, K, B, F = p["n_ree"], p["n_th"], p["n_sub"], p["B"], p["n_flow"]
         w = np.asarray(p["w"])
-        out = {"cmo_b": np.zeros((n, T, K, B)), "cmo": np.zeros((n, T, K)), "storage": np.zeros((n, T, R)),
-               "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)), "head_loss": np.zeros((n, T, R)), "evap": np.zeros((n, T, R)), "evmin_short": np.zeros((n, T, R)), "ena_usable": np.zeros((n, T, R)),
-               "thermal": np.zeros((n, T, J)), "deficit": np.zeros((n, T, K)), "flow": np.zeros((n, T, F)),
-               "slack": np.zeros((n, T, R)), "viol": np.zeros((n, T, R)), "viol_pen": np.zeros((n, T, R)), "bat_dc": np.zeros((n, T, K)), "cost": np.zeros((n, T))}
+        out = {"cmo_b": np.zeros((n, T, K, B), dtype), "cmo": np.zeros((n, T, K), dtype), "storage": np.zeros((n, T, R), dtype),
+               "hydro": np.zeros((n, T, R), dtype), "spill": np.zeros((n, T, R), dtype), "ena": np.zeros((n, T, R), dtype), "head_loss": np.zeros((n, T, R), dtype), "evap": np.zeros((n, T, R), dtype), "evmin_short": np.zeros((n, T, R), dtype), "ena_usable": np.zeros((n, T, R), dtype),
+               "thermal": np.zeros((n, T, J), dtype), "deficit": np.zeros((n, T, K), dtype), "flow": np.zeros((n, T, F), dtype),
+               "slack": np.zeros((n, T, R), dtype), "viol": np.zeros((n, T, R), dtype), "viol_pen": np.zeros((n, T, R), dtype), "bat_dc": np.zeros((n, T, K), dtype), "cost": np.zeros((n, T), dtype)}
+        pidx = None if not plants else np.asarray(plants, dtype=int)
+        if pidx is not None:
+            out["plant_gen"] = np.zeros((n, T, len(pidx)), np.float32)   # compact: float32 always
+        t_sim = time.time()
         for i in range(n):
+            if i and i % 100 == 0:
+                print(f"  simulated {i}/{n} scenarios ({time.time() - t_sim:.0f}s)", flush=True)
             s, z = p["s0"].copy(), p["z0"].copy()
             for t in range(T):
                 st = self.stages[t]
@@ -633,10 +642,14 @@ class SDDP:
                     out["evap"][i, t] = st.evap_now
                     out["evmin_short"][i, t] = x[C["evs"]]
                 out["thermal"][i, t] = x[C["gt"]] @ w
+                if pidx is not None:
+                    out["plant_gen"][i, t] = (x[C["gt"]] @ w)[pidx]
                 out["deficit"][i, t] = x[C["d"]] @ w
                 out["flow"][i, t] = x[C["f"]] @ w
                 out["bat_dc"][i, t] = x[C["dc"]] @ w
                 out["cost"][i, t] = (obj - x[st.c_theta]) / max(st.cost, 1e-12)
+        print(f"  simulated {n} scenarios x {T} stages in {time.time() - t_sim:.0f}s "
+              f"({(time.time() - t_sim) / max(n * T, 1) * 1000:.1f} ms per stage LP)", flush=True)
         return out
 
 

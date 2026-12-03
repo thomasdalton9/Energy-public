@@ -53,6 +53,8 @@ sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.join(HERE, "newave"))
 
 import newave_inputs as ni  # noqa: E402
+import fuel_index  # noqa: E402
+import plant_dispatch as pdisp  # noqa: E402
 import sddp  # noqa: E402
 import xlsx_charts  # noqa: E402
 import xlsx_notes  # noqa: E402
@@ -377,6 +379,10 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
         return d_gm.at[m, j] if d_gm is not None else th.at[j, f"gmin_{m.month}" if m.year == 2026 else "gmin_13"]
     gmax_t = [np.array([th_av(m, j) for j in th_list]) for m in months]
     gmin_t = [np.array([th_gm(m, j) for j in th_list]) for m in months]
+    # fuel-indexed (TTF-linked) CVU path for the plants in fuel_index.TTF_PLANTS (default 240 CELBA 2); None = flat CVU
+    cvu_t, fuel_sheets, fuel_info = fuel_index.apply(th, months, th_list, ni.AS_OF, CACHE)
+    if cvu_t is not None:
+        cvu_info = f"{cvu_info}; {fuel_info}"
     # CVU 0 = no CVU declared. ONS's CVU list (cvu_usitermica_se) carries 0 for plants without fuel or a contract in
     # that PMO (Sep 2024: Uruguaiana, Araucaria, Termope, Petrolina, T. Norte 2, W. Arjona, Xavantes, Daia, Potiguar,
     # none of which ONS dispatched), and the deck's clast.dat has 0 for plants it sets to FCMAX 0 in expt.dat (Norteflu
@@ -431,7 +437,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
         # PMO plants: deck availability, term minimum (months 1-12 = 2026, 13 = later); PDE plants: their monthly
         # expt.d35 schedule
         gmax=gmax_t, gmin=gmin_t,
-        cvu=th.loc[th_list, "cvu"].values,
+        cvu=th.loc[th_list, "cvu"].values, cvu_t=cvu_t,
         deficit_cost=deficit, slack_cost=SLACK_COST,
         net_load=net_b, flow_max=flow_b, B=B, w=w, block_names=blk_names,
         bat_p=[BAT.loc[m, [1, 2, 3, 4]].values for m in months],
@@ -449,7 +455,8 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
                 FIRST_INFO=FIRST_INFO, hyd_tab=hyd_tab, BAT=BAT, blk_names=blk_names, LOSS_DETAIL=LOSS_DETAIL, alpha_t=alpha_t,
                 UNUSE=UNUSE, UNUSE_TAB=UNUSE_TAB, NWF=NWF, fio_u=fio_u, sto_u=sto_u,
                 vmin_pct=vmin_pct, vmin_mode=vmin_mode, vmin_month=int(vmin_month), rees=rees, th_list=th_list, deficit=deficit, sched_info=sched_info,
-                ad_info=ad_info, oom_info=oom_info, cvar=(cvar_alpha, cvar_lambda, cvar_src), zero_cvu=zero_info)
+                ad_info=ad_info, oom_info=oom_info, cvar=(cvar_alpha, cvar_lambda, cvar_src), zero_cvu=zero_info,
+                fuel_sheets=fuel_sheets, fuel_info=fuel_info)
     return p, meta
 
 
@@ -807,6 +814,7 @@ def report(p, meta, log, sim, out_path, run_s):
               "Generation": gen, "Thermals": thp, "REEs": rtab, "REE functions": ftab, "Run-of-river losses": ltab,
               "Unusable inflow": unuse, "First-month inflow": meta.get("FIRST_INFO"), "Convergence": conv,
               "Inflow model": inflow_tab(meta)}
+    sheets.update(meta.get("fuel_sheets") or {})      # 'Fuel-indexed CVU' + its inputs (fuel_index.py)
     sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
     xlsx_notes.write_workbook(out_path, sheets, notes,
                               {"SCENARIO", "WHAT THIS IS", "UNITS", "INPUTS AND SOURCES", "SIMPLIFICATIONS (vs NEWAVE)", "THERMAL DISPATCH DATA (deck)", "METHOD"})
@@ -852,7 +860,18 @@ def main():
     ap.add_argument("--resample", type=int, default=0, help="redraw the backward openings from the pool every iteration")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--post-months", type=int, default=None)
+    ap.add_argument("--ttf-plants", default="240", help="deck codes with a TTF-indexed CVU (default 240 = CELBA 2; '' = none; "
+                    "'240,259' adds Portocem I, an ASSUMPTION variant); needs ttf_forward_curve.xlsx and fx_eur_brl_usd_daily.xlsx")
+    ap.add_argument("--ttf-lt", type=float, default=None, help="long-run TTF EUR/MWh after the last forward contract "
+                    "(default = mean of the last 12 listed forward months, ASSUMPTION)")
+    ap.add_argument("--ttf-lag", type=int, default=None, help="months between the fuel index month and the CVU month (default 1, ASSUMPTION)")
+    ap.add_argument("--ttf-fuel-share", type=float, default=None, help="fuel share of the reference CVU (default 0.90, ASSUMPTION)")
+    ap.add_argument("--ttf-file", default=None)
+    ap.add_argument("--fx-file", default=None)
+    pdisp.cli_args(ap)
     args = ap.parse_args()
+    fuel_index.configure(plants=fuel_index.parse_plants(args.ttf_plants), fuel_share=args.ttf_fuel_share, lag=args.ttf_lag,
+                         long_run=args.ttf_lt, ttf_xlsx=args.ttf_file, fx_xlsx=args.fx_file)
     global POST_MONTHS
     if args.post_months is not None:
         POST_MONTHS = args.post_months
@@ -868,10 +887,19 @@ def main():
                       tol=args.tol, fwd_pool=args.fwd_pool, resample=args.resample)
     model.close()
     print("Simulating ...", flush=True)
-    sim = model.simulate(n=args.sims)
+    plants = pdisp.resolve_plants(args.plants, p, meta) if args.plants.strip().lower() not in ("", "none") else []
+    sim = model.simulate(n=args.sims, plants=[x["idx"] for x in plants] or None,
+                         dtype=pdisp.sim_dtype(args.sim_dtype, args.sims, p["T"]))
+    print(f"Simulation results held in memory: {pdisp.sim_memory_mb(sim):,.0f} MB ({args.sims} scenarios x {p['T']} stages)", flush=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     cmo, sto, gen = report(p, meta, log, sim, args.out, time.time() - t0)
     print(f"\nSaved {args.out}")
+    if plants:
+        pout = args.plant_out or os.path.join(os.path.dirname(os.path.abspath(args.out)),
+                                              "brazil_newave_plant_dispatch" + ("_pde2035" if args.scenario == "pde" else "") + ".xlsx")
+        pdisp.write_workbook(pout, p, meta, sim, plants, pdisp.parse_heat_rates(args.heat_rates, plants), args.cargo_mmbtu,
+                             SCENARIO_LABEL[args.scenario], run_s=time.time() - t0)
+        print(f"Saved {pout}")
     print("\nCMO R$/MWh, mean of scenarios (first 6 months):")
     print(cmo.iloc[:6, :4].to_string())
     print("\nStored energy SIN % (mean, P10, P90), first 6 months:")

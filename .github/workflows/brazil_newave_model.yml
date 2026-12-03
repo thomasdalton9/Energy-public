@@ -3,6 +3,7 @@ name: Brazil NEWAVE-style model (SDDP)
 # NEWAVE approximation (south_america/BRAZIL_NEWAVE_MODEL.py): monthly SDDP over the 12 REEs of the PMO March 2026
 # deck (CC0 copy in south_america/newave/), storage / inflows / thermal CVU refreshed from ONS open data each run.
 # 1st and 15th (ONS publishes the new PMO CVU at the start of each month and storage daily), after the ONS pulls.
+# The run also writes brazil_newave_plant_dispatch[_pde2035].xlsx (per-plant dispatch distribution, plants input).
 # Manual only until the first full run is validated (planned schedule: cron "53 10 1,15 * *").
 on:
   workflow_dispatch:
@@ -19,6 +20,10 @@ on:
         description: "Simulated scenarios"
         required: false
         default: "200"
+      plants:
+        description: "Thermal plants whose dispatch distribution is written to brazil_newave_plant_dispatch.xlsx (deck names or numbers, comma separated; blank = the default pair, 'none' = no plant workbook)"
+        required: false
+        default: "NT BARCARENA,PORTOCEM I"
       horizon_end:
         description: "Last reported month YYYY-MM (blank = 2035-12; later months hold the PDE 2035 system)"
         required: false
@@ -41,7 +46,13 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: pip install pandas requests openpyxl pyarrow highspy inewave
+        run: pip install pandas requests openpyxl pyarrow highspy inewave curl_cffi
+      - name: Fuel-index inputs (TTF curve, EUR/BRL)
+        continue-on-error: true
+        run: |
+          python3 americas/TTF_FORWARD_CURVE.py --probe || true
+          timeout 1200 python3 americas/TTF_FORWARD_CURVE.py ${{ hashFiles('output/Data and Chart Outputs/ttf_forward_curve.xlsx') == '' && '--start 2021-01-01' || '' }} || true
+          timeout 600 python3 americas/FX_EUR_BRL_USD.py || true
       - name: Run
         env:
           PYTHONUNBUFFERED: "1"
@@ -50,20 +61,23 @@ jobs:
             --iterations "${{ github.event.inputs.iterations || '150' }}" \
             --budget-min "${{ github.event.inputs.budget_min || '50' }}" \
             --sims "${{ github.event.inputs.sims || '200' }}" \
+            --plants "${{ github.event.inputs.plants || 'NT BARCARENA,PORTOCEM I' }}" \
             ${{ github.event.inputs.horizon_end && format('--horizon-end {0}', github.event.inputs.horizon_end) || '' }}
       - name: Copy scripts
         if: always()
         run: |
           mkdir -p "output/Python Scripts"
-          cp south_america/BRAZIL_NEWAVE_MODEL.py south_america/newave/newave_inputs.py south_america/newave/sddp.py south_america/newave/ree_energy.py south_america/newave/deck_dates.py xlsx_charts.py xlsx_notes.py "output/Python Scripts/" || true
+          cp south_america/BRAZIL_NEWAVE_MODEL.py south_america/newave/newave_inputs.py south_america/newave/sddp.py south_america/newave/ree_energy.py south_america/newave/deck_dates.py south_america/newave/plant_dispatch.py south_america/newave/fuel_index.py americas/TTF_FORWARD_CURVE.py americas/FX_EUR_BRL_USD.py xlsx_charts.py xlsx_notes.py "output/Python Scripts/" || true
       - name: Commit
         if: always()
         run: |
-          if [ "${{ matrix.scenario }}" = pde ]; then F="output/Data and Chart Outputs/brazil_newave_model_pde2035.xlsx"; else F="output/Data and Chart Outputs/brazil_newave_model.xlsx"; fi
+          if [ "${{ matrix.scenario }}" = pde ]; then F="output/Data and Chart Outputs/brazil_newave_model_pde2035.xlsx"; PF="output/Data and Chart Outputs/brazil_newave_plant_dispatch_pde2035.xlsx"; else F="output/Data and Chart Outputs/brazil_newave_model.xlsx"; PF="output/Data and Chart Outputs/brazil_newave_plant_dispatch.xlsx"; fi
           [ -f "$F" ] || { echo "No workbook (run failed before writing it)."; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f "$F" "output/Python Scripts" || true
+          [ -f "$PF" ] && git add -f "$PF" || true
+          for X in "output/Data and Chart Outputs/ttf_forward_curve.xlsx" "output/Data and Chart Outputs/fx_eur_brl_usd_daily.xlsx"; do [ -f "$X" ] && git add -f "$X" || true; done
           git diff --cached --quiet || git commit -m "Brazil NEWAVE-style model (${{ matrix.scenario }}): automated update"
           for i in 1 2 3 4 5; do
             { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
