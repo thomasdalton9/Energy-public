@@ -1,0 +1,83 @@
+name: TTF forward curve
+
+# Dutch TTF front-month history and forward curve (EUR/MWh) from Yahoo Finance's chart API, for the Brazil NEWAVE-style model's
+# TTF-indexed CVU (south_america/newave/fuel_index.py). The committed workbook is the history store (Yahoo lists only unexpired
+# contracts). 1st and 15th, plus manual dispatch: start/end backfill the front month from that trade date; probe=true only prints
+# what Yahoo returns for the front ticker and each contract-ticker pattern (run it first: the contract root is unverified).
+on:
+  schedule:
+    - cron: "17 3 1,15 * *"
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Backfill from this trade date (YYYY-MM-DD); blank = incremental"
+        required: false
+        default: ""
+      end:
+        description: "Up to this trade date, exclusive (blank = today)"
+        required: false
+        default: ""
+      probe:
+        description: "true = only print what Yahoo returns for each ticker pattern (no commit)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas openpyxl curl_cffi
+
+      - name: Probe ticker patterns
+        if: ${{ inputs.probe == 'true' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python3 americas/TTF_FORWARD_CURVE.py --probe
+
+      - name: Pull TTF forward curve
+        if: ${{ inputs.probe != 'true' }}
+        env:
+          PYTHONUNBUFFERED: "1"
+          START: ${{ inputs.start }}
+          END: ${{ inputs.end }}
+        run: |
+          args=""
+          [ -n "$START" ] && args="$args --start $START"
+          [ -n "$END" ] && args="$args --end $END"
+          timeout 2100 python3 americas/TTF_FORWARD_CURVE.py $args
+
+      - name: Add Excel charts and copy scripts
+        if: ${{ always() && inputs.probe != 'true' }}
+        run: |
+          f="output/Data and Chart Outputs/ttf_forward_curve.xlsx"
+          [ -f "$f" ] && python3 add_charts.py "$f" || echo "chart step skipped/failed"
+          mkdir -p "output/Python Scripts"
+          cp americas/TTF_FORWARD_CURVE.py add_charts.py xlsx_charts.py xlsx_notes.py water_year_chart.py "output/Python Scripts/" || true
+
+      - name: Commit updated archive
+        if: ${{ always() && inputs.probe != 'true' }}
+        run: |
+          f="output/Data and Chart Outputs/ttf_forward_curve.xlsx"
+          [ -f "$f" ] || { echo "No archive file to commit."; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f "$f"
+          git add -f "output/Python Scripts" || true
+          git diff --cached --quiet || git commit -m "TTF forward curve: automated update"
+          for i in 1 2 3 4 5; do
+            { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          exit 1

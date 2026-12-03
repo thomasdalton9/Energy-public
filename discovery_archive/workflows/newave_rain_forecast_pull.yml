@@ -1,0 +1,64 @@
+name: NEWAVE rain forecast pull (one-off, resumable)
+
+# Phase 1 of 'rain in the first-month inflow forecast' of the Brazil NEWAVE-style model:
+# discovery_archive/south_america/NEWAVE_RAIN_FORECAST_PULL.py -> output/Data and Chart Outputs/newave_rain_store/ and
+# brazil_rain_forecast_basins.xlsx. Resumable: a run that hits the time budget saves what it has; run it again to continue.
+# ONE-OFF: move to discovery_archive/workflows/ when phase 2 is done.
+# The push trigger exists because a workflow_dispatch needs the file on the default branch; a push of the script on
+# newave-v5 runs it once with the defaults below.
+on:
+  workflow_dispatch:
+    inputs:
+      budget_min:
+        description: "Time budget in minutes (shared out between the sources; the next run continues)"
+        default: "300"
+      sources:
+        description: "Sources to run, comma-separated: nasa,gefs,ecmwf"
+        default: "nasa,gefs,ecmwf"
+      extra:
+        description: "Extra script flags, e.g. --weekly-step 3 --retry-failed"
+        default: ""
+  push:
+    branches: [newave-v5]
+    paths:
+      - discovery_archive/south_america/NEWAVE_RAIN_FORECAST_PULL.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: newave-rain-forecast-pull
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install requests eccodes pandas pyarrow openpyxl numpy
+      - name: Run
+        env:
+          PYTHONUNBUFFERED: "1"
+          BUDGET: ${{ github.event.inputs.budget_min || '300' }}
+          SOURCES: ${{ github.event.inputs.sources || 'nasa,gefs,ecmwf' }}
+          EXTRA: ${{ github.event.inputs.extra }}
+        run: timeout 20400 python3 discovery_archive/south_america/NEWAVE_RAIN_FORECAST_PULL.py --sources "$SOURCES" --budget-min "$BUDGET" $EXTRA
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for p in "output/Data and Chart Outputs/newave_rain_store" "output/Data and Chart Outputs/brazil_rain_forecast_basins.xlsx"; do
+            [ -e "$p" ] && git add -f "$p"
+          done
+          git diff --cached --quiet || git commit -m "NEWAVE rain forecast pull: basin rain store and summary workbook"
+          for i in 1 2 3 4 5; do
+            { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

@@ -5,8 +5,9 @@ reservoirs (monthly water balance, turbining per block), thermal plants, submark
 group limits, deficit, and daily-cycling batteries per submarket (charge/discharge per block, a day's discharge <=
 efficiency x its charge and <= the energy capacity). State = stored energy and the standardised inflow of the
 previous 12 months (PAR(p)-A: p['par'][month] = R x 12 equivalent lag coefficients, the AR lags plus the annual-mean
-term; cuts carry a gradient per lag); uncertainty = a fixed set of inflow openings per stage (historical residual
-vectors, so the REEs stay correlated); risk measure = (1 - lambda) E + lambda CVaR_alpha (NEWAVE's CVaR mix);
+term; cuts carry a gradient per lag); uncertainty = a fixed set of inflow openings per stage (residual vectors of
+all REEs, so they stay correlated; optional probabilities p['open_prob'] for aggregated openings); risk measure =
+(1 - lambda) E + lambda CVaR_alpha (NEWAVE's CVaR mix);
 Benders cuts on the cost-to-go built in the backward pass. With p["nw"] (NEWAVE REE functions of the stored energy at
 the start of the month: controllable-energy correction, GHmax, minimum-outflow energy, evaporation; run-of-river loss
 lines) the functions are constants of each solve and their derivatives are added to the cut gradients.
@@ -18,7 +19,11 @@ import highspy
 import numpy as np
 
 INF = highspy.kHighsInf
+VMAX_EPS = 0.1      # R$/MWh on the running largest VminOp shortfall outside the penalisation month ('max' mode)
 
+
+SOLVE_LIMIT_S = 60.0     # per simplex attempt (normal stage solves take well under 1 s)
+IPM_LIMIT_S = 600.0      # last-resort interior point
 
 class Stage:
     """LP of one month. Column groups are recorded in self.col (name -> index array)."""
@@ -56,7 +61,24 @@ class Stage:
         add("ut", (R,), 0.0, 0.0, 0.0)
         add("uft", (R,), 0.0, 0.0, 0.0)
         vmin = np.asarray(p["vmin"][t], float)                  # VminOp (MWmonth), NaN = no curve
-        add("viol", (R,), 0.0, np.where(np.isnan(vmin), 0.0, INF), p["vmin_cost"] * cost)
+        # VminOp penalty (curva.dat first record). p["vmin_mode"]:
+        #   "all" / "month"  viol = shortfall of the month below the curve, penalised that month (the curve is NaN in
+        #                    the months it does not apply)
+        #   "max"            NEWAVE's 'penalizacao da maxima violacao' (TIPO 1): viol = the LARGEST shortfall of the
+        #                    cycle so far (state mx carried from month to month, as NEWAVE's MX_VMN state / PIMX_VMN
+        #                    cut coefficient), penalised ONCE in the penalisation month, after which it restarts at 0
+        self.vmax = p.get("vmin_mode", "all") == "max"
+        self.vpen = self.vmax and m == p.get("vmin_pen_month", 11)
+        if self.vmax:
+            # bounded by the highest curve of the REE over the horizon (a shortfall cannot exceed the curve; an REE
+            # without a curve has none). Outside the penalisation month viol is itself the outgoing state; a small
+            # cost (VMAX_EPS R$/MWh, above the solver's tolerance) keeps it at the largest shortfall where no cut
+            # prices it yet (after the last penalisation month of the horizon).
+            vtop = np.nan_to_num(np.fmax.reduce(np.array([np.asarray(v, float) for v in p["vmin"]]), axis=0), nan=0.0)
+            self.vtop = vtop
+            add("viol", (R,), 0.0, vtop, (p["vmin_cost"] if self.vpen else VMAX_EPS) * cost)
+        else:
+            add("viol", (R,), 0.0, np.where(np.isnan(vmin), 0.0, INF), p["vmin_cost"] * cost)
         ghmax = np.asarray(p["ghmax"][t], float)                # static upper bound (maximum storage)
         nwf = p.get("nw")                                       # NEWAVE storage functions (ree_energy), or None
         self.nwf = nwf
@@ -66,7 +88,7 @@ class Stage:
         gmax = np.asarray(p["gmax"][t], float)
         gmin = np.minimum(np.asarray(p["gmin"][t], float), gmax)
         add("gt", (J, B), np.repeat(gmin[:, None], B, 1), np.repeat(gmax[:, None], B, 1),
-            np.outer(np.asarray(p["cvu"], float), w) * cost)
+            np.outer(np.asarray(p["cvu_t"][t] if p.get("cvu_t") is not None else p["cvu"], float), w) * cost)
         add("d", (K, B), 0.0, INF, np.outer(np.full(K, p["deficit_cost"]), w) * cost)
         add("e", (K, B), 0.0, INF, 0.0)
         add("f", (F, B), 0.0, np.asarray(p["flow_max"][t], float), 0.0)
@@ -119,6 +141,10 @@ class Stage:
         for r in range(R):
             if not np.isnan(vmin[r]):
                 row([C["s"][r], C["viol"][r]], [1.0, 1.0], float(vmin[r]), INF)
+        self.mx_rows = np.zeros(0, dtype=np.int32)
+        if self.vmax:
+            # viol >= incoming largest shortfall (bound set per solve; its dual is the cut gradient on that state)
+            self.mx_rows = np.array([row([C["viol"][r]], [1.0], 0.0, INF) for r in range(R)], dtype=np.int32)
         # NEWAVE's storage-dependent REE functions (ree_energy.py; all in e = stored energy at the START of the month
         # / maximum, so they are constants of each solve and the LP stays linear; their derivatives enter the cuts):
         #   water row RHS  + (FC(e) - 1) x controllable inflow - EVAP(e)        (set in solve)
@@ -211,6 +237,13 @@ class Stage:
         self.cut_I, self.cut_S, self.cut_Z, self.cut_it = [], [], [], []
         h.setOptionValue("threads", 1)
 
+    def _run(self, limit_s):
+        """HiGHS run with a wall-clock cap for THIS call (HiGHS's time_limit counts the object's total run time, so it is
+        reset to the clock so far + limit_s). A hung simplex solve (a 2-hour stall at iteration 29 of the Dec 2026
+        2050 trial) then returns 'Time limit reached' and goes down the retry path instead of blocking the job."""
+        self.h.setOptionValue("time_limit", self.h.getRunTime() + limit_s)
+        self.h.run()
+
     def add_cut(self, intercept, pi_s, pi_z, it=0):
         """theta >= intercept + pi_s . s + sum pi_z[r, k] zlag[r, k]   (outgoing state; pi_z is R x NL, column 0 =
         this month's z, column k = z of k months earlier). Stored flattened (r-major) for cut selection."""
@@ -218,8 +251,13 @@ class Stage:
         pz = np.asarray(pi_z, float).reshape(self.R, self.NL)
         self.cut_I.append(float(intercept)); self.cut_S.append(np.asarray(pi_s, float))
         self.cut_Z.append(pz.ravel()); self.cut_it.append(it)
-        cols = [self.c_theta, *C["s"], *C["z"], *C["zl"].ravel()]
-        coefs = [1.0, *(-np.asarray(pi_s)), *(-pz[:, 0]), *(-pz[:, 1:].ravel())]
+        ps = np.asarray(pi_s, float)
+        if self.vmax and self.vpen:        # outgoing largest shortfall is 0 after the penalisation month: no column
+            cols = [self.c_theta, *C["s"], *C["z"], *C["zl"].ravel()]
+            ps = ps[:self.R]
+        else:                              # 'max' mode: viol is the outgoing largest shortfall
+            cols = [self.c_theta, *C["s"], *(C["viol"] if self.vmax else []), *C["z"], *C["zl"].ravel()]
+        coefs = [1.0, *(-ps), *(-pz[:, 0]), *(-pz[:, 1:].ravel())]
         self.h.addRow(intercept, INF, len(cols), np.array(cols, dtype=np.int32), np.array(coefs, dtype=float))
         self.ncuts += 1
 
@@ -242,7 +280,15 @@ class Stage:
         self.ncuts = len(self.cut_I)
 
     def solve(self, s_prev, z_prev, eps):
+        """s_prev = stored energy per REE; with vmin_mode 'max' it is followed by the largest VminOp shortfall of the
+        cycle so far per REE (length 2R; a length-R vector means none yet), and so are the returned state and its
+        gradient."""
         p, m, R = self.p, self.p["month"][self.t], self.R
+        s_prev = np.asarray(s_prev, float)
+        mx_in = s_prev[R:2 * R] if len(s_prev) >= 2 * R else np.zeros(R)
+        s_prev = s_prev[:R]
+        if self.vmax:
+            self.h.changeRowsBounds(R, self.mx_rows, np.clip(mx_in, 0.0, self.vtop), np.full(R, INF))
         beta = p["par"][m]                                      # R x NL equivalent lag coefficients
         z_prev = np.asarray(z_prev, float).reshape(R, self.NL)
         zr = (beta * z_prev).sum(axis=1) + eps
@@ -281,19 +327,26 @@ class Stage:
         self.h.changeColsBounds(len(tc), tc, np.zeros(2 * R), np.concatenate([neg_s, neg_f]))
         b = np.concatenate([zr, wr, z_prev[:, :self.NL - 1].ravel()])
         self.h.changeRowsBounds(len(b), self.state_rows, b, b)
-        self.h.run()
+        self._run(SOLVE_LIMIT_S)
         st = self.h.getModelStatus()
         if st != highspy.HighsModelStatus.kOptimal:
-            # numerical stall with many cuts: re-solve from scratch, then with presolve
+            # numerical stall with many cuts (or a simplex solve that ran past SOLVE_LIMIT_S): re-solve from scratch,
+            # then with presolve
             self.retries += 1
             self.h.clearSolver()
-            self.h.run()
+            self._run(SOLVE_LIMIT_S)
             st = self.h.getModelStatus()
             if st != highspy.HighsModelStatus.kOptimal:
                 self.h.setOptionValue("presolve", "on")
                 self.h.clearSolver()
-                self.h.run()
+                self._run(SOLVE_LIMIT_S)
                 self.h.setOptionValue("presolve", "off")
+                st = self.h.getModelStatus()
+            if st != highspy.HighsModelStatus.kOptimal:     # last resort: interior point with crossover
+                self.h.setOptionValue("solver", "ipm")
+                self.h.clearSolver()
+                self._run(IPM_LIMIT_S)
+                self.h.setOptionValue("solver", "simplex")
                 st = self.h.getModelStatus()
         if st != highspy.HighsModelStatus.kOptimal:
             raise RuntimeError(f"stage {self.t}: {self.h.modelStatusToString(st)}")
@@ -318,6 +371,9 @@ class Stage:
             if len(self.ev_rows):
                 ds[self.ev_ree] += y[self.ev_rows] * self.dev[self.ev_ree]
         zo = np.column_stack([x[self.col["z"]], x[self.col["zl"]]])
+        if self.vmax:
+            mx_out = np.zeros(R) if self.vpen else x[self.col["viol"]]
+            return obj, np.concatenate([x[self.col["s"]], mx_out]), zo, np.concatenate([ds, y[self.mx_rows]]), dz, x, y
         return obj, x[self.col["s"]], zo, ds, dz, x, y
 
 
@@ -328,18 +384,26 @@ def first_eps(p, rng):
     return p["eps_first"] if fo is None else fo[rng.integers(len(fo))]
 
 
-def risk_weights(values, lam, alpha):
-    """(1 - lam) * mean + lam * CVaR_alpha of the worst outcomes, as weights on the openings."""
+def risk_weights(values, lam, alpha, prob=None):
+    """(1 - lam) * mean + lam * CVaR_alpha of the worst outcomes, as weights on the openings. prob = probability of
+    each opening (None = equiprobable); the CVaR takes the worst outcomes up to a probability mass alpha."""
     n = len(values)
-    w = np.full(n, (1 - lam) / n)
+    pr = np.full(n, 1.0 / n) if prob is None else np.asarray(prob, float)
+    w = (1 - lam) * pr
     order = np.argsort(-np.asarray(values))   # worst (highest cost) first
-    mass = alpha * n
-    for k, i in enumerate(order):
-        take = min(1.0, max(0.0, mass - k))
-        if take <= 0:
+    left = alpha
+    for i in order:
+        take = min(pr[i], left)
+        if take <= 1e-15:
             break
-        w[i] += lam * take / (alpha * n)
+        w[i] += lam * take / alpha
+        left -= take
     return w
+
+
+def _draw(src, prob, rng):
+    """One opening of a stage: equiprobable, or with the openings' probabilities (aggregated openings)."""
+    return src[rng.integers(len(src))] if prob is None else src[rng.choice(len(src), p=prob)]
 
 
 def _forward_path(stages, p, eps_list, s0, z0):
@@ -352,17 +416,18 @@ def _forward_path(stages, p, eps_list, s0, z0):
     return path, tot
 
 
-def _backward_cut(st, p, s_hat, z_hat, eps_mat):
-    """Cut of stage t at the trial state (s_hat, z_hat) of stage t-1 over the openings eps_mat (risk-weighted)."""
+def _backward_cut(st, p, s_hat, z_hat, eps_mat, prob=None):
+    """Cut of stage t at the trial state (s_hat, z_hat) of stage t-1 over the openings eps_mat (risk-weighted;
+    prob = the openings' probabilities, None = equiprobable)."""
     vals, gs, gz = [], [], []
     for eps in eps_mat:
         obj, _s, _z, ds, dz, _x, _y = st.solve(s_hat, z_hat, eps)
         vals.append(obj); gs.append(ds); gz.append(dz)
-    w = risk_weights(vals, p["cvar_lambda"], p["cvar_alpha"])
+    w = risk_weights(vals, p["cvar_lambda"], p["cvar_alpha"], prob)
     v = float(np.dot(w, vals))
     pis = np.average(np.array(gs), axis=0, weights=w)
     piz = np.average(np.array(gz), axis=0, weights=w)
-    return v - pis @ s_hat - float((piz * z_hat).sum()), pis, piz
+    return v - pis @ s_hat[:len(pis)] - float((piz * z_hat).sum()), pis, piz
 
 
 def _worker(conn, p):
@@ -379,7 +444,7 @@ def _worker(conn, p):
         elif op == "fwd":
             conn.send([_forward_path(stages, p, e, p["s0"], p["z0"]) for e in msg[1]])
         elif op == "bwd":
-            conn.send([_backward_cut(stages[msg[1]], p, s_hat, z_hat, msg[3]) for s_hat, z_hat in msg[2]])
+            conn.send([_backward_cut(stages[msg[1]], p, s_hat, z_hat, msg[3], msg[4]) for s_hat, z_hat in msg[2]])
         elif op == "stop":
             return
 
@@ -432,13 +497,13 @@ class SDDP:
         if not self.workers:
             if op == "fwd":
                 return [_forward_path(self.stages, self.p, e, self.p["s0"], self.p["z0"]) for e in items]
-            t, eps = args
-            return [_backward_cut(self.stages[t], self.p, sh, zh, eps) for sh, zh in items]
+            t, eps, prob = args
+            return [_backward_cut(self.stages[t], self.p, sh, zh, eps, prob) for sh, zh in items]
         n = len(self.workers)
         chunks = [items[i::n] for i in range(n)]
         for (_pr, a), ch in zip(self.workers, chunks):
             if ch:
-                a.send((op, ch) if op == "fwd" else (op, args[0], ch, args[1]))
+                a.send((op, ch) if op == "fwd" else (op, args[0], ch, args[1], args[2]))
         out = [None] * len(items)
         for i, ((_pr, a), ch) in enumerate(zip(self.workers, chunks)):
             if ch:
@@ -480,13 +545,16 @@ class SDDP:
         states = [[] for _ in range(T)]
         n_open = n_open or len(p["openings"][1])
         pool = p.get("pool")
+        oprob = p.get("open_prob")              # probabilities of the stage openings (None = equiprobable)
         for it in range(1, max_iter + 1):
             scen = []
             for _ in range(nf):
                 e = [first_eps(p, self.rng)]
                 for t in range(1, T):
-                    src = pool[t] if (fwd_pool and pool is not None) else p["openings"][t]
-                    e.append(src[self.rng.integers(len(src))])
+                    if fwd_pool and pool is not None:
+                        e.append(_draw(pool[t], None, self.rng))
+                    else:
+                        e.append(_draw(p["openings"][t], oprob[t] if oprob is not None else None, self.rng))
                 scen.append(e)
             res = self._map("fwd", scen)
             trials, costs = [r[0] for r in res], np.array([r[1] for r in res])
@@ -495,10 +563,11 @@ class SDDP:
                     states[t].append(np.concatenate([np.ravel(path[t][0]), np.ravel(path[t][1])]))
             n_cut_new = 0
             for t in range(T - 1, 0, -1):
-                eps = p["openings"][t]
+                eps, pr = p["openings"][t], (oprob[t] if oprob is not None else None)
                 if resample and pool is not None:
                     eps = pool[t][self.rng.choice(len(pool[t]), size=min(n_open, len(pool[t])), replace=False)]
-                cuts = self._map("bwd", [(path[t - 1][0], path[t - 1][1]) for path in trials], t, eps)
+                    pr = None
+                cuts = self._map("bwd", [(path[t - 1][0], path[t - 1][1]) for path in trials], t, eps, pr)
                 for c in cuts:
                     self._add_cut(t - 1, c, it)
                 n_cut_new += len(cuts)
@@ -535,46 +604,63 @@ class SDDP:
                     break
         return self.log
 
-    def simulate(self, n=200, seed=7, from_pool=False):
+    def simulate(self, n=200, seed=7, from_pool=False, plants=None, dtype=np.float64):
         """Forward simulation with the trained cuts. Per scenario and stage: CMO per block and submarket, monthly
-        values (block-weighted) of hydro, thermal, deficit, flows, battery discharge."""
+        values (block-weighted) of hydro, thermal, deficit, flows, battery discharge.
+        plants: optional thermal column indices (positions in p['th_list']); their block-weighted monthly generation
+        is returned as out['plant_gen'] (n, T, len(plants)). dtype: storage type of the result arrays (float32 halves
+        the memory of long, many-scenario runs; the LPs themselves are solved in double precision)."""
         p, T = self.p, self.p["T"]
         rng = np.random.default_rng(seed)
         R, J, K, B, F = p["n_ree"], p["n_th"], p["n_sub"], p["B"], p["n_flow"]
         w = np.asarray(p["w"])
-        out = {"cmo_b": np.zeros((n, T, K, B)), "cmo": np.zeros((n, T, K)), "storage": np.zeros((n, T, R)),
-               "hydro": np.zeros((n, T, R)), "spill": np.zeros((n, T, R)), "ena": np.zeros((n, T, R)), "head_loss": np.zeros((n, T, R)), "evap": np.zeros((n, T, R)), "evmin_short": np.zeros((n, T, R)), "ena_usable": np.zeros((n, T, R)),
-               "thermal": np.zeros((n, T, J)), "deficit": np.zeros((n, T, K)), "flow": np.zeros((n, T, F)),
-               "slack": np.zeros((n, T, R)), "viol": np.zeros((n, T, R)), "bat_dc": np.zeros((n, T, K)), "cost": np.zeros((n, T))}
+        out = {"cmo_b": np.zeros((n, T, K, B), dtype), "cmo": np.zeros((n, T, K), dtype), "storage": np.zeros((n, T, R), dtype),
+               "hydro": np.zeros((n, T, R), dtype), "spill": np.zeros((n, T, R), dtype), "ena": np.zeros((n, T, R), dtype), "head_loss": np.zeros((n, T, R), dtype), "evap": np.zeros((n, T, R), dtype), "evmin_short": np.zeros((n, T, R), dtype), "ena_usable": np.zeros((n, T, R), dtype),
+               "thermal": np.zeros((n, T, J), dtype), "deficit": np.zeros((n, T, K), dtype), "flow": np.zeros((n, T, F), dtype),
+               "slack": np.zeros((n, T, R), dtype), "viol": np.zeros((n, T, R), dtype), "viol_pen": np.zeros((n, T, R), dtype), "bat_dc": np.zeros((n, T, K), dtype), "cost": np.zeros((n, T), dtype)}
+        pidx = None if not plants else np.asarray(plants, dtype=int)
+        if pidx is not None:
+            out["plant_gen"] = np.zeros((n, T, len(pidx)), np.float32)   # compact: float32 always
+        t_sim = time.time()
         for i in range(n):
+            if i and i % 100 == 0:
+                print(f"  simulated {i}/{n} scenarios ({time.time() - t_sim:.0f}s)", flush=True)
             s, z = p["s0"].copy(), p["z0"].copy()
             for t in range(T):
                 st = self.stages[t]
                 C = st.col
-                src = p["pool"][t] if (from_pool and p.get("pool") is not None) else (p["openings"][t] if t else None)
-                eps = first_eps(p, rng) if t == 0 else src[rng.integers(len(src))]
+                use_pool = from_pool and p.get("pool") is not None
+                src = p["pool"][t] if use_pool else (p["openings"][t] if t else None)
+                pr = None if (use_pool or p.get("open_prob") is None) else p["open_prob"][t]
+                eps = first_eps(p, rng) if t == 0 else _draw(src, pr, rng)
                 m = p["month"][t]
                 obj, s, z, _ds, _dz, x, y = st.solve(s, z, eps)
                 cb = y[st.r_bal] / (st.cost * w[None, :])      # R$/MWh per submarket and block
                 out["cmo_b"][i, t] = cb
                 out["cmo"][i, t] = (cb * w[None, :]).sum(axis=1)
-                out["storage"][i, t] = s
+                out["storage"][i, t] = s[:R]
                 out["hydro"][i, t] = x[C["g"]] @ w
                 out["spill"][i, t] = x[C["v"]]
                 out["slack"][i, t] = x[C["u"]]
                 out["ena"][i, t] = p["mu"][m] + p["sd"][m] * z[:, 0] + p["ena_add"][t] - p["losses"][t]
                 out["ena_usable"][i, t] = (st.alpha + st.a_fio) * (p["mu"][m] + p["sd"][m] * z[:, 0]) + p["ena_add"][t] \
                     - p["losses"][t]
-                out["viol"][i, t] = x[C["viol"]]
+                vm = np.asarray(p["vmin"][t], float)      # shortfall of THIS month below the curve (all modes)
+                out["viol"][i, t] = np.where(np.isnan(vm), 0.0, np.maximum(vm - s[:R], 0.0))
+                out["viol_pen"][i, t] = x[C["viol"]] if (not st.vmax or st.vpen) else 0.0     # MWmonth penalised
                 if st.nwf is not None:      # energy lost (+) or gained (-) against the 65% valuation of the inflow
                     out["head_loss"][i, t] = (1.0 - st.fc_now) * st.ec_now
                     out["evap"][i, t] = st.evap_now
                     out["evmin_short"][i, t] = x[C["evs"]]
                 out["thermal"][i, t] = x[C["gt"]] @ w
+                if pidx is not None:
+                    out["plant_gen"][i, t] = (x[C["gt"]] @ w)[pidx]
                 out["deficit"][i, t] = x[C["d"]] @ w
                 out["flow"][i, t] = x[C["f"]] @ w
                 out["bat_dc"][i, t] = x[C["dc"]] @ w
                 out["cost"][i, t] = (obj - x[st.c_theta]) / max(st.cost, 1e-12)
+        print(f"  simulated {n} scenarios x {T} stages in {time.time() - t_sim:.0f}s "
+              f"({(time.time() - t_sim) / max(n * T, 1) * 1000:.1f} ms per stage LP)", flush=True)
         return out
 
 

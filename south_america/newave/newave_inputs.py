@@ -136,7 +136,13 @@ def ons_ena_monthly(cache_dir=None, first_year=2016):
     return m, daily
 
 
-def first_month_inflow(daily, start, ree, rees, mu, sd, z0, phi, window=7, min_years=2):
+# REEs whose first-month inflow takes the forecast-rain term (rain_inputs.rain_z): the ones where adding it lowered the
+# leave-one-year-out RMSE AND held in both directions of the GEFSv12 (2016-19) <-> ECMWF (2023-26) cross-source test.
+RAIN_REES = ("SUDESTE", "ITAIPU", "PARANA", "NORDESTE", "MANAUS-AMAPA")
+RAIN_MIN_MONTHS = 12
+
+
+def first_month_inflow(daily, start, ree, rees, mu, sd, z0, phi, window=7, min_years=2, rain=None):
     """First-month inflow forecast from what ONS had published before `start` (CALIBRATION, not ONS's own forecast).
 
     ONS's PMO prices the first month on its DECOMP/PMO inflow forecast (rain-runoff models driven by weather-model
@@ -148,7 +154,13 @@ def first_month_inflow(daily, start, ree, rees, mu, sd, z0, phi, window=7, min_y
       a7 = mean anomaly of the last `window` days against a smoothed day-of-year climatology, in monthly sd units.
     Out-of-sample (leave-one-year-out, 2016-26) RMSE in z units, mean of the 12 REEs: PAR(1) 0.608, zp + a7 0.569.
     The regression residuals of every past month (one vector per month, so the REEs stay correlated) are the
-    first-stage openings: the first month gets a spread. Returns (z_first (R,), eps_first_openings (n, R), info)."""
+    first-stage openings: the first month gets a spread. Returns (z_first (R,), eps_first_openings (n, R), info).
+
+    rain (optional): DataFrame from rain_inputs.rain_z() (index = month start, columns = ONS REE names, standardised
+    anomaly of the weather-model rain of the first 15 days). For the REEs in RAIN_REES a second stage is added: the
+    residual of the regression above, over the months that have a rain forecast before `start` (>= RAIN_MIN_MONTHS), is
+    regressed through the origin on that rain z, and the start month's forecast gets + gamma x rain z of the start.
+    No rain row for the start month (or too few months) leaves the REE on the first-stage regression."""
     start = pd.Timestamp(start)
     d = daily[daily.index < start]
     names = [ree.at[r, "ons_name"] for r in rees]
@@ -191,12 +203,24 @@ def first_month_inflow(daily, start, ree, rees, mu, sd, z0, phi, window=7, min_y
         coef = np.linalg.lstsq(X, y, rcond=None)[0]
         res = (y - X @ coef) * np.sqrt(len(y) / max(len(y) - 2, 1))
         z_first[i] = float(np.array(pr0) @ coef)
+        g, rz0 = None, None
+        if rain is not None and c in RAIN_REES and c in rain.columns and start in rain.index and pd.notna(rain.at[start, c]):
+            rz = np.array([rain.at[S, c] if S in rain.index else np.nan for S, *_ in rows])
+            ok = ~np.isnan(rz)
+            if ok.sum() >= RAIN_MIN_MONTHS:
+                raw = y - X @ coef
+                g = float((raw[ok] * rz[ok]).sum() / (rz[ok] ** 2).sum())
+                rz0 = float(rain.at[start, c])
+                z_first[i] += g * rz0
+                res = (raw - np.where(ok, g * np.nan_to_num(rz), 0.0)) * np.sqrt(len(y) / max(len(y) - 2 - (1 if g is not None else 0), 1))
         for (S, *_), e in zip(rows, res):
             resid_by.setdefault(S, np.full(R, np.nan))[i] = e
         info.append(dict(ree=r, ree_name=c, n=len(rows), b_zp=round(float(coef[0]), 3), b_a7=round(float(coef[1]), 3),
                          zp=round(pr0[0], 2), a7=round(pr0[1], 2), z_forecast=round(z_first[i], 2),
                          z_par=round(float(phi.at[start.month, r] * z0[i]), 2), resid_sd=round(float(res.std()), 3),
-                         used="regression"))
+                         used="regression" if g is None else "regression + rain",
+                         b_rain=None if g is None else round(g, 3), rain_z=None if rz0 is None else round(rz0, 2),
+                         z_no_rain=round(float(np.array(pr0) @ coef), 2)))
     M = np.array([v for v in resid_by.values()]) if resid_by else np.zeros((0, R))
     # a REE without a regression (NaN) takes the PAR(1) residual scale: zero spread from this source
     M = np.where(np.isnan(M), 0.0, M)
@@ -321,6 +345,45 @@ def par_a(hist, pmax=6, with_annual=True, reduce_order=True):
                 z=z, hist=h, cols=cols)
 
 
+def aggregate_openings(pool, k, n_init=25, seed=20261):
+    """Backward openings by aggregation, as NEWAVE builds them (dger.dat: No DE ABERTURAS 20, REP. AGREGACAO 1 =
+    centroide): the residual vectors `pool` (n x R, one row per historical year of that calendar month) are grouped
+    into k clusters by k-means (Euclidean distance on the standardised residuals, k-means++ starts, the best of
+    n_init runs, fixed seed) and each cluster is represented by its CENTROID with probability = its share of the
+    vectors. The probability-weighted mean of the openings is exactly the pool mean, and every historical vector
+    is used (a random draw of k vectors has a sampling error in its mean and in its dry tail). NEWAVE clusters a
+    synthetic lognormal sample; here the population is the historical residual vectors (the model has no lognormal
+    fit). Returns (centroids k x R, probabilities k); with n <= k the pool itself, equiprobable."""
+    X = np.asarray(pool, float)
+    n = len(X)
+    if n <= k:
+        return X.copy(), np.full(n, 1.0 / n)
+    rng = np.random.default_rng(seed)
+    best = None
+    for _ in range(n_init):
+        c = [X[rng.integers(n)]]
+        for _j in range(k - 1):                              # k-means++ seeding
+            d2 = ((X[:, None, :] - np.array(c)[None]) ** 2).sum(axis=2).min(axis=1)
+            c.append(X[rng.choice(n, p=d2 / d2.sum())] if d2.sum() > 0 else X[rng.integers(n)])
+        c = np.array(c)
+        for _j in range(200):
+            lab = ((X[:, None, :] - c[None]) ** 2).sum(axis=2).argmin(axis=1)
+            new = np.array([X[lab == j].mean(axis=0) if (lab == j).any() else c[j] for j in range(k)])
+            if np.allclose(new, c):
+                break
+            c = new
+        lab = ((X[:, None, :] - c[None]) ** 2).sum(axis=2).argmin(axis=1)
+        cnt = np.bincount(lab, minlength=k)
+        if (cnt == 0).any():
+            continue
+        sse = float(((X - c[lab]) ** 2).sum())
+        if best is None or sse < best[0]:
+            best = (sse, c, cnt)
+    if best is None:
+        return X.copy(), np.full(n, 1.0 / n)
+    return best[1], best[2] / best[2].sum()
+
+
 def par_lags(model, hist_to, start, ree_names=None):
     """Initial 12 standardised lags (R x 12, column k = month start-1-k) from monthly ENA `hist_to` (DataFrame,
     MS index, REE columns); a missing month is 0 (= its mean)."""
@@ -398,10 +461,13 @@ def itaipu_ande_mw(index):
     return out
 
 
-UNUSABLE_BASIS = "dry"           # see unusable_inflow
+UNUSABLE_BASIS = "none"          # "none" (default: the share is reported, NOT applied), "dry", "all" - see unusable_inflow
+UNUSABLE_NET_SPILL = True        # take the spill the model produces by itself (full REE at maximum generation) off the residual
+UNUSABLE_BY = "sin"              # (only with a basis other than "none") "sin" = one SIN share for every submarket; "submarket" = each submarket's own
+UNUSABLE_SKIP = ()               # with "submarket": submarkets given no share (e.g. (4,) = the North, see unusable_inflow)
 
 
-def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None, basis=None):
+def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None, basis=None, by=None):
     """EMPIRICAL CALIBRATION (ONS data, not a NEWAVE input): the share of the inflow energy that never became hydro
     generation or stored energy, by submarket and calendar month. Per month: residual = ENA bruta (ONS ena_ree_di,
     REEs summed by submarket) - hydro generation of ONS-dispatched plants (brazil_power_generation_by_plant.xlsx,
@@ -419,11 +485,39 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None, basis=None):
     taken off the residual before the share is formed, so nothing is counted twice: (1 - FC) x controllable inflow
     (inflow valued at 65% storage vs the actual head), evaporated energy, and run-of-river energy above the turbine
     limits (loss lines on the gross run-of-river inflow).
-    basis (default UNUSABLE_BASIS = 'dry'): 'dry' = the share is formed only over the months whose SIN ENA is at or
+    basis (UNUSABLE_BASIS): 'none' (DEFAULT since Dec 2026) = the share is NOT applied (zeros are returned; the
+    monthly table is still built for the workbook; `by` / UNUSABLE_BY then has no effect). Reasons (probes
+    discovery_archive/south_america/NEWAVE_PRICE_LEVEL_PROBE.py): (1) NEWAVE has no such term - ONS's CMO comes from
+    NEWAVE / DECOMP, which see the deck functions, the withdrawals and their own spill; (2) the one SIN share was put
+    on every submarket's run-of-river inflow (Apr: usable share 0.54-0.66 in the Southeast), but by submarket the
+    below-median-month residual left after the deck functions and the forced spill is in the NORTH's wet season (Mar /
+    Apr / May 5.2 / 5.2 / 3.0 GW of 25 / 22 / 15 GW ENA: Tucurui and Belo Monte) and small or negative in the
+    Southeast (Apr-Aug +0.7 to +2.5 GW, Sep-Mar -0.8 to 0); (3) over the 32 months of 2021 - Oct 2026 with SIN ENA at
+    or below 85% of the long-term mean - the droughts that set a risk-averse price - deck functions + withdrawals +
+    forced spill explain the observed residual within 0.2 GW on average and the share took another 2.2 GW off them;
+    the unexplained part grows with wetness (ENA <= 70% of the mean -0.7 GW, 85-100% +3 GW, above the mean +10 GW): it
+    is spill, not a share of every inflow; (4) the share removed 3.5 GW of the mean usable inflow (66.5 instead of
+    69.9 GW), and the Sep 2025 back-test price moved from 423 (share on) to 280 R$/MWh (share off) against ONS's 312
+    (same settings and seed). Left open: the North's wet-season loss, which an REE balance cannot see (Tucurui spills
+    while Serra da Mesa upstream is not full) and ONS's hybrid NEWAVE does see in its first year.
+    'dry' = the share is formed only over the months whose SIN ENA is at or
     below the median of that calendar month in the sample (2-3 of the years): in wetter months most of the residual
     is spill at full reservoirs, which the model produces itself with its spill variable when storage is full, so a
     share measured over all months took that spill off every scenario, droughts included (it made the PAR(p)-A
     back-test prices 2-3x ONS's). 'all' = every month (the earlier calibration, kept for comparison).
+    UNUSABLE_NET_SPILL: the residual of a month also holds the spill of an REE that was full and at its maximum
+    generation (South and North REEs in their wet months, also in dry years). The SDDP produces that spill by itself
+    (storage bound + GHmax), so it is taken off the residual like the deck functions: per REE and month
+    max(0, EAR at the end of the month before + ENA - modelled losses - EARmax - GHmax at full storage), ONS data.
+    by (default UNUSABLE_BY): 'sin' = the one SIN share above for every submarket; 'submarket' = each submarket's own
+    residual (less what the model represents in its own REEs) over its own ENA, 'dry' months judged on its own ENA.
+    ONS's reservoir table (dados_hidrologicos_res: nom_ree, id_subsistema) puts every plant's REE in the submarket of
+    its electrical subsystem, and the wet-season residual is almost all in the North (Tucurui / Belo Monte: 24-52% of
+    the North's ENA in Mar-Apr 2021-26, the spill ONS measures there) against 4-7% of the Southeast's ENA outside
+    the 2023 flood year - the SIN share takes 10-17% off the Southeast's inflow in Mar-May instead.
+    UNUSABLE_SKIP = submarkets left at zero with 'submarket': the North's residual is a cap (its generation tops out
+    near 13-17 GW whatever the inflow), which the model's own maximum generation, export limits and spill produce, so
+    a share on top counts it twice in a wet North (Mar 2025 test: North hydro 10.7 GW against 14.3 GW observed).
     Returns (share DataFrame 1-12 x submarket 1-4, monthly table by submarket [+ 'modelled' by REE code])."""
     frames = []
     for y in range(first_year - 1, date.today().year + 1):
@@ -450,6 +544,9 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None, basis=None):
     ear = e.groupby(["day", "sub"]).v.sum().unstack()
     e["frac"] = e.v / _num(e.ear_max_ree).clip(min=1e-9)
     efrac_end = e.pivot_table(index="day", columns="nom_ree", values="frac", aggfunc="mean").resample("MS").last()
+    ear_ree_end = e.pivot_table(index="day", columns="nom_ree", values="v", aggfunc="mean").resample("MS").last()
+    e["mx"] = _num(e.ear_max_ree)
+    earmax_ree = e.pivot_table(index="day", columns="nom_ree", values="mx", aggfunc="mean").resample("MS").last()
     ear_end = ear.resample("MS").last()                     # stored energy on the month's last published day
     d_ear = ear_end - ear_end.shift(1)
     pl = pd.read_excel(BYPLANT, sheet_name="Plants").set_index("plant_key")
@@ -474,9 +571,33 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None, basis=None):
         mod = modelled_unusable(nwf, ena_ree.reindex(idx), efrac_end.shift(1).reindex(idx).clip(0, 1))
         tab = pd.concat([tab, pd.concat({"modelled": mod}, axis=1)], axis=1)
         net = net - mod.sum(axis=1)
+        if UNUSABLE_NET_SPILL:
+            sp = forced_spill(nwf, ena_ree.reindex(idx), ear_ree_end.shift(1).reindex(idx), earmax_ree.reindex(idx), mod)
+            tab = pd.concat([tab, pd.concat({"forced spill": sp}, axis=1)], axis=1)
+            net = net - sp.sum(axis=1)
     tot = ena.loc[idx].sum(axis=1)
     basis = basis or UNUSABLE_BASIS
-    if basis == "dry":
+    by = by or UNUSABLE_BY
+    if by == "submarket":
+        # each submarket's own residual (less what the model already represents in its REEs) over its own ENA; 'dry'
+        # = months at or below that submarket's own median ENA of the calendar month
+        sub_of_ree = {r: int(ree.at[r, "submarket"]) for r in ree.index}
+        mod_k = (mod.T.groupby(sub_of_ree).sum().T.reindex(columns=ena.columns, fill_value=0.0) if nwf is not None
+                 else pd.DataFrame(0.0, index=idx, columns=ena.columns))
+        if nwf is not None and UNUSABLE_NET_SPILL:
+            mod_k = mod_k + sp.T.groupby(sub_of_ree).sum().T.reindex(columns=ena.columns, fill_value=0.0)
+        out = {}
+        for k in ena.columns:
+            n_k, t_k = resid[k] - mod_k[k], ena.loc[idx, k]
+            keep = (t_k <= t_k.groupby(idx.month).transform("median") if basis in ("dry", "none")
+                    else pd.Series(True, index=idx))
+            tab[("basis", f"in share {k}")] = keep
+            c_k = n_k[keep].groupby(idx[keep.values].month).sum() / t_k[keep].groupby(idx[keep.values].month).sum()
+            out[k] = c_k.reindex(range(1, 13)).clip(0, 0.8).fillna(0.0)
+            if k in UNUSABLE_SKIP or basis == "none":
+                out[k] = out[k] * 0.0
+        return pd.DataFrame(out), tab
+    if basis in ("dry", "none"):
         keep = tot <= tot.groupby(idx.month).transform("median")
         net, tot, idx_ = net[keep], tot[keep], idx[keep.values]
     else:
@@ -484,7 +605,27 @@ def unusable_inflow(ree, cache_dir=None, first_year=2021, nwf=None, basis=None):
     tab[("basis", "in share")] = pd.Series(idx.isin(idx_), index=idx)
     cal = net.groupby(idx_.month).sum() / tot.groupby(idx_.month).sum()
     cal = cal.reindex(range(1, 13)).clip(0, 0.8).fillna(0.0)
+    tab[("basis", "share not applied (dry-basis share shown)")] = cal.reindex(idx.month).values if basis == "none" else np.nan
+    if basis == "none":
+        cal = cal * 0.0
     return pd.DataFrame({k: cal for k in ena.columns}), tab
+
+
+def forced_spill(nwf, ena_ree, ear_prev, earmax, modelled):
+    """MW the model spills by itself, per month (index) and REE code: the energy an REE could neither store nor
+    generate at its maximum - max(0, stored energy at the start + ENA - modelled losses - EARmax - GHmax at full
+    storage). ena_ree / ear_prev / earmax: months x ONS REE names (MWmed, MWmonth); modelled: modelled_unusable."""
+    out = pd.DataFrame(0.0, index=ena_ree.index, columns=nwf["rees"])
+    gh = nwf["grid"]["GHMAX"]
+    for ri, r in enumerate(nwf["rees"]):
+        n = REE_ONS[r]
+        if n not in ena_ree.columns or n not in ear_prev.columns:
+            continue
+        for t in ena_ree.index:
+            v = ear_prev.at[t, n] + ena_ree.at[t, n] - modelled.at[t, r] - earmax.at[t, n] - gh[t.month - 1, ri, -1]
+            if np.isfinite(v) and v > 0:
+                out.at[t, r] = v
+    return out
 
 
 def modelled_unusable(nwf, ena_ree, efrac):
@@ -888,6 +1029,8 @@ def pee_block_shapes(months):
     out = {}
     for park, g in d.groupby("park"):
         piv = g.pivot_table(index="month", columns="hour", values="mw", aggfunc="mean")
+        if DROP_PRESTUDY and (piv.index >= DECK_START).any():      # pre-study months are padding (see by_month)
+            piv = piv[piv.index >= DECK_START]
         for m in months:
             same = piv[piv.index.month == m.month]
             src = piv.loc[m] if m in piv.index else (same.iloc[0] if m < same.index.min() else same.iloc[-1])
@@ -958,6 +1101,9 @@ def interchange_groups(months):
     return out
 
 
+DROP_PRESTUDY = True      # by_month ignores the deck rows dated before its first study month (padding)
+
+
 def by_month(tab, months):
     """Value for each model month: the deck's value for that month; months after the deck's last year use the same
     calendar month of the last year (held flat)."""
@@ -965,6 +1111,13 @@ def by_month(tab, months):
     tab = tab[[pd.Timestamp(i).year < 2100 for i in tab.index]]   # the deck's year 9999 = post-study rows
     tab.index = pd.to_datetime(tab.index)
     tab = tab[(tab.sum(axis=1) > 0)]
+    # the deck's first calendar year also has rows for the months BEFORE the study starts (dger.dat MES INICIO DO
+    # ESTUDO; Jan-Feb 2026 in the PMO March 2026 deck). They are padding - sistema.dat's non-simulated generation and
+    # pee.csv's wind/solar repeat the first study month there (PCH 2898 2898 2898, PCT 1260 1260 1260) - so a
+    # back-test month of January or February took March's wind, solar, small hydro and biomass (net load about
+    # 3-5 GW too high). Drop them: a month before the deck then takes the same calendar month of the next year.
+    if DROP_PRESTUDY and (tab.index >= DECK_START).any():
+        tab = tab[tab.index >= DECK_START]
     out = []
     for m in months:
         if m in tab.index:
@@ -1029,6 +1182,24 @@ def thermals(cache_dir=None):
 
 DECK_START = pd.Timestamp("2026-03-01")       # first study month of the PMO March 2026 deck (dger.dat)
 
+# Risk aversion of the official NEWAVE by PMO month (back-tests only): (first month NOT covered, (alpha, lambda)).
+# CPAMP: CVaR (50%, 35%) until the PMO of Dec 2022, (25%, 35%) from Jan 2023, and (15%, 40%) together with the hybrid
+# NEWAVE (individual plants) from Jan 2025 = the deck's cvar.dat. NOT YET CHECKED AGAINST AN OPENED DOCUMENT (gov.br is
+# not reachable from the Claude sandbox; the pairs come from search summaries of the CPAMP workshop papers of 2022,
+# MME's 'Item 5 CT PMO/PLD - Avaliacao do Nivel de Aversao ao Risco' and the CMSE minutes): verify with a probe in
+# Actions (or the cvar.dat of a 2023 / 2024 deck) before relying on it.
+CVAR_HISTORY = [(pd.Timestamp("2023-01-01"), (0.50, 0.35)), (pd.Timestamp("2025-01-01"), (0.25, 0.35))]
+
+
+def cvar_params(deck_pair):
+    """(alpha, lambda) of NEWAVE's CVaR: the deck's pair, or in a back-test as of a month before the deck's
+    methodology (AS_OF) the pair in force in that PMO (CVAR_HISTORY). Returns (alpha, lambda, source text)."""
+    if AS_OF is not None:
+        for until, pair in CVAR_HISTORY:
+            if AS_OF < until:
+                return pair[0], pair[1], f"CPAMP pair in force in the PMO of {AS_OF:%b %Y}"
+    return deck_pair[0], deck_pair[1], "deck cvar.dat"
+
 
 def deck_schedules_active(mode="auto"):
     """expt.dat / manutt.dat of the deck hold dated schedules (2026-28) that were published with the March 2026 PMO.
@@ -1050,6 +1221,13 @@ def _dger_int(label):
             return int(m.group()) if m else None
     return None
 
+
+
+# Plants whose deck GTMIN is a Jul-Dec must-run renewed each year, but whose LAST expt entry (Jul 2030) has no end date, which
+# would make it bind all year from 2031. For these the open-ended entry applies Jul-Dec only and Jan-Jun keeps the term.dat
+# 'D+' value, as in 2027-30 (NT BARCARENA = CELBA 2: 580.83 MW Jul-Dec, 290.42 Jan-Jun; the PDE 2035 deck renews the same
+# Jul-Dec entry every year to 2039).
+SEASONAL_GTMIN = {240}
 
 def deck_thermal_schedules(th, months):
     """The deck's dated thermal data that the base term.dat row does not carry, for the PMO plants in `th`:
@@ -1107,6 +1285,10 @@ def deck_thermal_schedules(th, months):
             else:
                 av = full * (1 - ip / 100)
             gm = inforce(e, "GTMIN", m)
+            if gm is not None and i in SEASONAL_GTMIN and m.month <= 6:
+                r = e[(e.tipo == "GTMIN") & (e.data_inicio <= m)].sort_values("data_inicio")
+                if len(r) and pd.isna(r.data_fim.iloc[-1]) and r.data_inicio.iloc[-1].month == 7:
+                    gm = None                 # open-ended Jul-Dec must-run entry: Jan-Jun keeps the term.dat value
             if gm is None:
                 gm = float(b[f"gmin_{m.month}"]) if m.year == 2026 else float(b["gmin_13"])
             a_s.append(av)
