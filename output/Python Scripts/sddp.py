@@ -22,6 +22,9 @@ INF = highspy.kHighsInf
 VMAX_EPS = 0.1      # R$/MWh on the running largest VminOp shortfall outside the penalisation month ('max' mode)
 
 
+SOLVE_LIMIT_S = 60.0     # per simplex attempt (normal stage solves take well under 1 s)
+IPM_LIMIT_S = 600.0      # last-resort interior point
+
 class Stage:
     """LP of one month. Column groups are recorded in self.col (name -> index array)."""
 
@@ -234,6 +237,13 @@ class Stage:
         self.cut_I, self.cut_S, self.cut_Z, self.cut_it = [], [], [], []
         h.setOptionValue("threads", 1)
 
+    def _run(self, limit_s):
+        """HiGHS run with a wall-clock cap for THIS call (HiGHS's time_limit counts the object's total run time, so it is
+        reset to the clock so far + limit_s). A hung simplex solve (a 2-hour stall at iteration 29 of the Dec 2026
+        2050 trial) then returns 'Time limit reached' and goes down the retry path instead of blocking the job."""
+        self.h.setOptionValue("time_limit", self.h.getRunTime() + limit_s)
+        self.h.run()
+
     def add_cut(self, intercept, pi_s, pi_z, it=0):
         """theta >= intercept + pi_s . s + sum pi_z[r, k] zlag[r, k]   (outgoing state; pi_z is R x NL, column 0 =
         this month's z, column k = z of k months earlier). Stored flattened (r-major) for cut selection."""
@@ -317,24 +327,25 @@ class Stage:
         self.h.changeColsBounds(len(tc), tc, np.zeros(2 * R), np.concatenate([neg_s, neg_f]))
         b = np.concatenate([zr, wr, z_prev[:, :self.NL - 1].ravel()])
         self.h.changeRowsBounds(len(b), self.state_rows, b, b)
-        self.h.run()
+        self._run(SOLVE_LIMIT_S)
         st = self.h.getModelStatus()
         if st != highspy.HighsModelStatus.kOptimal:
-            # numerical stall with many cuts: re-solve from scratch, then with presolve
+            # numerical stall with many cuts (or a simplex solve that ran past SOLVE_LIMIT_S): re-solve from scratch,
+            # then with presolve
             self.retries += 1
             self.h.clearSolver()
-            self.h.run()
+            self._run(SOLVE_LIMIT_S)
             st = self.h.getModelStatus()
             if st != highspy.HighsModelStatus.kOptimal:
                 self.h.setOptionValue("presolve", "on")
                 self.h.clearSolver()
-                self.h.run()
+                self._run(SOLVE_LIMIT_S)
                 self.h.setOptionValue("presolve", "off")
                 st = self.h.getModelStatus()
             if st != highspy.HighsModelStatus.kOptimal:     # last resort: interior point with crossover
                 self.h.setOptionValue("solver", "ipm")
                 self.h.clearSolver()
-                self.h.run()
+                self._run(IPM_LIMIT_S)
                 self.h.setOptionValue("solver", "simplex")
                 st = self.h.getModelStatus()
         if st != highspy.HighsModelStatus.kOptimal:
