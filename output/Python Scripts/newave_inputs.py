@@ -1222,13 +1222,6 @@ def _dger_int(label):
     return None
 
 
-
-# Plants whose deck GTMIN is a Jul-Dec must-run renewed each year, but whose LAST expt entry (Jul 2030) has no end date, which
-# would make it bind all year from 2031. For these the open-ended entry applies Jul-Dec only and Jan-Jun keeps the term.dat
-# 'D+' value, as in 2027-30 (NT BARCARENA = CELBA 2: 580.83 MW Jul-Dec, 290.42 Jan-Jun; the PDE 2035 deck renews the same
-# Jul-Dec entry every year to 2039).
-SEASONAL_GTMIN = {240}
-
 def deck_thermal_schedules(th, months):
     """The deck's dated thermal data that the base term.dat row does not carry, for the PMO plants in `th`:
       expt.dat  POTEF (MW), FCMAX (%), TEIFT (%), IPTER (%) and GTMIN (MW), each valid from MI/AI to MF/AF (open end
@@ -1285,10 +1278,6 @@ def deck_thermal_schedules(th, months):
             else:
                 av = full * (1 - ip / 100)
             gm = inforce(e, "GTMIN", m)
-            if gm is not None and i in SEASONAL_GTMIN and m.month <= 6:
-                r = e[(e.tipo == "GTMIN") & (e.data_inicio <= m)].sort_values("data_inicio")
-                if len(r) and pd.isna(r.data_fim.iloc[-1]) and r.data_inicio.iloc[-1].month == 7:
-                    gm = None                 # open-ended Jul-Dec must-run entry: Jan-Jun keeps the term.dat value
             if gm is None:
                 gm = float(b[f"gmin_{m.month}"]) if m.year == 2026 else float(b["gmin_13"])
             a_s.append(av)

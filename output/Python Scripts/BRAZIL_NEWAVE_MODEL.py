@@ -102,7 +102,7 @@ ZERO_CVU_MIN_ONLY = True                        # a plant at CVU 0 keeps only it
 
 
 def build(scenario="committed", start=None, horizon_end=None, system_scale=None, deck_schedules="auto",
-          out_of_merit=None, vmin_month_only=False, vmin_mode=None, extend_growth=None):
+          out_of_merit=None, vmin_month_only=False, vmin_mode=None):
     """system_scale (back-test only): {"load": {sub: f}, "wind": {sub: f}, "solar": {sub: f}} scales the deck's
     sistema.dat market (not the c_adic ANDE/MMGD loads), the wind parks + EOL non-simulated and the solar parks + UFV
     non-simulated by submarket, so a past start runs on the system of its time.
@@ -114,10 +114,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
     vmin_mode: how the VminOp curve (curva.dat) is penalised. None (default) = as the deck's curva.dat says: TIPO DE
     PENALIZACAO 1 -> 'max' (the largest shortfall below the curve since the last penalisation month, charged once in
     MES PENALIZACAO), 0 -> 'all' (every month's shortfall charged that month). 'month' (= vmin_month_only=True, kept
-    as a switch) = only the shortfall of the penalisation month itself counts.
-    extend_growth: months after Dec 2035 follow newave/long_horizon.py (load growth by submarket and generic capacity
-    additions holding the 2035 supply / load cover). None (default) = on only when horizon_end is after Dec 2035, so a
-    run to 2035 is unchanged; True / False force it."""
+    as a switch) = only the shortfall of the penalisation month itself counts."""
     ree = ni.ree_table()
     plants = ni.hydro_plants()
     state, ear_day = ni.ree_state(ree, CACHE)
@@ -155,10 +152,6 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
             yr = min(m.year, pd.Timestamp(pde_load.index.max()).year)
             load_factor[m] = float(pde_load[pd.Timestamp(yr, m.month, 1)] / pde_load[ref])
     L = L.mul(load_factor, axis=0)
-    lh = long_horizon.LongHorizon(start, deck_end, extend_growth, CACHE)
-    if lh.active:
-        L = lh.extend_load(L)
-    SHP = {}                                    # unit block shape of each additions source (long_horizon)
     sc = system_scale or {}
     def fac(kind, k):
         return float(sc.get(kind, {}).get(k, 1.0))
@@ -424,12 +417,6 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
                 if v > 0:
                     gmax_t[t_][j_] = max(gmax_t[t_][j_], v)
                     gmin_t[t_][j_] = max(gmin_t[t_][j_], min(v, gmax_t[t_][j_]))
-    if lh.active:                               # generic additions after Dec 2035 (newave/long_horizon.py)
-        th, th_list, gmax_t, gmin_t, BAT, N = lh.add_capacity(dict(
-            months=months, th=th, th_list=th_list, gmax_t=gmax_t, gmin_t=gmin_t, L=L, N=N, BAT=BAT, SHP=SHP, net_b=net_b,
-            ghmax=[ghmax_t[t] + hyd_gh.loc[m, rees].values for t, m in enumerate(months)],
-            ree_sub=[int(ree.at[r, "submarket"]) for r in rees], shares=shares, WS_detail=WS_detail,
-            PDE_DETAIL=PDE_DETAIL, load_share=load_share, ena_mean=mu[rees].mean(axis=0).values, unuse_tab=UNUSE_TAB))
     p = dict(
         T=T, n_report=n_report, months=months, month=[m.month for m in months], hours=[sddp.month_hours(m) for m in months],
         discount=sddp.discount_factors(T, DISCOUNT), n_ree=R, n_th=len(th_list), n_sub=K, nodes=nodes,
@@ -471,7 +458,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
                 UNUSE=UNUSE, UNUSE_TAB=UNUSE_TAB, NWF=NWF, fio_u=fio_u, sto_u=sto_u,
                 vmin_pct=vmin_pct, vmin_mode=vmin_mode, vmin_month=int(vmin_month), rees=rees, th_list=th_list, deficit=deficit, sched_info=sched_info,
                 ad_info=ad_info, oom_info=oom_info, cvar=(cvar_alpha, cvar_lambda, cvar_src), zero_cvu=zero_info,
-                fuel_sheets=fuel_sheets, fuel_info=fuel_info, long_horizon=lh)
+                fuel_sheets=fuel_sheets, fuel_info=fuel_info)
     return p, meta
 
 
@@ -703,8 +690,8 @@ def report(p, meta, log, sim, out_path, run_s):
         "and solar from the deck's equivalent parks (pee.csv: EOL/UFV per submarket, deterministic generation per month "
         "and block, as the deck's GER.EOLICA = 3), monthly mean of the 24 equal blocks; both are must-run injections "
         "(surplus absorbed); months after 2030 repeat 2030, except load = the same month of 2030 x the PDE 2035 base "
-        "deck's national load growth (all 11 planning subsystems) and the PDE 2035 additions in 'SCENARIO'; " +
-        meta["long_horizon"].note() + " "
+        "deck's national load growth (all 11 planning subsystems) and the PDE 2035 additions in 'SCENARIO'; months after "
+        "Dec 2035 (when the horizon is extended) hold the 2035 system and load - no growth is assumed beyond the plan. "
         "Hydro maximum per REE = NEWAVE's GHmax function of storage ('REE functions').",
         "",
         "SIMPLIFICATIONS (vs NEWAVE)",
@@ -830,7 +817,6 @@ def report(p, meta, log, sim, out_path, run_s):
               "Unusable inflow": unuse, "First-month inflow": meta.get("FIRST_INFO"), "Convergence": conv,
               "Inflow model": inflow_tab(meta)}
     sheets.update(meta.get("fuel_sheets") or {})      # 'Fuel-indexed CVU' + its inputs (fuel_index.py)
-    sheets.update(meta["long_horizon"].report_sheets())
     sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
     xlsx_notes.write_workbook(out_path, sheets, notes,
                               {"SCENARIO", "WHAT THIS IS", "UNITS", "INPUTS AND SOURCES", "SIMPLIFICATIONS (vs NEWAVE)", "THERMAL DISPATCH DATA (deck)", "METHOD"})
@@ -863,9 +849,7 @@ def main():
     ap.add_argument("--scenario", choices=list(SCENARIOS), default="committed",
                     help="committed = PMO deck + PDE 2035 base-case additions; pde = + PDE 2035 indicative expansion")
     ap.add_argument("--horizon-end", default=None,
-                    help="last reported month YYYY-MM (default HORIZON_END); months after the PDE 2035 horizon follow long_horizon.py")
-    ap.add_argument("--extend-growth", choices=["auto", "on", "off"], default="auto",
-                    help="growing load and generic capacity after Dec 2035 (newave/long_horizon.py); auto = on only when --horizon-end is after 2035-12")
+                    help="last reported month YYYY-MM (default HORIZON_END); months after the PDE 2035 horizon hold 2035")
     ap.add_argument("--out", default=None)
     ap.add_argument("--workers", type=int, default=1, help="parallel worker processes for the forward / backward passes")
     ap.add_argument("--forwards", type=int, default=None, help="forward scenarios per iteration (default = --passes)")
@@ -895,8 +879,7 @@ def main():
         POST_MONTHS = args.post_months
     t0 = time.time()
     args.out = args.out or os.path.join(os.path.dirname(OUT), SCENARIOS[args.scenario])
-    p, meta = build(args.scenario, horizon_end=(args.horizon_end + "-01") if args.horizon_end else None,
-                    extend_growth={"auto": None, "on": True, "off": False}[args.extend_growth])
+    p, meta = build(args.scenario, horizon_end=(args.horizon_end + "-01") if args.horizon_end else None)
     print(f"Model: {p['months'][0]:%b %Y} to {p['months'][p['n_report'] - 1]:%b %Y} (+{POST_MONTHS} post-study), "
           f"{p['n_ree']} REEs, {p['n_th']} thermal plants, {p['n_flow']} interchange links; CVU {meta['cvu_info']}; "
           f"storage as of {pd.Timestamp(meta['ear_day']).date()}", flush=True)
