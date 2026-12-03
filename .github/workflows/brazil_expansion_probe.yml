@@ -1,0 +1,41 @@
+name: Brazil expansion probe (one-off)
+
+# One-off discovery for the NEWAVE model's coal phase-out and higher-renewables cases: downloads Lei 14.299/2022,
+# Lei 15.269/2025, Portaria MME 923/2026 (PDE 2035), the PNE 2050/2055 scenario notebook, EPE PDE 2035 / PNE 2050
+# pages and their linked documents, CAT / IRENA / CEBRI PDFs; writes pdftotext dumps. Runs on push to this branch only.
+on:
+  push:
+    branches: [brazil-expansion-probe]
+    paths: [discovery_archive/south_america/BRAZIL_EXPANSION_PROBE.py, .github/workflows/brazil_expansion_probe.yml]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get install -y poppler-utils && pip install requests curl_cffi
+      - run: python3 -u discovery_archive/south_america/BRAZIL_EXPANSION_PROBE.py discovery_archive/results/brazil_expansion
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: brazil_expansion
+          path: discovery_archive/results/brazil_expansion
+      - name: Commit text dumps and small files
+        if: always()
+        run: |
+          cd discovery_archive/results/brazil_expansion || exit 0
+          find . -type f -size +15M -delete
+          cd -
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -f discovery_archive/results/brazil_expansion || true
+          git diff --cached --quiet || git commit -m "Brazil expansion probe: results"
+          git push || true
