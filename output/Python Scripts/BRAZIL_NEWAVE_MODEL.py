@@ -430,6 +430,9 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
             ghmax=[ghmax_t[t] + hyd_gh.loc[m, rees].values for t, m in enumerate(months)],
             ree_sub=[int(ree.at[r, "submarket"]) for r in rees], shares=shares, WS_detail=WS_detail,
             PDE_DETAIL=PDE_DETAIL, load_share=load_share, ena_mean=mu[rees].mean(axis=0).values, unuse_tab=UNUSE_TAB))
+        if cvu_t is not None and len(th_list) > len(cvu_t[0]):    # generic plants added: flat CVU, appended in th_list order
+            extra = th.loc[th_list[len(cvu_t[0]):], "cvu"].values.astype(float)
+            cvu_t = [np.concatenate([np.asarray(c, float), extra]) for c in cvu_t]
     p = dict(
         T=T, n_report=n_report, months=months, month=[m.month for m in months], hours=[sddp.month_hours(m) for m in months],
         discount=sddp.discount_factors(T, DISCOUNT), n_ree=R, n_th=len(th_list), n_sub=K, nodes=nodes,
@@ -882,6 +885,10 @@ def main():
                     "'240,259' adds Portocem I, an ASSUMPTION variant); needs ttf_forward_curve.xlsx and fx_eur_brl_usd_daily.xlsx")
     ap.add_argument("--ttf-lt", type=float, default=None, help="long-run TTF EUR/MWh after the last forward contract "
                     "(default = mean of the last 12 listed forward months, ASSUMPTION)")
+    ap.add_argument("--ttf-lt-usd", type=float, default=None, help="long-run TTF in US$/MMBtu (ASSUMPTION), converted at the "
+                    "latest H.10 US$ per EUR; with it or --ttf-lt the curve glides linearly from the last listed contract")
+    ap.add_argument("--ttf-glide-to", default=None, help="YYYY-MM by which the long-run TTF is reached (default 2030-01)")
+    ap.add_argument("--tag", default="", help="suffix for the output workbook names (e.g. ttf8)")
     ap.add_argument("--ttf-lag", type=int, default=None, help="months between the fuel index month and the CVU month (default 1, ASSUMPTION)")
     ap.add_argument("--ttf-fuel-share", type=float, default=None, help="fuel share of the reference CVU (default 0.90, ASSUMPTION)")
     ap.add_argument("--ttf-file", default=None)
@@ -889,12 +896,14 @@ def main():
     pdisp.cli_args(ap)
     args = ap.parse_args()
     fuel_index.configure(plants=fuel_index.parse_plants(args.ttf_plants), fuel_share=args.ttf_fuel_share, lag=args.ttf_lag,
-                         long_run=args.ttf_lt, ttf_xlsx=args.ttf_file, fx_xlsx=args.fx_file)
+                         long_run=args.ttf_lt, ttf_xlsx=args.ttf_file, fx_xlsx=args.fx_file,
+                         long_run_usd=args.ttf_lt_usd, glide_to=args.ttf_glide_to)
+    sfx = ("_" + args.tag.strip()) if args.tag.strip() else ""
     global POST_MONTHS
     if args.post_months is not None:
         POST_MONTHS = args.post_months
     t0 = time.time()
-    args.out = args.out or os.path.join(os.path.dirname(OUT), SCENARIOS[args.scenario])
+    args.out = args.out or os.path.join(os.path.dirname(OUT), SCENARIOS[args.scenario].replace(".xlsx", sfx + ".xlsx"))
     p, meta = build(args.scenario, horizon_end=(args.horizon_end + "-01") if args.horizon_end else None,
                     extend_growth={"auto": None, "on": True, "off": False}[args.extend_growth])
     print(f"Model: {p['months'][0]:%b %Y} to {p['months'][p['n_report'] - 1]:%b %Y} (+{POST_MONTHS} post-study), "
@@ -915,7 +924,7 @@ def main():
     print(f"\nSaved {args.out}")
     if plants:
         pout = args.plant_out or os.path.join(os.path.dirname(os.path.abspath(args.out)),
-                                              "brazil_newave_plant_dispatch" + ("_pde2035" if args.scenario == "pde" else "") + ".xlsx")
+                                              "brazil_newave_plant_dispatch" + ("_pde2035" if args.scenario == "pde" else "") + sfx + ".xlsx")
         pdisp.write_workbook(pout, p, meta, sim, plants, pdisp.parse_heat_rates(args.heat_rates, plants), args.cargo_mmbtu,
                              SCENARIO_LABEL[args.scenario], run_s=time.time() - t0)
         print(f"Saved {pout}")

@@ -51,16 +51,31 @@ TTF_PLANTS = (240,)                  # plant codes (deck = ONS planning code) wi
 FUEL_SHARE = 0.90                    # ASSUMPTION: share of the reference CVU that follows TTF x EUR/BRL
 LAG_MONTHS = 1                       # ASSUMPTION: CVU of month m uses the price index of month m - LAG_MONTHS
 LONG_RUN_TTF = None                  # EUR/MWh; None = mean of the last 12 listed forward months (ASSUMPTION)
+LONG_RUN_USD = None                  # USD/MMBtu (ASSUMPTION, owner's case); converted at the latest H.10 USD per EUR
+GLIDE_TO = pd.Period("2030-01", "M")  # ASSUMPTION: linear from the last listed contract to the long-run level by this month
+MWH_PER_MMBTU = 0.29307107           # 1 MMBtu = 0.29307107 MWh (exact definition)
 TTF_XLSX = os.path.join(DATA_DIR, "ttf_forward_curve.xlsx")
 FX_XLSX = os.path.join(DATA_DIR, "fx_eur_brl_usd_daily.xlsx")
 # explicit coefficients per plant once sourced: {code: dict(a=R$/MWh, b=R$ of CVU per R$ of gas index, lag=months)}
-EXPLICIT = {}
+EXPLICIT = {
+    # DERIVED (not the auction's published constants): least-squares fit of ONS's monthly CVU for BARCARENA (Sep-Dec 2026,
+    # 662.67 / 751.53 / 900.48 / 986.21 R$/MWh, revision 0) on the monthly mean of TTF front month x EUR/BRL two months
+    # earlier (Jul-Oct 2026); residuals within +/-10 R$/MWh; lag 2 fits better than lag 1 (CVU / index 1.96-2.07 vs
+    # 1.68-1.79). b = 1.82 MWh of gas per MWh, i.e. about 6.2 MMBtu/MWh if TTF is on a gross calorific basis. Refit with
+    # calibrate() as months accumulate; replace with the official formula when the auction document is opened.
+    240: dict(a=77.8, b=1.819, lag=2, status="DERIVED: fit on ONS CVU Sep-Dec 2026"),
+}
 PLANT_LABEL = {240: "CELBA 2 (NT BARCARENA / BARCARENA)", 259: "PORTOCEM I"}
 DECK_REF_MONTH = pd.Timestamp("2026-03-01")      # first study month of the PMO March 2026 deck (clast.dat year 1)
 
 
-def configure(plants=None, fuel_share=None, lag=None, long_run=None, ttf_xlsx=None, fx_xlsx=None):
-    global TTF_PLANTS, FUEL_SHARE, LAG_MONTHS, LONG_RUN_TTF, TTF_XLSX, FX_XLSX
+def configure(plants=None, fuel_share=None, lag=None, long_run=None, ttf_xlsx=None, fx_xlsx=None, long_run_usd=None,
+              glide_to=None):
+    global TTF_PLANTS, FUEL_SHARE, LAG_MONTHS, LONG_RUN_TTF, TTF_XLSX, FX_XLSX, LONG_RUN_USD, GLIDE_TO
+    if long_run_usd is not None:
+        LONG_RUN_USD = float(long_run_usd)
+    if glide_to:
+        GLIDE_TO = pd.Period(glide_to, "M")
     if plants is not None:
         TTF_PLANTS = tuple(int(x) for x in plants)
     if fuel_share is not None:
@@ -111,7 +126,10 @@ def load_fx(path, as_of):
         s = s[s.index < as_of]
     if s.empty:
         raise ValueError("no EUR/BRL history before the as-of date")
-    return s.groupby(s.index.to_period("M")).mean(), float(s.iloc[-1]), s.index.max()
+    u = d["USD_per_EUR"].astype(float).dropna().sort_index()
+    if as_of is not None:
+        u = u[u.index < as_of]
+    return s.groupby(s.index.to_period("M")).mean(), float(s.iloc[-1]), s.index.max(), (float(u.iloc[-1]) if len(u) else None)
 
 
 class Market:
@@ -119,10 +137,17 @@ class Market:
 
     def __init__(self, ttf_path, fx_path, as_of, long_run=None):
         self.mm, self.fwd, self.ttf_last = load_ttf(ttf_path, as_of)
-        self.fxm, self.fx_latest, self.fx_last = load_fx(fx_path, as_of)
+        self.fxm, self.fx_latest, self.fx_last, self.usd_per_eur = load_fx(fx_path, as_of)
         self.complete_to = (self.ttf_last.to_period("M") - 1) if self.ttf_last.day < 25 else self.ttf_last.to_period("M")
         lr = long_run
         self.lr_label = "ASSUMPTION: --ttf-lt"
+        self.glide = False
+        if lr is None and LONG_RUN_USD is not None and self.usd_per_eur:
+            lr = LONG_RUN_USD / MWH_PER_MMBTU / self.usd_per_eur
+            self.lr_label = ("ASSUMPTION: long-run TTF US$%.2f/MMBtu = %.2f EUR/MWh at %.4f US$/EUR (latest H.10, held)"
+                             % (LONG_RUN_USD, lr, self.usd_per_eur))
+        if lr is not None:
+            self.glide = True                             # explicit long-run level: glide to it linearly by GLIDE_TO
         if lr is None:
             tail = self.fwd.dropna().iloc[-12:]
             lr = float(tail.mean()) if len(tail) else float(self.mm.iloc[-1])
@@ -144,6 +169,11 @@ class Market:
             if f.index.min() < t < f.index.max():
                 x = np.array([p.ordinal for p in f.index], float)
                 return float(np.interp(t.ordinal, x, f.values)), "forward (interpolated between listed contracts)"
+        if self.glide and len(f) and t > f.index.max() and t < GLIDE_TO:
+            t0, v0 = f.index.max(), float(f.iloc[-1])
+            w = (t.ordinal - t0.ordinal) / max(GLIDE_TO.ordinal - t0.ordinal, 1)
+            return v0 + w * (self.long_run - v0), ("ASSUMPTION: linear from contract %s (%.1f) to the long-run level by %s"
+                                                   % (t0, v0, GLIDE_TO))
         return self.long_run, self.lr_label
 
     def eurbrl(self, k):
@@ -200,7 +230,7 @@ def path_for(code, months, market, as_of, cache_dir=None):
                       % (kref, rmonth.date(), lag)), {}
     ex = EXPLICIT.get(code)
     if ex:
-        a, b, mode = ex["a"], ex["b"], "explicit a + b x X (SOURCED constants)"
+        a, b, mode = ex["a"], ex["b"], "explicit a + b x X (%s)" % ex.get("status", "SOURCED constants")
     else:
         a, b = (1 - FUEL_SHARE) * ref, FUEL_SHARE * ref / xref
         mode = "anchor: OM + FUEL x X / X_ref (FUEL_SHARE %.2f ASSUMPTION, lag %d ASSUMPTION)" % (FUEL_SHARE, lag)
