@@ -54,7 +54,14 @@ LONG_RUN_TTF = None                  # EUR/MWh; None = mean of the last 12 liste
 TTF_XLSX = os.path.join(DATA_DIR, "ttf_forward_curve.xlsx")
 FX_XLSX = os.path.join(DATA_DIR, "fx_eur_brl_usd_daily.xlsx")
 # explicit coefficients per plant once sourced: {code: dict(a=R$/MWh, b=R$ of CVU per R$ of gas index, lag=months)}
-EXPLICIT = {}
+EXPLICIT = {
+    # DERIVED (not the auction's published constants): least-squares fit of ONS's monthly CVU for BARCARENA (Sep-Dec 2026,
+    # 662.67 / 751.53 / 900.48 / 986.21 R$/MWh, revision 0) on the monthly mean of TTF front month x EUR/BRL two months
+    # earlier (Jul-Oct 2026); residuals within +/-10 R$/MWh; lag 2 fits better than lag 1 (CVU / index 1.96-2.07 vs
+    # 1.68-1.79). b = 1.82 MWh of gas per MWh, i.e. about 6.2 MMBtu/MWh if TTF is on a gross calorific basis. Refit with
+    # calibrate() as months accumulate; replace with the official formula when the auction document is opened.
+    240: dict(a=77.8, b=1.819, lag=2, status="DERIVED: fit on ONS CVU Sep-Dec 2026"),
+}
 PLANT_LABEL = {240: "CELBA 2 (NT BARCARENA / BARCARENA)", 259: "PORTOCEM I"}
 DECK_REF_MONTH = pd.Timestamp("2026-03-01")      # first study month of the PMO March 2026 deck (clast.dat year 1)
 
@@ -200,7 +207,7 @@ def path_for(code, months, market, as_of, cache_dir=None):
                       % (kref, rmonth.date(), lag)), {}
     ex = EXPLICIT.get(code)
     if ex:
-        a, b, mode = ex["a"], ex["b"], "explicit a + b x X (SOURCED constants)"
+        a, b, mode = ex["a"], ex["b"], "explicit a + b x X (%s)" % ex.get("status", "SOURCED constants")
     else:
         a, b = (1 - FUEL_SHARE) * ref, FUEL_SHARE * ref / xref
         mode = "anchor: OM + FUEL x X / X_ref (FUEL_SHARE %.2f ASSUMPTION, lag %d ASSUMPTION)" % (FUEL_SHARE, lag)

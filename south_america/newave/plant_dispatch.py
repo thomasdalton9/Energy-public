@@ -32,7 +32,7 @@ CARGO_MMBTU = 3.4e6               # ASSUMPTION: one standard ~170,000 m3 LNG car
 # ASSUMPTION: HHV heat rates, MMBtu per MWh sent out. NOT found in the deck (clasgas.dat is empty, term.dat / clast.dat
 # carry CVU only), nor in the opened ANEEL / EPE material; engineering ranges: single-shaft combined cycle about 6.3-7.2,
 # large simple cycle about 8.5-9.6 (HHV). Edit with --heat-rates or on the workbook's 'Plants' sheet ('LNG live').
-DEFAULT_HEAT_RATE = {240: 7.0, 259: 9.0}
+DEFAULT_HEAT_RATE = {240: 6.2, 259: 9.0}   # 240: DERIVED from its TTF-indexed CVU fit (fuel_index.EXPLICIT b = 1.82 MWh gas/MWh); 259: ASSUMPTION
 FALLBACK_HEAT_RATE = 8.0
 EXC_STEPS = list(range(0, 101, 5))
 
@@ -74,7 +74,8 @@ def parse_heat_rates(spec, plants):
     hr = {}
     for pl in plants:
         hr[pl["code"]] = (DEFAULT_HEAT_RATE.get(pl["code"], FALLBACK_HEAT_RATE),
-                          "ASSUMPTION" + ("" if pl["code"] in DEFAULT_HEAT_RATE else " (generic default, set --heat-rates)"))
+                          ("DERIVED (CVU fit, fuel_index.py)" if pl["code"] == 240 else "ASSUMPTION")
+                          + ("" if pl["code"] in DEFAULT_HEAT_RATE else " (generic default, set --heat-rates)"))
     for tok in [x for x in str(spec or "").split(",") if x.strip()]:
         k, _, v = tok.rpartition("=")
         for pl in plants:
