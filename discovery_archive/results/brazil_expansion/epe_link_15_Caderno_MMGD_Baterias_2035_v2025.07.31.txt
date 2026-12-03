@@ -1,0 +1,820 @@
+PDE 2035
+
+
+Micro e Minigeração Distribuída
+& Baterias Atrás do Medidor
+PDE 2035 | Estudos do Plano Decenal de Expansão de Energia 2035
+Micro e Minigeração Distribuída & Baterias Atrás do Medidor
+
+
+
+
+Ministro de Estado                                                        Presidente
+Alexandre Silveira de Oliveira                                            Thiago Guilherme Ferreira Prado
+Secretário Executivo                                                      Diretor de Estudos Econômico-Energéticos e
+Arthur Cerqueira Valerio                                                  Ambientais
+Secretário Nacional de Energia Elétrica                                   Thiago Ivanoski Teixeira
+Gentil Nogueira de Sá Junior                                              Diretor de Estudos de Energia Elétrica
+Secretária Nacional de Geologia, Mineração e Transformação                Reinaldo da Cruz Garcia
+Mineral                                                                   Diretora de Estudos do Petróleo, Gás e
+Ana Paula Lima Vieira Bittencourt                                         Biocombustíveis
+Secretário Nacional de Petróleo, Gás Natural e                            Heloisa Borges Bastos Esteves
+Biocombustíveis                                                           Diretor de Gestão Corporativa
+Pietro Adamo Sampaio Mendes                                               Carlos Eduardo Cabral Carvalho
+
+Secretário Nacional de Transição Energética e Planejamento
+Gustavo Cerqueira Ataíde
+                                                              www.epe.gov.br
+
+
+
+
+www.mme.gov.br                                                            www.epe.gov.br
+
+Composição dos cargos em 26 de junho de 2025
+
+Rio de Janeiro, 2025
+Foto da capa: Michael
+Pointner, Pexels.
+PDE 2035 | Estudos do Plano Decenal de Expansão de Energia 2035
+Escreva o Nome do Caderno Aqui com Iniciais Maiúsculas
+
+EMPRESA DE PESQUISA ENERGÉTICA - EPE
+
+Coordenação Executiva                  Coordenação Técnica
+Thiago Ivanoski Teixeira               Arnaldo dos Santos Junior    Gabriel Konzen
+                                       Carla da Costa Lopes Achão   Gustavo Naciff de Andrade
+
+
+
+Autores
+Superintendência de Estudos
+Econômicos e Energéticos
+Allex Yujhi Gomes Yukizaki
+Arthur Mendonça Quinhones Siqueira
+Caroline Chantre Ramos
+Kevyn Matheus Vieira Nogueira
+Simone Saviolo Rocha
+Thais Accioly Araujo
+PDE 2035
+
+
+Valor Público
+Os estudos do Plano Decenal de Expansão de Energia (PDE) orientam a formulação de políticas
+públicas, ajudam a guiar as decisões de diversas partes interessadas, como governos, empresas
+e a sociedade civil, e contribuem para a segurança energética do País.
+Os Recursos Energéticos Distribuídos representam uma mudança de paradigma no Setor
+Elétrico Brasileiro (SEB). Integrá-los ao planejamento decenal é essencial para orientar políticas
+públicas, novos investimentos e a operação do SEB. Por exemplo, as projeções de mini e
+microgeração distribuída guiam a expansão da geração centralizada e influenciam os modelos
+de formação de preços no setor. Em termos gerais, as análises apresentadas neste Caderno
+ajudam a reduzir a assimetria de informação entre os agentes, fornecendo subsídios para uma
+melhor tomada de decisão por parte de entidades públicas e privadas.
+
+
+
+
+                                                                                                     4
+Esta publicação contém projeções acerca de eventos futuros que refletem a visão da Empresa de Pesquisa Energética (EPE) no âmbito do Plano
+Decenal de Expansão de Energia 2035 (PDE 2035). Tais projeções envolvem uma ampla gama de riscos e incertezas conhecidos e desconhecidos e,
+portanto, os dados, as análises e quaisquer informações contidas neste documento não são garantia de realizações e acontecimentos futuros.
+Este documento possui caráter informativo, sendo destinado a subsidiar o planejamento do setor energético nacional.
+A EPE se exime de responsabilidade por quaisquer ações e tomadas de decisão que possam ser realizadas por qualquer pessoa física ou jurídica com
+base nas informações contidas neste documento.
+
+
+
+
+                                                                                                                                               5
+PDE 2035
+ A MMGD é protagonista da expansão da capacidade instalada no Brasil.         A MMGD também tem ganhado importância na contribuição energética,
+ Em 2024, pelo quarto ano seguido, a fonte solar distribuída superou a        representando 5,6% da geração total de eletricidade no Brasil e cerca
+ expansão das demais fontes em termos de capacidade instalada.                de 13% do consumo cativo nacional.
+
+Expansão da Oferta de Geração de Energia Elétrica em 2024 [GW] -             Participação da MMGD no mercado nacional
+Entrada em Operação                                                          Fonte: EPE (2025a, 2025b)
+Fonte: ANEEL (2021, 2025)                                                         % da geração de eletricidade total                               13,0%
+     9,50                                                                         % do consumo de eletricidade do mercado cativo
+
+                                                                                                                                            9,9%
+
+
+
+                                                                                                                                     6,2%
+                  5,59
+
+                            4,24                                                                                                                   5,6%
+                                                                                                                                            4,4%
+                                                                                                                                     2,7%
+
+
+                                                                               2015     2016      2017   2018   2019   2020   2021   2022   2023   2024
+                                       0,59
+                                                0,32
+                                                         0,06      0,01                    Acesse o Relatório Síntese 2025 do Balanço Energético
+  Solar GD     Solar GC     Eólica   Biomassa   Fóssil   Hidro   Outros GD                           Nacional para mais informações.
+
+
+                                                                                                                                                           7
+Lei n° 14.300/2022                                          Como serão as regras de compensação da energia injetada na rede?
+
+▪ Em janeiro de 2022, foi publicada a Lei n° 14.300 que     ▪ Para geradores existentes e aqueles que protocolarem solicitação de acesso até 12
+   cria o Marco Legal da Micro e Minigeração Distribuída.      meses após publicação da Lei: compensação de todas as componentes tarifárias
+                                                               (regra original) até 2045;
+Principais alterações trazidas pela Lei:
+                                                            ▪ Para novos geradores (solicitaram acesso após 08/01/2023):
+▪ Limite de mini GD FV reduzido de 5 MW para 3 MW;
+                                                               Pagamento sobre o crédito:         2023 a 2028                 2029+
+▪ Estabelecido conceito de fontes despacháveis: hidro,        TUSD Distribuição           Cobrança gradual de 15% a 90% Regra a ser definida
+   biomassa, cogeração e FV + baterias;
+                                                            ▪ Exceção: para novos geradores acima de 500 kW de fontes não despacháveis e de
+▪ Permite sistemas com baterias e sistemas híbridos            autoconsumo remoto ou compartilhada com um titular com mais de 25% da
+   (regulamentação futura);                                    participação na injeção:
+
+▪ Menor cobrança do custo de disponibilidade;                    Pagamento sobre o crédito:              2023 a 2028                2029+
+                                                              TUSD Distribuição                             100%
+▪ Permite plantas flutuantes fracionadas, podendo, em         TUSD Transm.                                  40%               Regra a ser definida
+   conjunto, ultrapassar o limite de 3 MW;
+                                                              Encargos P&D, PEE e TFSEE                     100%
+▪ Cria Programa de Energia Renovável Social, que prevê
+   contratação de MMGD para atender consumidores de           A partir de 2029, a compensação será da TE Energia + benefícios. A ANEEL
+   baixa renda.                                               estabelecerá a metodologia para valoração dos benefícios da MMGD, seguindo as
+                                                              diretrizes estabelecidas pelo CNPE por meio da Resolução n° 2, de 22 de abril de
+                                                              2024.
+
+
+                                                                                                                                                  8
+Incertezas na valoração dos benefícios                                              Percentual médio de cada componente na tarifa 2024 B1,
+                                                                                    sem a parcela Energia da TE
+▪ A Lei n° 14.300 traz luz sobre o provável cenário regulatório para a MMGD. No     Fonte: ANEEL ([s.d.a])
+   entanto, apesar das diretrizes para valoração dos custos e benefícios da MMGD
+   terem sido estabelecidas por meio da Resolução CNPE n° 2/2024, ainda há
+   incertezas relacionadas a tarifa frente à energia injetada na rede a partir de
+   2029, decorrentes da metodologia de cálculo de benefícios da MMGD para o                    TUSD Distribuição              49%
+   setor elétrico;
+
+▪ Essa indefinição decorre de que a Aneel deverá definir essa metodologia                         TUSD Encargos         16%
+   observando as diretrizes constantes na Resolução e contando com a
+   necessária participação pública. O início do estudo está previsto na Agenda
+   Regulatória da Agência para o 2º semestre de 2025;                                         TUSD Transmissão          15%         Custos
+▪ Mesmo afetando a remuneração somente a partir de 2029, a definição da
+   metodologia deve influenciar os investimentos ao longo da década pois afeta
+   o fluxo de caixa desses empreendimentos.                                                         TUSD Perdas    10%
+
+
+
+A definição da metodologia de valoração da MMGD também reflete um debate mais        Outras componentes da TE      9%
+amplo sobre como os custos da infraestrutura elétrica serão compartilhados entre
+os diferentes perfis de consumidores.
+
+
+
+
+                                                                                                                                             9
+        Cenário Superior                                                  Projeção da capacidade instalada de MMGD (GW) Por Cenário
+1       Simula uma compensação a partir de 2029 igual a TE Energia +
+        100% dos custos, o que significaria a compensação original de 1
+                                                                          Fonte: EPE
+
+        para 1.                                                                                      Inferior       Superior   Referência
+                                                                           100,0                                                            97,8
+        Cenário Referência                                                  90,0
+
+2       Considera somente a cobrança de 100% TUSD Distribuição a partir
+        de 2029. Isso implica que cerca de 50% dos custos serão
+                                                                            80,0                                                            78,1
+                                                                            70,0
+        descontados através dos benefícios.
+                                                                            60,0                                                            61,4
+        Cenário Inferior
+3       Simula uma compensação a partir de 2029 somente da parcela TE
+        Energia.
+                                                                            50,0
+                                                                            40,0
+                                                                            30,0
+Resumo dos resultados por cenário
+Fonte: EPE                                                                  20,0
+
+                Adotantes       Potência     Geração     Investimentos      10,0
+    Cenário    (2013-2035)    (2013-2035)     (2035)      (2025 a 2035)      0,0
+                 Milhões          GW         GWméd          R$ bilhões
+                                                                                   2013
+                                                                                   2014
+                                                                                   2015
+                                                                                   2016
+                                                                                   2017
+                                                                                   2018
+                                                                                   2019
+                                                                                   2020
+                                                                                   2021
+                                                                                   2022
+                                                                                   2023
+                                                                                   2024
+                                                                                   2025
+                                                                                   2026
+                                                                                   2027
+                                                                                   2028
+                                                                                   2029
+                                                                                   2030
+                                                                                   2031
+                                                                                   2032
+                                                                                   2033
+                                                                                   2034
+                                                                                   2035
+    Superior       12,1          97,8          15,2           155,9
+                                                                          Nota: Data base da projeção: novembro de 2024.
+ Referência        9,5           78,1          12,1           105,7
+                                                                                   Acesse o modelo utilizado nas projeções e sua metodologia.
+    Inferior       7,5           61,4           9,4           62,8
+
+
+                                                                                                                                               10
+Projeção da capacidade instalada de MMGD (GW) por segmento                                Projeção da capacidade instalada de MMGD em 2035 (GW) por UF
+Fonte: EPE                                                                                Fonte: EPE
+             Comercial (AT)                              Residencial Remoto
+             Residencial                                 Comercial (BT)
+             Comercial Remoto (AT/BT)
+   35
+
+   30
+
+   25
+
+   20
+                                                                                              Estima-se  que    a
+   15                                                                                         região Sudeste seja
+                                                                                              líder na expansão,
+   10                                                                                         com destaque para
+                                                                                              São Paulo, Rio de
+    5
+                                                                                              Janeiro e Minas
+                                                                                              Gerais.
+    0
+         2025     2026     2027   2028   2029   2030   2031   2032   2033   2034   2035
+Nota: Comercial Remoto (AT/BT) representa sistemas de minigeração em unidades de          Projeção de capacidade adicionada de 2025 à 2035 por região (GW)
+Alta Tensão, mas que compensam remotamente os créditos em Baixa Tensão.                   Fonte: EPE
+
+                                                                                                                           SE      NE      S      N      CO
+    Segmento residencial deve ser o líder em capacidade instalada no
+                         Cenário Referência.                                              Potência                        +20,3    +9,2   +5,8    +3,8   +3,8
+                                                                                          Crescimento entre 2025 e 2035   172%    133%    73%    143%    63%
+
+                                                                                                                                                              11
+Participação por fonte em 2035 no cenário de referência   Projeção da geração mensal em MWméd, por componente1
+Fonte: EPE                                                no cenário de referência
+                                                          Fonte: EPE
+
+
+
+
+  Fonte fotovoltaica se mantém como predominante entre
+                                                            Nota: (1) Abertura por componente é uma estimativa baseada em fatores típicos por fonte e
+                 as tecnologias de geração.                 segmento de mercado.
+
+
+
+                                                                                                                                                        12
+PDE 2035
+▪ O armazenamento atrás do medidor (ADM) é uma solução
+   multifuncional com potencial técnico reconhecido para atuação nos                     Geração                                Consumo
+   diversos segmentos do sistema elétrico;                                               • Flexibilidade;                       • Flexibiliza curva de carga/geração
+                                                                                         • Despachabilidade;                      distribuída;
+                                                                                         • Otimização da demanda                • Resposta à demanda;
+▪ A menor escala permite respostas mais dinâmicas a restrições locais                      contratada;                          • Corte de pico de demanda (peak
+                                                                                                                                  shaving);
+   e sazonais, viabilizando soluções temporárias ou estruturantes, com                   • Arbitragem de preço;
+                                                                                                                                • Gerenciamento de consumo
+                                                                                         • Deslocamento temporal de
+   possíveis benefícios de menor custo e prazo. Assim, o                                   energia;                               (load shifting);
+                                                                                                                                • Aumento da confiabilidade e
+   armazenamento ATM se mostra como um recurso estratégico na                            • Integração de renováveis (capacity
+                                                                                           firming e solar clipping);             qualidade da energia (backup);
+   modernização dos sistemas elétricos.                                                  • Redução de curtailment e             • Venda de energia pelo
+                                                                                           constrained-off;                       consumidor;
+                                                                                         • Participação em leilões de energia   • Participação em agregadores
+   O caso das baterias para controle do fluxo inverso de potência                          e capacidade.                          (Virtual Power Plants).
+
+   Casos de inversão de fluxo de potência ativa nas redes elétricas têm
+   aumentado no Sistema Interligado Nacional (SIN) em função da difusão de              Distribuição                            Operação
+   usinas não despacháveis pelo ONS, como a MMGD.                                       • Otimização do uso da rede;            • Minimização de restrições de
+                                                                                        • Alternativa para                        fluxo;
+   A inversão de fluxo pode aumentar a necessidade de restrições na geração               expansão/adequação da rede;           • Otimização do balanço carga-
+   das usinas centralizadas para garantir os critérios de segurança do SIN.             • Possibilidade de controle do fluxo      geração;
+                                                                                          de potência entre barras;             • Serviços Ancilares.
+   Adicionalmente, o fluxo inverso pode afetar o desempenho de                          • Controle de carregamento da rede;
+   equipamentos de proteção e controle da rede elétrica.                                • Aluguel de armazenamento para
+                                                                                          consumidores em manutenção ou
+   O uso de baterias para o gerenciamento do consumo e geração de forma                   sem rede;
+                                                                                        • Integração com redes inteligentes
+   sistêmica pode manter a energia gerada dentro da rede de distribuição,                 (smart grids).
+   evitar fluxo reverso nas subestações de fronteira com a transmissão e
+   amenizar a rampa no final do dia.
+                                                                              Fonte: Adaptado de ANEEL (2022)
+
+
+                                                                                                                                                                       14
+▪ A capacidade global acumulada de armazenamento em baterias          Evolução do volume de baterias de íon-lítio em uso por
+   saltou de 1 GW (2013) para 85 GW (2023), com 42 GW adicionados     tipo de aplicação (GWh)
+                                                                      Fonte: IEA (2024)
+   apenas em 2023;
+                                                                      2.500
+▪ Baterias para Veículos Elétricos (VEs) representam mais de 90% do
+   crescimento acumulado do mercado entre 2015 e 2023;
+                                                                      2.000
+▪ O mercado global de baterias estacionárias (excluindo VEs)
+   dobrou em 2023, elevando o volume total em uso para mais de 190
+   GWh;                                                               1.500
+▪ Baterias ADM representaram cerca de 30% do mercado
+   estacionário em 2023 e apresentaram 2,5x de aumento em relação
+   a 2022;                                                            1.000
+
+▪ O segmento de Utility-Scale tem o maior volume entre soluções,
+   impulsionado por políticas de        integração   com   energias     500
+   renováveis e estabilidade da rede;
+▪ O segmento Off-Grid tem volumes significativamente menores, mas
+                                                                          0
+   com potencial de crescimento em áreas remotas ou com acesso
+                                                                                2015      2016   2017      2018         2019   2020    2021    2022      2023
+   limitado à rede.
+                                                                                Veículos elétricos      Utility scale     Atrás do medidor    Off-grid
+
+
+
+
+                                                                                                                                                                15
+                   UPSTREAM                                        MIDSTREAM                                                  DOWNSTREAM
+                                                           Fabricação
+                                        Material              dos              Produção da                  Montagem de
+        Matéria prima                                                                                                                 Uso final                 Fim da vida
+                                      processado          componentes             célula                     produtos
+                                                            da célula
+▪ Níquel , Cobalto,         ▪ Sulfato, Carbonato,   ▪ Catodo, Anodo,    ▪ Células de bateria          ▪ Sistema de           ▪ Sistema de          ▪ Reuso, Reciclagem,
+  Lítio, Manganês,            Hidróxido, Óxido,       Eletrólito,                                       Gerenciamento,         Armazenamento de      2ª vida
+  Aço, Nióbio, Grafite        Fosfato                 Separador,                                        Módulos, Packs,        Energia em Baterias
+                                                      Invólucro                                         Racks, Containers,   ▪ Veículo elétrico
+                                                                                                        Power Stations
+
+
+Destaques da cadeia de suprimentos de baterias                                            Preço mundial baterias de íon-lítio (valores reais em USD/kWh, 2024)
+                                                                                          Fonte: BloombergNEF (2024, 2025)
+  ▪ China lidera com 85% da produção global de células, forte presença
+                                                                                               614
+       em materiais ativos e no refino de minerais críticos;                                                                                       Pack           Sistema
+  ▪ Governos tem papel-chave em cadeias de suprimento locais/globais                                        426
+                                                                                                                      375                             356
+       para produção segura, sustentável e acessível de baterias;                                                               294        282                    275
+
+  ▪ A tecnologia de íon-lítio dominou o mercado de veículos elétricos e                                                                                                       165
+                                                                                               266
+       armazenamento em 2023;                                                                               218       189       165        155        166         144         115
+  ▪ Projeta-se uma queda de 45% a 57% nos preços atuais dos sistemas                           2017         2018     2019      2020       2021        2022       2023        2024
+       de baterias até 2035, com ganhos em densidade e vida útil.
+                                                                                          Nota: Preço do sistema considera todos os equipamentos para o projeto, excluindo EPC e
+Fonte: IEA (2024); Bloomberg (2025)                                                       conexão à rede.
+
+
+
+
+                                                                                                                                                                                    16
+                              Suporte             Tarifas           Acesso ao mercado de
+                              financeiro          dinâmicas         eletricidade           ▪ Políticas de incentivo têm sido essenciais para o desenvolvimento
+                                                                                             do mercado de baterias ADM. São políticas que buscam aumentar a
+      Alemanha                       ●                  ●                      ●             viabilidade econômica do investimento e permitem utilizar esse ativo
+                                                                                             nos mercados de eletricidade;
+      Austrália                      ●                  ●                      ●
+                                                                                           ▪ Em alguns países são oferecidos suporte financeiro direto para a
+      Canadá                         ●                  ●                      ●             compra dos equipamentos. O programa australiano Cheaper Home
+                                                                                             Batteries, por exemplo, busca reduzir o custo de um sistema de
+      China                          ●                  ●                      ●             baterias em cerca de 30%. O programa tem um orçamento de R$ 8,3
+                                                                                             bilhões1. O Brasil, como apresentado na sequência, possui algumas
+       Coréia do Sul                 ●                  ●                      ●             políticas para a cadeia industrial e o financiamento de baterias;
+
+       EUA                           ●                  ●                      ●           ▪ A aplicação de tarifas dinâmicas é outra forma de incentivar o uso
+                                                                                             de baterias. Ou seja, tarifas diferenciadas de acordo com o horário de
+       Índia                         ●                  ●                      ●             consumo. No Brasil, as tarifas horo-sazonais oferecem algum
+                                                                                             incentivo. Porém, consumidores atendidos em baixa tensão possuem
+       Itália                        ●                  ●                      ●             tarifas monômias sem variação horária, o que inviabiliza o
+                                                                                             investimento em baterias;
+       Japão                         ●                  ●                      ●
+                                                                                           ▪ Outros países possibilitaram a participação de sistemas de baterias
+       Reino Unido                   ●                  ●                      ●             nos mercados competitivos de eletricidade. Isso é feito através de
+                                                                                             agregadores, agentes que reúnem diversos consumidores. Essa
+       Brasil                        ●                  ●                      ●
+                                                                                             participação resulta em receita adicional para os consumidores com
+                     Nível de suporte        ● Baixo ● Médio ● Alto                          armazenamento.
+
+Fonte: Adaptado de IEA (2024)
+1: Conversão A$1 AUD = R$3,615 BRL (câmbio comercial às 11:30 de 26/06/2025)
+
+                                                                                                                                                                  17
+Regulatório                                                               ▪ O MDIC, via resoluções do Gecex, concede redução do Imposto de
+                                                                             Importação quando não há produção nacional equivalente a
+▪ A REN nº 1.000/2021 da ANEEL e o Módulo 3 do PRODIST autorizam a           equipamentos da Família NCM 85, como, por exemplo:
+    conexão de sistemas de armazenamento em unidades                         acumuladores (85.07), baterias (85.06) e inversores (85.04);
+    consumidoras. Aprimoramentos regulatórios estão previstos no
+    Roadmap regulatório elaborado pela Agência (ANEEL, 2022);             ▪ A Portaria INMETRO 140/2022 estabelece requisitos técnicos
+                                                                             obrigatórios para equipamentos de geração, condicionamento e
+▪ A ANEEL também reconheceu o uso de armazenamento como                      armazenamento de energia elétrica em sistemas fotovoltaicos,
+    alternativa para a conexão de projetos de MMGD em casos de inversão      visando garantir segurança, desempenho e qualidade dos produtos
+    de fluxo.                                                                comercializados no Brasil.
+Financiamento                                                             Evolução de equipamentos credenciados pelo INMETRO
+                                                                          Fonte: INMETRO, 2025
+▪ O BNDES, através do FINAME, oferece crédito com taxas                                                                                    285
+                                                                                  Baterias   Inversores hibridos
+    diferenciadas para aquisição de sistemas estacionários          de
+    armazenamento de energia, baterias e eletrolisadores.
+
+Política Industrial
+                                                                                                                                                 109
+▪ O Nova Indústria Brasil, em seu Plano de Ação 2024-2026, visa
+                                                                                                                                 60
+    nacionalizar progressivamente as baterias para aumentar a                                                                         38               30
+                                                                                                                   19       13
+    competitividade da cadeia produtiva através de usos estacionários                 1      1    4        2            4                                   10
+
+    de mobilidade elétrica;                                                      2019         2020          2021        2022      2023      2024       mar/25
+
+
+
+
+                                                                                                                                                                 18
+    Ainda há incertezas significativas quanto ao preço final dos sistemas de baterias no Brasil, dado que os custos podem variar de acordo com o
+    fornecedor, a escala e configuração do empreendimento. Além disso, mudanças na carga tributária aplicável a estes sistemas também podem
+    impactar o preço final de forma relevante.
+
+Sistemas comerciais/industriais                                             Sistemas residenciais
+
+▪ Segundo dados da ABSAE (2024), um sistema de bateria para                 ▪ Considerando dados da Greener (2025a) para sistemas residenciais
+   aplicação comercial e industrial (3MWh) possui um preço final de            híbridos (geração fotovoltaica e bateria), estima-se que o preço final do
+   cerca de R$ 2.000/kWh, considerando a carga tributária atual (tabela        sistema de baterias para o consumidor residencial esteja próximo de
+   abaixo).                                                                    R$3.500/kWh.
+
+Composição do preço final de sistema de baterias de 3 MWh, com                Evolução do preço final em reais (R$) de sistemas residenciais de GD
+autonomia de 3 horas                                                          fotovoltaica com e sem bateria
+Fonte: ABSAE (2024)                                                           Fonte: Greener (2025a, 2025b)
+
+                      Componentes                       C&I – 3 MWh               39.300            37.950            40.050
+                                                                                                                                         34.450
+CAPEX do BESS + equipamentos (FOB US$/kWh)                 170,00                                                                                          31.050
+Custos logísticos (% do CAPEX)                             5,0%
+                                                                                  19.040            19.520            19.520
+                                                                                                                                         14.720            11.720
+EPC + BOS (% do CAPEX)                                     13,0%
+Carga tributária nacional (%)                              70,8%
+                                                                                   2020              2021              2022              2023               2024
+Preço BESS instalado (R$/kWh)                              1.920
+                                                                                                    R$ GD                         R$ GD + Bateria
+
+                                                                              Nota: Considera sistema de GD fotovoltaica de 4kWp e sistema de bateria de 5kWh
+
+
+
+
+                                                                                                                                                                    19
+Para avaliar o potencial econômico e operacional de baterias ADM, foram desenvolvidas duas frentes de simulação complementares, cada qual focalizando
+um perfil de consumidor e uma aplicação‐chave distinta:
+1. Gestão de consumo em tarifa A4-Verde para consumidores cativos atendidos em média tensão
+    ▪ Objetivo: verificar em que condições o sistema de baterias pode substituir geradores a diesel na redução da demanda de ponta.
+2. Aumento do autoconsumo fotovoltaico em baixa tensão que possuem sistema de microgeração distribuída
+    ▪ Objetivo: avaliar a viabilidade econômica de maximizar o consumo local da energia gerada em unidades de baixa tensão que integram sistemas
+          fotovoltaicos a baterias.
+
+
+Principais aplicações para o uso de armazenamento atrás do                    Sensibilidade ao preço do sistema de armazenamento
+medidor no Brasil                                                             Em razão das incertezas associadas ao custo futuro das baterias, a EPE
+                          Tarifa BT        Tarifa BT         Tarifa A4        realizou simulações considerando uma faixa de preços variando entre R$
+                        Convencional        Branca        (Verde ou Azul)     500 e R$ 3.500/kWh. Através dessa análise, é possível avaliar a
+  Backup e qualidade           ✓              ✓                 ✓
+                                                                              viabilidade econômica das soluções com diferentes níveis de
+                                                                              investimento.
+  Redução do pico da
+                               ✗              ✗                 ✓
+      demanda
+   Deslocamento do                                                                              Sensibilidade ao preço (R$/kWh)
+                              ✗               ✓          ✓ Avaliado no PDE
+      consumo
+     Aumento do
+                         ✓ Avaliado no
+   autoconsumo da                             ✓                 ✓
+        MMGD
+                             PDE                                                         500 1.000           2.000         3.000    3.500
+
+
+
+                                                                                                                                                    20
+▪ Desde 1988, consumidores atendidos em alta tensão são submetidos     Diferença ponta – fora de ponta da Tarifa A4 Verde, com impostos
+   às tarifas horo-sazonais, caracterizadas por preços diferenciados   Fonte: EPE
+   entre horários de ponta e fora ponta;
+                                                                       ▪ O mapa demonstra a variabilidade regional na diferença tarifária entre os
+▪ Baterias podem ser utilizadas estrategicamente para deslocar o          períodos de ponta e fora ponta, evidenciando áreas onde a aplicação de
+   consumo dos períodos de tarifa elevada (horário de ponta) para         armazenamento energético pode ser mais vantajosa do ponto de vista
+   períodos de menor custo (fora ponta). Quanto maior for                 econômico.
+   essa diferença tarifária, maior será a atratividade das baterias;   ▪ Maiores diferenças tarifárias:
+▪ Ressalta-se que muitos consumidores utilizam geradores a diesel              Bahia: 3,41 R$/kWh
+   para evitar o consumo no horário de ponta. Em 2015, a EPE estimou           Pará: 3,12 R$/kWh
+   entre 7-9 GW de geradores para esse fim (EPE, 2015).
+                                                                               Sergipe: 2,99 R$/kWh
+
+Ilustração do funcionamento das baterias para a aplicação I
+Fonte: EPE
+
+
+
+
+    Carga                                        Descarga
+
+
+
+ 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+
+
+                                                                                                                                                     21
+Análise do valor presente líquido (VPL) de investimentos em sistemas de armazenamento por bateria para gestão de demanda no regime
+tarifário A4 Verde: Efeitos do custo das baterias e do fator de carga de ponta em diferentes distribuidoras.
+Fonte: EPE
+
+                                                                                  Entendendo o Fator de Carga na Ponta (FCp)
+                                                                                  O Fator de Carga na Ponta (FCp) anual expressa a razão
+                                                                                  entre o consumo médio (MWméd) e a demanda máxima de
+                                                                                  um usuário no período de ponta (MW).
+                                                                                  Valores baixos de FCp indicam baixa utilização do sistema
+                                                                                  de baterias, elevando o tempo de retorno do investimento,
+                                                                                  ao passo que FCp elevados refletem maior estabilidade do
+                                                                                  perfil de consumo em ponta e, portanto, maior viabilidade
+                                                                                  econômica do armazenamento.
+
+                                                                                 ▪ Resultados mostram que para consumidores com alto
+                                                                                    FCp, a instalação de baterias já pode ser economicamente
+                                                                                    viável sob as condições tarifárias atuais em algumas
+                                                                                    distribuidoras.
+
+
+
+  Analisando exclusivamente a opção de baterias para o atendimento do horário de ponta, verifica-se viabilidade econômica no horizonte
+  decenal para consumidores com alto fator de carga na ponta.
+
+
+                                                                                                                                              22
+VPL do investimento em baterias comparado à geração a diesel para gestão do               ▪ Para consumidores submetidos às tarifas horo-sazonais, as
+consumo com Tarifa A4 Verde de acordo com o preço final da bateria                          baterias podem ser utilizadas estrategicamente para deslocar o
+Fonte: EPE
+                                                                                            consumo dos períodos de tarifa elevada (horário de ponta) para
+                                                                                            períodos de menor custo (fora ponta);
+                                                                                          ▪ O investimento em baterias começa a se tornar competitivo com
+                                                                                            custos inferiores a R$ 2.000/kWh, em relação a geração a
+                                                                                            diesel para suprir o período de ponta.
+                                                                                          ▪ Além do aspecto econômico, fatores adicionais como redução
+                                                                                            do ruído, logística de obtenção do diesel e questões
+                                                                                            ambientais podem estimular a troca do diesel por baterias;
+
+                                                                                          ▪ Adicionalmente, as baterias possuem um menor tempo de
+                                                                                            resposta em relação ao acionamento dos geradores a diesel.
+                                                                                            Essa característica a torna ideal para aplicações em cargas
+                                                                                            críticas ou sensíveis como hospitais ou servidores de dados.
+
+Nota: Análise para diferentes distribuidoras; Considera fator de carga na ponta de 0,6.
+
+
+   As baterias já se mostram como soluções competitivas para substituir a geração diesel utilizada por consumidores cativos no
+   horário de ponta. No entanto, há uma tendência de migração desses consumidores para o Ambiente de Contratação Livre, reduzindo
+   o mercado potencial para esse modelo de negócios.
+
+
+                                                                                                                                                             23
+                                                                         Desafio de dimensionamento
+▪ A Lei n° 14.300/2022 alterou o Sistema de Compensação de
+                                                                         A variabilidade simultânea da geração fotovoltaica e do perfil de carga
+  Energia Elétrica (SCEE), reduzindo o valor da energia injetada na
+                                                                         dificulta a operação ótima da bateria. Nos períodos em que a produção
+  rede pelos sistemas de microgeração distribuída;
+                                                                         supera o consumo, o sistema atinge rapidamente 100% de carga e o
+▪ As baterias podem ser utilizadas para evitar a injeção na rede,        excedente precisa ser exportado à rede. Aumentar a capacidade de
+  armazenando o excedente da geração para consumo posterior;             armazenamento diminui essa exportação, mas eleva o CAPEX e gera longos
+                                                                         intervalos de subutilização. Definir o tamanho econômico-ótimo, portanto,
+▪ Benefícios de armazenar o excedente fotovoltaico em baterias,          exige análise detalhada de custo-benefício e não é um dimensionamento
+  em vez de injetá-lo:                                                   trivial.
+
+      ▪ Capturar maior percentual do valor da energia gerada,
+        evitando perdas relacionada a compensação;                    Ilustração do funcionamento das baterias para a aplicação II
+                                                                      Fonte: EPE
+      ▪ Proteger o investidor contra eventuais mudanças                             Geração Fotovoltaica            Curva de Carga
+        regulatórias que reduzam o benefício do SCEE;
+                                                                                                           Carga com
+      ▪ Deslocar o consumo para horários de tarifa menos cara,                                             excedente FV
+        aumentando a economia;
+                                                                                                                             Descarga
+      ▪ Aumentar resiliência no ponto de carga em casos de falha
+        da rede.
+
+                                                                            1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+
+
+
+                                                                                                                                                     24
+Distribuição do payback para a finalidade de aumento do
+autoconsumo da micro GD                                                                 Os resultados obtidos evidenciam que a utilização de baterias
+Fonte: EPE                                                                              amplia o payback do investimento, tornando-o menos atrativo. No
+                                                                                        entanto, o payback do conjunto GD + baterias pode sensibilizar
+                                                                                        um nicho de consumidores no horizonte decenal, especialmente
+                                                                                        em função dos seus benefícios complementares, como aumento
+                                                                                        da resiliência elétrica.
+
+
+
+                                                                                      O efeito da Lei n° 14.300/2022 na atratividade das baterias
+                                                                                      ▪ A Lei n° 14.300/2022 prevê um pequeno e gradual desconto sobre a
+                                                                                        energia injetada na rede. Com isso, há pouco ganho para ser
+                                                                                        capturado com a instalação de uma bateria;
+                                                                                      ▪ Ainda assim, a perspectiva de redução de custos dos sistemas de
+                                                                                        baterias pode tornar a instalação destes sistemas mais atrativa para o
+                                                                                        consumidor final;
+                                                                                      ▪ Esse cenário também pode se alterar a partir de 2029, quando a
+                                                                                        energia injetada na rede passará a ser valorada a partir de um cálculo
+                                                                                        de seus custos e benefícios. Quanto menor a remuneração pela
+                                                                                        energia injetada da GD, maior a viabilidade das baterias.
+
+ Nota: Análise para diferentes distribuidoras; Considera o modelo de compensação do
+ cenário de Referência, apresentado na seção de MMGD.
+
+
+                                                                                                                                                                 25
+▪ A partir da projeção de adoção de sistemas fotovoltaicos                                     ▪ A sensibilidade apresentada abaixo indica que os investimentos
+     apresentada na seção anterior, a EPE realizou uma análise                                                             dependem do grau de penetração e do preço unitário das baterias. No
+     inicial do potencial de investimentos em baterias para o setor                                                        limite, o investimento acumulado até 2035 poderia ser de
+     residencial;                                                                                                          aproximadamente R$ 200 bilhões. No entanto, esse cenário ocorreria
+▪ A simulação utilizou valores médios diários para estimar os                                                              somente se todos os consumidores residenciais com GD investissem
+     investimentos necessários para armazenar frações da energia                                                           em um sistema de armazenamento.
+     injetada por este segmento em 2035.                                                       Potencial de investimentos em baterias residenciais no Brasil por
+                                                                                               preço da bateria em R$/kWh
+Mercado potencial (GWh) a partir da projeção da geração                                        Fonte: EPE
+fotovoltaica residencial diária em 2035                                                                                          R$500/kWh            R$1000/kWh            R$2000/kWh             R$3000/kWh
+Fonte: EPE
+                                                                                                                          220
+             GD FV total                               279 GWh                                                            200
+                                                                                                                          180
+
+
+
+
+                                                                                             Investimento em Bilhões R$
+                                                                                                                          160
+  GD FV residencial local                              112 GWh                                                            140
+                                                                                                                          120
+Geração residencial local                                                                                                 100
+                                                        67 GWh
+    injetada na rede                                                                                                       80
+                                                                                                                           60
+    % Mercado potencial                                   ?                                                                40
+                                                        67 GWh
+    Baterias residenciais                                 %                                                                20
+                                                                                                                           -
+
+Nota: a capacidade de baterias é dimensionada a partir da geração FV média diária injetada
+na rede.                                                                                                                                     % Geração residencial local média diária injetada na rede
+
+                                                                                                                                                                                                                26
+PDE 2035
+         À medida que a regulação do armazenamento de energia avança, novas soluções podem ser vislumbradas visando garantir a
+                          eficiência e segurança do fornecimento em um contexto de crescente descentralização.
+
+Agregadores e Virtual Power Plants (VPP)                                                                                      Vehicle-to-Grid (V2G)
+
+Agregadores utilizam sistemas centralizados que                                                       Permite eletricidade fluir da rede para
+controlam RED como um único sistema (VPP),                                                       o veículo elétrico e do veículo para a rede.
+otimizando sua operação.                                                                         ▪       Suavização de variações de carga e geração
+▪   Flexibilidade local para as distribuidoras                                                       ▪       Redução dos custos de posse de veículos
+▪   Serviços de balanceamento para os                                                                    ▪       Balanceamento da carga do consumidor
+    operadores de transmissão
+                                                                                                             ▪    Flexibilidade individual do consumidor
+▪   Deslocamento de cargas maiores
+
+
+Virtual Power Lines                                                                                                                     Microrredes
+
+Grandes sistemas de baterias                                                                                      Redes que podem se desconectar
+conectados à rede para atender                                                                                   da rede principal e operar de forma
+demanda e oferta.                                                                                                autônoma por um período de tempo.
+
+▪   No lado da oferta, armazenam excedentes                                                          ▪       Maior confiabilidade dentro da microrrede
+    de geração quando há restrições da rede                                                 ▪   Maior qualidade de energia dentro da microrrede
+▪   No lado da demanda, carregam quando a capacidade                                   ▪   Renováveis dentro da microrrede operam mesmo com
+    da rede permite e descarregam quando necessário                                                         a indisponibilidade da rede principal
+Fonte: Adaptado de IRENA (2019, 2020)
+
+                                                                                                                                                      28
+Tarifas responsivas
+O modelo de tarifação vigente é um desafio para a inserção eficiente de RED no Brasil, de modo que a evolução para um arranjo que
+produza sinais econômicos adequados pode orientar a decisão dos agentes em direção à obtenção de benefícios sistêmicos.
+▪ Projeto-Piloto de Governança de Sandboxes Tarifários em andamento, com teste de novas modalidades tarifárias aplicáveis à BT;
+▪ Mapa Estratégico da ANEEL prevê desenvolvimento e implantação de novos modelos tarifários até o horizonte de 2027.
+
+
+Gerenciamento e agregação dos RED
+Com o atual nível de difusão da MMGD e a perspectiva de adoção de outros recursos atrás do medidor, tem se ampliado o debate sobre
+mecanismos de integração e gerenciamento dos RED, com destaque para os agregadores, microrredes e VPPs.
+▪ O tema foi discutido no âmbito da Tomada de Subsídios nº 11/2021 da ANEEL;
+▪ Discussão perpassa a regulamentação do agregador independente e definição de serviços prestados por RED (e sua remuneração).
+
+
+Operação ativa do sistema de distribuição
+A difusão de RED exige um papel mais ativo das distribuidoras, tornando-se operadoras do sistema de distribuição (DSO). Essa
+atuação viabiliza a integração eficiente dos recursos de geração em sua área de concessão, coordenada com a atuação do ONS.
+▪ O ONS tem acompanhado a difusão da MMGD no SIN, incluindo sua representação nos modelos de carga e previsão de carga
+  para estudos energéticos e o estudo das possibilidades de interação com os DSOs;
+▪ A agenda regulatória da ANEEL prevê debate sobre o tema no segundo semestre de 2025.
+
+
+                                                                                                                                    29
+                                                                    Novas modalidades tarifárias
+Abertura do Mercado Livre (ML)
+                                                                    ▪ A MP n° 1.300/2025 também prevê a possibilidade de aplicação de novas
+▪ O MME lançou em setembro de 2022 a Portaria n° 50, que               formas de modalidades tarifárias, como tarifas diferenciadas por horário,
+   prevê a abertura do ML para consumidores de alta tensão.            tarifas multipartes com cobrança por capacidade, tarifas locacionais, entre
+   Essa mudança já é perceptível atualmente, com a redução             outras;
+   do mercado cativo de alta tensão no setor elétrico brasileiro;
+                                                                    ▪ A aplicação de novas modalidades tarifárias, caso se concretize, deve alterar a
+▪ A Medida Provisória (MP) n° 1.300/2025, que trata da reforma         viabilidade econômica de sistemas de geração distribuída e armazenamento
+   do setor elétrico brasileiro, traz, dentre outras medidas, a        de energia.
+   previsão de abertura do mercado livre para todos os
+   consumidores a partir de dezembro de 2027;                       Valoração dos custos e benefícios
+▪ Com a abertura do mercado livre, o consumidor terá a              ▪ As diretrizes para valoração dos custos e benefícios da MMGD foram
+   oportunidade de escolher outros fornecedores de                     estabelecidas por meio da Resolução CNPE n° 2/2024, mas ainda há
+   eletricidade, com a possibilidade de contratar planos               incertezas relacionadas a tarifa frente à energia injetada na rede a partir de
+   personalizados e que possivelmente lhe tragam economia;             2029, decorrentes da metodologia de cálculo de benefícios da MMGD para o
+▪ Nesse contexto, a geração distribuída passa a ter um                 setor elétrico. O início do estudo está previsto na Agenda Regulatória da Aneel
+   concorrente, uma vez que, atualmente, consumidores livres           para o 2º semestre de 2025;
+   não podem fazer parte do sistema de compensação de               ▪ Mesmo afetando a remuneração somente a partir de 2029, sua definição deve
+   energia (Art. 9°, parágrafo único, da Lei n° 14.300/2022).          influenciar os investimentos ao longo da década pois afeta o fluxo de caixa
+                                                                       desses empreendimentos. De modo similar, a viabilidade de sistemas de
+                                                                       bateria também será alterada no caso da aplicação II apresentada.
+
+
+
+
+                                                                                                                                                         30
+▪ Simulações horárias para um ano de operação, utilizando o software            ▪ Geração diesel simulada com CAPEX de R$ 1.000/kW, OPEX de R$
+  System Advisor Model (SAM);                                                     25/MWh, preço do diesel por estado em fevereiro de 2025 (mediana R$
+                                                                                  5,95/litro) e consumo específico de 329 litros/MWh. Fonte dos preços de
+▪ Dados horários de carga foram fornecidos, através de um acordo, pela
+                                                                                  combustível conforme ANP (2025)
+  empresa Sun Mobi. Após tratamento dos dados, foram utilizados dados de
+  15 consumidores BT residenciais e comerciais;                                 ▪ Foram testadas diferentes configurações de potência e capacidade de
+                                                                                  armazenamento para cada aplicação. Os gráficos mostram a configuração
+▪ Foi utilizado um fator de ajuste para que todos os consumidores totalizem
+                                                                                  que teve o melhor resultado médio:
+  um consumo anual de 10.000 kWh;
+▪ Para a aplicação I, o consumo no horário de ponta foi alterado de forma a           ▪ Aplicação I: 5 kW/18 kWh (equivalente a 300 kW/1080 kWh);
+  simular diferentes fatores de carga nesse período, com demanda máxima               ▪ Aplicação II: 4 kW/8 kWh.
+  de 5 kW;
+▪ Simulações com baterias de Lithium Ion (LFP), com mínimo State of
+  Charge (SOC) de 10% e máximo de 100%. Eficiência do ciclo de 89%. Vida
+  útil de 10 anos. OPEX de 0,5% do CAPEX ao ano. Degradação linear,
+  atingindo 60% da capacidade com 4.000 ciclos e DoD = 90%;
+▪ Taxa de desconto real de 6% a.a.;
+▪ Tarifas de eletricidade de dezembro de 2024;
+▪ Para a aplicação III, foi simulada a geração fotovoltaica horária com dados
+  de cidades representativas de 35 distribuidoras. Dados de irradiação e
+  temperatura da base de reanálise MERRA-2;
+
+
+
+
+                                                                                                                                                            31
+ABSAE - ASSOCIAÇÃO BRASILEIRA DE ARMAZENAMENTO DE ENERGIA. Contribuição para Consulta Pública n. 179 de 11 de dezembro de 2024 para aprimoramento do Plano Decenal de Expansão
+de Energia 2034 - PDE 2034 e das Diretrizes para o Plano Decenal de Expansão de Energia 2035 - PDE 2035. [s.l]: ABSAE, 2024. Acesso em: 31 mai. 2025.
+ANP – AGÊNCIA NACIONAL DO PETRÓLEO, GÁS NATURAL E BIOCOMBUSTÍVEIS. Série histórica do levantamento de preços. Rio de Janeiro: ANP, 2025. Disponível em: <https://www.gov.br/anp/pt-
+br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/serie-historica-do-levantamento-de-precos>. Acesso em: 31 mai. 2025.
+ANEEL – AGÊNCIA NACIONAL DE ENERGIA ELÉTRICA. BASE DE DADOS DAS TARIFAS DAS DISTRIBUIDORAS DE ENERGIA ELÉTRICA. Brasília: ANEEL, [s.d.a]. Disponível em:
+<https://portalrelatorios.aneel.gov.br/luznatarifa/basestarifas>. Acesso em 14 mar. 2025.
+______. Nota Técnica nº 137/2022-SRG/ANEEL – Consolidação das contribuições recebidas na Tomada de Subsídios nº 011/2020 destinada à obtenção de subsídios para elaboração de propostas
+de adequações regulatórias necessárias à inserção de sistemas de armazenamento no Sistema Interligado Nacional (SIN). Brasília: ANEEL, 2022.
+______. RALIE – ACOMPANHAMENTO DA EXPANSÃO DA OFERTA DE GERAÇÃO DE ENERGIA ELÉTRICA. Brasília: ANEEL, 2025. Disponível em: <https://portalrelatorios.aneel.gov.br/Ralie>. Acesso em 14
+mar. 2025.
+______. RELAÇÃO DE EMPREENDIMENTOS DE MINI E MICRO GERAÇÃO DISTRIBUÍDA. Brasília: ANEEL, 2021. Disponível em: <https://dadosabertos.aneel.gov.br/dataset/relacao-de-empreendimentos-
+de-geracao-distribuida>. Brasília: ANEEL, 2021. Acesso em 14 mar. 2025.
+BLOOMBERGNEF. Lithium-Ion Battery Pack Prices See Largest Drop Since 2017, Falling to $115 per Kilowatt-Hour. ]s.l.} BloombergNEF, 2024. Disponível em:
+<https://about.bnef.com/insights/commodities/lithium-ion-battery-pack-prices-see-largest-drop-since-2017-falling-to-115-per-kilowatt-hour-bloombergnef/>. Acesso em: 31 mai. 2025.
+______. Brazil Transition Factbook. Abril de 2025. Disponível em: <https://assets.bbhub.io/professional/sites/24/Brazil-Transition-Factbook-2025.pdf>. Acesso em: 31 mai. 2025.
+EPE – EMPRESA DE PESQUISA ENERGÉTICA. BALANÇO ENERGÉTICO NACIONAL – RELATÓRIO SÍNTESE 2025. Rio de Janeiro: EPE, 2025a.
+______. Estimativa da Capacidade Instalada de Geração Distribuída no SIN: Aplicações no Horário de Ponta. Rio de Janeiro: EPE, 2015.
+______. Recursos Energéticos Distribuídos: Impactos no Planejamento Energético. Rio de Janeiro: EPE, 2018.
+______. PAINEL DE DADOS DE MINI E MICRO GERAÇÃO DISTRIBUÍDA. Rio de Janeiro: EPE, 2025b.
+
+
+
+
+                                                                                                                                                                                      32
+GREENER. Estudo Estratégico 2025. Armazenamento de Energia: Setor Elétrico Brasileiro. [s.l.]: Greener, 2025a.
+______. Estudo Estratégico Referente ao ano de 2024. Geração Distribuída: Mercado Fotovoltaico. Março de 2025 . [s.l.]: Greener, 2025b.
+IEA – INTERNATIONAL ENERGY AGENCY. Batteries and Secure Energy Transitions. França: IEA, 2024.
+IRENA – INTERNATIONAL RENEWABLE ENERGY AGENCY. Innovation landscape brief: Aggregators. Abu Dhabi: IRENA, 2019.
+______. Virtual power lines. Innovation Landscape Brief. Abu Dhabi: IRENA, 2020.
+INMETRO - INSTITUTO NACIONAL DE METROLOGIA, QUALIDADE E TECNOLOGIA. Sistemas e equipamentos para energia fotovoltaica (módulo, controlador de carga, inversor e bateria). Catalogação
+desde: 03 set. 2019. Disponível em: <https://dados.gov.br/dados/conjuntos-dados/registro-de-objetos>. Acesso em: 12 mar. 2025.
+
+
+
+
+                                                                                                                                                                                    33
+PDE 2035
+

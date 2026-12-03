@@ -1,0 +1,256 @@
+                                                                        PLANO NACIONAL DE ENERGIA
+
+
+
+        Ta                  i            de Ele icidade
+A e pansão do sis ema de ransmissão isa permi ir q e os agen es de mercado enham li re acesso à rede possibili ando
+ m ambien e propício para a compe ição na geração e na comerciali ação de energia elé rica no sis ema in erligado
+Também é impor an e para proporcionar a seg rança e a men o da fle ibilidade operacional da rede bem como
+asseg rar limi es adeq ados na in erligação en re os s bmercados minimi ando res rições de escoamen o en re eles
+res l ando em melhor alocação dos rec rsos de geração por odo o País
+
+Perspectivas Tecnológicas
+
+Den ro da perspec i a de maior necessidade dos req isi os de fle ibilidade e con rolabilidade êm sido cada e mais
+  ili ados os disposi i os FACTS Flexible Alternating Current Transmission System q e são ecnologias baseadas em
+ele rônica de po ência desen ol idas com o obje i o de melhorar o con role e a es abilidade do sis ema possibili ando
+a men ar a capacidade de ransferência de energia en re de erminados pon os da rede Den re a di ersidade de
+disposi i os FACTS disponí eis no mercado os mais ili ados no sis ema brasileiro são os compensadores es á icos SVC
+ Static Var Compensators O ros disposi i os baseados em ele rônica de po ência são os elos de corren e con ín a
+HVDC High Voltage Direct Current q e apresen am ma crescen e aplicação no nosso sis ema
+Considerando q e a e pansão da ofer a seg e com ma endência de maior dis rib ição espacial principalmen e de ido
+à con ra ação das fon es reno á eis q e na ralmen e seg em os locais regiões de maior disponibilidade de rec rsos a
+al erna i a de sis emas HVDC m l i erminal orna se ma po encialidade de aplicação no sis ema de ransmissão
+brasileiro ma e q e a possibilidade de ins alação de rês o mais con ersoras compar ilhando m mesmo elo de
+ ransmissão permi iria por e emplo cole ar a geração de ao menos dois pon os diferen es da rede e escoar a energia
+prod ida para m pon o de grande concen ração de carga
+O ro aspec o impor an e a ser obser ado di respei o às dific ldades socioambien ais e f ndiárias para a e pansão do
+sis ema de ransmissão o q e orna es ra égico planejar a rede considerando al erna i as de roncos de ransmissão com
+capacidades opera i as cada e mais ele adas seja em corren e al ernada o em corren e con ín a isando ma maior
+eficiência do so das fai as de ser idão Den ro desse con e o há ma gama de al erna i as ecnológicas a serem
+e ploradas nos es dos de e pansão da ransmissão sendo possí el ci ar
+    x   Linhas de ransmissão em Ul ra Al a Tensão UAT com ensão nominal ig al o s perior à            kV
+    x   Cond ores ermorresis en es de al a ampacidade podendo ser          ili ados para a recapaci ação de linhas de
+         ransmissão e is en es o em no os circ i os
+    x   Linhas de ransmissão com config ração es r         ral proje ada para ele ar a po ência na ral SIL Surge
+        Impedance Loading e
+    x   Transmissão em corren e con ín a com ecnologia VSC Voltage Sourced Converter q e diferen emen e dos
+        sis emas HVDC con encionais em são do ipo LCC Line Commutated Converter é aplicá el em redes mais fracas
+        Cabe ainda ci ar a perspec i a f ra de aplicações híbridas para sis emas de ransmissão longos combinando
+        as ecnologias LCC e VSC n m mesmo elo de ransmissão
+
+Aliado às diferen es perspec i as ecnológicas da e pansão da rede permanece s bjacen e o desafio de desen ol imen o
+de sis emas de con role q e proporcionem a adeq ada seg rança elé rica do sis ema in erligado c ja operação enderá
+a se ornar ineren emen e mais comple a Nesse sen ido ci am se o desen ol imen o de sis emas mais sofis icados para
+o moni oramen o e o apoio à decisão opera i a em empo real assim como de f nções mais a ançadas para a pro eção
+do sis ema elé rico
+Ainda em relação às dific ldades socioambien ais e f ndiárias para a e pansão do sis ema de ransmissão obser a se
+ ma for e po encialidade de aplicação de linhas s b errâneas de al a capacidade além da ili ação de s bes ações
+compac as isoladas a gás GIS Gas Insulated Substation no caso de regiões me ropoli anas o de grandes capi ais
+
+
+
+                                                                EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                              1 3
+           PLANO NACIONAL DE ENERGIA
+
+Referen e ao acesso das fon es ao sis ema de ransmissão chama se a a enção para o impac o ecnológico q e a
+e ploração do significa i o po encial eólico offshore da cos a brasileira poderá acarre ar Por m lado de e se ponderar
+q e os mercados offshore ainda se encon ram em pleno desen ol imen o no m ndo ornando assim as es ima i as de
+red ção de c s os dessa ecnologia bas an e incer as No en an o espera se q e a par ir de de erminado momen o
+s rgirão opor nidades para o emprego de ecnologias de ransmissão mais específicas considerando s bes ações
+offshore e cabos s bmarinos
+Cabe des acar q e de ma forma geral a decisão pela inserção de ma no a ecnologia no sis ema de ransmissão de e
+sempre considerar o gra de ma ridade do se desempenho écnico no mercado m ndial erificando ambém q es ões
+relacionadas aos c s os en ol idos dado q e essas informações não cons am do Banco de Preços de Referência da Aneel
+sendo por an o necessária a ob enção dessas informações a par ir de cons l as formais j n o aos fabrican es além de
+ erificar a hipó ese de e is ência de alg m monopólio de mercado o q e in iabili aria nesse caso oda a compe i i idade
+do processo lici a ório
+Por fim os i ens a seg ir b scam sin e i ar as principais perspec i as ecnológicas para a ransmissão de ele ricidade no
+Brasil nos pró imos anos
+     Sistema de transmissão por cabos isolados desen ol imen o de no as ecnologias para a aplicação em cabos e
+     acessórios de sis emas s b errâneos o s bmarinos
+
+     Sistemas flexíveis de transmissão em corrente alternativa FACTS desen ol imen o de no as f nções de con role
+     para os eq ipamen os FACTS e in eração com o ros eq ipamen os de con role de grande as elé ricas
+
+     Supercondutores desen ol imen o de eq ipamen os com o emprego da ecnologia de s percond ores como por
+     e emplo limi adores de corren e de c r o circ i o cabos e aerogeradores
+
+     Estruturas condutores e isoladores desen ol imen o de no os ipos de es r ras cond ores e isoladores
+     considerando a aplicação de no as ecnologias e mi igações do impac o ambien al
+
+     Equipamentos de alta tensão e subestações desen ol imen o de ma eriais mais a ançados para a aplicação em
+     eq ipamen os de al a ensão bem como de sol ções ino adoras ol adas à compac ação dos arranjos físicos de
+     s bes ações
+
+     Operação e manutenção dos sistemas de transmissão desen ol imen o de sis emas mais sofis icados para o apoio
+     à decisão opera i a em empo real
+
+     Proteção automação e controle do sistema de transmissão desen ol imen o de f nções mais a ançadas para a
+     pro eção do sis ema elé rico
+
+     REI Redes Elétricas Inteligentes desen ol imen o de sensoriamen o e moni oramen o a ançado em f nções de
+      ransmissão
+
+
+
+Desafios Principais
+
+     Envelhecimento do sistema de transmissão
+     Um grande desafio nas pró imas décadas será a s bs i ição da infraes r ra do sis ema elé rico à medida q e ela
+     for en elhecendo Para an o serão necessários significa i os in es imen os e en almen e s perando a
+     capacidade financeira das empresas sendo necessário m planejamen o do processo de s bs i ição proporcionado
+     por ma adeq ada ges ão de a i os aliada a m corresponden e ins r men o reg la ório Além disso para alg ns
+     eq ipamen os o en elhecimen o do sis ema é po enciali ado pela inserção massi a de fon es reno á eis ariá eis
+     na rede o q e implica ciclos de carregamen o e operação dis in os e mais se eros q ando comparados aos
+      radicionalmen e considerados no dimensionamen o e proje o originais dos eq ipamen os
+
+
+
+
+                                                                  EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                               1 4
+                                                                       PLANO NACIONAL DE ENERGIA
+
+    Elevada complexidade socioambiental e fundiária para a expansão do sistema
+    A ele ada comple idade socioambien al e f ndiária associada à e pansão do sis ema é bas an e significa i a em
+    proje os de ransmissão em regiões rbanas na e ploração do po encial hidrelé rico e na in egração energé ica com
+    países da América do S l Em regiões me ropoli anas e cidades de por e médio a implan ação de no os proje os de
+     ransmissão em se ornado cada e mais comple a do pon o de is a socioambien al e f ndiário Essa condição
+    q e de erá se agra ar no f ro con rib i para o risco de a rasos em relação à da a de s a efe i a necessidade
+    implicando problemas elé ricos q e podem ariar dependendo do propósi o das ins alações Já no caso de
+    apro ei amen o do po encial da Região Ama ônica embora longas linhas de ransmissão associadas sejam
+    necessárias não há sob o aspec o écnico en ra e significa i o para a implan ação de no as UHEs Por o ro lado
+    a s a al a comple idade socioambien al pode em l ima ins ância acarre ar descompassos indesejá eis en re
+    geração e ransmissão Por fim o apro ei amen o dos e ceden es energé icos de o ros países da América do S l
+    pode req erer a implan ação de linhas de ransmissão q e ambém podem en ol er q es ões socioambien ais e
+    f ndiárias comple as O ra q es ão associada à maior comple idade ambien al es á ligada aos efei os decorren es
+    de m danças climá icas já q e elas podem al erar a ampli de das empera ras regionais os ní eis de radiação
+    solar a in ensidade dos en os a densidade do ar a in ensidade e freq ência das ch as e das descargas
+    a mosféricas en re o ros Alg ns desses efei os podem a en ar a capacidade de carregamen o dos cabos
+    cond ores das linhas gerando a necessidade de obras adicionais no sis ema
+
+    Crescimento da participação de fontes variáveis não controláveis e de novas tecnologias na matriz elétrica
+    O crescimen o significa i o das fon es ariá eis não con rolá eis res l ará na necessidade de an ecipação do
+    planejamen o da ransmissão em ir de dos se s pra os de ins alação serem s periores aos pra icados na geração
+    Por o ro lado com a anços ecnológicos em redes elé ricas in eligen es REI geração dis rib ída GD e
+    arma enamen o de energia espera se q e o sis ema elé rico ganhe fle ibilidade orne se mais dinâmico aos
+    req isi os opera i os ins an âneos e acomode ariações de geração principalmen e por con a das fon es
+    fo o ol aica e eólica a ando incl si e como elemen o facili ador da pene ração desses rec rsos reno á eis
+     ariá eis no sis ema para os q ais além da ariabilidade a incer e a q an o à pre isibilidade será m elemen o
+    rele an e a ser a aliado Na ralmen e a incorporação das diferen es formas o ecnologias de arma enamen o
+     rará ma no a dinâmica à operação do sis ema elé rico o q e fa dessa q es ão m aspec o impor an e a ser
+    considerado
+
+
+Recomendações
+
+   Introduzir mecanismos que favoreçam a adequada gestão de ativos pelas empresas transmissoras
+    Em relação ao en elhecimen o do sis ema de ransmissão de e se in rod ir mecanismos reg la órios q e
+    propiciem ma ges ão mais racional dos a i os pelas empresas ransmissoras incen i ando se o so mais efe i o do
+    período de ida il física de cada ins alação Essa ação é impor an e para asseg rar ma melhor dis rib ição
+     emporal dos in es imen os necessários no sis ema permi indo q e as ransmissoras enham mais condições de
+    implan ar as obras associadas
+
+    Considerar a possibilidade de revitalização ou substituição de equipamentos como alternativa de expansão
+    Em relação ao en elhecimen o do sis ema de ransmissão caberá ao planejador a aliar caso a caso a opor nidade
+    de se implan ar ins alações comple amen e no as e mais modernas a serem obje o de no as concessões em e
+    de s bs i ir os eq ipamen os e is en es ao final de s a ida il Um dos principais fa ores en ol idos nessa decisão
+    es á relacionada com a capacidade e as condições de financiamen o ol adas para a s bs i ição dos eq ipamen os
+    com ida il l rapassada
+
+    Aumentar a capacidade de transporte do sistema existente
+    Uma ação q e já em sendo efe ada e de e ser in ensificada no f ro é a s bs i ição dos cabos cond ores das
+    linhas de ransmissão por o ros de maior capacidade e en almen e empregando se ma eriais de cond i idade
+    mais ele ada O ra possibilidade ainda po co disc ida no Brasil mas bas an e es dada em países com maiores
+    comple idades socioambien ais e f ndiárias consis e na con ersão de linhas de corren e al ernada em linhas de
+    corren e con ín a q e normalmen e apresen am maior capacidade de ransmissão por conseg irem operar em
+    pon os mais pró imos do limi e érmico dos cabos cond ores
+
+
+
+                                                                EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                             1 5
+      PLANO NACIONAL DE ENERGIA
+
+
+Desenvolver um ambiente mais favorável para a prestação dos serviços de transmissão
+O ra ação a ser endereçada é o es abelecimen o de m ambien e reg la ório mais fa orá el para a pres ação dos
+ser iços de ransmissão par ic larmen e os ser iços ancilares Essa ação em o po encial de propiciar o
+desen ol imen o de no as ecnologias capa es em l imo caso de e i ar a necessidade de e pansão do sis ema de
+ ransmissão Nesse con e o des acam se den re o ros os sis emas de arma enamen o de energia q e q ando
+pres ados pelo lado da demanda podem res l ar no remanejamen o emporal da carga do sis ema red indo o
+má imo mon an e de energia q e é e igido do sis ema elé rico cen rali ado
+
+Incentivar o acesso compartilhado das fontes ao sistema de transmissão
+Um aspec o impor an e a ser incen i ado di respei o ao acesso das fon es ao sis ema de ransmissão É preciso q e
+se a alie a criação de regras q e es im lem o acesso dos agen es à rede elé rica de forma compar ilhada no sen ido
+de e i ar a implan ação indi id al de linhas de ransmissão q e face às crescen es dific ldades socioambien ais e
+f ndiárias pode comprome er a própria e pansão sis êmica necessária para o escoamen o da energia prod ida
+Os benefícios esperados por es a ação são ainda mais acen ados em se ra ando de fon es com carac erís icas
+complemen ares de despacho como as fon es eólica e solar
+
+Realizar estudos prospectivos de expansão da rede de transmissão contemplando soluções que privilegiem maior
+capacidade de transporte por corredor
+O planejamen o de e seg ir com a elaboração dos chamados es dos prospec i os de e pansão da ransmissão
+q e obje i am propiciar margem de escoamen o no sis ema elé rico para no os proje os de geração a men ando
+a compe i i idade e a a ra i idade dos leilões de energia além de minimi ar possí eis efei os de descompasso en re
+os empreendimen os de geração e ransmissão Esse ipo de es do de e pansão se inicia por ma ampla análise
+dos po enciais de geração cadas rados em leilões de energia no a le an ando informações como a locali ação de
+proje os e a s a po ência ins alada Por meio do ra amen o desses dados é possí el iden ificar agr pamen os de
+proje os de ma mesma região definir o se po encial de geração bem como mapear endências de e pansão
+le ando em con a a perspec i a de roncos de ransmissão com capacidades opera i as cada e mais ele adas seja
+em corren e al ernada o em corren e con ín a de par ic lar in eressa para possí el apro ei amen o do po encial
+hidrelé rico da Região Ama ônica His oricamen e a ele ação da classe de ensão dos circ i os em se mos rado
+  ma sol ção bas an e efe i a para alcançar esse obje i o Em con rapar ida há q e se ponderar a seg rança elé rica
+do sis ema face à maior probabilidade do maior impac o ca sado pela perda in empes i a dos elos ransmissores
+de maior capacidade de ranspor e
+
+Desenvolver instrumentos que facilitem as condições de implantação das novas instalações de transmissão
+Dian e da crescen e comple idade socioambien al e f ndiária cabe a aliar a opor nidade de criação de
+ins r men os legais q e ins i am o direi o de preferência de so do solo para os proje os de ransmissão
+recomendados Em ma dimensão mais ampla de e se desen ol er melhor o concei o de corredores de
+infraes r ra q e correspondem a corredores de ser iços p blicos planejados de forma in egrada e en ol endo
+a passagem de linhas de ransmissão e dis rib ição b lações de ág a esgo o e ág a pl iais de gás oleod os e
+gasod os de fibra ó ica e o ele isão a cabo e cabos de elefone
+
+Aprimorar o processo de planejamento integrado dos sistemas de geração e de transmissão
+No ocan e ao processo de elaboração dos es dos q e s bsidiam a definição das e pansões dos sis emas de geração
+e ransmissão orna se f ndamen al a aplicação de ferramen as apropriadas de sim lação q e permi am a
+represen ação de alhada da rede de ransmissão e das no as ecnologias nos es dos de e pansão da geração com
+consideração de ma crescen e ariedade de cenários opera i os além de ili ar ma gran laridade emporal
+horária nas sim lações Com essas e o ras medidas espera se aprimorar o conhecimen o sobre as po enciais
+necessidades do sis ema com es dos prospec i os da rede elé rica o imi ando a e pansão in egrada dos
+empreendimen os de geração e de ransmissão
+
+Introduzir mecanismos de sinalização locacional mais eficientes e eficazes
+Uma ação impor an e a ser efe ada consis e na in rod ção de mecanismos de sinali ação locacional mais efica es
+e eficien es capa es de permi ir ma melhor coordenação da e pansão dos sis emas de ransmissão e geração
+elé rica Nesse sen ido cabe iden ificar mecanismos locacionais al erna i os e a aliar os efei os da s a e en al
+
+
+
+                                                            EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                          1 6
+                                                                 PLANO NACIONAL DE ENERGIA
+
+adoção com a enção à formação de preços no mercado de energia à alocação de riscos e aos aj s es reg la órios
+necessários para s a implan ação
+Promover ações para integrar o sistema de transmissão com as redes de distribuição
+O planejamen o do sis ema de dis rib ição precisará ser a aliado sob o ra ó ica com es rei a in egração com a
+rede de al a ensão con emplando a in ersão da direção dos fl os d ran e alg ns períodos o seja da rede de
+bai a média ensão na q al ha erá geração dis rib ída em direção às s bes ações de fron eira Ademais
+colaboração cada e mais es rei a en re as a i idades de planejamen o e de operação da rede de ransmissão e de
+dis rib ição se an e ê como necessária
+
+
+
+
+                                                          EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                      1
+PLANO NACIONAL DE ENERGIA
+                            Mapa do Caminho Sistema de Transmissão de Eletricidade
+                                                                   EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                    1
+

@@ -1,0 +1,424 @@
+           PLANO NACIONAL DE ENERGIA
+
+
+
+      E e gia E lica
+For emen e mo i ada pelas disc ssões sobre m danças climá icas e da conseq en e necessidade de red ção da emissão
+dos gases de efei o es fa e de o ros gases pol en es a energia eólica em sido ma das fon es reno á eis q e mais
+crescem no m ndo
+No Brasil desde a con ra ação dos proje os eólicos no Leilão de Energia de Reser a de      a fon e eólica passo a ser
+a q ar a maior fon e geradora de energia na ma ri elé rica brasileira con rib indo com cerca de    da energia elé rica
+gerada em
+Par e do s cesso da e ploração da energia eólica no Brasil pode ser a rib ída às carac erís icas do rec rso eólico e s a
+ab ndância principalmen e na Região Nordes e O aprimoramen o das análises do po encial eólico aprendi ado dos
+agen es e al a compe i i idade foram en re o ros aspec os essenciais para a q eda dos preços da energia eólica no
+Brasil proporcionando o desen ol imen o permanen e des a fon e
+A e pansão obser ada no Brasil nos l imos anos refere se somen e a proje os onshore No con e o global regiões
+offshore represen am a l ima fron eira para o desen ol imen o da energia eólica com a men o e pressi o na
+e ploração da fon e em di ersos países No caso do Brasil o mapeamen o preliminar do po encial eólico offshore para as
+ág as j risdicionais brasileiras iden ifico áreas com en os s periores a m s abrindo no as perspec i as para a possí el
+e ploração desse rec rso energé ico no País
+
+Estimativa dos Recursos
+
+Em        foi elaborado o A las do Po encial Eólico Brasileiro Cepel  indicando m po encial ins alá el de     GW
+para odo o País Desde en ão foram di lgados es dos mais a ais sobre o po encial eólico porém em ní el es ad al e
+seg indo cada q al se conj n o de res rições modelos e premissas refle indo o po encial à s a época de edição em
+locais com elocidade acima de m s Os res l ados indicam q e o Brasil poss i m enorme po encial eólico onshore a
+ser e plorado no hori on e de es do do PNE           Tabela
+                                       Ta   a 7. P          a           a a      a     a
+                              Da a a
+                                                 P     aI       a   (MW)                    E   aA     a (GW )
+                             P b a
+       E a                                   75
+                                                                      150       75 80 *                       150
+                              A    a        80 *         100                                     100
+                                                                      140 *       70 **                       140 *
+                                            70 **
+       Alagoas                 2008             336         649        n.d.          822         1.340           n.d.
+       Bahia                   2013         38.600*     70.100       195.200     150.400*       273.500      766.500
+       Ceará                   2019         23.144*     41.770       94.274      82.660*        153.065      362.162
+    Esp rito Santo             2009           448        1.143         n.d.       1.073          2.397         n.d.
+     Minas Gerais              2010         24.742       39.043        n.d.       57.812         92.076          n.d.
+       Para ba                 2017         6.000**      14.700       42.100     23.690**        58.770       167.880
+        Paraná                 2007          1.363          3.375      n.d.          3.756       9.386           n.d.
+     Pernambuco                2017         6.600*       10.725      20.830*      25.775*        42.100       84.159*
+    Rio de Janeiro             2002          1.524          2.813      n.d.          4.835       8.872           n.d.
+ Rio Grande do Norte           2003         19.431       27.080        n.d.       55.901         69.293          n.d.
+  Rio Grande do Sul            2014             n.d.    102.800      245.300         n.d.       382.000       911.000
+      S o Paulo                2012             15          564        n.d.           48         1.753           n.d.
+             T a       A a                  122.203     314.762      597.704     406.772        1.094.552    2.291.701
+
+Fonte: Elabora o a partir de fontes diversas.
+
+
+
+                                                                    EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                       PLANO NACIONAL DE ENERGIA
+
+Embora Maranhão Pia í e Sergipe não enham a almen e a las próprios são es ados com ele ada disponibilidade de
+rec rso eólico como mos ra o A las do Po encial Eólico Brasileiro Cepel         ainda q e sem apon ar n meros por
+es ado além de con arem com di ersos proje os par icipando dos leilões de energia nos l imos anos
+Q an o ao po encial eólico marí imo a EPE cond i m es do ili ando dados de reanálises da base ERA q e é
+disponibili ada pelo European Centre for Medium Range Weather Forecasts Es a base poss i dados horários com
+resol ção de km para oda Zona Econômica E cl si a com referência no período en re    e      Os res l ados são
+mos rados na Tabela abai o e concl i se q e o po encial ambém é m i o grande mesmo considerando as incer e as
+rela i as aos dados
+                                  Ta    a 8. P       a              offshore (              )
+                                                               Ba        a( )
+  V       a
+                    0-20       20-50        50-100    >100            0-20       20-50          50-100      >100
+      ( / )
+                                       GW                                                  TWh
+      >6.0          628         641          531     9.100            1.789      2.048           1.576     30.140
+      >6.5          522         591          467     8.420            1.582      1.949           1.450     28.793
+      >7.0          276         421          237     5.833            1.008      1.528           902       21.872
+      >7.5          129         209          159     4.014             566        890            667       16.101
+      >8.0          100         147          137     2.056             456        664            587        8.934
+      >8.5           63          81          87          993           308        398            383        4.612
+      >9.0           15          28           7          399           82         149             38        1.929
+      >9.5           3           2            1          11            16         12              3          63
+
+
+
+As análises não consideraram nenh ma res rição nas áreas e plorá eis como por e emplo áreas de pro eção ambien al
+ro as comerciais ro as migra órias de a es áreas de e ploração de pe róleo o o ras áreas com sos confli an es Por
+isso es es res l ados ainda são preliminares e o real po encial e plorá el poderá ser menor do q e o apresen ado acima
+
+
+Perspectivas Tecnológicas
+
+O a men o da al ra das orres da área de arred ra das pás e da po ência nominal dos aerogeradores são alg ns dos
+principais e ores de red ção dos c s os rela i os associados aos proje os eólicos Há ma endência in ernacional no so
+de orres e pás cada e maiores pois al a men o em iabili ado melhor apro ei amen o do rec rso eólico e em
+permi ido o a men o do fa or de capacidade nos locais onde o rec rso poss i de erminadas carac erís icas como
+menores ariação de elocidade de en o e espec ro de elocidades mínimas e má imas Além disso o a men o dos
+aerogeradores demanda ino ações e melhorias no se ranspor e e nas infraes r ras q e o possibili am
+Para não e rapolar o peso das pás no as ecnologias de ma eriais de erão ser in rod idos nos pró imos anos como
+al erna i as à fibra de idro Isso pode incl ir por e emplo o so de fibras de carbono o fibras híbridas de idro e
+carbono Além disso alg ns fabrican es es ão es ando pás mod lares para compensar os problemas logís icos mas es a
+ ecnologia ainda não es á consolidada
+No mesmo sen ido os a anços ecnológicos regis rados no segmen o eólico offshore êm proporcionado red ção de
+c s os A carac erís ica mais marcan e dos proje os eólicos offshore é o so de aerogeradores ainda maiores com
+diâme ro do ro or médio de        m e po ência nominal s perior a MW Além disso a ins alação de parq es eólicos
+offshore em locais de maior prof ndidade poderá demandar o so de o ros ipos de f ndações a e emplo das fl an es
+como s por e aos aerogeradores
+Em relação à al ra das orres dos parq es eólicos onshore analisando a base de dados de proje os cadas rados nos
+leilões do ambien e reg lado no a se ma endência de crescimen o na média da al ra dos aerogeradores a ingindo a
+maior média em        com     me ros
+A e ol ção dos eq ipamen os precisa ser acompanhada de melhorias na Operação e Man enção dos parq es eólicos
+ isando ma maior eficiência Uma das al erna i as é o so de s por e remo o baseado em ecnologia digi al A
+
+
+                                                                     EMPRESA DE PESQUISA ENERGÉTICA
+           PLANO NACIONAL DE ENERGIA
+
+digi ali ação permi e a cole a arma enamen o e processamen o de diferen es dados referen es aos componen es do
+parq e eólico possibili ando q e remo amen e os indicadores de desempenho sejam moni orados e q e sejam fei os
+diagnós icos com o obje i o de melhorar o con role e o rendimen o do parq e Além disso a digi ali ação abre cada e
+mais a perspec i a de o imi ação do sis ema e de no as opor nidades de negócios a e emplo de sinas ir ais Virtual
+Power Plants
+
+Desafios Principais:
+
+     Preparar se para uma matriz com grande percentual de geração variável e menor capacidade de controle
+     O m ndo no séc lo XXI erá q e lidar com a grande pene ração de fon es solar e eólica q e in rod em maior
+      ariabilidade e menor pre isibilidade na geração elé rica de c r o pra o O Brasil ambém erá q e s perar esse
+     desafio o imi ando a operação da s a ma ri e is en e predominan emen e hidrelé rica com no os in es imen os
+     necessários para garan ir a adeq abilidade de s primen o asseg rada a de ida ne ralidade ecnológica na
+     e pansão req erida
+     Logística de transporte dos equipamentos eólicos
+     Por con a das perspec i as de a men o do amanho e peso dos eq ipamen os a q es ão da logís ica de ranspor e
+     passa a represen ar impor an e desafio para e pansão da fon e A logís ica de ranspor e dos componen es dos
+     aerogeradores con in a represen ando ma preoc pação aos fabrican es e aos empreendedores especialmen e
+     pelo fa o de a infraes r ra iária da maior par e do País ainda ser precária principalmen e na região Nordes e em
+     relação às necessidades req eridas para o ranspor e dos eq ipamen os eólicos Além disso mesmo q ando o
+     s por e logís ico é fei o ia na egação marí ima ainda é com m ha er indisponibilidade de embarcações para
+     cabo agem no Brasil por e es res l ando em a rasos no cronograma de obras dos proje os
+     No caso de proje os offshore o gra de comple idade para o ranspor e desses componen es desde o local de
+     fabricação a é a área de mon agem dos aerogeradores em relação com as maiores dimensões físicas das es r ras
+     eólicas Além disso é obser ada maior dependência de infraes r ra por ária q e é ili ada de forma in ensa
+     por embarcações com por e e carac erís icas específicos principalmen e d ran e a fase de ins alação desses
+     empreendimen os
+
+     Capacidade portuária com vistas ao desenvolvimento eólico offshore
+     A almen e mesmo para a endimen o a proje os eólicos onshore a infraes r ra por ária e is en e é considerada
+     deficien e o s bdimensionada para o por e dos componen es eólicos Proje os eólicos offshore são al amen e
+     dependen es de infraes r ra por ária an o na fase de ins alação por ser ir como área de apoio para a
+     es ocagem dos ma eriais ili ados na cons r ção e para a mon agem dos aerogeradores bem como para o
+     a racamen o de embarcações especiais ili adas como na fase de operação por oferecer s por e logís ico para
+     man enção dos aerogeradores
+
+     Repotenciação e descomissionamento dos parques eólicos
+     Uma das opções a ser analisada para os primeiros parq es eólicos ins alados no País é a repo enciação dos
+     aerogeradores com o obje i o de es ender o empo de operação dessas sinas O ra opção seria o
+     descomissionamen o dos parq es porém a almen e o Brasil não dispõe de regramen o específico para es a
+     a i idade Sendo assim ainda não se em clare a q an o aos ipos de es dos ambien ais q e precisam ser reali ados
+     pelos empreendedores e nem q an o ao ipo de licença ambien al o o ro ipo de a ori ação q e de e ser emi ida
+     pelo órgão ambien al
+     Apesar disso a desa i ação de parq es eólicos é ma realidade já para os empreendimen os con ra ados no
+     PROINFA podendo acarre ar diferen es impac os ambien ais sobre os meios físico bió ico e socioeconômico Nesse
+     sen ido o es abelecimen o de dire ri es e normas ol adas para o con e o de proje os eólicos pode ra er maior
+     seg rança aos empreendedores q an o à omada de decisão e a aliação dos riscos a ela associados
+     Sob a ó ica do planejamen o e o imi ação do sis ema elé rico é impor an e ambém es ar a en o às decisões de
+     descomissionamen o de empreendimen os eólicos isando à adeq ada ges ão da rede e da seg rança de
+     s primen o adeq abilidade sis êmica
+
+
+
+
+                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                              100
+                                                                                  PLANO NACIONAL DE ENERGIA
+
+     Necessidade de promover um arcabouço legal e regulatório que remova barreiras para que a eólica offshore possa
+     ser candidata para a expansão com segurança jurídica
+     Obser a se a e is ência de diferen es percepções q an o ao fa o de a reg lação brasileira a al ser o não
+     s ficien e para a ender às necessidades e e igências específicas para a ins alação no País de sinas eólicas em
+     ambien e marí imo principalmen e se considerado o fa o de q e a reg lação na época de s a disc ssão e
+     desen ol imen o não foi deri ada de ma es ra égia des inada a con emplar esses empreendimen os
+
+
+Exercícios Quantitativos
+
+Os e ercícios q ali a i os relacionados às perspec i as de e pansão da fon e eólica il s ram os seg in es aspec os no
+hori on e do PNE
+
+        Q al a compe i i idade da geração eólica no hori on e de            nos casos es dados Em par ic lar q al a
+        par icipação da fon e eólica em dois casos se a fro a de eíc los le es for      elé rica e no caso de ma ma ri
+              reno á el
+        Como seria a e ol ção da ma ri elé rica se a fon e eólica i er q alq er impedimen o q e res rinja s a
+        e pansão
+        Q al a compe i i idade rela i a da eólica offshore
+
+
+        A competitividade relativa da geração eólica
+
+No Cenário Desafio da E pansão em q e a demanda de energia elé rica em          é e es maior do q e em        e dada
+a maior compe i i idade rela i a das chamadas fon es reno á eis não con rolá eis espera se ma e pansão significa i a
+da fon e eólica Na maior par e dos casos rodados a fon e eólica a inge apro imadamen e en re      a    GW em ermos
+de capacidade ins alada e en re a GW médios em ermos de energia em                Fig ra     deno ando s a crescen e
+impor ância na ma ri elé rica no hori on e em orno de         a      da capacidade ins alada o al o de     a     em
+ ermos de energia o al em
+
+
+
+
+            Figura 38 Evolu    o esperada da expans o da fonte e lica no Cen rio Desafio da Expans o
+
+A capacidade ins alada o al esperada de eólica em     pode ser ainda maior do q e     GW se considerarmos alg ns
+casos especiais ais como em na E pansão           Reno á el e Fro a      Elé rica desde q e não seja permi ida a
+e pansão de UHEs com in erferência em áreas pro egidas Nesses dois casos a capacidade ins alada referen e aos
+
+                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                              101
+           PLANO NACIONAL DE ENERGIA
+
+proje os eólicos a inge em orno de      GW e     GW respec i amen e Tais alores correspondem a ma par icipação
+eólica en re      e      da capacidade ins alada o al do sis ema em       Fig ra    Se por o ro lado não ho er
+res rição à e pansão das UHEs com in erferência em áreas pro egidas esses mon an es na ralmen e cairiam
+
+
+
+
+ Figura 39 Participa    o da E lica na Capacidade Instalada Total em 2050 nos casos com restri     o   expans o de
+                                             UHE em reas protegidas
+
+        Impacto de uma expansão da geração eólica limitada
+
+Uma q es ão q e emerge em f nção da e pec a i a de significa i a e pansão eólica é q al seria a e pansão da ma ri
+elé rica caso as fon es reno á eis não con rolá eis não se e pandissem an o q an o se espera o q e pode ocorrer por
+en ra es di ersos e g problemas de logís ica de ranspor e de eq ipamen os eólicos
+
+Foi considerado m caso hipo é ico com a limi ação da en rada de eólicas e solar fo o ol aica a GW em           além de
+não considerar a possibilidade de e pansão de empreendimen os de UHEs com in erferência em áreas pro egidas Como
+há ma perspec i a de ele ada compe i i idade da fon e eólica no hori on e a é            analiso se o impac o q e ma
+res rição à en rada massi a da fon e eólica e solar fo o ol aica poderia er sobre a e ol ção da ma ri elé rica
+
+Comparando se a sol ção com aq ela do caso em q e a limi ação na e pansão de eólica e solar não é impos a a sol ção
+indica q e as ermelé ricas ganham espaço principalmen e em f nção da limi ação na e pansão das UHEs A red ção na
+e pansão das fon es eólica e solar dimin i ambém a necessidade de maior complemen ação de po ência
+Conseq en emen e a po ência ins alada o al em          é bem menor do q e no caso sem limi ação de e pansão
+Con do em ermos de alor presen e líq ido do c s o ainda q e apresen e          GW de capacidade ins alada o al a
+menos em        é rela i amen e mais cara
+
+Adicionalmen e considero se a limi ação de        GW no hori on e apenas na capacidade ins alada de sinas eólicas em
+      com o in i o de erificar se impac o na ma ri res l an e Nes e l imo caso ê se q e principalmen e ma
+combinação de Solar PV e Po ência Complemen ar oc pa m maior espaço na ma ri res l an e final em                  com
+crescimen o significa i o da capacidade ins alada o al no fim do hori on e Na ralmen e a sol ção apresen a m c s o
+ o al q e é in ermediário aos casos em q e não há limi ação e aq ele em q e adicionalmen e se impõe res rição à
+e pansão de solar Os casos descri os são apresen ados na Fig ra       na si ação em q e a ces a de proje os de UHE em
+áreas de in erferência não es á disponí el para e pansão
+
+
+
+
+                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                               102
+                                                                                                 PLANO NACIONAL DE ENERGIA
+
+
+
+
+                                       Sem limita o:                                                    Com limita o de EOL e UFV:
+                                                                     Com limita o de EOL:
+                                Se            de     a     a                                        Ca ac dade I a ada de E ca e de PV
+             Casos                                                Ca ac dade I a ada de E   ca
+                              e a     da ca ac dade    a ada de                                     S a      ada a 50 GW (cada    a)
+                                                                      ada a 50 GW           e
+                               E ca e de PV S a             e                                                           e
+
+      VPL do Custo Total da
+      Gera o Centralizada                   742                              763                                   801
+          (R$ bilh es)
+
+
+ Figura 40 Efeitos da Limita o na Expans o das Fontes Renov veis n o Control veis em 2050, quando a cesta de
+                         projetos de UHEs em rea de interfer ncia n o est dispon vel
+
+
+
+
+        Evolução da geração eólica offshore no horizonte de
+
+A fon e eólica no Brasil man ém s a e pansão em erra nas sim lações cond idas mas ao con rário da endência
+m ndial o apro ei amen o do rec rso no mar req er q edas ainda mais acen adas de CAPEX do q e aq elas
+consideradas em IEA          Isso se dá por si ações par ic lares do Brasil em relação aos o ros países do m ndo como
+o e enso po encial e a q alidade do rec rso em erra q e acabam por in rod ir maior dific ldade para q e o modelo
+faça opções economicamen e in eressan es pelo rec rso offshore le ando em consideração as premissas de red ção de
+c s os a ais e as diferenças conhecidas dos rec rsos em erra e em mar
+
+Além disso obser ar se q e com red ção do CAPEX de      em relação aos alores de IEA          a fon e eólica offshore
+basicamen e oc pa l gar da onshore sem impac o m i o rele an e sobre o perfil geral da ma ri elé rica Fig ra
+
+
+
+
+                                                                        EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                                 103
+          PLANO NACIONAL DE ENERGIA
+
+
+
+
+            Figura 41 An lise Comparativa da Expans o da Capacidade Instalada de E lica Off hore
+
+
+
+Recomendações
+    Aprimorar a previsão de geração eólica para fins de operação do sistema elétrico pelo ONS
+    A crescen e par icipação da geração eólica na ma ri elé rica brasileira demanda o aprimoramen o da pre isão de
+    geração eólica em ir de da ariabilidade e não despachabilidade in rínseca da fon e A pre isão de geração é m
+    pon o cr cial para s a maior in egração no Sis ema In erligado Nacional SIN Há m esforço no es do e
+    aprimoramen o de modelos de pre isão de c r o pra o dia seg in e da geração eólica pois q an o mais precisa
+     al pre isão menor ai ser a necessidade de reser a do sis ema para acomodar a ariabilidade in rínseca da fon e
+    Nesse sen ido cada e mais será necessário conhecimen o do clima e in egração en re eq ipes de me eorologis as
+    e eq ipes responsá eis pela operação do sis ema elé rico
+
+    Incorporar melhorias aos estudos socioambientais desenvolvidos para projetos eólicos em uma perspectiva de
+    aumento da complexidade decorrente de efeitos cumulativos
+    Considerando a endência de implan ação de m l iplos proje os eólicos em localidades pró imas orna se cada e
+    mais necessário incorporar a iden ificação e a a aliação dos impac os ambien ais c m la i os nos es dos
+    s bme idos ao licenciamen o ambien al de proje os eólicos A incl são desses parâme ros de a aliação de impac o
+    nos es dos fornece impor an es s bsídios para a omada de decisão q an o à implan ação de empreendimen os
+    eólicos e por s a e fa orece a proposição in egrada de medidas de con role o mi igação de impac os para os
+    proje os q e enham a ser implan ados em ma mesma região
+    A endência de ampliação da par icipação da geração eólica na ma ri elé rica brasileira demandará a enção especial
+    dos órgãos ambien ais no licenciamen o desses empreendimen os No con e o do licenciamen o pré io
+    aprimoramen os aos Termos de Referência TRs emi idos pelos órgãos ambien ais para a elaboração dos es dos
+    ambien ais de proje os eólicos de em ser b scados Além da incl são de análises ol adas para os efei os
+    c m la i os decorren es da ins alação de no os empreendimen os eólicos no en orno de o ros parq es já
+    e is en es conforme já é preconi ado na Resol ção Conama               ambém se obser a como opor nidade de
+    melhoria q e os es dos ambien ais con emplem desde a e apa de licenciamen o ambien al pré io as
+    especificidades socioambien ais das com nidades q e i em nas localidades onde os no os empreendimen os serão
+    ins alados Adicionalmen e isando red ir os impac os ambien ais decorren es da ins alação de no os proje os
+    eólicos onshore em ambien es sensí eis como d nas e mang es a adoção de boas prá icas q e já êm sendo
+    implemen adas pelo se or como é o caso de aj s es ao micrositing de orres eólicas de e ser es im lada
+
+
+
+
+                                                                EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                              104
+                                                                               PLANO NACIONAL DE ENERGIA
+
+Paralelamen e o for alecimen o da a ação dos órgãos ambien ais no licenciamen o ambien al ambém fig ra
+como q es ão cen ral para esse processo den re os q ais se des acam o desafio de formação e capaci ação das
+eq ipes dos órgãos ambien ais para lidar com o grande ol me esperado de no os proje os licenciados
+Por fim n m con e o de planejamen o sob incer e as cenários das diferen es possibilidades de e pansão das
+fon es de geração de erão ser es abelecidos e as corresponden es e pansões da rede de ransmissão analisadas
+con emplando ecnologias em corren e con ín a e al ernada em e ra o l ra al a ensões q e possibili em a
+capacidade de escoamen o de grandes blocos de po ência nos corredores de ransmissão de modo a a en ar os
+impac os socioambien ais
+
+Integrar as perspectivas de expansão da geração eólica e o planejamento da expansão da transmissão
+O rec rso eólico poss i al a ariabilidade horária e s a in egração em larga escala de e ser acompanhada por
+ino ações no planejamen o e na operação do SIN Em par ic lar a necessidade de escoar a energia dos parq es
+eólicos já lici ados e de fornecer folga ao sis ema elé rico de ransmissão para cone ão de f ros empreendimen os
+implica con ín o redimensionamen o da Rede Básica especialmen e na região Nordes e q e é onde se encon ra a
+maior par e do po encial eólico brasileiro Soma se a is o o fa o de q e os maiores cen ros de carga es ão presen es
+nas regiões S l e S des e ampliando a necessidade de reforços de forma a garan ir q e os in ercâmbios elé ricos
+en re os s bsis emas sejam possí eis O a anço ecnológico pre is o para os aerogeradores j n amen e com a
+possibilidade de desen ol imen o de plan as de geração híbridas eólico solar por e emplo e de proje os eólicos
+offshore poderão represen ar no os desafios para o planejamen o da e pansão da ransmissão
+N m con e o de planejamen o sob incer e as cenários das diferen es possibilidades de e pansão das fon es de
+geração de erão ser es abelecidos e as corresponden es e pansões da rede de ransmissão analisadas
+con emplando ecnologias em corren e con ín a e al ernada em e ra o l ra al a ensões q e possibili em a
+capacidade de escoamen o de grandes blocos de po ência nos corredores de ransmissão de modo a a en ar os
+impac os socioambien ais Por o ro lado o dimensionamen o da rede f ra de erá er em con a a seg rança
+elé rica do sis ema in erligado de ido ao impac o das con ingências de desligamen os desses elos ransmissores e à
+in eração en re os mesmos nas pro imidades dos sis emas recep ores
+
+Articular com diferentes atores governamentais e setoriais para destravar gargalos logísticos associados ao
+transporte de equipamentos eólicos
+De ido ao e cesso de peso o de dimensão além de e igir apoio logís ico especial como o so de ba edores e a
+reali ação do ranspor e em horários pré de erminados o ranspor e dos componen es eólicos ambém demanda
+a emissão de a ori ações especiais pelo Depar amen o Nacional de Infraes r ra de Transpor es DNIT e a Polícia
+Rodo iária Federal Considerando a endência de a men o das es r ras eólicas pre is a para os pró imos anos os
+aperfeiçoamen os à norma i a e is en e serão cada e mais necessários para o encaminhamen o de sol ções
+Ressal a se a impor ância de en ol er represen an es de órgãos es ad ais responsá eis pelo ass n o nas disc ssões
+como forma de garan ir o apor e de con rib ições referen es à circ lação de eíc los especiais em es radas
+es ad ais
+
+Articular com diferentes atores governamentais e setoriais para destravar capacidade portuária suficiente para a
+expansão eólica offshore
+Análoga à recomendação an erior é necessária maior in egração de esforços en re diferen es a ores go ernamen ais
+e se oriais para a e pansão de capacidade por ária s ficien e para absor er a e pansão eólica offshore em larga
+escala caso enha a ocorrer Em ir de do perfil de ili ação obser ado para a maioria dos por os brasileiros a
+reali ação de es dos específicos sobre a capacidade por ária a al do País é impor an e para iden ificar e en ais
+en ra es logís icos para o f ro desen ol imen o de proje os eólicos offshore no Brasil
+
+Estabelecer regra de descomissionamento
+O es abelecimen o de dire ri es e normas ol adas para o con e o de proje os eólicos pode ra er maior seg rança
+aos empreendedores q an o à omada de decisão e a aliação dos riscos a ela associados Além do es abelecimen o
+de disc ssões sobre o ema e de promo er ar ic lações en re empreendedores e órgãos ambien ais ma das formas
+possí eis de con emplar a pre isão do descomissionamen o no licenciamen o ambien al de proje os eólicos é a
+proposição de aprimoramen os à Resol ção Conama
+
+
+
+
+                                                             EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                           105
+      PLANO NACIONAL DE ENERGIA
+
+Aprimorar o marco regulatório existente visando à melhoria das condições para o desenvolvimento e investimento
+em projetos eólicos offshore
+De forma a pro er maior pre isibilidade e seg rança ao processo aperfeiçoamen os à reg lação e is en e podem
+ser eis para incorporar as especificidades relacionadas aos proje os offshore bem como aperfeiçoar a legislação
+ambien al isando melhor ins r ir o processo de licenciamen o desses ipos de proje os Além disso no a se a
+impor ância do desen ol imen o de parâme ros ol ados ao c mprimen o do regramen o de ili ação dos espaços
+em ág as p blicas de domínio da União além de normas des inadas a reg lamen ar os impac os na na egação e
+demais a i idades s jei as à compe ência norma i a da Marinha do Brasil Por fim des aca se a f ra elaboração
+das regras para par icipação nos leilões de energia especialmen e no con e o da moderni ação do se or elé rico
+
+
+
+
+                                                           EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                        106
+                                                PLANO NACIONAL DE ENERGIA
+Mapa do Caminho Energia E lica
+                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                            10
+

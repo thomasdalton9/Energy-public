@@ -1,0 +1,1028 @@
+PDE 2035
+
+
+Eletromobilidade: Transporte
+Rodoviário
+PDE 2035 | Estudos do Plano Decenal de Expansão de Energia 2035
+Eletromobilidade: Transporte Rodoviário
+
+
+
+
+Ministro de Estado                                                        Presidente
+Alexandre Silveira de Oliveira                                            Thiago Guilherme Ferreira Prado
+Secretário Executivo                                                      Diretor de Estudos Econômico-Energéticos e
+Arthur Cerqueira Valerio                                                  Ambientais
+Secretário Nacional de Energia Elétrica                                   Thiago Ivanoski Teixeira
+João Daniel de Andrade Cascalho                                           Diretor de Estudos de Energia Elétrica
+Secretária Nacional de Geologia, Mineração e Transformação                Reinaldo da Cruz Garcia
+Mineral                                                                   Diretora de Estudos do Petróleo, Gás e
+Ana Paula Lima Vieira Bittencourt                                         Biocombustíveis
+Secretário Nacional de Petróleo, Gás Natural e                            Heloisa Borges Bastos Esteves
+Biocombustíveis                                                           Diretor de Gestão Corporativa
+Renato Cabral Dias Dutra                                                  Carlos Eduardo Cabral Carvalho
+
+Secretário Nacional de Transição Energética e Planejamento
+Gustavo Cerqueira Ataíde
+                                                              www.epe.gov.br
+
+
+
+
+www.mme.gov.br                                                            www.epe.gov.br
+www.mme.gov.br
+
+
+
+
+Composição dos cargos em 01 de outubro de 2025
+
+Rio de Janeiro, 2025
+Foto da capa: Pexels.
+PDE 2035 | Estudos do Plano Decenal de Expansão de Energia 2035
+Eletromobilidade: Transporte Rodoviário
+
+EMPRESA DE PESQUISA ENERGÉTICA - EPE
+
+Coordenação Executiva                  Coordenação Técnica
+Angela Oliveira da Costa               Angela Oliveira da Costa           Rachel Martins Henriques
+                                       Marcelo C. Branco Cavalcanti       Rafael Barros Araujo
+                                       Patrícia Feitosa Bonfim Stelling
+
+Equipe Técnica
+Superintendência de Derivados de
+Petróleo e Biocombustíveis
+André Soares Alves
+Bruna Souza Lopes Graça
+Bruno Rodamilans Lowe Stukart
+Letícia Gonçalves Lorentz
+Lucas dos Santos Rodrigues Morais
+Rayssa Gomes Pina Nogueira
+(estagiária)
+
+
+
+
+Apoio Administrativo
+Raquel Lopes Couto
+PDE 2035
+
+
+Valor Público
+Os estudos do Plano Decenal de Expansão de Energia (PDE) orientam a formulação de políticas
+públicas, ajudam a guiar as decisões de diversas partes interessadas, como governos, empresas
+e a sociedade civil, e contribuem para a segurança energética do País.
+O Caderno de Eletromobilidade no transporte rodoviário, no âmbito do PDE 2035, busca reduzir
+a assimetria de informações ao disseminar os contextos internacional e nacional e apresentar as
+perspectivas de eletrificação de veículos leves e pesados no Brasil.
+
+
+
+
+                                                                                                  4
+Esta publicação contém projeções acerca de eventos futuros que refletem a visão da Empresa de Pesquisa Energética (EPE) no âmbito do Plano
+Decenal de Expansão de Energia 2035 (PDE 2035). Tais projeções envolvem uma ampla gama de riscos e incertezas conhecidos e desconhecidos e,
+portanto, os dados, as análises e quaisquer informações contidas neste documento não são garantia de realizações e acontecimentos futuros.
+Este documento possui caráter informativo, sendo destinado a subsidiar o planejamento do setor energético nacional.
+A EPE se exime de responsabilidade por quaisquer ações e tomadas de decisão que possam ser realizadas por qualquer pessoa física ou jurídica com
+base nas informações contidas neste documento.
+
+
+
+
+                                                                                                                                               5
+SUMÁRIO
+
+
+▪ Contexto internacional
+▪ Eletrificação de veículos leves no Brasil
+▪ Eletrificação de ônibus no Brasil
+▪ Eletrificação de caminhões no Brasil
+▪ Considerações finais
+Siglas                                                                         Definições
+APS = Cenário da IEA na publicação World Energy Outlook 2023, que considera    Automóveis = Veículos destinados ao transporte de passageiros (ex. hatch,
+promessas anunciadas (Announced Pledges Scenario)                              sedã, minivan, conversível, SUV e utilitários).
+BEV = Veículo elétrico a bateria (Battery Electric Vehicle)                    Comerciais leves = Veículos comerciais para transporte de pessoas e/ou
+CI = Combustão Interna                                                         carga, com PBT de até 3,5 toneladas (ex. picape, furgões e vans).
+MCI = Motor a Combustão Interna                                                Veículos leves = Automóveis e comerciais leves
+                                                                               Veículos pesados = Caminhões e ônibus
+FCEV = Veículo elétrico a célula de combustível (Fuel Cell Electric Vehicle)
+                                                                               Veículos elétricos = Veículos BEV + PHEV + FCEV
+GEE = Gases de efeito estufa
+                                                                               Veículos eletrificados = Veículos elétricos + HEV + MHEV
+GNL = Gás natural liquefeito                                                   Net zero = Redução das emissões líquidas de GEE para zero.
+GNV/GNC = Gás natural veicular / comprimido                                    ------------------------------------------------------------------------------
+HEV = Veículo híbrido (Hybrid Electric Vehicle)                                Categorias de caminhões:
+IEA = Agência Internacional de Energia                                                  Semileves = 3,5 t < PBT < 6 t
+MHEV = Micro híbrido (Mild Hybrid Electric Vehicle)                                     Leves = 6 t ≤ PBT < 10 t
+NDC = Contribuição Nacionalmente Determinada                                            Médios = 10 t ≤ PBT < 15 t
+NZE = Cenário da IEA na publicação World Energy Outlook 2023, que considera             Semipesados =
+net zero em 2050 (Net Zero Emissions by 2050)                                                   Caminhões-chassi com PBT ≥ 15 t e com CMT ≤ 45 t, ou
+PBT = Peso bruto total                                                                          Caminhões-trator com PBT ≥ 15 t e com PBTC < 40 t
+PBTC = Peso bruto total combinado                                                       Pesados =
+PHEV = Veículo híbrido plug-in (Plug-in Hybrid Electric Vehicle)                                Caminhões-chassi com PBT ≥ 15 t e com CMT > 45 t, ou
+                                                                                                Caminhões-trator com PBT ≥ 15 t e com PBTC ≥ 40 t
+STEPS = Cenário da IEA na publicação World Energy Outlook 2023, que
+considera políticas atuais (Stated Policies Scenario)
+SUV = Veículo utilitário esportivo (Sport Utility Vehicle)
+VE = Veículo elétrico
+
+
+
+                                                                                                                                                                7
+PDE 2035
+Vendas mundiais de automóveis elétricos (milhões de unidades)                               Número de modelos elétricos disponíveis no mercado, 2015 - 2027
+Fonte: IEA, EV Outlook 2025                                                                 Fonte: IEA, EV Outlook 2025
+                                                                                                                                             Histórico   Projeção
+20
+                                                                             17,3           1.800
+18
+                                                                                            1.600
+16                                                                    13,7
+14                                                                                          1.400
+12                                                            10,1                          1.200
+10                                                                                          1.000
+ 8                                                      6,5                                  800
+ 6                                                                                           600
+                                                 3,0
+ 4                                  2,0    2,1                                               400
+             0,5    0,8       1,2
+ 2    0,3
+                                                                                             200
+ 0
+                                                                                                0
+     2014           2016            2018         2020         2022           2024
+                                                                                                    2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 2027
+China       China      Europa        Europa      EUA     EUA         ROW     ROW    Total
+BEV         PHEV       BEV           PHEV        BEV     PHEV        BEV     PHEV                            Autos CI     Autos Hibridos     Autos Elétricos
+▪ Em 2024, as vendas de automóveis elétricos superaram 17 milhões,                          ▪ Parte do aumento das vendas é explicado pela evolução técnica e
+     pelo menos 3,5 milhões a mais que em 2023, representando um                                disponibilidade de novos modelos. Essa evolução ocorreu,
+     aumento de 25%.                                                                            particularmente, com maior autonomia e modelos maiores, mais
+▪ 20% dos veículos1 vendidos em 2024 foram elétricos (BEV e PHEV). A                            similares aos veículos a combustão interna mais vendidos.
+     maior parte do crescimento em 2023 e 2024 foi devido ao aumento                        ▪ Há estimativa de incremento do número de modelos nos próximos
+     de PHEV na China. Nota1: automóveis e comerciais leves                                     anos, com 192 em 2026 e 204 em 2027, respectivamente.
+
+                                                                                                                                                                       9
+Vendas de automóveis elétricos em regiões selecionadas                        Participação da eletrificação nas vendas por modo e cenário (%)
+(milhões de unidades)                                                         Fonte: IEA, EV Outlook 2025
+Fonte: IEA, EV Outlook 2024
+                                                                                           50
+120                                                                                        45
+                                                                                           40
+100
+                                                                                           35
+ 80                                                                                        30
+                                                                                           25                                                   2024
+ 60                                                                                        20                                                   2030
+                                                                                           15
+ 40
+                                                                                           10
+ 20                                                                                         5
+                                                                                            0
+  0                                                                                                 Motos          Autos   Ônibus   Caminhões
+         2023     2030        2035   2030         2035      2030      2035                 Nota: Cenário STEPS (IEA)
+                      STEPS                 APS                NZE
+                                                                              ▪ No entanto, o avanço da eletrificação depende tanto da região, quanto
+      China      Europa        EUA    Japão         Índia          Restante
+                                                                                  do tipo de veículo e do cenário. No cenário da IEA (STEPS), que
+                                                                   do mundo
+                                                                                  considera políticas atuais, a participação de automóveis eletrificados
+▪ Em todos os cenários da IEA, as vendas de veículos elétricos                    nas vendas atinge 40% em 2030.
+      crescem significativamente.                                             ▪ A eletrificação tende a avançar mais rapidamente em motos e
+                                                                                  veículos leves. Ônibus e caminhões elétricos apresentam mais
+                                                                                  desafios de inserção no mercado, mesmo nos cenários mais otimistas.
+                                                                                                                                                           10
+Metas de eletrificação das principais montadoras
+Fonte: ICCT, Global Automaker Rating 2024/2025
+                                                   ▪ A eletrificação continua avançando entre as
+                                                      montadoras, com cada vez mais modelos
+                                                      com eficiência, velocidade de recarga e
+                                                      autonomia melhoradas.
+                                                   ▪ GM e Honda introduziram novos modelos
+                                                      elétricos com alta performance em 2024.
+                                                      Nissan anunciou meta para abandonar CI, e
+                                                      Hyundai-Kia elevou sua meta de eletrificação.
+                                                   ▪ No entanto, Ford, Tata Motors, Dacia
+                                                      (Renault), Mini (BMW) e Volvo (Geely)
+                                                      reduziram ou retiraram meta de eletrificação
+                                                      completa.
+                                                   ▪ Nenhuma das 21 montadoras aumentou
+                                                      consideravelmente seus investimentos em VEs
+                                                      no ano de 2024
+                                                   ▪ Honda associou a compensação de seu CEO
+                                                      às emissões da montadora. Em contraste, a
+                                                      GM removeu os incentivos para que
+                                                      executivos reduzam emissões.
+
+
+                                                                                                   11
+Carregadores publicamente acessíveis por tipo e região (milhões)                Disponibilidade e qualidade de infraestrutura de recarga
+Fonte: IEA, EV Outlook 2025                                                     Fonte: Roland Berger EC Charging Index 2025
+
+                                                                                  EV Charging Index Score 2025
+            Por tempo de recarga                      Por região
+6
+5
+4
+3
+2
+1
+0
+    2018 2019 2020 2021 2022 2023 2024     2018 2019 2020 2021 2022 2023 2024
+     Lento    Rápido     Ultra-rápido    China Europa EUA Restante do mundo
+
+▪ Investimentos cada vez maiores em infraestrutura de recarga                      Europa     Américas       Asia       Oriente Médio e
+                                                                                                                                           Penetração de vendas de
+                                                                                                                                           EVs (2024)
+                                                                                                             Pacifico
+    também favorecem a escolha por veículos elétricos,                                                                  Norte da África
+                                                                                                                                      Tamanho da bolha – vendas de EVs
+    particularmente na China, Europa e nos Estados Unidos, regiões
+    com maiores vendas de veículos deste tipo.                                  ▪ Percebe-se que a disponibilidade e qualidade de
+▪ Em 2024, houve um acréscimo de 1,3 milhão de carregadores                        infraestrutura de recarga favorece uma maior participação
+    públicos, representando um estoque de 41,3 milhões de                          de elétricos nas vendas.
+    carregadores no mundo.
+
+                                                                                                                                                                12
+Gastos governamentais e dos consumidores em veículos elétricos                         Auxílio do governo no investimento em veículos elétricos,
+(US$ bilhão)                                                                           carregamento e baterias (US$ bilhão)
+Fonte: IEA, EV Outlook 2025                                                              Fonte: IEA, EV Outlook 2025
+
+
+
+
+                                                                                                                                                                               US$ mil (2024) / veículo
+ US$ bilhão (2024)                                                                     US$ bilhão (2024)
+
+
+
+
+                        Consumidor    Governo        % gasto governamental no total                                    China           Europa       Estados Unidos
+                                                     (eixo à direita)
+                                                                                                             BEV – apoio       PHEV – apoio     Apoio governamental/veículo (eixo à direita)
+                                                                                                             governamental     governamental
+
+
+▪ Globalmente, com o avanço e ampliação dos mercados para                              ▪ Na China ainda há outros investimentos para a eletrificação,
+                     veículos elétricos, investimentos privados continuam crescendo,                       além de restrições a veículos a combustão interna. Na
+                     mesmo diante da redução da participação dos incentivos                                Europa, a redução nos incentivos à eletrificação veicular e
+                     governamentais.                                                                       sua infraestrutura desacelerou a adoção da
+▪ Incentivos por veículo estão sendo reduzidos em todos os                                                 eletromobilidade neste mercado.
+                     principais mercados.
+
+
+                                                                                                                                                                                                          13
+Diferencial de preços entre veículos elétricos e a combustão                 Preço de revenda de veículos elétricos e tradicionais em relação ao
+interna (sem subsídios)                                                      poder aquisitivo da população
+Fonte: IEA, EV Outlook 2025                                                  Fonte: IEA, EV Outlook 2024
+
+          Pequenos                  Médios                     SUV           200%                                            100%
+200%
+                                                                                                                              80%
+                                                                             150%
+150%
+                                                                                                                              60%
+100%                                                                         100%
+ 50%                                                                                                                          40%
+                                                                              50%
+   0%                                                                                                                         20%
+
+ -50%                                                                          0%                                              0%
+                                                                                       Peq Med      Peq Med   Peq Med                SUV SUV SUV
+-100%
+         2018   2022   2024      2018   2022   2024     2018   2022   2024              China        Europa     EUA                 China Europa EUA
+
+                         China      EUA           Alemanha                                       BEV mais     CI mais   BEV mais     CI mais
+                                                                                                 barato       barato    vendido      vendido
+
+▪ O diferencial de preços entre veículos elétricos e tradicionais            ▪ Veículos elétricos de menor preço favorecem a disseminação da
+    é cada vez menor, particularmente na China, explicando sua                    tecnologia. Importante notar que os elétricos mais vendidos não
+    crescente adoção.                                                             são os de menor preço, o que leva à conclusão que os veículos
+                                                                                  elétricos ainda estão restritos a famílias com maior poder
+                                                                                  aquisitivo, mesmo na China.
+
+                                                                                                                                                       14
+Preços de baterias e de seus componentes                                    Preço médio de baterias para veículos elétricos (2024 US$/kWh)
+Fonte: IEA, EV Outlook 2025                                                 Fonte: BNEF
+
+                                                                                   806
+                                                                                          715
+
+                                                                             Pack 253
+                                                                                          230
+                                                         SufatodeCobalto                        463
+                                                         SulfatodeNickel                              356
+                                                                                                153
+                                                         EsferadeGrafite                                    266
+                                                                                                      97    218 189
+                                                                            Célula 553 485                          165 155 166 144
+                                                         CarbonatodeLitio                               79
+                                                                                                            61  57                  115
+                                                         Preçodabateria                         310 259             42  36  34  33
+                                                                                                        187 157 132 123             37
+                                                                                                                        119 132 111 78
+
+                                                                                   2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024
+
+
+                                                                            ▪ Inovações tecnológicas, melhoria na manufatura das baterias
+▪ A redução dos preços na bateria ocorreu por uma normalização                  incluindo avanços com catodos de menor custo, como a LFP
+    dos fluxos de comércio e pela disseminação de novos tipos,                  (Lithium Iron Phosphate), devem contribuir para a redução dos
+    com composições químicas diferentes.                                        preços das baterias, podendo alcançar US$ 80/kWh em 2030
+                                                                                (BNEF).
+▪ Apesar do aumento da demanda por baterias, que causou um
+    pico nos custos de aquisição das matérias-primas utilizadas nos         ▪ A conjuntura de sobreoferta na China fez o preço médio da bateria a
+    últimos anos, os preços retomaram a trajetória de redução.                  LFP cair para US$ 53/kWh no primeiro quadrimestre de 2024, uma
+                                                                                queda de 51% frente aos preços de 2023 (BNEF).
+                                                                                                                                                    15
+Volume de baterias anual por região e cenário (TWh)                                                           Distribuição geográfica de oferta da cadeia produtiva de baterias
+Fonte: IEA, EV Outlook 2025                                                                                   Fonte: IEA, EV Outlook 2025
+
+                                                                                                              Catodos e anodos   Manufatura Bateria   Manufatura carro elétrico   Vendas carros elétricos
+                          Por modo                                        Por região
+
+
+                                                                                                            China
+                                                                                                            catodos                                                                          China
+
+                                                                                                             China
+                                                                                                             anodos
+                                                                                                                                                                                             Europa
+                                                                                                                                                                                              Outros Asia
+               Veículos   Caminhões   Ônibus   Motos     Total
+                leves                  2030                                                                  Europa                                                                         América do Norte
+                                                                 China             União Europeia
+       Veículos leves     Caminhões       Ônibus       Motos     EUA               Mercados emergentes   Outros Asia                                                                         Resto do Mundo
+                                                                 Economias
+                                                                 desenvolvidas
+                                                                                                         América do                                                 Outros EVs e baterias
+                                                                                                         Norte
+                                                                                                                                                              1,1 TWh              17 milhões de automóveis
+
+
+▪ As crescentes vendas requerem volume significativo de                                                        ▪ A oferta de baterias requer investimentos em mineração e
+    minerais para a construção das baterias. Ademais, há                                                           processamento custosos e intensivos em energia e emissões.
+    necessidade de evolução da rede interligada de energia                                                     ▪ Destaca-se o fator geopolítico, considerando a garantia de
+    elétrica de maneira a atender a recarga rápida de veículos.                                                    segurança energética e avaliando o contexto das localidades
+                                                                                                                   potencialmente ofertantes dos minerais estratégicos.
+
+
+                                                                                                                                                                                                      16
+Impactos do carregamento de uma frota de mil caminhões sobre                                Impactos da eletrificação sobre a arrecadação (US$ bilhões)
+a carga do sistema elétrico                                                                 Fonte: IEA, EV Outlook 2024
+Fonte: IEA, Batteries and Secure Energy Transitions                                                                       Eletricidade                      Gasolina e Diesel
+                    Caso 1                        Caso 2
+
+
+
+                                                                                            US$ bilhão (2024)
+
+                                                                            Depósito
+                                                                            Destino
+                  Hora                          Hora
+               Caso 3 – 350 kW              Caso 3 – 1 MW                   No intervalo
+                                                                            da rota
+
+
+                                                                                                                            China           Europa   EUA   Restante
+                                                                                                                                                           do mundo
+                                                                                                                Nota: Cenário STEPS (IEA)
+                   Hora                           Hora
+Nota: Caso 1: carga à noite; Caso 2: Carregamento durante o dia durante carga e descarga;
+Caso 3: Carga rápida com 350 kW; Caso 4: Carga rápida com 1 MW
+                                                                                                        ▪ Uma parcela significativa da arrecadação dos países é
+                                                                                                                advinda dos tributos sobre o consumo de derivados de petróleo,
+▪ A carga de caminhões pesados elétricos durante o dia pode causar
+                                                                                                                sendo particularmente significativo para a Europa e o Brasil.
+     picos de carga em horários e regiões pouco usuais, podendo
+     exigir investimentos em transmissão e distribuição de energia, em                                  ▪ Adaptações no orçamento público terão que ser feitas para
+     maior capacidade de geração e/ou em sistemas de baterias.                                                  obter novas fontes de arrecadação, considerando as possíveis
+                                                                                                                perdas tributárias decorrentes da substituição tecnológica.
+                                                                                                                                                                                 17
+PDE 2035
+ Venda de veículos eletrificados no Brasil e participação nas                               Vendas mensais de eletrificados no Brasil em 2024 (mil unidades)
+ vendas totais (mil unidades, %)                                                            Fonte: Elaboração própria, a partir de ABVE
+ Fonte: Elaboração própria, a partir de ABVE e Anfavea
+ 200                                                                                  10%    25
+ 180                                                                                  9%
+ 160                                                                                  8%     20
+ 140                                                                                  7%
+ 120                                                                                  6%     15
+ 100                                                                                  5%
+  80                                                                                  4%     10
+  60                                                                                  3%
+  40                                                                                  2%      5
+  20                                                                                  1%
+   0                                                                                  0%      0
+        2018     2019      2020     2021      2022       2023    2024     Maio | 25                 Jan   Fev   Mar     Abr    Mai   Jun   Jul   Ago   Set    Out   Nov   Dez
+               BEV        PHEV        HEV         Participação nas vendas totais                                      BEV     PHEV   HEV   HEV FLEX    MHEV
+
+
+▪ Venda de eletrificados continua a aumentar rapidamente, assim                             ▪ Predominância de modelos híbridos começa a ser substituída por
+   como a participação nas vendas totais.                                                         uma maior venda de veículos plug-in e elétricos.
+▪ Em comparação com o ano anterior, as vendas de veículos                                   ▪ Dentre os modelos híbridos, a modalidade flex representa cerca de
+   eletrificados em 2024 tiveram aumento de 89%, com destaque para                                40% das vendas.
+   o crescimento de 219% dos BEVs.
+
+
+
+                                                                                                                                                                                19
+           Preços de veículos selecionados no Brasil (mil R$ jun/2025)
+           Fonte: Elaboração própria, a partir de Autoesporte, ABVE e Fenabrave
+
+           600
+
+
+Milhares
+                                                                                                    ▪ Preço médio dos veículos eletrificados mais vendidos no
+           500                                                                                         Brasil caiu significativamente nos últimos anos.
+                                                                                                    ▪ Essa redução foi viabilizada pela maior oferta de modelos
+           400                                                                                         importados e com incentivos em alguns estados, o que
+                                                                                                       ampliou o acesso a essas tecnologias — ainda que os
+                                                                                                       valores continuem relativamente altos.
+           300
+                                                                                                    ▪ Enquanto isso, os preços dos modelos a combustão
+                                                                                                       interna de produção nacional aumentaram,
+           200
+                                                                                                       ultrapassando ou se aproximando da faixa dos R$ 100 mil.
+                                                                                                    ▪ Esse aumento de preços de aquisição reduziu o diferencial
+           100
+                                                                                                       de preços entre modelos a combustão e eletrificados,
+                                                                                                       favorecendo a competitividade de HEV, PHEV e BEV e
+              0                                                                                        contribuindo para o crescimento de suas vendas.
+                    2018      2019       2020       2021      2022       2023       2024   5M2025
+
+
+                  IC+Barato      IC+Vendido       HEV+vendido        PHEV+vendido     BEV+vendido
+
+
+
+                                                                                                                                                                  20
+Venda média anual de veículos eletrificados por estado (2022 – 2024)
+Fonte: Elaboração própria, a partir de ABVE
+                                                                                                        ▪ Há uma forte correlação entre o PIB dos estados e a venda
+                                                                 Mais de 10.000                               acumulada de veículos eletrificados em cada UF entre 2022 e
+                                                                 Entre 5.000 e 10.000                         2024.
+                                                                 Entre 2.000 e 5.000                    ▪ Além disso, algumas cidades e estados oferecem incentivos
+                                                                 Entre 1.000 e 2.000                          aos veículos eletrificados:
+                                                                 Até 1.000
+                                                                                                                  ▪ São Paulo – veículos elétricos, híbridos e movidos a
+                                                                                                                        hidrogênio não estão sujeitos ao rodízio municipal de
+                                                                                                                        circulação; e recebem incentivo tributário na forma de
+                                                                                                                        reembolso da quota-parte do IPVA/SP nos 5 primeiros
+                                                                                                                        anos de tributação incidente ao veículo1.
+                                                                                                                  ▪ Distrito Federal – isenção de IPVA para veículos
+                                                                                                                        elétricos e híbridos2.
+                                                                                                                  ▪ Rio de Janeiro – alíquota reduzida de IPVA para veículos
+                                                                                                                        elétricos (0,5%) e híbridos (1,5%)3.
+                                                                                                                  ▪ Pernambuco, Paraíba e Rio Grande do Norte – isenção
+                                                                                                                        de IPVA para veículos elétricos4.
+
+                                                                                   Da plataforma Bing   Fontes: 1 – LEI Nº 15.997, DE 27 DE MAIO DE 2014; 2 – Secretaria de Economia DF; 3 – Secretaria de Fazenda RJ; 4 –
+                                                 © Microsoft, OpenStreetMap, Overture Maps Fundation    Secretaria da Fazenda PE, Secretaria da Fazenda PB Secretaria da Fazenda RN
+
+
+                                                                                                                                                                                                                       21
+Modelos eletrificados mais vendidos em 2024 no Brasil por categoria (%)    ▪ Modelos maiores, como SUVs e picapes, seguem
+Fonte: Elaboração própria, a partir de ABVE                                    dominando a oferta de veículos elétricos1 no mundo. Em
+                                                                               2024, cerca de 70% dos modelos disponíveis pertenciam ao
+                     20 mais vendidos                                          segmento de veículos grandes, SUVs2 ou picapes. O que se
+                     76% das vendas                                            reflete nas vendas:
+                                                                                  ▪ No Brasil, os SUVs PHEV representaram quase
+SUV ~ 63%                                          Compacto ~ 30%                       metade das vendas de elétricos em 2024. A diferença
+                                                                                        de preço dos PHEVs em relação aos modelos a
+                                                                                        combustão interna caiu para menos de 70%. Para os
+                                                                                        SUVs BEV, essa diferença é maior que 80%.
+                                                                                  ▪ Essa redução do diferencial de preço incentivou a
+                                                                                        penetração de PHEVs no segmento de SUVs,
+                                                                                        enquanto modelos BEV ganharam força na categoria de
+                                                                                        compactos e médios. Nessa categoria, a diferença de
+                                                   BEV
+                                 HEV                                                    preço chegou a menos de 40% em 2024.
+                                                   Sedan
+PHEV                             BEV               HEV               BEV
+                                                                           ▪ SUVs elétricos oferecem maior autonomia devido ao espaço
+                                                                               disponível para baterias maiores. No entanto, isso também
+Consumo energético médio dos modelos mais vendidos (MJ/km)                     implica maior consumo energético e maior demanda por
+Fonte: Elaboração própria, a partir de PBEV
+                                                                               minerais críticos.
+                                                         Sedan 1,0
+                                                                           Notas: 1) Veículos elétricos englobam BEVs e PHEVs.
+              Compacto 0,4                                                        2) Nos Estados Unidos e Europa, os SUVs correspondem a 75% e 60% das vendas de elétricos,
+                                                                           respectivamente.
+                                         SUV 0,9                           Fonte: Global EV Outlook 2025.
+
+                                                                                                                                                                          22
+                                                     ▪ A pandemia iniciou um processo de disseminação do
+Renault Kangoo E-Tech
+                                                       comércio eletrônico, que eleva a demanda por transportes
+50 vendidos em 2024*
+                                                       diretamente até as residências (last-mile delivery), efetuada
+                                                       principalmente por comerciais leves.
+                                                     ▪ Planos de Mobilidade Urbana devem levar a crescentes
+                                                       restrições às emissões e à circulação de veículos poluentes
+                                                       em áreas urbanas, principalmente metrópoles.
+Nextem Orca Fever FN1
+27 vendidos em 2024*                                 ▪ Empresas, especialmente as com matrizes europeias, buscam
+                                                       reduzir suas emissões devido a compromissos ESG.
+                                                     ▪ Empresas com alto consumo podem adquirir energia elétrica
+                                                       diretamente no Ambiente de Contratação Livre (ACL),
+                                                       reduzindo o custo de combustíveis. Além disso, a geração
+Mercedes eSprinter                                     distribuída pode diminuir ainda mais a pegada de carbono da
+14 vendidos em 2024*                                   empresa, potencialmente reduzindo também o custo de
+                                                       combustíveis.
+
+
+Notas: *Vendas acumuladas até junho, segundo ABVE.
+
+                                                                                                                       23
+ Evolução da infraestrutura de recarga no Brasil (mil unidades)          Infraestrutura de carregamento por estado
+ Fonte: ABVE                                                             Fonte: ABVE
+
+  16.000                                                   14.827                                                                                Acima de 2000
+  14.000                                                                                                                                         1000 a 2000
+                                                12.137
+  12.000                                                                                                                                         500 a 1000
+  10.000                                                                                                                                         100 a 500
+   8.000                                                                                                                                         0 a 100
+
+   6.000                             4.300
+   4.000                 2.862
+   2.000       800
+      -
+               2021      2022        2023       2024        2025
+
+▪ O número de eletropostos está em crescimento no Brasil, porém a
+   infraestrutura de recarga ainda é altamente concentrada em São
+   Paulo, onde estão localizados 30% dos eletropostos do País.
+▪ Nos estágios iniciais da eletrificação, a expansão da infraestrutura                                                                                      Da plataforma Bing
+                                                                                                                          © Microsoft, OpenStreetMap, Overture Maps Fundation
+
+   pública de recarga – em especial dos carregadores rápidos – é
+   fundamental para reduzir o tempo de recarga, aumentar a                 Carregadores
+                                                                                                        Carregadores lentos
+                                                                             rápidos
+   conveniência e tornar os veículos elétricos mais atrativos para a           16%
+                                                                                                               84%
+   população.
+
+                                                                                                                                                                         24
+                                                                                         ▪ A adoção de veículos elétricos também está conectada à
+                                            Percepção de                                    percepção pública da tecnologia, que varia conforme o
+                                        benefícios ambientais
+                                                                                            perfil demográfico e o estágio de eletromobilidade em cada
+                                         de veículos elétricos
+                                                                                            país ou região. Além disso, fatores econômicos,
+                                                                                            ambientais e estruturais moldam a intenção de adoção.
+       Preocupações                                                                      ▪ Fatores que impulsionam
+        ambientais                                                         Intenção de        ▪   Economia de combustível: Redução de custos operacionais é
+                                            Percepção de                     adoção               o principal critério de escolha para muitos consumidores.
+                                        aspectos funcionais de             de veículos        ▪   Recarga domiciliar: A conveniência de carregar o veículo em
+                                          veículos elétricos                 elétricos            residências facilita a adoção.
+                                             Custo de aquisição,
+                                         autonomia, desempenho da                             ▪   Menor impacto ambiental: A percepção de benefícios
+                                          bateria, disponibilidade de                             ambientais tende a influenciar positivamente a intenção de
+                                                    recarga                                       adoção.
+                                                                                         ▪ Barreiras à adoção
+         Esforços
+      governamentais                                                                          ▪   Tempo de carregamento: A duração da recarga ainda
+                                                                                                  preocupa consumidores.
+                                                                                              ▪   Autonomia e vida útil da bateria: Há receios quanto à
+                                        Percepção de políticas                                    durabilidade e à viabilidade dos VEs em longas distâncias.
+                                          de incentivo para
+                                          veículos elétricos                                  ▪   Infraestrutura pública limitada: Cerca de 65% dos
+                                                                                                  proprietário de VEs no mundo dependem de soluções privadas
+                                                                                                  de recarga, o que reforça a necessidade de investimentos em
+Fonte: Elaboração própria, a partir de Jia et al., 2025, PwC, Inside EVs                          infraestrutura.
+
+                                                                                                                                                                25
+Investimentos das principais montadoras no Brasil
+Fonte: MDIC, AutoData
+
+ Fabricante      Investimento (em R$ de 2024)   Objeto                                      Região        ▪ No total, as montadoras pretendem
+ Toyota          R$ 11 bilhões                  Híbridos flex                               Brasil           investir, até 2030, aproximadamente
+                                                                                                             R$130 bilhões.
+ Hyundai         R$ 5,4 bilhões                 Híbridos, elétricos e carros a hidrogênio   SP e GO
+ BYD             R$ 5,5 bilhões                 Híbridos e elétricos                        Bahia
+                                                                                                          ▪ Esse aumento de investimentos pode
+                                                                                                             ser explicado por uma série de fatores,
+ GM              R$ 7 bilhões                   Híbridos                                    Brasil
+                                                                                                             dentre estes:
+ Stellantis      R$ 30 bilhões                  Híbridos e elétricos                        MG, PE e RJ
+                                                                                                               ▪ Calendário de aumento do
+ Volkswagen      R$ 16 bilhões                  Híbridos, elétricos e total flex            Brasil                 imposto de importação, iniciado
+ GWM             R$ 10 bilhões                  Híbridos e elétricos                        Brasil                 em 2024.
+ Renault         R$ 5,1 bilhões                 Híbridos e elétricos                        PR                 ▪ Políticas públicas de incentivo à
+ CAOA            R$ 4,5 bilhões                 Híbridos e elétricos                        Brasil                 Neoindustrialização e ao
+                                                                                                                   desenvolvimento sustentável,
+ Nissan          R$ 2,8 bilhões                 Híbridos e elétricos                        Brasil
+                                                                                                                   como o MOVER.
+ Volvo           R$ 1 bilhão                    Infraestrutura                              PR
+                                                                                                               ▪ O aumento de preços dos veículos
+ JLR             R$ 5,9 milhões                 Baterias                                    SP
+                                                                                                                   vendidos no Brasil, com
+ GAC             R$ 5,2 bilhões                 Híbridos e elétricos                        Brasil                 possibilidade de maiores lucros.
+ BMW             R$ 500 milhões                 Híbridos e elétricos                        Brasil
+
+
+
+                                                                                                                                                       26
+                                                                                                                                     ▪ Crescimento do mercado de
+Indicadores macroeconômicos (ano 2008 = 1)                               Aquisição e financiamento de automóveis                        veículos recorde em 2024 puxado,
+Fonte: EPE, BCB, Ipea, IBGE                                              (ano 2008 = 1) Fonte: EPE, BCB, IBGE                           sobretudo, pelo crescimento do PIB,
+8,8                                                                      140%                                                  8,0
+                                                        PIB                                Indicador de Custo de                        aumento do salário mínimo, maior
+7,8                                                                                                                            7,0
+                                                     per capita          120%                   Crédito (%)
+6,8                                                                                                                            6,0
+                                                                                                                                        acesso e melhores condições de
+                                                                         100%
+5,8                                                                                                                            5,0      crédito.
+                                                                          80%
+4,8                                                           Salário                                                          4,0
+3,8                           Taxa de                         mínimo      60%
+                                                                                                                               3,0   ▪ Entretanto, a taxa de juros apresenta
+                              câmbio
+2,8                                                                       40%
+                                                                                                                               2,0      uma tendência de crescimento a
+1,8
+                                                   Renda média                                   Preço automóvel mais
+                                                   efetiva do trabalho
+                                                                          20%
+                                                                                                 vendido de cada ano
+                                                                                                                               1,0      partir do final de 2024, o que contribui
+0,8
+      2008      2012     2016      2020    2024     2028     2032
+                                                                           0%                                                  0,0      para o encarecimento do crédito, que
+                                                                                2008     2012       2016       2020     2024
+                                                                                                                                        tem o potencial de aumentar o
+Indicadores de crédito (%)                                               Licenciamentos veículos leves (ano 2008 = 1)                   endividamento das famílias. Os juros
+Fonte: BCB, IBGE                                                         Fonte: EPE, com dados históricos de Anfavea                    para aquisição de veículos
+40%                                                                                                                                     acompanham a taxa SELIC.
+             Juros reais pessoa física –          Endividamento das      1,7
+35%                                                    famílias
+             aquisição de veículos
+30%                                                                      1,5                                                         ▪ Com o aumento dos preços dos
+25%                                                                      1,3                                                            automóveis e considerando a renda
+                                                                                                      Licenciamentos
+20%
+                                                                         1,1                                                            média do trabalhador brasileiro,
+15%                           Comprometimento da renda
+                              com serviço da dívida                                                                                     percebe-se que, quando da compra
+10%                                                                      0,9
+                                                      Taxa SELIC                                                                        de um automóvel no Brasil, uma
+ 5%                                                                      0,7
+ 0%
+                                                                                                                                        alta parcela de renda é despendida,
+                                                                         0,5
+       2008            2012         2016          2020        2024                                                                      como demonstra a curva de
+                                                                               2008 2011 2014 2017 2020 2023 2026 2029 2032
+                                                                                                                                        comprometimento da renda.
+Nota: Os valores de 2025 são histórico até maio, e anualizados.
+
+
+                                                                                                                                                                              27
+           Licenciamento de veículos leves eletrificados (mil veículos)                      Frota de veículos leves por motorização (milhão de veículos)
+           Fonte: EPE                                                                        Fonte: EPE
+                                                                                             50                                                            44        46     47
+           1.000                                                                                                                      42    43      43
+                                                                                             45    40     40       41        41
+
+Milhares
+                                                                                             40                                                     9%     9%        10%    10%
+                                                                                                   8%      8%      8%        9%       9%    9%
+            800                                                                                                                                     7%     7%         6%     6%
+                                                                                             35   11%     10%      9%        9%       8%    8%
+                                                                                      207    30
+            600                                                                              25
+                                                                               146    119
+                                                                                             20
+            400                                                         137                                                  79%      79%   79%     78%    78%       77%    76%
+                                                                               104           15   79%     79%     79%
+                                                                127
+                                                         118             98                  10
+                                          100    109            91                    457
+            200             81      91                   85                                   5
+                      72                          79                           340
+                            60      66     72                           253
+                      53                                 150    192                           0
+                      64    74      85    100    120
+               0                                                                                  2026    2027    2028       2029    2030   2031    2032   2033      2034   2035
+                     2026   2027   2028   2029   2030    2031   2032    2033   2034   2035
+                                                                                                                 Flex fuel         Etanol     Gasolina      Diesel
+                                   HEV            PHEV                 BEV                                       HEV               PHEV       BEV           Total
+
+
+           ▪ O licenciamento de veículos leves eletrificados deve manter uma trajetória de crescimento até 2035, chegado a 23%, com destaque para
+                   maior participação de híbridos no licenciamento anual;
+           ▪       Apesar da expansão, o alto custo de aquisição ainda restringe a demanda, especialmente nos primeiros anos, com maior penetração entre
+                   consumidores de veículos premium.
+           ▪       A frota circulante permanecerá predominantemente flex fuel, que seguirá como a principal tecnologia até 2035, respondendo por 76% dos
+                   veículos leves em uso.
+           ▪       A participação dos eletrificados na frota total cresce de forma gradual e atinge 8% em 2035.
+
+                                                                                                                                                                                   28
+PDE 2035
+      Vendas de ônibus elétricos
+                                                                                                      Vendas de ônibus elétricos na Europa (%)
+      Fonte: IEA, EV Outlook 2025                                                                     Fonte: ICCT
+             Vendas (mil unidades)                                     Participação
+
+100                                                    75%
+
+
+                                            Centenas
+80                                                     60%
+                                                                                                                                                                      BEV
+60                                                     45%
+                                                                                                                                                                      Diesel +
+40                                                     30%                                                                                                            Híbrido
+                                                                                                                                                                      Gás
+20                                                     15%                                                                                                            Natural
+                                                                                                                                                                      Célula H2
+ 0                                                     0%
+      2016      2018   2020     2022    2024                 2016   2018   2020       2022   2024
+        China    Europa     EUA     India         América Latina     Restante do mundo       Global
+
+  ▪ China mostra liderança pioneira nas vendas de ônibus elétricos                                    ▪ A Europa concentra grande número de cidades com metas de
+        devido a apoio político, disponibilidade de produção doméstica e                                 implementação de ônibus de zero emissão e uma importante
+        incentivos econômicos.                                                                           produção local. Mas a eletrificação não está sendo a única
+                                                                                                         solução adotada.
+  ▪ Na América Latina, 32 cidades em 11 países estabeleceram
+        metas para eletrificar as frotas. A frota de ônibus elétricos                                 ▪ Em 2024, as vendas de ônibus urbanos elétricos ficaram em
+        cresceu passou de 801 em 2017 para 6.055 ao final de 2024                                        52%, superando, pela primeira vez, as vendas de ônibus com
+        (+33,5% ao ano), com destaque para Santiago e Bogotá (ICCT).                                     motores a combustão.
+                                                                                                                                                                          30
+    Licenciamento previsto em 2035 (%)                                  PAC - Mobilidade Renovação da Frota
+
+    100%                        0,0%                           3,2%     ▪         Na seleção 2023, já concluída, foi disponibilizado um montante de R$ 10,6
+           0,0%                                                3,2%               bilhões para a aquisição de 2.296 ônibus elétricos, 3.015 ônibus com padrão de
+                               2,3%
+    80%                                                        10,0%              emissões Euro VI e 39 veículos sobre trilhos, levando à renovação de frota e
+                               28,3%                                              equipamentos de 7 estados e 61 municípios.
+    60%                                                         2,1%
+    40%                                                                 ▪         A União, por meio do Novo PAC (Renovação da Frota), já disponibilizou
+                    69,4%                           81,5%                         R$ 7,3 bilhões para ônibus elétricos.
+    20%
+     0%                                                                 ▪         A seleção 2025, em fase de contratação e análise de propostas, prevê um
+                   Urbanos              Intermunicipais e rodoviários             investimento de R$ 4,4 bilhões destinados à renovação de frota, sendo elegíveis
+                                                                                  ônibus elétricos e equipamentos de recarga, ônibus com padrão de emissões
+                   Combustão   BEV     HEV   H₂   GN                              Euro VI, veículos sobre trilhos e barcos para transporte aquaviário.
+▪   A eletrificação de ônibus deve se concentrar no interior de
+                                                                             Investimentos – Seleção 2023 (bilhões R$)
+    perímetros urbanos. Em 2035, projeta-se que os BEV representem
+    28% do total de licenciamentos de ônibus urbanos no Brasil.
+                                                                                      0,7                                                              Novo PAC
+                                                                                                                Em operação       Licitado
+▪   Obstáculos referentes aos elevados preços de aquisição de ônibus
+    elétricos têm sido superados via novos modelos de negócios.             2,6
+    Outras barreiras para a eletrificação estão especialmente
+    relacionadas à infraestrutura de carregamento.
+                                                                                                       7,3
+▪   A necessidade de maior autonomia e os desafios associados à
+    instalação de carregadores em regiões rurais devem dificultar a          Elétricos      Euro VI   Trilhos
+
+    eletrificação em ônibus intermunicipais e rodoviários, motivo
+    pelo qual espera-se uma adoção predominante de veículos
+    híbridos.
+
+                                                                                                                                                                    31
+Atividade de ônibus no Brasil (bilhão passageiro-quilômetro - pkm)
+Fonte: EPE
+                                                                                                                                                                 ▪ Projeta-se a retomada tanto do crescimento do PIB per capita,
+800                                                                                                                                                                 como do emprego e da distribuição de renda para a próxima
+                                                                  Histórico                Projeção                                                                 década. Isso deve influenciar na recuperação da demanda por
+700
+                                                                                                                                                                    transporte de passageiros, que cresceu 3,4% a.a. entre 2000 e
+600                                                                                                                                                                 2014, se retraiu 3,0% a.a. entre 2014 e 2024, e que de 2023 a
+500                                                                                                        Supera nível de                                          2025 cresce à taxa de 3,7% a.a..
+                                                                                                           2019 em 2026
+400
+                                                                                                                                                                 ▪ Apesar do crescimento das vendas de veículos leves novos, a
+                                                                                                                                                                    atividade do transporte rodoviário individual deve aumentar
+300                                                                                                                                                                 2,2% a.a., frente a um crescimento total da demanda por
+200           2014-2024                                                                                                2023-2035
+                                                                                                                                                                    mobilidade de 3,4% a.a..
+
+100
+              -3,0% a.a.                                                                                                3,7% a.a.                                ▪ Em um contexto de atendimento total da demanda por
+                                                                                                                                                                    mobilidade, a demanda por transporte de passageiros
+   0                                                                                                                                                                rodoviários coletivos em ônibus é impulsionada.
+       2014   2015   2016   2017   2018   2019   2020   2021   2022   2023   2024   2025   2026   2027   2028   2029   2030   2031   2032   2033   2034   2035
+                                                                                                                                                                 ▪ Em 2035, a frota de ônibus atinge 497 mil veículos, com 48,5
+                                                                                                                                                                    mil unidades de ônibus eletrificados, sendo 43,5 mil
+                                                                                                                                                                    unidades puramente elétricos (BEV).
+
+
+
+
+                                                                                                                                                                                                                                  32
+PDE 2035
+  Vendas de caminhões elétricos (mil unidades)                                               Vendas e penetração de tecnologias limpas em caminhões na China
+                                                                                             Fonte: ICCT
+  Fonte: IEA, EV Outlook 2025                                                                                                Plug-in híbrido   Elétrico   Célula      Gasolina   Híbrido   Gás natural   Diesel
+             Vendas (mil unidades)                            Participação                                                                                combustível
+
+                                                                                             milhão
+                                                                                                       3
+
+100                                             5
+                                                                                                      1,5
+
+80                                              4
+                                                                                                      2
+
+60                                              3                                                                                                                            Diesel
+                                                                                                      1,5
+
+40                                              2                                                     0,25
+
+
+20                                              1
+                                                                                                                                                                       Gás natural
+
+ 0                                              0                                                                                                                            Elétrico
+      2016    2018     2020     2022     2024       2016   2018     2020    2022      2024
+               China            Europa              EUA           Restante do mundo
+
+
+  ▪ A China também está à frente quando se trata de eletrificação
+       de caminhões. Mas a inserção ainda é muito inferior quando
+       comparada aos ônibus. Nos modelos mais pesados, a venda de                            ▪ A proporção de caminhões com propulsão alternativa aumentou
+       caminhões a GNL está se destacando (ICCT).                                                         muito na China. Este crescimento ocorreu em grande parte pela
+                                                                                                          desaceleração da economia e redução no mercado total.
+                                                                                                          Contudo, mesmo nestas condições, o mercado de veículos
+                                                                                                          comerciais segue dominado pelo óleo diesel.
+                                                                                                                                                                                                                  34
+Caminhões elétricos novos licenciados no Brasil                       Principais frotistas de caminhões elétricos no Brasil
+Fonte: Denatran, Fenabrave, Anfavea e PNME                            Fonte: PNME
+
+ 700                                         623                           Empresa        Especialidade      Origem da frota   Caminhões
+ 600                                                       531
+                                                                            Ambev           Fabricante de      JAC e VWCO         255
+ 500                                                                                          bebidas
+ 400                                 349
+                                                    286                       JBS         Alimentos à base         JAC            200
+ 300
+                                                                                             de proteína
+ 200
+ 100                                                                          DHL            Serviços de           JAC            40
+                   29       23
+           3                                                                                  logística
+   0
+         2018     2019     2020     2021     2022   2023   2024        Coca Cola Femsa      Fabricante de        VWCO             31
+                                                                                              bebidas
+▪ O crescimento do volume de licenciamentos de caminhões é               Magazine Luiza        Varejo              JAC            23
+    atribuído à premissa de crescimento econômico.
+                                                                            Pepsico         Alimentícia e          JAC            10
+                                                                                               bebidas
+▪ No Brasil, as vendas de caminhões elétricos avançaram
+    rapidamente nos últimos anos. Particularmente em caminhões             Heineken         Fabricante de          JAC             5
+                                                                                              bebidas
+    menores para uso urbano, por serem modelos mais adequados
+    para entrega de última milha (last-mile delivery).                ▪ Cresce o número de frotistas comprometidos a reduzir as
+                                                                          emissões por meio do uso de caminhões elétricos. Isso impulsiona
+▪ Pressões ESG e a possibilidade de negociar a compra de                  as vendas de caminhões leves e médios, tanto os elétricos como
+    eletricidade no Mercado Livre de Energia, além da possibilidade       aqueles movidos a gás natural.
+    de geração distribuída, também estimulam a adoção de caminhões
+    elétricos.                                                        ▪ A possibilidade de recarregar baterias durante carga e descarga
+                                                                          e à noite otimiza utilização.
+                                                                                                                                           35
+Penetração de motorizações alternativas no licenciamento de novos caminhões, por categoria (%)
+Fonte: EPE
+             Caminhões semileves                                Caminhões leves                             Caminhões médios
+   20%                                       19,3%   20%                                         20%
+                                                                                      18,8%
+   15%                                               15%                                         15%                              15,0%
+
+   10%                                               10%                                         10%
+     5%                                              5%                                          5%                                2,3%
+                                             2,6%                                      2,6%
+     0%                                              0%                                          0%                                0,9%
+          2025 2027 2029 2031 2033 2035                    2025 2027 2029 2031 2033 2035               2025 2027 2029 2031 2033 2035
+
+
+                                                            Caminhões semipesados                          Caminhões pesados
+              Elétricos a bateria (BEV)
+                                                     4%                                          4%
+                                                                                       3,5%                                        3,7%
+              Híbridos (HEV)                         3%                                          3%
+                                                     2%                                          2%
+              Gás natural comprimido (GNC)
+                                                     1%                               0,9%       1%                                0,8%
+                                                                                      0,8%                                         0,6%
+              Gás natural liquefeito (GNL)           0%                               0,3%       0%                                0,4%
+                                                           2025 2027 2029 2031 2033 2035               2025 2027 2029 2031 2033 2035
+
+
+     ▪ Em 2035, projeta-se que os veículos munidos de motorização alternativa devem representar 9,5% do licenciamento total.
+     ▪ A eletrificação de veículos de transporte de cargas deve se concentrar nos caminhões semileves, leves e médios, enquanto os
+          semipesados e pesados devem ter menor impacto da eletrificação, por limitações associadas à necessidade de maior autonomia e de
+          uma infraestrutura de recarga distribuída e disponível em todo os País.
+                                                                                                                                          36
+PDE 2035
+           Licenciamento de veículos elétricos (BEV+PHEV) (mil unidades)                                       Frota de veículos elétricos (BEV+PHEV) (mil unidades)
+           Fonte: EPE                                                                                          Fonte: EPE
+           900                                                                          799                4.500
+                                                                                                                                                                                          3.811
+
+Milhares                                                                                        Milhares
+           800                                                                                             4.000
+           700                                                                                             3.500                                                                  3.146
+                                                                                 603
+           600                                                                                             3.000                                                          2.653
+                                                                       499
+                                                                                                                                                                  2.243
+           500                                                421                                          2.500
+                                                     362                                                                                                  1.895
+           400                              315                                                            2.000                                  1.592
+                                      278                                                                                                 1.325
+                         218    246                                                                        1.500                  1.086
+           300     192                                                                                                      871
+                                                                                                           1.000   678
+           200
+           100                                                                                              500
+             0                                                                                                0
+                   2026 2027 2028 2029 2030 2031 2032 2033 2034 2035                                               2026 2027 2028 2029 2030 2031 2032 2033 2034 2035
+
+                                                                           Automóveis         Caminhões SL,LV,MD
+                                                                                                                                  Total
+                                                                           Ônibus             Caminhões SP,PD
+
+           ▪ O licenciamento de veículos elétricos a bateria cresce linearmente,                               ▪ A frota de veículos elétricos no Brasil cresce exponencialmente,
+                 e começa a ganhar participação relevante. Com as vendas de                                        com a demanda de eletricidade passando de 627 GWh em 2025
+                 automóveis leves ofuscando o número de unidades pesadas                                           para 7,8 TWh em 2035.
+                 licenciadas no horizonte decenal.
+           ▪ A demanda por baterias passa de 7,1GWh em 2025 para 19,7GWh
+                 em 2035, incluindo as baterias dos híbridos.
+
+                                                  Nota: automóveis e comerciais leves                                                                                                             38
+PDE 2035
+▪ A eletrificação do transporte rodoviário continua a acelerar, se estabelecendo como a principal tecnologia do futuro para diversos
+   países. A adoção está sendo particularmente intensa em regiões como China, EUA e Europa.
+
+▪ Investimentos em distribuição, transmissão e geração de eletricidade são necessários e também podem se constituir em um importante
+   desafio à expansão desta tecnologia veicular.
+
+▪ Incentivos governamentais e investimentos públicos e privados em redes de carregamento público auxiliam a disseminação.
+   Montadoras, motivadas pela regulação, crescentemente investem na eletrificação, e divulgam metas de penetração dessa nova
+   tecnologia.
+
+▪ Compromissos ESG e regulatórios, aumento da autonomia e da crescente disponibilidade de novos modelos elétricos, assim como a
+   queda dos preços das baterias, devem continuar acelerando a penetração de veículos elétricos.
+
+▪ Uma importante barreira é a disponibilidade de oferta de baterias. Uma rápida eletrificação pode levar à insuficiência de oferta de
+   minerais estratégicos, com reflexos geopolíticos, devido à concentração da produção e do processamento desses materiais.
+
+▪ Em um contexto de segurança energética, os países deverão promover novas fontes de arrecadação e/ou a previsibilidade orçamentária,
+   caso a demanda por combustíveis fósseis sofra redução expressiva, pela entrada de tecnologias alternativas. No caso do Brasil, esse efeito
+   possivelmente será mais sentido após o horizonte decenal, à medida em que o licenciamento de alternativas se tornar mais expressivo,
+   deslocando demanda de combustíveis fósseis.
+
+
+
+
+                                                                                                                                            40
+▪ O Brasil, por suas potencialidades na produção de bioenergia e energia hidrelétrica, com perspectivas de geração expressiva eólica e solar,
+   possui diversas possibilidades à economia de baixo carbono. Neste contexto, a eletromobilidade surge como uma das alternativas para
+   descarbonização do transporte rodoviário nacional.
+
+▪ Os preços dos modelos, infraestrutura de recarga a ser ampliada e o perfil do parque fabril local (com foco em híbridos) induzem à
+   produção de eletrificados para oferta no mercado premium e para os consumidores dos segmentos de maior renda. Em 2035, os veículos
+   leves eletrificados (híbridos e elétricos) representarão 23% dos licenciamentos desta categoria, contabilizando 784 mil unidades, e a frota
+   de híbridos e elétricos alcançará 3,7 milhões de veículos.
+
+▪ Para veículos pesados, a eletrificação deve avançar em nichos, como a entrega em última milha por caminhões leves e semileves (ambas
+   com 19% dos licenciamentos para cada categoria). Para caminhões semipesados e pesados, tecnologias híbridas e a gás natural devem
+   se expandir mais do que os elétricos. Para ambas as categorias, há manutenção do domínio da combustão interna a diesel (94% das
+   vendas em 2035). A frota de caminhões eletrificados (BEV e híbridos) alcançará 43 mil veículos no final do decênio.
+
+▪ Em 2035, a frota de ônibus eletrificados (BEV+PHEV+HEV) no Brasil atingirá 48,5 mil unidades, com 43,5 mil unidades puramente elétricos.
+   Tal incremento ocorre por meio de políticas públicas de incentivo à aquisição de ônibus elétricos por estados e municípios. A União,
+   através do Novo PAC (Renovação da Frota), já disponibilizou R$ 7,3 bilhões (Seleção 2023), com expectativas de novos incentivos em 2025
+   (Seleção 2025).
+
+▪ A frota de veículos elétricos no Brasil cresce exponencialmente, com a demanda de eletricidade passando de 627 GWh em 2025 para
+   7,8 TWh em 2035.
+
+
+
+
+                                                                                                                                                41
+                                                                                                   PDE 2035
+
+
+                  Clique aqui e acesse todos os estudos do PDE 2035
+
+
+
+
+                                                                                                   aqui
+
+
+
+
+Ícone                                                           Ícone                              Ícone                              Ícone                              Logotipo                           Logotipo, Ícone
+
+Descrição gerada automaticamente                                Descrição gerada automaticamente   Descrição gerada automaticamente   Descrição gerada automaticamente   Descrição gerada automaticamente   Descrição gerada automaticamente
+

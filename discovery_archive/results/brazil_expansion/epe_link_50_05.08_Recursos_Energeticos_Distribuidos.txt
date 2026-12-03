@@ -1,0 +1,645 @@
+            PLANO NACIONAL DE ENERGIA
+
+
+
+      Rec                        E e g ic                        Di            ib d
+Rec rsos Energé icos Dis rib ídos RED são definidos como ecnologias de geração arma enamen o de energia elé rica
+e red ção do cons mo locali ados den ro dos limi es da área de ma de erminada concessionária de dis rib ição
+normalmen e j n o a nidades cons midoras a rás do medidor De acordo com a Fig ra      podem ser incl ídos nesse
+concei o
+        Geração dis rib ída GD
+        Veíc los elé ricos VE e es r   ra de recarga
+        Arma enamen o de energia
+        Respos a da demanda RD
+        Eficiência energé ica
+
+
+
+
+FONTE Adap ado de IRENA
+
+                                    Figura 57 Recursos Energ ticos Distribu dos
+
+Nos l imos anos em se obser ado ma aceleração da inserção dos RED j s ificada principalmen e pela red ção nos
+c s os de in es imen os e ransação pela maior disseminação das ecnologias de elecom nicação e con role bem como
+pelo papel mais a i o dos cons midores A dif são dessas ecnologias apresen a m ele ado po encial disr p i o capa
+de ransformar prof ndamen e os sis emas elé ricos q e hoje são predominan emen e operados com rec rsos de maior
+por e e gerenciados cen rali adamen e
+Essas ransformações demandarão no as prá icas de planejamen o da e pansão e operação das redes elé ricas e da
+geração de energia Nesse sen ido a cons r ção de m modelo de mercado incl si o e ino ador além da implemen ação
+do concei o de redes elé ricas in eligen es passa pela moderni ação dos aparelhos de medição do se or elé rico A
+s bs i ição de odo o parq e irá req erer grande ol me de in es imen os e anos para s a concl são No en an o ao
+mesmo empo q e os RED impõem desafios podem ha er di ersos benefícios associados à s a in egração ao sis ema
+A con rib ição mais e iden e dos RED além da energé ica refere se à red ção de perdas elé ricas decorren e da
+pro imidade en re geração e cons mo As demais con rib ições e igem condições específicas como as locali ações ideais
+
+                                                            EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                          146
+                                                                              PLANO NACIONAL DE ENERGIA
+
+e operações nas horas cer as para oferecer confiabilidade aos operadores do sis ema em si ações e remas Tal fa o
+pode red ir o c s o sis êmico de a endimen o à demanda caso sinas mais caras não precisem ser acionadas e
+s bs i ir o pos ergar in es imen os con encionais em infraes r ra Além disso mecanismos in eligen es de
+in egração e gerenciamen o desses rec rsos es ão em in enso desen ol imen o e isso de e con rib ir para ampliar os
+po enciais ganhos de eficiência ob idos a par ir da inserção de mais RED Como e emplo pode se ci ar a fig ra dos
+ agregadores de rec rsos energé icos dis rib ídos q e formam plan as ir ais e as despacham no mercado de
+ele ricidade Há incl si e a possibilidade de q e es es agregadores ili em a ecnologia blockchain para in egrar
+informações locais o imi ar redes locais oferecendo ser iços energé icos a bai o c s o com a ili ação de smart
+contracts
+
+
+
+Desafios Principais
+    Dilema entre maior desagregação versus custos de transação
+     Por m lado há m in eresse em desagregar cada e mais as arifas e preços de modo a refle ir os c s os reais do
+     sis ema em cada ins an e e local Por o ro lado de em ser le ados em con a os c s os comp acionais
+     adminis ra i os e a respos a compor amen al dos cons midores aos incen i os para a aliar em q e casos os
+     benefícios de desagregação s peram os c s os Serão necessários a anços nas ecnologias de con role com nicação
+     e medição para permi ir ma precificação q e refli a melhor os c s os
+    Garantir a qualidade das instalações
+     Ins alações de geração dis rib ída es ão se ornando cada e mais pop lares O n mero de empresas e profissionais
+     liberais q e fornecem ais ser iços em crescido rapidamen e A maior compe ição ra o benefício de red ção dos
+     preços mas em alg ns casos ambém le a a ma piora na q alidade das ins alações Casos de incêndios
+     des elhamen os e desabamen os já foram rela ados com sis emas fo o ol aicos no Brasil São aciden es q e
+     colocam idas em risco ra em danos pa rimoniais e à imagem do segmen o podendo impac ar s a acei ação f ra
+     peran e a sociedade O e emplo dado foi de geração dis rib ída mas o desafio é álido para odos os RED ao se
+     conec arem à rede elé rica
+    Maior incerteza no planejamento
+    A inserção dos RED adiciona ma fon e adicional de incer e a para o planejamen o Essas incer e as são e plicadas
+    pelo dinamismo na e ol ção dos preços de eq ipamen os de GD e arma enamen o mas ambém por se ra ar de
+     ma e pansão com base em decisões indi id ais nem sempre associadas apenas a q es ões financeiras O seja
+    fa ores socioc l rais e compor amen ais fa em par e do processo decisório e por isso mesmo ornam mais
+    comple as as ferramen as de planejamen o para lidar com as incer e as nas projeções de a anço dos RED
+    Disponibilidade de dados com segurança
+     Os RED e nidades cons midoras do f ro ão gerar milhões de dados q e podem ser ili ados em es dos
+     operação do sis ema modelos de negócios aplica i os e c Há m desafio de disponibili ar esses dados com al a
+     gran laridade de modo a possibili ar ino ações no se or sem afe ar a pri acidade e a seg rança dos indi íd os
+
+
+
+
+                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                            14
+          PLANO NACIONAL DE ENERGIA
+
+Recomendações
+    Desenho de mercado com alocação de custos e riscos mais apropriada para expansão sustentável dos RED
+    O desenho de mercado com alocação de c s os e riscos mais apropriada para inserção e e pansão s s en á el dos
+    RED en ol e ma série de a alições q e ão desde o modelo de net metering e os s bsídios cr ados associados
+    diferenciação rib ária e de encargos além da es r ra arifária mais apropriada arifa m l ipar es cobrança de
+     arifa de demanda arifa com diferenciação horária para BT sinais locacionais en re o ros
+
+    Definição de transição para modelo mais descentralizado
+    O caminho de aber ra ao mercado li re pode e ol ir com opções ligadas à digi ali ação do se or para a
+    possibilidade dos cons midores independen emen e do se por e poderem escolher se fornecedor de
+    ele ricidade incl si e se    i inho q e poss i geração própria A definição de ransição para modelo mais
+    descen rali ado pode a iliar o sis ema a red ir possí eis c s os encalhados
+
+    Estabelecer padrões mínimos de qualidade das instalações
+    Para mi igar possí eis riscos associados à bai a q alidade das ins alações será necessário o es abelecimen o de
+    padrões mínimos de q alidade das ins alações
+    Definição de metodologia para levantamento e tratamento de dados
+    De e ser b scado o acesso a dados gran lares de geração operação e cons mo dos RED de forma a facili ar es dos
+    e a dinami ar o mercado Como ação é recomendado o con ênio en re ins i ições dis rib idoras fabrican es de
+    in ersores empresas de moni oramen o de sis emas de geração e cons mo para o compar ilhamen o de dados
+    Definição de protocolos de segurança
+    O maior acesso aos dados dos cons midores e geradores fa par e das condições para o aprimoramen o do
+    planejamen o e operação do sis ema Nesse con e o crescem as preoc pações acerca de emas como in asão de
+    pri acidade e seg rança da informação
+
+
+
+
+                                                           EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                         14
+                                                              PLANO NACIONAL DE ENERGIA
+Mapa do Caminho Recursos Energ ticos Distribu dos
+                                            EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                          14
+               PLANO NACIONAL DE ENERGIA
+
+
+
+
+      Efici cia E e g ica
+Ao lado de al erna i as radicionais pelo lado da ofer a a eficiência energé ica é m rec rso efe i o para o a endimen o
+à demanda de energia an o pelos se s já radicionais predicados posi i os ganhos de compe i i idade red ção do so
+de rec rsos na rais q an o pelo o q e s a maior pene ração pode represen ar para a ransição do se or energé ico
+m ndial conj n amen e com as fon es reno á eis de energia m dança de padrões de cons mo e ecnologias de cap ra
+de CO
+
+A inserção da eficiência energé ica de forma mais acelerada con do demanda a enção às carac erís icas específicas
+desse rec rso q e incl em en re o ras o ele ado gra de dispersão da po encial ofer a menor por e dos proje os
+ q ando comparados àq eles ofer ados por geração cen rali ada com ri mo mais len o de en rada e c ja decisão de
+implemen ação é sensí el por e es a aspec os compor amen ais
+
+Nesse ambien e a promoção de inicia i as ol adas à eficiência energé ica e igirá o con ín o processo de melhoria dos
+mecanismos igen es no país além da in rod ção de prá icas ino adoras a a enção à go ernança do se or energé ico
+a coordenação en re as árias polí icas se oriais econômicas fiscais rib árias C T I ind s rial ed cação e c nas
+di ersas esferas ins i cionais e g federal es ad al e m nicipal o engajamen o dos cons midores finais e a e is ência
+de m ambien e reg la ório e financeiro para se efe i o f ncionamen o
+
+No Brasil a in rod ção de ol adas à promoção da eficiência energé ica remon a ao início da década de         com a
+implan ação do Programa Brasileiro de E iq e agem PBE Além do PBE o rol de programas oficiais na área de eficiência
+energé ica incl i di ersas inicia i as lis adas mais à fren e Também progressos ad indos de ações a ônomas o seja
+não dire amen e relacionadas à e is ência de polí icas p blicas na área energé ica dos cons midores finais êm
+con rib ído para o apro ei amen o dos ganhos de eficiência energé ica no Brasil ao longo dos anos mo i ado por
+q es ões de compe i i idade caso da ind s ria economicidade das al erna i as e emplo da pene ração da lâmpada
+LED o mesmo por q es ões compor amen ais o q e se inc la mais aos cons midores residenciais
+
+Pode se di er q e as opor nidades de apro ei amen o dos po enciais de eficiência energé ica es ão dis rib ídas por
+ odos os se ores da economia e al isão é corroborada nos es dos de longo pra o q e indicam for e con rib ição da
+ind s ria ranspor es e edificações em ermos de ol me o al de ganhos de eficiência energé ica Es a con rib ição pode
+chegar a          do o al de red ção do cons mo o al de energia em          e req er não apenas a man enção de
+mecanismos e is en es como ambém a incorporação de no os mecanismos de promoção à eficiência energé ica no
+Brasil Nesse sen ido ações e medidas podem con rib ir de forma diferenciada
+
+         i          nas edificações a ra és de agenda de índices mínimos de eficiência energé ica englobando
+                    eq ipamen os en ol órias e índices de desempenho operacional
+         ii         na ind s ria a ra és de pene ração de eq ipamen os e processos mais eficien es e sis emas de ges ão
+                    de energia en re o ros
+         iii        em ranspor es de carga e passageiros a ra és de incen i o a sis emas de ração mais eficien es
+                    red ção de demanda por mobilidade e ransformação da es r ra modal de ranspor es
+         i          na promoção de ins r men os rans ersais como leilões de eficiência energé ica e re isão de es r ra
+                    de rem neração de a i os de dis rib ição de ele ricidade q e incen i em a promoção de proje os de
+                    eficiência energé ica
+
+Cabe ressal ar ainda o po encial q e a digi ali ação do se or energé ico pode desempenhar para a promoção de ganhos
+de eficiência energé ica Isso se concre i a por e emplo a par ir de so massi o de sensores em pon os específicos de
+ins alações ind s riais comerciais e residenciais pro endo grande q an idade de dados e informações rele an es sobre
+  so de energia nes es di ersos pon os o q e a ra és do processamen o des es grandes ol mes de informação permi e
+e rair ins mos para melhor gerenciamen o do cons mo informando as possibilidades de melhoria nes e perfil
+
+
+
+
+                                                                    EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                 150
+                                                                              PLANO NACIONAL DE ENERGIA
+
+O fomen o ao apro ei amen o dessas opor nidades con do ra desafios correla o à confl ência de ações
+relacionadas a iden ificar
+         i        onde es ão locali adas as opor nidades em q e se ores da economia
+         ii       q ais os c s os en ol idos para iabili ar o apro ei amen o dessas opor nidades
+         iii      como essas opor nidades se ornam realidade iden ificação das barreiras e is en es so de
+                  ins r men os para s perá las e q ais as e apas necessárias para s a implemen ação
+         i        q ais os desenhos de go ernança e ins r men os de polí ica podem po enciali ar os apro ei amen os
+                  dessas opor nidades
+
+
+É impor an e ressal ar q e a comple a go ernança o ele ado n mero de par es en ol idas e a len a inserção dos proje os
+de eficiência energé ica ornam necessária ma perspec i a de longo pra o Dessa forma o fomen o ao apro ei amen o
+do po encial de ganhos de eficiência energé ica orna necessária a implan ação de ma agenda de longo pra o já q e há
+a necessidade de en ol imen o de dis in os elos des a cadeia de apro ei amen o desde a form lação e reg lamen ação
+de mecanismos no âmbi o go ernamen al em s as di ersas esferas federal es ad al e m nicipal e polí icas se oriais
+ ind s rial ranspor es saneamen o e c a é a efe i a implan ação pelos cons midores finais c ja adoção da al erna i a
+de e fa er sen ido den ro de ma racionalidade econômica o compor amen al mas ambém rib ária de condições de
+con orno adeq adas para al disponibilidade de financiamen o por e emplo
+
+
+Principais Instrumentos de Promoção da Eficiência Energética em vigor
+
+        Programa Brasileiro de Etiquetagem ins i ído em           e cond ido pelo INMETRO e PROCEL es abelece a
+        E iq e a Nacional de Conser ação de Energia ENCE ol n ária o comp lsória Es e ins r men o em como
+        obje i o principal informar o cons midor final b scando ind ir escolhas por prod os mais eficien es
+        Programa Nacional de Conservação de Energia Elé rica PROCEL ins i ído em        e ec ado pela Ele robrás
+        no âmbi o do Programa de Aplicação de Rec rsos do PROCEL PAR PROCEL são direcionados rec rsos para
+        aplicação em proje os q e reali em in es imen os em es dos capaci ação e programas de eficiência energé ica
+        Programa Nacional de Racionalização de Uso de Derivados do Petróleo e do Gás Natural CONPET criado em
+              se principal obje i o é incen i ar o so racional de comb s í eis em se ores como residências comércio
+        ind s ria ranspor es e agropec ária
+        Plano Nacional de Eficiência Energética PNEf indica ações e dire ri es específicas direcionadas à promoção da
+        eficiência energé ica orien ando polí icas p blicas ol adas para essa finalidade nos se ores finais de cons mo
+         ind s ria ranspor es se or p blico saneamen o e c e programas de go erno ais como o PROCEL e o CONPET
+        Programa de Eficiência Energética PEE ANEEL criado a par ir da Lei                   e cond ido pela Agência
+        Nacional de Energia Elé rica ANEEL o PEE es abelece des inação percen al da Recei a Operacional Líq ida
+         ROL da a i idade de dis rib ição de ele ricidade no país para in es imen os em P D e em eficiência energé ica
+        En re esses in es imen os o PEE ANEEL orien a a aplicação de rec rsos para as d as classes com maior cons mo
+        presen es em cada área de concessão
+        Lei da Eficiência Energética                   estabelece índices mínimos de eficiência energética para
+        eq ipamen os comerciali ados no Brasil e em edificações a ser reali ada a par ir de reg lamen ação especifica
+        Es es ní eis mínimos de eficiência energé ica são definidos pelo Comi ê Ges or de Indicadores de Eficiência
+        Energé ica CGIEE coordenado pelo MME e compos o por represen an es de ins i ições go ernamen ais e da
+        sociedade ci il
+        Instrução Normativa SLTI n º           MPOG: orna a E iq e a Nacional de Conser ação de Energia ENCE de
+        eficiência energé ica ní el A obriga ório para edifícios p blicos federais no os e reformados com rec rsos
+        federais para e ercício de a i idade adminis ra i a o pres ação de ser iços p blicos
+        Portaria Interministerial n          es abelece cronograma de implemen ação de índices de desempenho
+        energé ico para lâmpadas incandescen es isando bani las do mercado brasileiro
+
+
+
+
+                                                                   EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                               151
+           PLANO NACIONAL DE ENERGIA
+
+
+Desafios Principais
+    Baixa disponibilidade de informação sobre o potencial e custos das oportunidades de eficiência energética
+    A disponibilidade de dados q an o ao perfil de cons mo final se s sos e po encial de eficiência energé ica e se s
+    c s os e ige informações com gra de es ra ificação em ní el se orial para q e possam pro er ins mos para a
+    a aliação de polí icas e mecanismos de promoção à eficiência energé ica e por an o de s a efe i idade como
+    ins r men o de fomen o à inserção desse rec rso como al erna i a de a endimen o à demanda de energia Isso é
+    f ndamen al para orien ar as áreas de esforço priori árias bem como mapear as barreiras e is en es de modo a
+    delimi ar ações a serem empreendidas para des ra ar o apro ei amen o dos po enciais de eficiência energé icas
+    e is en es no país
+    Coordenação institucional e integração das diferentes iniciativas relacionadas à eficiência energética
+    A implemen ação de polí icas e mecanismos de eficiência energé ica en ol e ma cadeia comple a q e demanda a
+    coordenação en re di ersas polí icas se oriais com obje i os dis in os das polí icas de eficiência energé ica porém
+    correlacionados como por e emplo aq elas ol ados para a a i idade de ranspor es de cargas com sinergia
+    e iden e en re os obje i os de eficiência logís ica e de eficiência energé ica Adicionalmen e há si ações onde se
+    req er a coordenação de polí icas e ações en ol endo as esferas federal es ad al e m nicipal o a ar ic lação en re
+    agen es dis in os ais como o poder p blico cons midores finais de energia e agen es de financiamen o Aspec o
+    rele an e na go ernança do se or de eficiência energé ica refere se ao fa o de q e com a crescen e in egração en re
+    cadeias energé icas de comb s í eis e ele ricidade é necessário q e os programas relacionados a es as fon es
+     ambém sejam in egrados de modo a garan ir a adeq ada coordenação en re as ações e melhor aplicação dos
+    rec rsos financeiros ori ndos de percen ais sobre arifas de energia
+    Criação de cultura de eficiência energética na sociedade
+    Além do desenho de ins r men os se oriais específicos e rans ersais para promoção de eficiência energé ica
+    mecanismos q e incen i em ações de ges ão a i a da demanda por par e dos cons midores são par e impor an e da
+    eq ação de red ção de cons mo de energia ia so eficien e da mesma Nesse sen ido o componen e de ed cação
+    con rib i para q e a ins alação de eq ipamen os eficien es normas e reg lações enham perenidade a ra és do
+    compor amen o de so eficien e de energia por par e dos cons midores finais
+
+
+Recomendações
+    Garantir o levantamento necessário de dados e informações sobre o mercado de eficiência energética
+    Além de reforçar e aperfeiçoar sis emas de cole a de dados e informações e is en es com a ali ação periódica de
+    dados e informações de e se ampliar o alcance de le an amen o dos mesmos de forma a facili ar os es dos e
+    a aliações sobre eficiência energé ica Para isso é f ndamen al asseg rar rec rsos financeiros periódicos para
+    pesq isas de campo como o Balanço de Energia Ú il Pesq isas de Posse e Hábi o em cons midores finais por
+    e emplo Nesse sen ido ações recomendadas incl em i Definir a ali ação periódica de a ali ação de pesq isas
+    de campo den ro da agenda coordenada de ili ação de rec rsos do PAR PROCEL PEE ANEEL e P D ANEEL ii
+    Reali ar adeq ações em reg lamen os desses programas q ando necessário para permi ir esse arranjo iii B scar
+    sinergias com es r ras ins i cionais e is en es como o IBGE de modo a red ir c s os com essas pesq isas
+    Adicionalmen e a maior digi ali ação do se or elé rico em po encial de a men ar a disponibilidade de dados e
+    informações sobre cons mo de energia nos cons midores finais como ambém ampliar as possibilidades de ges ão
+    desse cons mo podendo con rib ir significa i amen e para criar opor nidades para maior eficiência energé ica
+    Compreender a abrangência do impac o da digi ali ação sobre o se or energé ico e os ins r men os q e aj dam a
+    pa imen ar a pene ração de smart devices redes elé ricas in eligen es en re o ros a c s os acessí eis aos
+    cons midores e a raen es para os in es idores é ma e apa impor an e nesse processo
+    Revisar o marco institucional relativo à eficiência energética
+    Na energia elé rica é necessário re isar o modelo no sen ido de incen i ar a par icipação da concessionária de
+    dis rib ição no mercado de eficiência energé ica Ao mesmo empo em q e se ra a de m agen e com maior n mero
+    de informações para iden ificar opor nidades de eficiência energé ica nos cons midores den ro de s a área de
+    concessão o a al modelo de concessão rem nera a a i idade de dis rib ição pela energia cons mida
+    desincen i ando red ções de cons mo já q e es as afe am a recei a da concessão Dessa forma em ar ic lação com
+    a ANEEL é necessário reali ar diagnós ico de al erna i as para re isão do a al modelo de rem neração de a i os da
+    dis rib idora isando config rações q e incen i em proje os de eficiência energé ica em s a área de concessão No
+
+
+                                                                   EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                 152
+                                                                          PLANO NACIONAL DE ENERGIA
+
+se or energé ico como m odo endo em is a a crescen e in egração de cadeias energé icas ele ricidade e
+comb s í eis e a necessidade de coordenação se orial as seg in es ações são recomendadas i reali ar diagnós ico
+da a al go ernança do se or de eficiência energé ica e s a adeq ação endo em is a os desafios e con e o
+ins i cional f ros ii a aliar a in egração de programas como CONPET e PROCEL bem como o ros programas
+oficiais iii es abelecer go ernança q e garan a a coordenação en re di ersas polí icas se oriais ranspor es C T I
+ed cação meio ambien e emprego ind s ria e c i aperfeiçoar mecanismos e is en es e in rod ir no os de
+na re a rans ersal padrões mínimos e e iq e agem leilões de eficiência energé ica mercado de ESCOs e c
+es abelecer e p blicar agenda de longo pra o de aplicação de rec rsos de programas como por e emplo PROCEL e
+PEE ANEEL porém não res ri o a esses em m con e o de maior coordenação ins i cional e in egração das
+inicia i as de eficiência energé ica e i reforçar a a ação do MME na coordenação se orial de polí icas ol adas ao
+fomen o à eficiência energé ica
+Fomentar ações de informação e educação sobre a contribuição da eficiência energética no País
+A red ção de assime rias de informação q an o ao desempenho e impor ância do se or de eficiência energé ica no
+País em as seg in es ações recomendadas i reali ar a a aliação de res l ados his óricos de programas de eficiência
+energé ica ii implan ação de por al de eficiência energé ica q e permi a is ali ação abrangen e des e se or iii
+in rod ção de emen as de eficiência energé ica em odos os ní eis de ed cação em prof ndidade aderen e com
+cada c rso i reali ação de campanhas ed ca i as periódicas A di lgação de res l ados his óricos ob idos de ido
+a programas igen es bem como a promoção de deba e de no as propos as de mecanismos con rib i para ra er
+ ransparências aos esforços já reali ados compar ilha res l ados de desempenho e poss i po encial de engajamen o
+da sociedade alimen ando o processo de planejamen o energé ico ornando a par ícipe do mesmo
+
+
+
+
+                                                              EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                           153
+PLANO NACIONAL DE ENERGIA
+                            Mapa do Caminho Efici ncia Energ tica
+                                                               EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                154
+                                                                              PLANO NACIONAL DE ENERGIA
+
+
+
+      Tec              l gia de A                            a e a e
+As ecnologias de arma enamen o de energia a iliam no preenchimen o das lac nas emporais e geográficas en re a
+ofer a e a demanda de energia elé rica Podem ser classificadas em f nção de s a na re a como mecânicas sinas
+hidrelé ricas re ersí eis UHR ar comprimido e olan es de inércia q ímicas hidrogênio e gás na ral sin é ico
+ele roq ímicas ba erias elé ricas s percapaci ores e s percond ores magné icos o érmicas ar liq efei o bombas
+de calor e sais f ndidos De acordo com s as aplicações são capa es de pres ar ser iços à rede de forma cen rali ada o
+dis rib ída com ariações na capacidade e na elocidade de carga e descarga
+
+Os sis emas de arma enamen o poss em m l iplas f ncionalidades podendo ser ili ados em conj n o com os
+mecanismos de geração compensando por e emplo os efei os da in ermi ência de fon es reno á eis não despachá eis
+na geração global do Sis ema Elé rico o com as ins alações de dis rib ição e ransmissão conferindo melhor ges ão
+dos a i os da rede além disso podem ser ili ados para a pres ação de ser iços ancilares para o fornecimen o de
+po ência elé rica sob demanda a men ando a capacidade do Sis ema Elé rico e a ando como reser a opera i a do
+sis ema podem a ar como ser iços de backup em caso de blackout fornecimen o de energia elé rica em mo ores
+elé ricos para mo imen ação de eíc los le es o pesados o ainda para a men ar o a ocons mo da Geração
+Dis rib ída GD en re o ros
+
+Embora as sol ções de arma enamen o não agreg em energia firme elas podem ofer ar po ência em momen os de
+maior necessidade para an o precisam cons mir ele ricidade a fim de es arem disponí eis nos momen os em q e são
+e igidas Os principais a rib os req eridos dos sis emas de arma enamen o são a al a disponibilidade e a fle ibilidade
+Na ili ação j n o com a GD as ecnologias de arma enamen o em especial as ba erias podem red ir a injeção do
+e cesso de ele ricidade na rede elé rica a men ando o a ocons mo e o percen al de sim l aneidade Além disso
+es as sol ções podem a iliar a deslocar o cons mo de ele ricidade da rede de acordo com as necessidades do Sis ema
+Elé rico e do cons midor desde q e sinais arifários sejam eficien es O ra al erna i a es á relacionada à s bs i ição
+do so de mo ogeradores a diesel nos horários de pon a para cons midores ind s riais e comerciais a endidos em média
+e al a ensão no Sis ema Elé rico apesar de se c s o hoje ainda ser m i o s perior se comparado aos mo ogeradores
+Além das an agens econômicas a s bs i ição da geração a diesel ambém ra o ros impor an es ganhos de na re as
+di ersas ais como a red ção do r ído a eliminação da e apa de logís ica de ranspor e des e comb s í el para a garan ia
+do con ín o abas ecimen o s jei a a al erações no preço e a q eda na emissão de pol en es aj dando a descarboni ar
+o sis ema
+
+Uma perspec i a para a aplicação das ecnologias de arma enamen o em m país de dimensões con inen ais como o
+Brasil é a s a ili ação combinada com fon es reno á eis de geração ariá el e não con rolá el no se or r ral e em
+regiões remo as q e incl em com nidades isoladas não in erligadas ao SIN ilhas e regiões de difícil acesso Com a
+aplicação do concei o de microgrids conec ados à rede os sis emas de arma enamen o ambém podem ser ir de backup
+em caso de descone ão da rede principal proporcionado a onomia e independência a es as regiões O prognós ico de
+desen ol imen o de ma eriais cada e mais le es e rob s os em ermos de capacidade energé ica red ções e pressi as
+nos c s os da cadeia de prod ção e a necessidade de descarboni ação da ma ri energé ica abrirão espaço para alg ns
+se ores e sos como o de cocção e clima i ação sejam a endidos no f ro por ecnologias de arma enamen o de forma
+disseminada
+
+Adicionalmen e a disseminação de medidores in eligen es é f ndamen al para permi ir a in erface das ecnologias de
+arma enamen o com a rede elé rica e demais disposi i os en iando e recebendo sinais a odo ins an e q e permi irão
+gerenciar de forma eficien e esses rec rsos e fornecer dados gran lares dos se s respec i os sos a cada ins an e para
+os agen es do mercado in eressados em especial ins i ições de planejamen o reg lação e operação É impor an e
+des acar q e os medidores in eligen es es arão in egrados a grandes bancos de dados big da a com processamen o em
+ empo real smart grids Cabe mencionar ambém q e aspec os de seg rança de rede e pri acidade de em ser
+considerados d ran e o processo de ins alação e operação des a classe de medidores para e i ar problemas des a
+na re a
+
+
+
+
+                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                              155
+            PLANO NACIONAL DE ENERGIA
+
+Por fim é impor an e ressal ar q e a iabilidade das sol ções de arma enamen o depende das aplicações propos as das
+reg lamen ações e is en es e dos se s mecanismos locacionais e emporais de rem neração
+
+Perspectivas Tecnológicas
+
+As formas de arma enamen o q e erão impac o efe i o na dis rib ição de energia elé rica serão aq elas q e êm
+dinâmica rápida e fle ibilidade de operação como olan es de inércia Usinas Hidrelé ricas Re ersí eis UHR
+arma enamen o de ar comprimido Compressed Air Energ S orage S s ems CAES e as ba erias Es as l imas se
+apresen am como a melhor opção para árias aplicações de ido à por abilidade escalabilidade e elocidade de a ação
+podendo ser ins aladas em pra icamen e q alq er pon o da rede incl si e no in erior da ins alação do cons midor
+ INT MCTIC
+
+Em relação à ma ridade comercial dessas ecnologias de arma enamen o de energia as UHR o arma enamen o de
+ág a o arma enamen o de energia érmica s b errânea e os aq ecedores de ág a q en e residenciais com
+arma enamen o es ão a almen e em s a fase de comerciali ação classificados com menor e igência de capi al e risco
+de ecnologia
+
+Dessas ecnologias a UHR é a mais mad ra compreendendo mais de       da capacidade ins alada global de ecnologias
+de arma enamen o de energia a aliadas em mais de     GW LANDRY e GAGNON            O arma enamen o de energia
+de ar comprimido CAES é considerado pró imo ao final da fase de demons ração e implan ação e por an o per o da
+plena comerciali ação DECOURT e DEBARRE        ap d LANDRY e GAGNON
+
+No Brasil o so de sis emas de arma enamen o de energia ainda é incipien e com proje os de pesq isa cond idos en re
+concessionárias ins i os de pesq isa e a academia O desen ol imen o e implemen ação de ecnologias de
+arma enamen o de energia de grande por e req er m esforço conj n o de P D além de ações reg la órias e a aplicação
+de polí icas ind s riais para desen ol er o mercado INT MCTI
+
+CGEE        apresen a ma ordem de prioridade das ro as ecnológicas para os in es imen os em P D no Brasil le ando
+se em con a a necessidade do desen ol imen o de ba erias de al a densidade de energia com ele adas a as de carga
+ carregamen o rápido e descarga capacidade de a ender a ele ados picos de demanda e longa ida il com bai a
+perda de capacidade ao longo da ida il e ili ação de ma eriais iner es o de bai a agressi idade ao meio ambien e
+A Tabela mos ra a s ges ão de prioridade para in es imen os de P D em ecnologias de arma enamen o de energia
+
+       Ta     a 9. R a            a                         P&D                a       a   a   a               a
+
+        P         a         R aT             a
+
+              1             BMS    Battery Management Systems
+              2             Baterias
+              3             Bombeamento Reverso
+              4             Supercapacitores
+              5             Armazenamento energ tico em forma de gás
+              6             Volante de in rcia
+              7             Armazenamento t rmico com e sem transforma     o de fase
+              8             Termoqu micos (reatores)
+              9             CAES - armazenamento de energia de ar comprimido
+             10             LAES - armazenamento de energia de ar liquefeito
+             11             Supermagnetos
+
+Fonte: CGEE (2018).
+
+
+
+
+                                                                EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                            156
+                                                                            PLANO NACIONAL DE ENERGIA
+
+Desafios Principais:
+    Preparar se para uma matriz energética com grande percentual de geração variável não controlável
+     A endência é q e o m ndo no séc lo XXI enha q e lidar com a grande pene ração das fon es solar e eólica q e
+     in rod em maior ariabilidade e menor pre isibilidade na geração elé rica global O Brasil ambém erá q e s perar
+     esse desafio o imi ando a operação da s a ma ri energé ica e is en e com no os in es imen os necessários para
+     garan ir a adeq abilidade de s primen o A di ersificação da ma ri elé rica nacional req ererá sis emas de
+     arma enamen o de energia in egrados de forma harmônica para mi igar os efei os ca sados pela in ermi ência das
+     fon es reno á eis não despachá eis e para garan ir a q alidade do fornecimen o de energia elé rica em grandes
+     escalas de modo seg ro eficien e e econômico
+
+Análise dos Exercícios Quantitativos
+
+O mercado po encial para ecnologias de arma enamen o es á con emplado na e pansão da chamada po ência
+complemen ar no modelo No en an o como o arma enamen o config ra se ma carga para o sis ema pois disponibili a
+menos energia q e recebe independen emen e da ecnologia ili ada seria necessária ma represen ação mais
+de alhada das ecnologias com se s pra os de abas ecimen o e disponibili ação da carga e s as c r as de e ol ção de
+c s os em desagregação maior do q e o escopo des e es do
+
+
+Recomendações:
+    Mudanças na contabilização da garantia física de usinas hidrelétricas reversíveis
+    Como a con rib ição de ma UHR em ermos de energia é em média nega i a não é possí el a rib ir ma garan ia
+    física seg indo a me odologia a al aplicada às hidrelé ricas con encionais
+
+     Regulamentação do uso de sistemas de armazenamento junto à geração
+     A combinação de ba erias com geração eólica e fo o ol aica incl si e híbridas pode red ir os efei os da
+      ariabilidade da prod ção e permi ir melhor so da rede
+
+     Adequação dos modelos de planejamento programação e despacho
+     A represen ação adeq ada dos sis emas de arma enamen o nos modelos de planejamen o programação e
+     despacho é essencial para a sol ção o imi ada do Sis ema Elé rico Um impor an e ópico nesse ema é a menor
+     discre i ação horária dos modelos de planejamen o fa endo com q e a aloração dessa ecnologia seja melhor
+     reali ada
+
+
+
+
+                                                               EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                            15
+PLANO NACIONAL DE ENERGIA
+                            Mapa do Caminho Tecnologias de Armazenamento
+                                                                    EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                     15
+                                                                                  PLANO NACIONAL DE ENERGIA
+
+
+
+      Ge a                     Di               ib da
+No Brasil o ins r men o q e iabili o a cone ão de peq enos e médios geradores ao sis ema de dis rib ição foi a
+Resol ção Norma i a REN n               da ANEEL q e ins i i o modelo de net metering no País Es e reg lamen o
+crio as fig ras do micro e do minigerador dis rib ído MMGD Em              o reg lamen o foi aprimorado de modo a
+ ornar o processo de cone ão mais célere e ampliar o acesso à geração dis rib ída para m n mero maior de nidades
+cons midoras A almen e a resol ção permi e a cone ão de geradores de a é MW na rede de dis rib ição a par ir de
+fon es reno á eis de energia o cogeração q alificada
+
+A q alidade dos rec rsos energé icos nacionais as ele adas arifas finais de ele ricidade e o modelo de compensação de
+crédi os e remamen e fa orá el ornaram o in es imen o de geração própria bas an e ren á el no Brasil
+Adicionalmen e alg ns modelos de negócios ino adores como o de al g el de sis emas e coopera i as em conj n o
+com o lançamen o de alg mas linhas de financiamen o específicas êm con rib ído para criar m ambien e fa orá el para
+o desen ol imen o da geração dis rib ída GD no País Isso le o não apenas cons midores residenciais mas ambém
+grandes redes arejis as bancos e ind s rias a in es irem em sis emas de MMGD locais e remo os
+
+De fa o a modalidade de micro e minigeração dis rib ída MMGD cresce e não se pode mais di er q e represen a m
+mercado peq eno no País Em j nho de        a marca de GW foi a ingida s perando as e pec a i as q e o se or inha
+para a modalidade
+
+No en an o o modelo de net metering em conj n o com o so de arifas monômias ambém ra m problema para o
+eq ilíbrio das arifas de energia elé rica A j s ifica i a é a de q e a dis rib idora em c s os fi os e ariá eis emb idos
+na s a arifa e q e o gerador ao red ir s a con a dei a de con rib ir com as d as parcelas embora não red a os dois
+c s os Logo os c s os fi os de em ser cober os pelos demais cons midores a ra és de a men os na arifa Por o ro
+lado q ando posicionada em l gares adeq ados a GD pode red ir perdas de energia e ali iar a carga das redes de
+ ransmissão e dis rib ição pos ergando no os in es imen os de reforço Por an o o desafio para os pró imos anos é
+criar condições q e es im lem a dif são da GD nos locais q e ragam maior alor ao sis ema e q e ao mesmo empo não
+onerem o ros cons midores e q e não prej diq em as a i idades da dis rib idora f ndamen al para o imi ar o
+f ncionamen o dos REDs
+
+Le ando se em con a a re isão do mecanismo de compensação para MMGD no início da década de        com aplicação
+de arifa binômia para no os micro e minigeradores bem como de erminan es econômicos como o crescimen o da renda
+das famílias e a perspec i a de q eda dos c s os das ecnologias a GD alcançaria m alor en re   GW a     GW em
+      Tabela      o q e represen aria m alor en re     a   da carga o al
+
+
+                                   Ta      a 10. P              MMGD                       2050
+                                            2030                          2040                              2050
+         I    a                                    Desafio da                    Desafio da                        Desafio da
+                                Estagna     o                   Estagna   o                       Estagna   o
+                                                   Expans o                      Expans o                          Expans o
+  Pot ncia Instalada (MW)          3.180             13.669       5.525           27.728            8.395           49.888
+Energia Gerada (MWm dio)           1.146             2.720        2.092            5.729            3.664           10.452
+      % da Carga Total              1,6               2,5          2,8              3,9              4,8              5,6
+
+
+Basicamen e o perfil ecnológico seg iria concen rado na solar fo o ol aica represen ando po co mais de           da
+capacidade ins alada no fim do hori on e por con a da s a mod laridade c s o decrescen e e dif são da ecnologia
+en re a sociedade No en an o principalmen e a ra és do modelo de a ocons mo remo o e geração compar ilhada se
+en erga grande po encial para a geração eólica ermelé rica à biomassa e hidrelé rica São fon es q e podem apresen ar
+c s os menores do q e a fo o ol aica e por an o ganhar espaço da fon e solar Fig ra
+
+
+
+                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                    15
+           PLANO NACIONAL DE ENERGIA
+
+            Desafio da Expansão                                            Estagnação
+
+     Capacidade Ins alada em                                      Capacidade Ins alada em
+
+
+
+
+                                              Fo o ol aica
+                                              Eólica
+         Energia Gerada em                    Termelé rica           Energia Gerada em
+                                              CGH
+
+
+
+
+                             Figura 58 Composi     o tecnol gica da matriz de MMGD
+
+
+Desafios Principais:
+    Endereçar a questão do modelo de compensação líquida integral com tarifas volumétricas
+     Considera se q e no longo pra o o modelo de compensação líq ida in egral com arifas ol mé ricas não é
+     s s en á el endo q e ser re is o em alg m momen o Adicionalmen e apesar da impor ância da re isão da REN
+          esse processo resol e apenas par e do problema de ransferência de c s os en re os cons midores A simples
+     m dança do modelo de compensação não é s ficien e para represen ar o q an o o cons midor e ige em capacidade
+     da rede e o q an o é realmen e red ido com a ins alação do sis ema de geração
+
+
+
+
+                                                             EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                         160
+                                                                             PLANO NACIONAL DE ENERGIA
+
+Análise dos Exercícios Quantitativos
+
+De modo a er ma melhor compreensão em relação ao deslocamen o da GD sobre a e pansão cen rali ada foram fei os
+dois e ercícios em comparação ao caso com e pansão das hidrelé ricas sem ili ação do po encial em áreas pro egidas
+ ma em q e a capacidade ins alada da GD é     menor em        e o ra com e pansão       maior em
+
+Nos e ercícios propos os fica claro q e as fon es com maior ariação em ermos de capacidade ins alada em        são a
+eólica e solar fo o ol aica em respos a a maior o menor e pansão de GD Além disso em f nção da diferença nos fa ores
+de capacidade a e pansão da geração cen rali ada o al em ermos de capacidade não s bs i i na mesma ra ão a
+e pansão de GD Em o ras pala ras a capacidade ins alada o al do sis ema é menor maior q ando a e pansão de GD
+é menor maior para a endimen o de ma de erminada q an idade de energia demanda Fig ras e
+
+
+
+
+                                                                                      Variação na Capacidade
+                                                                                          Instalada GW
+                                                                                          GD
+                                                                                        Demais
+                                                                                         To al
+
+          Figura 59 Acr scimo de capacidade de gera     o centralizada no caso de menor expans o de GD
+
+
+
+
+                                                                                    Variação na Capacidade
+                                                                                        Instalada GW
+                                                                                        GD
+                                                                                      Demais
+                                                                                       To al
+                      Figura 60 Decr scimo de capacidade no caso de maior expans o de GD
+
+
+
+                                                              EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                          161
+          PLANO NACIONAL DE ENERGIA
+
+Recomendações:
+
+Além das recomendações gerais para a inserção s s en á el das RED seg em as recomendações para GD
+
+    Estabelecer transição de modelo de compensação integral para modelo com correta sinalização dos custos associados
+    à expansão da GD
+     A adeq ada cobrança pelo so da rede dos micro e minigeradores passa pela corre a sinali ação de c s os
+     associados à e pansão da GD em s bs i ição ao modelo de compensação in egral com cobrança ol mé rica Além
+     disso se por m lado o aj s e do modelo de compensação de e red ir a a ra i idade financeira do in es imen o
+     para os geradores por o ro lado a rem neração rela i a ao alor locacional e demais ser iços ancilares podem
+     mais do q e compensar al mo imen o Por fim a enda de e ceden es do gerador dis rib ído no mercado li re a
+     en rada do preço horário a possibilidade de compe ição no arejo de ele ricidade a par icipação em mercados de
+     ser iços ancilares por e emplo rariam m no o cenário para a e pansão da geração dis rib ída no se or elé rico
+     brasileiro
+
+
+
+
+                                                              EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                            162
+                                              PLANO NACIONAL DE ENERGIA
+Mapa do Caminho Gera   o Distribu da
+                                       EMPRESA DE PESQUISA ENERGÉTICA
+                                                                          163
+

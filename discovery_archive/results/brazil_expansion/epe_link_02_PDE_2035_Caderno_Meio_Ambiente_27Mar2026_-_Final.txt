@@ -1,0 +1,605 @@
+PDE 2035
+
+
+
+Meio Ambiente e Energia
+
+Março 2026
+PDE 2035 | Estudos do Plano Decenal de Expansão de Energia 2035
+Caderno de Meio Ambiente e Energia
+
+
+
+
+Ministro de Estado                                                        Presidente
+Alexandre Silveira de Oliveira                                            Thiago Guilherme Ferreira Prado
+Secretário Executivo                                                      Diretor de Estudos Econômico-Energéticos e
+Gustavo Cerqueira Ataíde                                                  Ambientais
+                                                                          Thiago Ivanoski Teixeira
+Secretário Nacional de Energia Elétrica
+João Daniel de Andrade Cascalho                                           Diretor de Estudos de Energia Elétrica
+                                                                          Reinaldo da Cruz Garcia
+Secretário Nacional de Geologia, Mineração e Transformação
+Mineral                                                                   Diretora de Estudos do Petróleo, Gás e
+Ana Paula Lima Vieira Bittencourt                                         Biocombustíveis
+                                                                          Heloisa Borges Bastos Esteves
+Secretário Nacional de Petróleo, Gás Natural e
+Biocombustíveis                                                           Diretor de Gestão Corporativa
+Renato Cabral Dias Dutra                                                  Carlos Eduardo Cabral Carvalho
+Secretária Nacional de Transição Energética e Planejamento
+Substituta
+Lorena Melo Silva Perim
+                                                              www.epe.gov.br
+
+
+
+
+www.mme.gov.br                                                            www.epe.gov.br
+Composição dos cargos em 11 de fevereiro de 2026
+
+Rio de Janeiro, 2026
+Foto da capa: Ana Dantas
+PDE 2035 | Estudos do Plano Decenal de Expansão de Energia 2035
+Caderno de Meio Ambiente e Energia
+
+EMPRESA DE PESQUISA ENERGÉTICA - EPE
+
+Coordenação Executiva                  Coordenação Técnica
+Thiago Ivanoski Teixeira               Elisângela Medeiros de Almeida
+                                       Glauce Maria Lieggio Botelho
+                                       Hermani de Moraes Vieira
+
+Autores
+Superintendência de Meio Ambiente
+
+Ana Dantas Mendez de Mattos
+Cristiane Moutinho Coelho
+Guilherme de Paula Salgado
+Hermani de Moraes Vieira
+PDE 2035
+
+
+Valor Público
+Os estudos do Plano Decenal de Expansão de Energia (PDE) orientam a formulação de políticas
+públicas, ajudam a guiar as decisões de diversas partes interessadas, como governos, empresas
+e a sociedade civil, e contribuem para a segurança energética do País.
+Este caderno fornece informações relevantes sobre os principais aspectos socioambientais da
+expansão energética no horizonte decenal trazendo transparência ao processo de planejamento
+energético e reduzindo a assimetria de informação por meio da apresentação de dados e
+análises técnicas que auxiliam os debates acerca do tema.
+
+
+
+
+                                                                                                4
+SUMÁRIO
+
+
+▪ Panorama socioambiental da expansão
+   ▪ Análise de emissões de gases de efeito estufa
+   ▪ Expansão energética e temas socioambientais
+▪ Desafios socioambientais estratégicos
+▪ Oportunidades socioambientais estratégicas
+PDE 2035
+                MITIGAÇÃO DAS EMISSÕES DE GEE DO SETOR ENERGÉTICO
+                Ações de redução ou remoção das emissões de gases de efeito
+                    estufa para evitar ou minimizar as alterações do clima
+
+
+
+                                                   ADAPTAÇÃO DO SETOR ENERGÉTICO À MUDANÇA DO CLIMA
+                                                    Ações para reduzir e/ou absorver os efeitos das alterações do
+                                                     clima, tendo em vista as vulnerabilidades e a resiliência do
+                                                                              sistema.
+
+
+                                                                                            TRANSIÇÃO ENERGÉTICA JUSTA E INCLUSIVA
+                                                                                           Uma transição energética que contribua para o
+                                                                                          desenvolvimento social e econômico com foco na
+                                                                                                    redução das desigualdades.
+
+
+
+Para a construção da trajetória energética neste ciclo do PDE, se destacaram as discussões associadas à transição energética justa e inclusiva e
+                                                            às mudanças climáticas.
+
+
+                                                                                                                                                   7
+                                                                                                            Estratégia Nacional de Mitigação
+Ano base                                                                            Aprovação do Plano       Planos Setoriais de Mitigação
+                             Acordo de                  4ª atualização
+ da NDC                        Paris                          da                          Clima             Estratégia Nacional de Adaptação
+brasileira                 NDC brasileira               NDC brasileira                  pelo CIM*            Planos Setoriais de Adaptação
+
+               2015                            2021                        2024                        2025               2030                 2050
+
+2005                            2015                          2024                        2025
+
+                   Agenda                                                                              COP 30           Emissão
+                                                                         Relatório do
+                    2030                                                                               Belém           líquida de
+                                                                          Inventário                                                          Net zero
+                                                                                                                      1,2 GtCO2eq
+                                         Compromisso Global                Nacional
+             Energia acessível e limpa
+                                                                          1990-2022                                       - 53%
+                                           das reduções de
+                 Ação contra mudança                                                                                     2005-2030
+                                               metano
+                 global do clima
+
+                                                                                                               * Comitê Interministerial sobre Mudança do Clima
+
+
+     As políticas climáticas e os compromissos assumidos pelo Brasil, como o alcance dos objetivos de desenvolvimento sustentável, servem como
+                                                     base para a expansão energética brasileira.
+
+
+                                                                                                                                                             8
+            COP da Amazônia (Belém – novembro/2025)                                        Mercado de Carbono no Brasil
+
+    DOCUMENTO FINAL                                                         ▪   Estabelecimento do Sistema Brasileiro de Comércio de
+    ▪   Iniciativas para fortalecer as NDCs.                                    Emissões de Gases de Efeito Estufa (SBCE) - Lei n.
+                                                                                15.042/2024.
+    ▪   Sinalização política para triplicar os recursos para
+        adaptação até 2035.                                                 ▪   Mecanismo que contribui para cumprir as metas
+                                                                                climáticas e demais acordos assumidos pelo País.
+    ▪   Transição justa voltada para as pessoas e com foco em
+        populações vulnerabilizadas.                                        ▪   Ambiente regulado submetido ao regime de limitação das
+                                                                                emissões de GEE e de comercialização de ativos
+    INICIATIVAS BRASILEIRAS
+                                                                                representativos de emissão, redução de emissão ou
+    ▪   Compromisso de Belém pelos Combustíveis Sustentáveis.                   remoção de GEE no País.
+    ▪   Coalizão Aberta para Mercados Regulados de Carbono.                 ▪   Implementação gradual, em cinco fases, a começar pela
+    ▪   Fundo de Florestas Tropicais para Sempre (FFTS).                        regulamentação da Lei.
+    ▪   Elaboração do mapa do caminho para reduzir                          ▪   O SBCE favorece uma matriz energética ainda mais
+        gradativamente a dependência de combustíveis fósseis no                 renovável, associada a tecnologias de compensação e
+        País.                                                                   mitigação de emissões.
+
+
+
+
+As iniciativas encampadas pelo Brasil na COP 30 somadas à regulação do mercado de carbono brasileiro apontam para uma transição energética com
+                                                               fontes renováveis.
+
+
+                                                                                                                                                 9
+  ▪   O setor de Energia respondeu por apenas 21% das emissões líquidas brasileiras totais em 2022 (MCTI, 2024).
+  ▪   As emissões brasileiras per capita e a intensidade de carbono na produção e no uso de energia são baixas comparativamente a outros países.
+  ▪   A intensidade de carbono na produção e no uso da energia representa quanto se emite para produzir uma unidade energética (tep). Esse
+      indicador permite avaliar a eficiência na produção e no uso da energia em relação à emissão de carbono.
+
+        Emissões per capita na produção e no uso de                                     Intensidade de carbono na produção e no uso
+        energia (tCO2eq/hab)                                                            de energia (tCO2eq/tep)
+        Fonte: EPE, 2025 e IEA, 2025.                                                   Fonte: EPE, 2025 e IEA, 2025.
+
+
+
+
+O setor de energia brasileiro se destaca, mundialmente, por possuir uma matriz energética de baixa emissão de carbono. Em 2022, as emissões do setor
+                                           de energia responderam por apenas 21% das emissões brasileiras.
+
+
+                                                                                                                                                   10
+Evolução da participação setorial nas emissões de GEE na produção e                       Ferramenta Emissões de GEE – PDE 2035
+no uso de energia
+Fonte: Elaboração EPE.                                                            Os dados da projeção de emissões de GEE estão disponíveis
+                                                                                para download na ferramenta “Emissões de GEE – PDE 2035”:
+                                                                                DashboardGEE. Metodologia de cálculo: Informativo Técnico
+                                                                                Metodologia de Cálculo de Emissões de GEE
+                                                    4%
+                                                    6%
+                                                    6%
+                         4%
+                         5%
+                                                    7%                          Ao longo do horizonte decenal...
+                         6%                         10
+                         6%                         %
+                                                                                ▪   O total de emissões é crescente em todos os setores de
+                         8%
+                                                    18
+                                                                                    produção e uso de energia, refletindo a perspectiva de
+                         17                         %                               crescimento econômico do País.
+                         %
+                                                                                ▪   O crescimento da economia e de investimentos em
+                                                                                    infraestrutura estão vinculados a um aumento na demanda
+                                                         67%
+                         53                         50                              e oferta por energia.
+                         %                          %
+                                                                                ▪   Os setores de transporte e indústria continuam sendo os
+                                                                                    principais emissores. Eles mantêm sua participação e
+                                                                                    somam 67% do total das emissões em 2035.
+
+
+
+    As emissões associadas à produção e ao uso de energia crescem no horizonte decenal refletindo a perspectiva de crescimento econômico.
+
+
+
+                                                                                                                                              11
+ Evolução das emissões de GEE relacionadas à produção e ao uso de
+ energia                                                                          Ao longo do horizonte decenal, destacam-se:
+ Fonte: Elaboração EPE.                                                           ▪   O setor de transportes continua sendo o maior emissor, porém
+                                                                                      apresenta uma variação baixa (9%), refletindo:
+                                                                                        ✓ Substituição de combustíveis por renováveis, como
+                                                                                          etanol, biodiesel e SAFs;
+                                                                                        ✓ Ganhos em eficiência de motorização e sistêmica;
+                                                                                        ✓ Inserção de veículos elétricos.
+                                                                                  ▪   O setor energético tem variação de 31%, refletindo maior
+                                                                                      demanda e consumo associados à exploração, produção e
+                                                                                      refino de petróleo e gás.
+                                                                                  ▪   O SIN segue com a maior variação no decênio (119%), em
+                                                                                      função da entrada de UTEs a gás natural. Ainda assim, o SIN
+                                                                                      representa apenas 6% das emissões totais do setor em 2035,
+                                                                                      graças à alta participação de fontes renováveis.
+                                                                                  ▪   Os Sistemas Isolados têm uma variação negativa (44%), por
+ Nota: O setor elétrico é composto por autoprodução, SIN e sistemas isolados.
+                                                                                      conta da interligação Manaus-Boa Vista, dentre outras ações.
+
+
+
+O setor de transportes continua sendo o maior emissor do setor de energia brasileiro. Entretanto, destaca-se que sua variação percentual no decênio é
+                              baixa devido à substituição de combustíveis e tecnologias, além de ganhos em eficiência.
+
+
+                                                                                                                                                     12
+                                       Nota Técnica Análise Socioambiental
+                                        das fontes energéticas do PDE 2035
+                                        Mais informações sobre a análise
+                                      socioambiental do PDE 2035 podem ser
+                                      encontradas na Nota Técnica Análise
+                                      Socioambiental das fontes energéticas
+Norte: destacam-se as UTEs            do PDE 2035: Análise socioambiental
+renováveis e as UTEs a gás            das fontes energéticas do PDE 2035
+natural
+
+                                   Nordeste: destacam-se as
+                                   fotovoltaicas e as eólicas,
+                                   além das linhas de
+                                   transmissão para escoamento
+
+Centro-Oeste: evidenciam-se as
+usinas de etanol e as
+hidrelétricas (PCHs e CGHs)
+                                   Sudeste: ressaltam-se a
+                                   infraestrutura de petróleo e gás
+                                   natural, as fotovoltaicas e as
+                                   linhas de transmissão
+Sul: sobressaem-se as
+hidrelétricas (PCHs e CGHs) e as
+linhas de transmissão planejadas
+
+
+
+                                                                          13
+Sete temas socioambientais sintetizam as principais interferências socioambientais da expansão prevista no PDE 2035, a partir das
+                                                 sensibilidades de cada região.
+
+  Tema socioambiental                                                             Justificativa
+
+                                 Compreende a perda de indivíduos e habitats naturais e impactos em ecossistemas e em suas funções.
+      Biodiversidade
+                                 Retrata também complexidades observadas no processo de licenciamento ambiental.
+
+
+      Recursos hídricos          Representa possíveis conflitos pelo uso dos recursos hídricos.
+
+                                 Retrata potenciais conflitos de uso e ocupação do solo. Também abarca interferências nos modos de vida de
+      Organização territorial    comunidades locais e decorrentes de reassentamentos, atração populacional e pressão sobre infraestrutura
+                                 local, equipamentos e serviços.
+
+      Paisagem                   Refere-se ao impacto visual em paisagens naturais e urbanas.
+
+
+                                 Vinculado à diversidade étnica, à questão territorial e à necessidade de gestão dos conflitos pelos recursos.
+      Povos e terras indígenas
+                                 Somam-se os desafios dos processos de licenciamento ambiental e de consulta prévia, livre e informada.
+
+
+      Qualidade do ar            Relacionado à emissão de poluentes atmosféricos na geração de energia elétrica.
+
+
+                                 Reflete a importância da gestão dos resíduos dos processos para geração de energia elétrica e produção de
+      Resíduos
+                                 combustíveis.
+
+
+                                                                                                                                                 14
+ Regiões                           Centro-                     Regiões                          Centro-
+                Norte   Nordeste             Sudeste   Sul                   Norte   Nordeste             Sudeste   Sul
+ Fontes                            Oeste                       Fontes                           Oeste
+                                                                E&P de
+   UHEs                    -                                                                      -                 -
+                                                             petróleo e GN
+
+                                                              Refinarias,
+PCHs e CGHs                -
+                                                               UPGNs e
+                                                                               -                  -
+                                                             terminais de
+UTEs fósseis                                                     GNL
+(gás natural)
+                                                              Gasodutos        -                      -
+UTE nuclear       -        -         -                  -
+                                                                Etanol
+   UTEs
+                           -
+renováveis
+                                                               Biodiesel                -                   -
+   Eólica         -                  -         -        -
+                                                               Biometano       -
+    Solar
+                  -                                    -
+fotovoltaica
+
+Transmissão
+
+
+
+
+                                                                                                                          15
+      Sensibilidade em função da                                   Cumulatividade das
+     concentração de populações                                    interferências associadas às
+                      indígenas.                                   eólicas, fotovoltaicas e linhas de
+  O tema povos e terras indígenas                                  transmissão, especialmente em
+                      se destaca.                                  habitats terrestres.
+                                                                   O tema que se destaca é
+                                                                   biodiversidade.
+       Sensibilidade por conta da
+                 concentração de
+   empreendimentos hidrelétricos
+         existentes e planejados.                                  Região com grande e diversa
+        O tema que se evidencia é                                  expansão prevista. Com exceção
+                 biodiversidade.                   *               de eólicas e terminais de GNL, há
+                                                                   todos os tipos de projetos.
+                                                                   Sensibilidade pela concentração
+                                                                   de empreendimentos e pelos
+Região em que sobressaem UHEs,
+                                                                   conflitos existentes, sobretudo de
+             PCHs e CGHs e LTs.
+                                                                   uso da água.
+Sensibilidade em função de efeitos
+                                                                   O tema recursos hídricos se
+          cumulativos e sinérgicos
+                                                                   sobressai.
+associados à fragmentação de rios
+    e à interferência na vegetação
+                            nativa.
+O tema biodiversidade se destaca.
+                                      UHE*- somente modernização
+
+
+
+                                                                                                 16
+PDE 2035
+                                                                      Adaptação do setor
+               Mitigação das emissões                                                                                        Transição energética
+                                                                    energético à mudança do
+                 do setor energético                                                                                           justa e inclusiva
+                                                                             clima
+
+
+▪   O setor de energia brasileiro possui             ▪   A mudança do clima, gradual e                     ▪   A transição energética deve contribuir
+    elevada participação de fontes                       extrema, causa impactos na oferta, na                 para o desenvolvimento sustentável
+    renováveis na matriz energética.                     infraestrutura, nos serviços e no                     com     foco    na    redução     das
+▪   Dessa forma, a mitigação das                         sistema energético como um todo.                      desigualdades socioeconômicas.
+    emissões do setor exige a busca por              ▪   O setor elétrico brasileiro possui                ▪   É necessário colocar as pessoas no
+    soluções e tecnologias inovadoras                    desafios particulares no que se refere                centro das políticas públicas, a fim de
+    que considerem as particularidades                   à    adaptação      por   conta     da                combater a pobreza energética e
+    do País e a custo-efetividade dos                    interdependência de fontes renováveis                 garantir o acesso à energia a todas as
+    caminhos possíveis.                                  com o clima e com os recursos                         camadas da população.
+▪   A tendência é o setor direcionar cada                naturais.                                         ▪   Para isso, é essencial articulação entre
+    vez mais esforços para soluções que              ▪   É essencial impulsionar e prosseguir                  políticas setoriais, instrumentos de
+    levem em conta o processo de                         com discussões de estratégias,                        financiamento,       estratégias     de
+    transição energética desejado e os                   estudos e iniciativas relacionadas à                  qualificação e mecanismos de
+    compromissos brasileiros.                            capacidade de adaptação do setor.                     participação.
+
+    A mudança do clima e a transição energética justa e inclusiva são os maiores desafios socioambientais estratégicos do planejamento energético
+                                                                       brasileiro.
+
+
+                                                                                                                                                      18
+                       Compatibilização da produção, geração e
+                                                                                                      Compatibilização da geração e produção de
+                      transmissão de energia com a conservação
+                                                                                                          energia com outros usos da água
+                                  da biodiversidade
+
+
+▪    O uso dos recursos naturais pelo setor energético pode acarretar            ▪   A gestão dos recursos hídricos é complexa, principalmente onde
+     processos impactantes negativos na biota, nos habitats e em                     há grande demanda pelo recurso ou em áreas de baixa
+     processos ecológicos.                                                           disponibilidade de água.
+▪    As interferências na biodiversidade são uma preocupação                     ▪   O setor energético usa a água para a geração hidrelétrica,
+     considerando: a concentração de empreendimentos eólicos,                        resfriamento de UTEs, limpeza de painéis fotovoltaicos e
+     fotovoltaicos e linhas de transmissão; hidrelétricas em regiões                 irrigação de cana-de-açúcar. Também é relevante considerar a
+     sensíveis ou fragmentadas por uma grande quantidade de                          demanda hídrica por grandes cargas, como datacenters e
+     barramentos; e atividades do setor petrolífero.                                 projetos de produção de hidrogênio.
+▪    É essencial prosseguir com iniciativas e articulações com o setor           ▪   Sendo assim, é importante que o setor continue a otimizar o uso
+     de meio ambiente na busca por soluções conjuntas, como a                        do recurso hídrico e considerar os usos múltiplos da água. O PRR
+     Avaliação Ambiental de Áreas Sedimentares (AAAS), o acordo de                   traz ações neste sentido. Já o REDATA (Regime Especial de
+     cooperação técnica entre EPE e Ibama para planejamento da                       Tributação para Serviços de Datacenter) é um incentivo ao uso
+     transmissão e a ferramenta interativa da EPE BiodivEPE.                         eficiente e racional da água em datacenters.
+
+
+    Os desafios socioambientais estratégicos expressam a complexidade socioambiental da expansão energética, refletindo as principais questões a
+                                                               serem enfrentadas.
+
+
+                                                                                                                                                        19
+                  O setor energético brasileiro tem como desafio buscar soluções e tecnologias inovadoras, tendo em vista as
+                                    particularidades do País e a custo-efetividade dos caminhos possíveis.
+
+                                                                                           Principais políticas e programas nacionais para redução das
+CAMINHOS DA MITIGAÇÃO                                                                                                emissões
+▪     Instrumentos de precificação de carbono e regulação do mercado de                ▪    Plano Setorial de Mitigação (Plano Clima)
+      carbono.
+                                                                                       ▪    Programa Combustível do Futuro
+▪     Tecnologias de remoção de dióxido de carbono: captura e armazenamento
+      de carbono (CCS), captura e uso de carbono (CCUS), bioenergia com                ▪    Renovabio
+      captura e armazenamento de carbono (BECCS ou Bio-CCS) e captura
+                                                                                       ▪    Programa Nacional de Uso e Produção de Biodiesel
+      direta de CO2 (DACCS ou DAC).
+▪     Desenvolvimento de tecnologias, como o hidrogênio de baixo carbono.              ▪    Programa Nacional do Hidrogênio
+
+▪     Remoções de carbono da atmosfera por meio de florestas ou outros                 ▪    Estratégia Federal de Incentivo ao Uso Sustentável de
+      ambientes naturais.                                                                   Biogás e Biometano e Programa Metano Zero
+
+▪     Estabelecimento de metas corporativas de redução de emissões.                    ▪    Programa Energias da Amazônia
+▪     Estabelecimento de compromissos como os setores de transportes
+      marítimo e aéreo.
+
+
+    A principal estratégia de mitigação é justamente manter elevada a participação das fontes renováveis na matriz, a fim de garantir que as emissões
+                                               decorrentes da produção e uso de energia continuem baixas.
+
+
+                                                                                                                                                         20
+                         Cada vez mais, ocorrem eventos climáticos com impactos significativos no sistema energético.
+
+
+                                                                                    Principais políticas e programas nacionais para adaptação
+
+                                                                                ▪   Plano Setorial de Adaptação (Plano Clima)
+EVENTOS CLIMÁTICOS E IMPACTOS NO SETOR ELÉTRICO
+                                                                                ▪   Plano de Recuperação de Reservatórios de Regularização
+                                                                                    de Usinas Hidrelétricas (PRR)
+
+                                                                                                Estudos desenvolvidos pela EPE
+                                                                                ▪   Roadmap para o fortalecimento da resiliência do setor elétrico
+                                                                                    em resposta às mudanças climáticas
+
+                                                                                ▪   Base de dados de indicadores de mitigação e adaptação à
+                                                                                    mudança do clima
+
+                                                                                ▪   Estudos de reforços para a resiliência dos sistemas de
+Fonte: Elaboração EPE.                                                              transmissão
+
+                                                                                ▪   Estudo de impactos das mudanças climáticas no planejamento
+                                                                                    do setor elétrico brasileiro
+
+
+O setor elétrico brasileiro possui desafios particulares no que se refere à adaptação por conta da interdependência de fontes renováveis com o
+                                                         clima e com os recursos naturais.
+
+
+                                                                                                                                                     21
+         Uma transição energética que contribua para o desenvolvimento sustentável com foco na redução das desigualdades
+                                                         socioeconômicas.
+
+
+CAMINHOS PARA TRANSIÇÃO ENERGÉTICA JUSTA E INCLUSIVA                               Principais políticas e programas nacionais para transição
+                                                                                                   energética justa e inclusiva
+▪   Garantir a geração e distribuição justa de benefícios
+    (emprego e renda).                                                         ▪   Política Nacional de Transição Energética (PNTE)
+▪   Eliminar a desigualdade        no   acesso     aos   serviços
+                                                                               ▪   Plano Nacional de Transição Energética (Plante)
+    energéticos.
+▪   Fomentar ações específicas para grupos vulnerabilizados.                   ▪   Fórum Nacional de Transição Energética (Fonte)
+
+▪   Reduzir a disparidade de gênero e desigualdade étnico-                     ▪   Programa Luz para Todos
+    racial.
+                                                                               ▪   Programa Luz do Povo
+▪   Garantir a participação social inclusiva com transparência
+                                                                               ▪   Programa Gás do Povo
+    e responsabilidade.
+▪   Respeitar a diversidade regional brasileira.                               ▪   Programa Combustível do Futuro
+
+
+
+
+A transição energética brasileira deve ir além da substituição tecnológica, incorporando dimensões sociais, econômicas e territoriais que
+                                                      promovam equidade e inclusão.
+
+
+                                                                                                                                               22
+PDE 2035
+                                                                                                                            Mecanismos de
+                  Aproveitamento                                  Otimização de recursos e
+                                                                                                                         sustentabilidade e de
+               energético dos resíduos                                de infraestrutura
+                                                                                                                           descarbonização
+
+
+▪   Transformação de um passivo                    ▪   Melhor aproveitamento do recurso e               ▪   Promoção      da      sustentabilidade,
+    ambiental em ativo energético.                     minimização de impactos, sobretudo                   descarbonização        e    resiliência
+▪   Diferentes      matérias-primas      e             quando se evita a construção de novos                climática a partir de mecanismos que
+    variedade de usos energéticos, como                projetos.                                            agregam valor socioambiental a
+    combustíveis veiculares (com o                 ▪   Repotenciação e modernização de                      projetos energéticos.
+    biometano) e geração elétrica (a                   usinas hidrelétricas existentes.                 ▪   Instrumentos de certificação voltados
+    partir do biogás ou da incineração).           ▪   Hibridização das      fontes     com                 para a descarbonização, como os
+▪   Pode fortalecer a gestão de resíduos               empreendimentos já existentes.                       créditos do Renovabio (CBIOs) e os
+    e cadeias produtivas sustentáveis,                                                                      certificados de energia renovável.
+                                                   ▪   Aproveitamento da infraestrutura do
+    além de integrar tecnologias como                  setor petrolífero para outros tipos de           ▪   Adoção      de     ferramentas  de
+    BECCS (Bioenergia com Captura e                    produção de energia.                                 sustentabilidade   (IFC, ESG, ODS,
+    Armazenamento de Carbono).                                                                              ISSB).
+
+
+
+    As oportunidades socioambientais estratégicas representam a possibilidade de agregar valor socioambiental à expansão energética, possuem
+                                           uma conjuntura favorável, mas ainda são pouco exploradas.
+
+
+                                                                                                                                                  24
+EPE – EMPRESA DE PESQUISA ENERGÉTICA. Balanço Energético Nacional 2025. Ano base 2024. Rio de Janeiro: EPE, 2025. Disponível em: Publicações (epe.gov.br).. Acesso em: 12 dez. 2025.
+IEA – INTERNATIONAL ENERGY AGENCY. Greenhouse Gas Emissions from Energy Highlights. 2025. Disponível em: https://www.iea.org/data-and-statistics/data-product/greenhouse-gas-emissions-
+from-energy-highlights. Acesso em: 12 dez. 2025.
+MCTI – Ministério de Ciência, Tecnologia, Inovações. 2024. Relatório do Inventário Nacional das Emissões Antrópicas por Fontes e das Remoções por Sumidouros de Gases de Efeito Estufa do
+Brasil. Disponível em: Relatório do Inventário Nacional 1990-2022. Acesso em: 13 out. 2025.
+
+
+
+
+                                                                                                                                                                                            25
+CONHEÇA
+   SUMÁRIO
+        OS CADERNOS DE ESTUDOS DO PDE 2035
+
+  Premissas                      Demanda de Energia e    Demanda Energética         Previsão da Produção
+  Demográficas e Econômicas      Eficiência Energética   do Setor de Transportes    de Petróleo e Gás Natural
+
+
+
+
+  Preços Internacionais                                  Abastecimento              Oferta de
+  do Petróleo e seus Derivados   Gás Natural             de Derivados de Petróleo   Biocombustíveis
+
+
+
+
+                                                                                     Clique aqui e acesse a página do PDE 2035 no site da EPE
+CONHEÇA
+   SUMÁRIO
+        OS CADERNOS DE ESTUDOS DO PDE 2035
+
+                                                      Requisitos de
+  Demanda                    Eletromobilidade:        Geração para Atendimentos aos   Micro e Minigeração Distribuída &
+  de Eletricidade            Transporte Rodoviário    Critérios de Suprimento         Baterias Atrás do Medidor
+
+
+
+
+  Parâmetros de Custos
+  da Geração e Transmissão   Transmissão de Energia   Meio Ambiente e Energia         Consolidação de Resultados
+
+
+
+
+                                                                                       Clique aqui e acesse a página do PDE 2035 no site da EPE
+                                                                                                   PDE 2035
+
+
+                  Clique aqui e acesse todos os estudos do PDE 2035
+
+
+
+
+                                                                                                   aqui
+
+
+
+
+Ícone                                                           Ícone                              Ícone                              Ícone                              Logotipo                           Logotipo, Ícone
+
+Descrição gerada automaticamente                                Descrição gerada automaticamente   Descrição gerada automaticamente   Descrição gerada automaticamente   Descrição gerada automaticamente   Descrição gerada automaticamente
+

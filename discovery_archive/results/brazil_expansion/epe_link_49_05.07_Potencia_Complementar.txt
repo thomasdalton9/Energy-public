@@ -1,0 +1,147 @@
+                                                                                 PLANO NACIONAL DE ENERGIA
+
+
+
+      P               cia C                     le e a
+A ofer a adicional para o a endimen o à demanda má ima denominada genericamen e como Po ência Complemen ar
+no rela ório do PNE       é definida como o mon an e de po ência necessário no momen o em q e o sis ema precisa de
+complemen ação Em o ras pala ras a Po ência Complemen ar seria compos a por m conj n o de ecnologias q e
+con rib em de forma seg ra para o balanço de po ência ins an âneo considerando se s c s os e a bai a probabilidade
+de despacho den re as q ais podemos des acar
+
+         i   Usinas ermelé ricas fle í eis
+        ii   Repo enciação o ins alação de nidades geradoras adicionais em sinas hidrelé ricas e is en es
+       iii   Usinas hidrelé ricas re ersí eis
+       i     Arma enamen o q ímico de energia ba erias
+
+Con do as seg in es limi ações se imp seram q an o à represen ação ecnológica para os e ercícios q an i a i os
+apresen ados ao longo do rela ório
+
+             Me odologia de projeção de demanda horária por s bsis ema d ran e odo o hori on e do PNE
+             Me odologia de projeção de ofer a horária por fon e em par ic lar pre isão de disponibilidade dos rec rsos
+             para as reno á eis não con rolá eis e por s bsis ema d ran e odo o hori on e
+             Preço horário dos ser iços pres ados por cada fon e ao sis ema
+             Ferramen a comp acional associada a ma maior desagregação emporal e espacial no hori on e do
+             problema
+
+Em relação à me odologia de projeção de demanda a cada ins an e há ma dific ldade ineren e em se es imar a c r a
+de carga no longo pra o em ma perspec i a de m danças de preferências e hábi os de cons midor no os eq ipamen os
+e impac os reg la órios associados a m sis ema de preços horários o e en almen e s b horários sobre o cons mo
+de energia elé rica Desse modo a opção foi considerar m modelo q e a enda apenas à demanda de energia média e
+má ima pon a Além disso o ra comple idade para a modelagem consis e no fa o de q e o arma enamen o
+config ra se ambém ma carga para o sis ema o q e req er ma represen ação mais de alhada das diferen es
+ ecnologias com se s pra os de abas ecimen o e disponibili ação da carga além de empos de respos a e possí eis
+ser iços q e possam pres ar ao sis ema
+
+No caso da me odologia de projeção de ofer a a cada ins an e o desafio es á relacionado à es ima i a da geração o
+disponibilidade de ofer a de energia no f ro Nesse sen ido há q e se considerar q e os a ais padrões não
+necessariamen e serão man idos especialmen e para as reno á eis Por e emplo ma das q es ões per inen es es á
+relacionada a possí eis al erações dos padrões a ais de disponibilidade desses rec rsos ao longo do dia e do erri ório
+nacional em decorrência dos efei os das m danças climá icas
+O ro aspec o q e ra comple idade para a a aliação da efe i a disponibilidade de rec rsos para o a endimen o à
+necessidade de po ência complemen ar es á relacionado ao fa o de q e pela es r ra a al de formação de preços no
+mercado de energia elé rica não se em clare a sobre a efe i a respos a a momen os de escasse rela i a ao longo do
+dia mais crí icos para o s primen o de po ência A e pansão dessa ofer a de po ência complemen ar pode es ar
+associada an o à implemen ação dos chamados mecanismos de capacidade q an o de mecanismos de mercado
+baseados em preços de c r o pra o desde q e es es sejam efica es na sinali ação de decisões de in es imen o e de
+financiamen o
+Por q es ões ligadas à dimensionalidade da modelagem comp acional a me odologia ili ada para o longo pra o nos
+e ercícios q an i a i os ado o base rimes ral acei ando q e s a f nção seja iden ificar as endências opor nidades e
+desafios es ra égicos para en ão passar à análise á ica de menor pra o com modelagem específica e mais apropriada
+para alori ar as opor nidades de cada ecnologia de s primen o
+Por an o o modelo ili ado para o e ercício de sim lação de longo pra o somen e considera dois pa amares de carga
+ média e má ima por rimes re nos q ais o ser iço de po ência complemen ar é a endido pela ecnologia represen a i a
+
+                                                                   EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                143
+           PLANO NACIONAL DE ENERGIA
+
+de sinas ermelé ricas de par ida rápida Dessa forma a sol ção do e ercício de sim lação pode ser in erpre ada como
+o mercado po encial para a po ência complemen ar sendo q e na prá ica al ser iço será predominan emen e oferecido
+pela ecnologia mais compe i i a No en an o é bem pro á el q e dadas as dimensões erri oriais do País e s as
+diferenças regionais as al erna i as lis adas coe is am ao longo do hori on e do PNE         De q alq er modo as
+demais al erna i as de ecnologia são consideradas em o ras seções do rela ório do PNE     de modo q ali a i o Cabe
+des acar q e para cada possí el sol ção ecnológica diferen es desafios se apresen am
+
+As sol ções de arma enamen o apresen am desafios q e e rapolam a represen ação ma emá ica apresen ada acima O
+a al marco reg la ório do se or elé rico brasileiro dific l a a par icipação desse ipo de rec rso ao comerciali ar como
+ nico prod o a energia prod ida Ainda q e a precificação horária seja m primeiro passo para a inserção desses
+rec rsos a rem neração apenas pela ariação do preço en re as horas pode ser ins ficien e em m parq e gerador com
+for e presença de hidrelé ricas q e endem a a en ar essa ariação pela s a fle ibilidade opera i a Nesse sen ido a
+moderni ação do modelo do se or elé rico e a rem neração adeq ada pelos ser iços pres ados é impor an e para q e as
+diferen es ecnologias de arma enamen o se desen ol am plenamen e cada ma pres ando o ser iço q e melhor lhe
+caiba
+
+Em relação à e pansão por sinas ermelé ricas de ciclo aber o a gás na ral os principais desafios es ão relacionados à
+ e pansão da infraes r ra de gasod os is o q e es e de e es ar disponí el para ranspor ar o eq i alen e à demanda
+má ima de odos os se ores o q e req er a rem neração pela disponibilidade e ende a in iabili ar a al erna i a
+En re an o esse fa o pode ser minimi ado com a e is ência de m mercado de gás na ral mais líq ido com mercados
+sec ndários e ma maior par icipação de agen es de s primen o e cons mo
+
+As ermelé ricas a comb s í eis líq idos por e emplo a óleo diesel são bas an e compe i i as para ofer ar esse ipo de
+ser iço de po ência complemen ar endo em is a se bai o c s o de implan ação e bai o fa or de capacidade sendo
+por an o po co infl enciado pelo se maior c s o de operação Con do sendo m comb s í el fóssil a inserção de UTE
+a óleo diesel na geração elé rica foi considerada não desejada principalmen e le ando se em con a a disponibilidade de
+comb s í el com menor emissão de pol en es locais e globais como o biodiesel q e dispõe de prod ção nacional com
+fácil acesso preços conhecidos in ernacionalmen e e rede de abas ecimen o em odo o erri ório nacional Tomando se
+como al erna i a de referência para o s primen o de Po ência Complemen ar o gr po mo ogerador de comb s ão
+in erna com e plosão a ra és de compressão abas ecido com biodiesel concl i se q e o ol me de comb s í el
+necessário para esse ser iço é po co significa i o dian e do po encial de prod ção nacional
+
+Em concl são impor an e rei erar q e a Po ência Complemen ar é apenas ma represen ação das al erna i as de
+a endimen o ao balanço de po ência dadas as res rições de longo pra o e q e o gerador ciclo diesel cons mindo
+biodiesel ambém é ma represen ação das al erna i as e is en es de ecnologias fle í eis com o obje i o de iden ificar
+o po encial a ser a endido Essa sol ção pode ser s bs i ída por q alq er ecnologia mais bara a o conj n o de
+ ecnologias q e pres em o ser iço a con en o e con i am em f nção de s as especificidades
+
+
+Exercícios Quantitativos
+
+O mercado po encial para ecnologias q e a endam o req isi o de Po ência Complemen ar es á con emplado na
+e pansão definida pelo modelo de o imi ação
+Não parece ha er d ida de q e a capacidade de o parq e hidrelé rico brasileiro s prir a demanda de pon a ai
+decrescendo ao longo do empo em f nção de e en al res rição à e pansão de hidrelé ricas Com a maior e pansão de
+reno á eis ariá eis não con rolá eis REN NH q e apresen am maior ocação para o s primen o médio de energia e
+não ins an âneo há maior necessidade de e pansão de ecnologias para esse ser iço como pode ser is a na Fig ra
+em q e a e pansão da po ência complemen ar es á in ersamen e relacionada à e pansão de hidrelé ricas q ando odo
+po encial in en ariado de UHE es á disponí el a e pansão de po ência complemen ar é menor e dire amen e relacionada
+com maior q an idade de reno á eis não con rolá eis como no caso em q e a e pansão es á limi ada apenas a fon es
+reno á eis caso        reno á el
+
+
+
+
+                                                              EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                             144
+                                                                               PLANO NACIONAL DE ENERGIA
+
+
+
+
+                     Figura 56 Expans o da Pot ncia Complementar em casos selecionados
+
+
+
+
+Recomendações:
+
+    Desenvolvimento do desenho de mercado criando serviços aderentes as novas necessidades sistêmicas
+    A moderni ação do marco reg la ório do se or elé rico brasileiro principalmen e no q e di respei o a criação de
+    no os prod os de forma aderen e às necessidades e q e raga dinamismo para m se or q e ende a apresen ar
+    req isi os ariados ao longo do empo é impor an e para q e o mercado consiga pro er as sol ções mais eficien es
+    de acordo com os a anços ecnológicos
+
+    Maior integração entre o setor de energia elétrica e gás natural
+    O gás na ral ende a ser m impor an e rec rso para o s primen o de po ência complemen ar ao sis ema Porém
+    as necessidades do se or elé rico e igem ma maior fle ibilidade opera i a enq an o o mercado de gás na ral
+    carece de ma demanda mais firme Nesse sen ido o desen ol imen o conj n o dos dois se ores energia elé rica
+    e gás na ral é f ndamen al ambém para q e esse comb s í el desempenhe na pleni de se papel no
+    a endimen o energé ico a men ando conseq en emen e s a par icipação na ma ri de energia no longo pra o
+    A criação de m mercado sec ndário de gás na ral no Brasil aj daria a eq acionar esses diferen es pon os de is as
+
+
+
+
+                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                             145
+

@@ -1,0 +1,740 @@
+PDE 2035
+
+
+
+Demanda de Eletricidade
+PDE 2035 | Estudos do Plano Decenal de Expansão de Energia 2035
+Demanda de Eletricidade
+
+
+
+
+Ministro de Estado                                                        Presidente
+Alexandre Silveira de Oliveira                                            Thiago Guilherme Ferreira Prado
+Secretário Executivo                                                      Diretor de Estudos Econômico-Energéticos e
+Arthur Cerqueira Valerio                                                  Ambientais
+Secretário Nacional de Energia Elétrica                                   Thiago Ivanoski Teixeira
+João Daniel de Andrade Cascalho                                           Diretor de Estudos de Energia Elétrica
+Secretária Nacional de Geologia, Mineração e Transformação                Reinaldo da Cruz Garcia
+Mineral                                                                   Diretora de Estudos do Petróleo, Gás e
+Ana Paula Lima Vieira Bittencourt                                         Biocombustíveis
+Secretário Nacional de Petróleo, Gás Natural e                            Heloisa Borges Bastos Esteves
+Biocombustíveis                                                           Diretor de Gestão Corporativa
+Renato Cabral Dias Dutra                                                  Carlos Eduardo Cabral Carvalho
+
+Secretário Nacional de Transição Energética e Planejamento
+Gustavo Cerqueira Ataíde
+                                                              www.epe.gov.br
+
+
+
+
+www.mme.gov.br                                                            www.epe.gov.br
+
+Composição dos cargos em 14 de agosto de 2025
+
+Rio de Janeiro, 2025
+Foto da capa: Freepik.
+PDE 2035 | Estudos do Plano Decenal de Expansão de Energia 2035
+Demanda de Eletricidade
+
+EMPRESA DE PESQUISA ENERGÉTICA - EPE
+
+Coordenação Executiva                  Coordenação Técnica
+Thiago Ivanoski Teixeira               Arnaldo dos Santos Junior
+                                       Carla da Costa Lopes Achão
+                                       Gustavo Naciff de Andrade
+
+Autores
+Superintendência de Estudos
+Econômicos e Energéticos
+Allex Yujhi Gomes Yukizaki
+Gabriel Konzen
+Pedro Paulo Fernandes da Silva
+Simone Saviolo Rocha
+
+
+
+
+Apoio Administrativo
+PDE 2035
+
+
+Valor Público
+Os estudos do Plano Decenal de Expansão de Energia (PDE) orientam a formulação de políticas
+públicas, ajudam a guiar as decisões de diversas partes interessadas, como governos, empresas
+e a sociedade civil, e contribuem para a segurança energética do País.
+O valor público deste documento está em trazer transparência ao processo de planejamento
+energético e reduzir a assimetria de informação por meio da apresentação de dados e análises
+técnicas que auxiliam os debates acerca da necessidade futura de energia elétrica demandada
+no País.
+
+
+
+
+                                                                                                4
+Esta publicação contém projeções acerca de eventos futuros que refletem a visão da Empresa de Pesquisa Energética (EPE) no âmbito do Plano
+Decenal de Expansão de Energia 2035 (PDE 2035). Tais projeções envolvem uma ampla gama de riscos e incertezas conhecidos e desconhecidos e,
+portanto, os dados, as análises e quaisquer informações contidas neste documento não são garantia de realizações e acontecimentos futuros.
+Este documento possui caráter informativo, sendo destinado a subsidiar o planejamento do setor energético nacional.
+A EPE se exime de responsabilidade por quaisquer ações e tomadas de decisão que possam ser realizadas por qualquer pessoa física ou jurídica com
+base nas informações contidas neste documento.
+
+
+
+
+                                                                                                                                               5
+SUMÁRIO
+
+
+▪ Considerações iniciais
+▪ Consumo de eletricidade por classes
+▪ Autoprodução e consumo total
+▪ Principais indicadores
+▪ Carga e demanda de eletricidade
+PDE 2035
+                                                                    A. Consumo potencial: mantidos os hábitos e padrões
+                                                                          tecnológicos observados no ano-base, sem incorporar os
+                                                                          ganhos de eficiência elétrica;
+                                D1
+
+                                D2
+                                                                    B. Eficiência elétrica: consumo evitado devido a políticas na
+                                                                          temática;
+                                                                    C. Consumo total, Brasil [página 19];
+                                                                    D. Autossuprimento: autoprodução não injetada¹ (D1), conforme
+                                                                          página 18, mais MMGD (D2), composta pelas parcelas não
+   A         B         C         D         E      F     G   H   I         injetada (D2a) e injetada na rede (D2b);
+                                                                    E. Consumo total das classes de consumo, Brasil [página 15]:
+                                                                              E2. Consumo na rede, inclui MMGD injetada (D2b):
+                                                                              corresponde aos dados do SIMPLES².
+                                            D2a                     F. Consumo nos Sistemas isolados;
+                                                                    G. Consumo das classes, SIN;
+                                                  D2b
+                                                                    H. Perdas e diferenças [página 23];
+                                                                    I.    Carga global de energia, SIN [página 24].
+                                     E            E2
+                                                                    ¹ Consumo suprido por energia gerada pelo próprio consumidor, sem uso da rede.
+Nota: ilustração com proporções não verossímeis                     2 Base de dados de consumo de energia elétrica da EPE, fonte para as publicações Anuário estatístico, Resenha e
+
+                                                                    Boletim Trimestral do Mercado.
+
+
+                                                                                                                                                                                  8
+PDE 2035
+Número de consumidores residenciais (NCR) e
+Consumo médio por unidade residencial (CPC)1
+
+                                               91
+                                                          A partir das premissas demográficas2 definiu-se a evolução do número de
+   250
+                                  84
+                                                     90   unidades consumidoras residenciais. No que se refere ao consumo nas
+                                               233
+   230
+                                                          residências:
+                                                     80
+                                                          ▪      Com 91 milhões de unidades residenciais consumindo, em média, 233
+   210
+         68                                                      kWh/mês, o consumo da classe residencial no cenário de referência deve
+                                                     70
+                                  188                            totalizar 254 TWh em 2035;
+   190
+
+                                                     60
+                                                          ▪      Entre 2025 e 2035, no cenário de referência, o crescimento médio anual
+   170 161                                                       do consumo residencial é de 3%;
+
+   150
+                                                     50   ▪      No cenário inferior, menos favorável economicamente ao consumo das
+                                                                 famílias, o crescimento projetado para o consumo de eletricidade nas
+   130                                               40          residências é 2,2% ao ano, alcançando o montante anual de 232 TWh em
+                                                                 2035; e
+         2015
+         2016
+         2017
+         2018
+         2019
+         2020
+         2021
+         2022
+         2023
+         2024
+         2025
+         2026
+         2027
+         2028
+         2029
+         2030
+         2031
+         2032
+         2033
+         2034
+                                                                 No cenário superior, é esperado consumo de 268 TWh em 2035,
+         2035
+                                                          ▪
+                                                                 significando crescimento médio anual de 3,5% entre 2025 e 2035.
+    NCR (milhões)
+
+    CPC (kWh/mês)
+
+1 Cenário de Referência, Brasil                               2 Maiores informações no caderno de Premissas demográficas e econômicas do PDE 2035.
+
+
+
+
+                                                                                                                                                     10
+▪   Dependendo do cenário econômico adotado, a
+                                                                               Variação média anual no decênio 2025-2035
+    composição da expansão da indústria brasileira não é
+    homogênea, com maior ou menor participação de setores
+    intensivos no consumo de eletricidade;
+                                                                                 Industrial Tradicional                  3,9%
+      ▪   A categoria “Grandes consumidores” reúne segmentos
+                                                                  Superior
+          intensivos no uso de eletricidade em seu processo                    Grandes Consumidores                                    8,7%
+          produtivo;                                                             Industrial Total Rede                          5,9%
+      ▪   A categoria “tradicional” corresponde ao restante da                   Industrial Tradicional             3,2%
+          indústria que não é enquadrada como eletrointensiva;
+                                                                  Referência
+                                                                               Grandes Consumidores          2,2%
+      ▪   O consumo industrial total na rede é composto dessas
+          duas categorias e não considera a autoprodução no                      Industrial Total Rede            2,8%
+          próprio sítio do consumidor (exceto MMGD);
+                                                                                 Industrial Tradicional          2,5%
+▪   No cenário de referência, projeta-se que o consumo
+                                                                  Inferior                                1,4%
+                                                                               Grandes Consumidores
+    industrial na rede deve ser de 272 TWh em 2035;
+▪   Nos cenários alternativos, as projeções de consumo em                        Industrial Total Rede       2,1%
+    2035 são de 252 TWh no inferior e 368 TWh no superior.
+▪   O cenário superior reflete uma perspectiva mais positiva de                  Cenário superior
+
+    entrada de cargas eletrointensivas, conforme consideração                    Cenário referência
+
+    particular para cargas especiais (página 16).                                Cenário Inferior
+
+
+
+                                                                                                                                        11
+Consumo na rede de grandes consumidores (TWh)1,2
+
+        Cimento                                                                                      ▪    No setor metalúrgico, o crescimento médio no consumo deve ser de 2,2%
+        Química                                                                                           ao ano entre 2025 e 2035, com expectativa de bom desempenho dos
+        Papel e Celulose
+                                                                                                          segmentos de ferro e aço;
+
+        Metalurgia
+                                                                                                     ▪    A produção de celulose, mais intensiva em eletricidade, porém com
+                                                                      90                                  grande parte de sua demanda suprida por autoprodução local, modera o
+                                            81                          9                                 consumo na rede relacionado a Papel e Celulose, que deve aumentar
+                  73                         8                         10                                 1,8% ao ano;
+                     7                       9
+                     8                                                 18                            ▪    Condicionado a investimentos em infraestrutura de saneamento e em
+                                             16                                                           petroquímica, o consumo no setor químico deve crescer cerca de 2,7% ao
+                   15
+                                                                                                          ano;
+                                                                                                     ▪    No setor de cimento, favorecido pelo crescimento econômico ao longo do
+                                             48                        53
+                   43                                                                                     horizonte, o consumo de eletricidade deve aumentar em média 2,3% ao
+                                                                                                          ano, alcançando 9 TWh em 2035.
+
+                  2025                     2030                      2035
+
+
+
+1 Cenário de Referência
+
+2 Metalurgia: alumínio primário, alumina, bauxita, aço bruto, pelotização, ferroligas e cobre; Papel e Celulose: papel, celulose e pasta de alto rendimento; Química: petroquímica e soda-cloro.
+
+
+
+
+                                                                                                                                                                                                   12
+                                                                       Consumo comercial (TWh), Brasil
+
+                                                                            Cenário superior
+▪   No cenário de referência, o consumo relativo às atividades de
+    comércio e serviços deve crescer em média 4,7% ao ano entre 2025        Cenário referência
+    e 2035, chegando a 179 TWh em 2035;                                     Cenário Inferior
+
+▪   No cenário em que a atividade do setor se apresenta menos
+    dinâmica ao longo do horizonte, o crescimento médio anual               260                                                      242
+    esperado é de 3,8%, o que resulta no consumo de 163 TWh em 2035;
+                                                                            235
+▪   No cenário superior, além da economia mais acelerada e do
+                                                                            210
+    aumento da confiança empresarial, que favorecem a concretização                                                                  179
+                                                                            185                             170
+    de novos investimentos, foi considerada expansão mais acentuada
+    do segmento de TI, impulsionada pela crescente digitalização da         160                             143
+    economia;                                                               135
+                                                                                                                                     163
+                                                                                    114
+▪   No cenário superior, portanto, o consumo em comércio e serviços         110
+                                                                                                            136
+    cresce à taxa média anual de 7,8%.                                            113
+                                                                                     112
+                                                                             85
+
+                                                                             60
+                                                                                   2025 2026 2027 2028 2029 2030 2031 2032 2033 2034 2035
+
+
+
+
+                                                                                                                                            13
+Consumo das outras classes (TWh), Brasil
+
+       Cenário superior
+                                                                     ▪   Este consumo agrega o consumo associado às atividades rurais,
+       Cenário referência                                                à administração pública nos níveis federal, estadual e municipal,
+       Cenário Inferior                                                  aos serviços públicos de água, esgoto e saneamento e de tração
+                                                                         elétrica, à iluminação pública e ao consumo próprio das
+                                                                         distribuidoras, conforme a Resolução Normativa nº 1000, de
+150                                                                      2021, da ANEEL;
+                                                        139
+                                                                     ▪   No cenário de referência, projeta-se o consumo agregado dessas
+135                                                            136
+                                                                         classes em 136 TWh em 2035, realizando um aumento médio ao
+                                                        131              ano de 4,2%;
+120                            112
+                                                                     ▪   No cenário inferior, o crescimento é mais moderado, com taxa
+                                     111                                 média de 3,9% ao ano, chegando a 131 TWh em 2035;
+105
+                               109
+      90                                                             ▪   No cenário superior, crescendo 4,4% ao ano, o consumo
+90                                                                       agregado dessas demais classes chega a 139 TWh em 2035.
+           90
+      90
+75
+      2025 2026 2027 2028 2029 2030 2031 2032 2033 2034 2035
+
+
+
+
+                                                                                                                                             14
+   O consumo das classes residencial, industrial, comercial e outras, apresentadas anteriormente, inclui a autoprodução devida à micro e mini geração
+   distribuída relativa às respectivas classes. No cenário de referência, o consumo agregado de todas as classes totaliza 842 TWh em 2035, com crescimento
+   médio de 3,5% ao ano ao longo do decênio. No cenário inferior, crescendo a taxa média de 2,8% ao ano, chega a 778 TWh. No cenário superior, o consumo
+   das classes soma 1.017 TWh em 2035, resultado de um aumento médio anual de 5,4% entre 2025 e 2035.
+
+                            Inferior                                          Referência                                              Superior
+
+
+                       17%                                                    16%                                                   14%
+                                                30%                                                   30%                                               26%
+                              15%                                                   15%                                                   15%
+                                          31%                                                   32%                                               31%
+                        19%                                                   19%
+               21%                                                     21%                                                   24%    19%
+
+                                    34%                                                   34%                                               35%
+
+                                      32%                                                  32%                                                    36%
+
+
+      Residencial        Industrial        Comercial   Outras   Residencial   Industrial         Comercial   Outras   Residencial   Industrial      Comercial   Outras
+
+1 2025 (interno) e 2035 (externo).
+
+
+
+
+       Apesar da dinâmica de crescimento diferenciada entre os cenários de referência e inferior, o consumo em 2035 se distribui entre as classes de forma
+      equivalente. A participação maior das classes industrial e comercial no cenário superior deve-se a consideração mais alta de entrada de grandes cargas.
+
+
+                                                                                                                                                                         15
+▪   Além da influência sobre o consumo das classes devido a perspectiva        Participação (%) do consumo devido a cargas especiais no total
+    econômica, houve consideração adicional para cargas associadas a           das classes (TWh), entre cenários.
+    veículos elétricos, data centers e projetos de hidrogênio à eletrólise;
+▪   Muito embora ainda haja incertezas relativas ao ritmo e intensidade da
+                                                                                              Cargas especiais
+    entrada dessas cargas, temos observado uma rápida evolução da frota de
+    veículos e crescente solicitações de estudo para acesso à rede básica
+    para projetos de data centers e de hidrogênio, motivando a consideração
+    especial para essas cargas nos três cenários do PDE;
+                                                                                1.000
+                                                                                                                                               12,9%
+▪   No cenário superior, em que a economia doméstica e a economia mundial                                               1,4%
+                                                                                                 1,2%
+    têm perspectivas melhores, o consumo dessas cargas especiais                  800
+    corresponde a aproximadamente 13% do consumo agregado das classes,
+    principalmente devido a projetos de data centers e de hidrogênio              600
+
+    relacionados a oportunidades internacionais;
+                                                                                  400
+▪   No cenário de referência, a participação das cargas especiais é de 1,4%,
+    resultado do aumento da eletrificação da frota de veículos e entrada de       200
+    data centers na rede básica, os projetos de hidrogênio ainda encontram                     778                    842                    1.017
+                                                                                    0
+    dificuldade para se viabilizar no médio prazo;
+                                                                                                Inferior             Referência               Superior
+▪   No cenário inferior, a participação um pouco acima de 1% do consumo
+    total das classes deve-se basicamente ao consumo devido a veículos
+    elétricos e projetos de data centers atrelados à dinâmica da economia         Nota: representação sobre o consumo agregado de todas as classes no Brasil.
+    doméstica.
+
+
+                                                                                                                                                                16
+PDE 2035
+Consumo atendido por autoprodução (TWh)2, Brasil
+
+      Grandes consumidores industriais              ▪   A produção de eletricidade no próprio local de consumo e que
+      Demais consumidores                               não utiliza a rede deve responder por aproximadamente 11,6%
+                                                        do consumo total no país em 2025;
+                                    92,8     92,4
+                                                    ▪   No cenário de referência, a autoprodução não injetada na rede
+                                                        deve crescer anualmente 1,6%, em média, alcançando 92,4 TWh
+             78,7
+                                                        em 2035;
+                                    30,8
+                                             35,2
+                                                    ▪   Entre os grandes consumidores industriais dos setores de
+             26,1
+                                                        celulose, siderurgia e petroquímica, a taxa média de
+                                                        crescimento da autoprodução ao longo do horizonte decenal
+                                                        deve ser de 3% ao ano;
+
+                                    62,0            ▪   Os demais consumidores com autoprodução, pertencentes a
+             52,6                            57,1
+                                                        diferentes setores, tais como E&P de óleo e gás, refino,
+                                                        sucroalcooleiro, comercial entre outros, poderão ter 57,1 TWh de
+                                                        consumo suprido desse modo em 2035.
+
+             2025                   2030    2035
+
+1 Não considera MMGD
+
+2 Cenário de referência
+
+
+
+
+                                                                                                                           18
+                                                                         Consumo total (TWh), Brasil
+
+                                                                                Cenário superior
+▪   O consumo total de eletricidade considera além do consumo de
+    todas as classes e da autoprodução não injetada na rede, o consumo          Cenário referência
+    interno de usinas. Corresponde, em valores realizados, ao consumo           Cenário Inferior
+    de eletricidade informado no Balanço Energético Nacional;
+▪   No cenário de referência, espera-se que o consumo total de           1200
+                                                                                                                                   1118
+    eletricidade no país alcance 939 TWh em 2035, realizando
+    crescimento médio de 3,3% ao ano no horizonte decenal;               1100
+
+▪   No cenário de crescimento mais baixo, em torno de 2,7% ao ano, o     1000                                                      939
+    consumo total chega a 872 TWh em 2035;
+                                                                          900                             859
+▪   No cenário superior, perspectivas mais otimistas resultam num                                           809
+    crescimento médio anual de 5%, e consequentemente no consumo          800                                                      872
+    de 1118 TWh ao fim do decênio.                                                684
+                                                                          700                             773
+                                                                                680
+                                                                          600     674
+
+                                                                          500
+                                                                                 2025 2026 2027 2028 2029 2030 2031 2032 2033 2034 2035
+
+
+
+
+                                                                                                                                          19
+PDE 2035
+A repercussão da economia sobre o consumo de eletricidade é mais intensa em cenários em que os fatores produtivos estão subutilizados. Essa dinâmica, no entanto, é
+limitada pela estrutura da economia. A variação no consumo decorrente do nível de atividade econômica bem como as alterações nos pesos relativos das classes na
+composição do consumo total são retratadas no indicador de intensidade elétrica. Assim, o desempenho melhor de classes de consumo menos intensivas em
+eletricidade no cenário de referência faz com que a intensidade elétrica deste cenário evolua em menor ritmo.
+
+
+
+Elasticidade-renda (Ɛ)                                                                   Intensidade elétrica (kWh/(R$ 1.000)
+
+                                                                                              Cenário superior
+                                                                                                                                                            0,173
+                                                                                              Cenário referência
+                                     2025-2035                                                                                                    0,168
+                                                                                              Cenário Inferior
+    Cenário                                                                                                                                            0,165
+                      Δ% PIB          Δ% Consumo
+                                                            Ɛ
+                       (a.a.)          Total (a.a.)
+                                                                                                          0,157 0,156
+                                                                                                  0,155
+    Inferior           1,9%               2,7%             1,41
+
+    Referência         2,8%               3,3%             1,19
+
+    Superior           3,9%               5,0%             1,29
+                                                                                                          2025                                          2035
+
+
+
+        A consideração de cargas especiais não teve o rebatimento correspondente no PIB, afetando os indicadores de elasticidade-renda e de intensidade elétrica
+                                   principalmente no cenário superior, onde o volume adicionado dessas cargas foi mais significativo.
+
+
+
+                                                                                                                                                                    21
+PDE 2035
+A parcela de “perdas e diferenças” é calculada a partir da diferença                           Perdas e diferenças (%)1, SIN
+entre o valor da carga global de energia apurada pelo ONS/CCEE e o
+                                                                                                                                                       Cenário superior
+valor de consumo obtido pela EPE.
+                                                                                                                                                       Cenário referência
+Esta parcela engloba as perdas técnicas nas redes de transmissão e
+                                                                                                                                                       Cenário Inferior
+distribuição e as denominadas perdas não técnicas, que consideram
+ligações irregulares, erros de medição e/ou de faturamento e outros                                 18,0 18,0
+                                                                                                                17,9
+problemas comerciais que afetam a apuração do consumo.                                                                  17,8
+                                                                                                                                             17,7
+Também estão contabilizadas diferenças relativas aos próprios
+                                                                                                                                      17,2
+conceitos utilizados de carga global e de consumo na rede, como é o                                                            17,1
+caso de alguns consumidores livres conectados na rede básica que
+                                                                                                                                                    16,6
+possuem autoprodução de energia, cujo consumo é integralmente
+                                                                                                                                                           16,4
+considerado na carga global, porém, não no consumo na rede.
+Estudo desenvolvido em conjunto pelas três instituições estimou
+essa parcela de “diferenças” em cerca de 3 p.p no índice total de
+perdas e diferenças.
+                                                                                                        2025               2030                     2035
+
+1 Percentual sobre a carga global de energia
+
+
+
+
+  Em cenários economicamente mais favoráveis, tem-se expectativa mais positiva quanto à redução de perdas na distribuição. Há ainda a consideração de entrada de cargas
+  especiais na rede básica, em particular no cenário superior, aumentando relativamente a contribuição deste componente de menor perda elétrica. Esses fatores pouco
+  influenciam a trajetória de perdas no cenário inferior.
+
+
+                                                                                                                                                                            23
+No cenário de referência, a carga global de energia no Sistema Interligado Nacional (SIN) alcança aproximadamente 115 GW médios em 2035, apresentando
+crescimento médio de 3,3% ao ano, com acréscimos ligeiramente maiores na segunda metade do decênio. Em cenário econômico mais fraco, a expectativa
+de crescimento da carga global é de 2,7% ao ano. No cenário superior, mais dinâmico economicamente e no qual considerou-se investimentos em data
+centers e hidrogênio à eletrólise em volumes mais significativos, sobretudo no segundo quinquênio, a carga global cresce 5,2% ao ano, chegando a 138 GW
+médios em 2035.
+
+ Carga global de energia (GWmédio), SIN                                                            Acréscimos anuais médios da carga global de energia (GWmédio)
+                                                                                               8
+      Cenário superior                                                                         7                                                          6,8
+      Cenário referência                                                          138
+                                         3,3%
+                                                                                               6
+      Cenário Inferior                    a.a
+                                                                                               5
+                                                                           115                                                          4,3
+                                                                     107                       4                                                    3,4
+                                                                                                                                  3,0
+                                                                                               3                 2,6                          2,7
+                                                                                                                            2,4
+           83    83      82                                                                    2
+
+                                                                                               1
+
+                                                                                               0
+                                                                                                              2018-2024       2025-2030        2030-2035
+                2025                                                       2035
+
+
+   1 Corresponde ao conceito de carga global adotado pelo Operador Nacional do Sistema (ONS)
+
+
+
+
+                                                                                                                                                                24
+A tabela a seguir apresenta a perspectiva de evolução em cada cenário da carga global de energia nos subsistemas que compõem o Sistema Interligado
+Nacional (SIN), representada pela variação média anual no decênio. Observa-se em todos os cenários que o subsistema Sudeste/Centro-Oeste
+permanecerá sendo a maior parcela da carga global no SIN, no entanto sua participação se reduz ao longo do período. No cenário superior, considera-se a
+entrada de cargas especiais em maior volume, resultando em aumento da carga global principalmente nos subsistemas Nordeste e Sudeste/Centro-Oeste.
+
+
+
+
+                                                                           Cenários
+                 Subsistemas
+                                              Inferior                     Referência                       Superior
+
+
+                                    2025       2035      % a.a      2025      2035       % a.a     2025       2035      % a.a
+
+                 Norte               8,2       11,0      2,9%        8,3       11,6      3,3%       8,3       12,5      4,1%
+
+                 Nordeste            13,5      18,1      2,9%       13,7       19,6      3,7%       13,7      28,7      7,7%
+
+                 Sudeste-CO          46,1      59,4      2,6%       46,4       63,1      3,1%       46,9      75,2      4,8%
+
+                 Sul                 14,1      19,0      3,0%       14,2       20,3      3,6%       14,3      21,9      4,3%
+
+
+
+   1 Valores em GW médio
+
+
+
+
+                                                                                                                                                      25
+                                                                            Demanda máxima integrada (GWh/h) em 2035, SIN
+
+                                                                                  Cenário superior
+▪   A demanda máxima expressa a maior carga a ser atendida
+    pelo sistema elétrico em uma hora;                                            Cenário referência
+
+▪   Dadas as características climáticas do País, as demandas                      Cenário Inferior
+
+    mais altas ocorrem nos meses mais quentes, muito em
+    função do uso mais intenso de equipamentos para                 190,0
+    climatização de ambientes;
+                                                                    180,0
+▪   Observa-se nos três cenários que, no SIN, a maior demanda
+    no ano acontece no mês de janeiro;                              170,0
+▪   No cenário superior, tendo em conta a entrada de cargas
+                                                                    160,0
+    intensivas como projetos de hidrogênio à eletrólise e grandes
+    data centers, a demanda máxima em 2035 pode ser de mais
+                                                                    150,0
+    de 180 GWh/h. Contudo, como são cargas de perfil horário
+    de consumo praticamente uniforme (“flat”), mantém-se a          140,0
+    sazonalidade da demanda ao longo do ano.
+                                                                    130,0
+
+
+                                                                    120,0
+                                                                            Jan   Fev     Mar        Abr   Mai   Jun   Jul   Ago   Set   Out   Nov   Dez
+    1 Potência elétrica média horária máxima no mês.
+
+
+
+
+                                                                                                                                                           26
+Curvas de carga global horária (GWh/h) em 20351, SIN
+                                                                                    ▪   Garantir que o sistema possua capacidade de atender às
+ Nas 24 horas do dia de demanda máxima no mês                                           oscilações bruscas da carga é um dos diversos requisitos a
+                                                                                        serem considerados no planejamento da expansão do SIN;
+                                                                                    ▪   Fatores econômicos, climáticos e/ou comportamentais
+                                                                                        podem atenuar ou acentuar a necessidade de flexibilidade
+                                                                                        do sistema;
+                                                                                    ▪   Assim o desafio de indicar um portfólio de geração como
+                                                                                        referência traz consigo a necessidade de detalhamento do
+                                                                                        uso da energia em bases cada vez mais granulares;
+                                                                                    ▪   A partir da evolução das condicionantes econômico-
+                                                                                        energéticas associadas ao perfil de consumo das classes
+                                                                                        projeta-se a curva horária de carga de energia que orienta a
+                                                                                        definição dos requisitos de geração relativos a energia e
+                                                                                        potência;
+                                                                                    ▪   As projeções se tornam mais complexas em um contexto
+                                                                                        de mudanças climáticas. Eventuais ondas de calor podem
+                                                                                        vir a ter impactos importantes sobre os valores realizados
+                                                                                        de carga global e ponta. Por conta disso, tornam-se ainda
+                                                                                        mais importantes as revisões periódicas das projeções,
+                                                                                        incorporando as melhores informações disponíveis
+       Comercial       Industrial     Outros    Perdas e diferenças   Residencial           1 Cenário de referência
+
+
+
+
+                                                                                                                                                     27
+   Carga global de energia (GWmédio)1, SIN                                                                       PDE 2035 frente ao PDE 2034
+
+                                                                                                                 ▪   A carga esperada ao fim do horizonte foi acrescida de
+                       PDE 2035
+                                                                                                                     cerca de 4 GW médios, comparando-se o ano de 2034;
+                       PDE 2034                                                                                  ▪   Grande parte dessa diferença deve-se ao ano de 2024,
+                                                                                                         114,6       dado que a carga de energia neste ano realizou-se acima
+115,0                                                                                            110,9
+                                                                                                                     do que era estimado no PDE 2034;
+110,0                                                                                    107,4
+
+105,0
+                                                                                 104,0                           ▪   No PDE 2035, no cenário de referência, o crescimento
+                                                                         100,7                   107,1
+                                                                  97,5                                               médio da economia no horizonte decenal é de 2,8%.
+100,0
+                                                           94,2                                                      Praticamente a mesma taxa considerada no PDE 2034,
+ 95,0                                               91,2
+                                             88,4                                                                    divergindo o PIB de 2024;
+ 90,0                                 85,6
+ 85,0                          82,7                                                                              ▪   O ritmo de crescimento da carga ao longo do horizonte
+                        79,9
+ 80,0
+                                                                                                                     não se diferencia substancialmente entre os planos, em
+                75,9
+ 75,0   72,2                                                                                                         torno de 3% ao ano no cenário de referência;
+                        77,2
+ 70,0                                                                                                            ▪   No PDE 2035, diferentemente do plano anterior, foram
+ 65,0                                                                                                                feitas considerações especiais para cargas relativas a
+                                                                                                                     veículos elétricos, data centers e produção de hidrogênio
+                                                                                                                     a eletrólise, afetando principalmente o cenário superior.
+
+        1 Cenário de referência
+
+
+
+
+                                                                                                                                                                                 28
+       Carga global de energia (GWmédio), SIN                                         Demanda máxima integrada (GWh/h), SIN
+
+                                       Cenários                                                                  Cenários
+                 Inferior              Referência             Superior                       Inferior            Referência             Superior
+        PDE 2035      PDE 2034     PDE 2035   PDE 2034   PDE 2035   PDE 2034           PDE 2035   PDE 2034   PDE 2035   PDE 2034   PDE 2035   PDE 2034
+
+2025      82,0              78,4     82,7       79,8       83,3       81,0     2025      108,2      103,5     109,2      105,4      109,9      107,0
+2026      84,2              80,6     85,6       82,7       86,6       84,4     2026      111,1      106,4     113,0      109,1      114,3      111,4
+2027      86,4              82,7     88,4       85,3       89,9       87,6     2027      114,0      109,2     116,7      112,7      118,7      115,7
+2028      88,9              85,0     91,2       88,1       94,7       91,2     2028      117,3      112,3     120,5      116,4      125,0      120,5
+2029      91,3              87,6     94,2       91,3       99,7       95,2     2029      120,5      115,6     124,3      120,6      131,6      125,8
+2030      93,8              90,0     97,5       94,3      104,5       99,0     2030      123,9      118,9     128,8      124,5      138,0      130,9
+2031      96,4              92,5    100,7       97,4      109,6      103,0     2031      127,4      122,2     132,9      128,6      144,7      136,1
+2032      99,1              95,0    104,0      100,5      118,9      107,0     2032      130,9      125,5     137,3      132,7      156,5      141,4
+2033      101,8             97,6    107,4      103,8      125,2      111,2     2033      134,5      128,9     141,8      137,0      164,8      147,0
+2034      104,6         100,3       110,9      107,1      131,7      115,6     2034      138,2      132,5     146,5      141,4      173,2      152,7
+2035      107,5                     114,6                 138,3                2035      142,0                151,4                 181,8
+
+
+
+
+As diferenças entre os cenários alternativos comparados ao PDE 2034 são explicados pela carga realizada em 2024 acima da expectativa mais
+otimista e a consideração sobre cargas especiais. Em ambos os planos o fator de carga aplicado para a estimativa de demanda máxima foi de
+75,7%, exceto em parte do cenário superior atual. O fator de carga expressa a razão entre carga média e demanda máxima.
+
+
+                                                                                                                                                         29
+CONHEÇA
+   SUMÁRIO
+        OS CADERNOS DE ESTUDOS DO PDE 2035
+
+
+
+
+                                             Clique aqui e acesse a página do PDE 2035 no site da EPE
+CONHEÇA
+   SUMÁRIO
+        OS CADERNOS DE ESTUDOS DO PDE 2035
+
+
+
+
+                                             Clique aqui e acesse a página do PDE 2035 no site da EPE
+                                                                                                   PDE 2035
+
+
+                  Clique aqui e acesse todos os estudos do PDE 2035
+
+
+
+
+                                                                                                   aqui
+
+
+
+
+Ícone                                                           Ícone                              Ícone                              Ícone                              Logotipo                           Logotipo, Ícone
+
+Descrição gerada automaticamente                                Descrição gerada automaticamente   Descrição gerada automaticamente   Descrição gerada automaticamente   Descrição gerada automaticamente   Descrição gerada automaticamente
+

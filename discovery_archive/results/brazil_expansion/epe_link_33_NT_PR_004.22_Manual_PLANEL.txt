@@ -1,0 +1,4032 @@
+                         SÉRIE
+            ESTUDOS DE OFERTA
+
+
+      NOTA TÉCNICA PR 004/22
+
+
+    Manual de Utilização
+do Modelo de Otimização
+   da Expansão da Oferta
+       de Energia Elétrica
+        – Modelo PLANEL
+
+
+
+
+                Maio de 2022
+(Esta página foi intencionalmente deixada em branco para o adequado alinhamento de
+páginas na impressão com a opção frente e verso - “double sided”)
+                                                                                                        SÉRIE
+                                                                                           ESTUDOS DE OFERTA
+  GOVERNO FEDERAL
+                                                                                    NOTA TÉCNICA PR 004/22
+Ministério de Minas e Energia
+Ministro
+Bento Costa Lima Leite de Albuquerque Junior                                       Manual de Utilização
+Secretário Executivo
+Marisete Fátima Dadald Pereira                                                 do Modelo de Otimização
+Secretário de Planejamento e Desenvolvimento Energético
+Paulo Cesar Magalhães Domingues
+                                                                                  da Expansão da Oferta
+Secretário de Energia Elétrica
+Christiano Vieira da Silva
+                                                                                      de Energia Elétrica
+Secretário de Petróleo, Gás Natural e Combustíveis Renováveis
+                                                                                       – Modelo PLANEL
+Rafael Bastos da Silva
+
+Secretário de Geologia, Mineração e Transformação Mineral
+Pedro Paulo Dias Mesquita
+
+
+
+
+Empresa pública, vinculada ao Ministério de Minas e Energia, instituída nos
+                                                                                                  Coordenação Geral
+termos da Lei n° 10.847, de 15 de março de 2004, a EPE tem por finalidade           Thiago Vasconcelos Barral Ferreira
+prestar serviços na área de estudos e pesquisas destinadas a subsidiar o
+planejamento do setor energético, tais como energia elétrica, petróleo e gás
+                                                                                             Giovani Vitória Machado
+natural e seus derivados, carvão mineral, fontes energéticas renováveis e
+eficiência energética, dentre outras.                                                        Coordenação Executiva
+                                                                                          Carla da Costa Lopes Achão
+
+Presidente                                                                                      Coordenação Técnica
+Thiago Vasconcelos Barral Ferreira                                                              Luciano Basto Oliveira
+Diretor de Estudos Econômico-Energéticos e Ambientais
+Giovani Vitória Machado                                                                              Equipe Técnica
+Diretor de Estudos de Energia Elétrica                                                 Renata de Azevedo M. da Silva
+Erik Eduardo Rego
+Diretor de Estudos de Petróleo, Gás e Biocombustível
+Heloísa Borges Bastos Esteves
+Diretor de Gestão Corporativa
+Angela Regina Livino de Carvalho
+
+URL: http://www.epe.gov.br
+
+Sede
+Esplanada dos Ministérios Bloco "U" - Ministério de Minas e Energia
+- Sala 744 - 7º andar – 70065-900 - Brasília – DF
+
+Escritório Central
+Praça Pio X, 54 – 5° andar.                                                                     No NT-EPE-PR 004/2022
+20091-040 - Rio de Janeiro – RJ                                                             Rio de Janeiro, maio de 2022
+(Esta página foi intencionalmente deixada em branco para o adequado alinhamento de
+páginas na impressão com a opção frente e verso - “double sided”)
+Ministério de Minas e Energia
+
+
+
+
+    APRESENTAÇÃO
+
+
+    A Empresa de Pesquisa Energética (EPE) é empresa pública instituída nos termos da Lei
+    n° 10.847, de 15 de março de 2004, e do Decreto n° 5.184, de 16 de agosto de 2004,
+    vinculada ao Ministério de Minas e Energia (MME), tem por finalidade prestar serviços na
+    área de estudos e pesquisas destinados a subsidiar o planejamento do setor energético,
+    tais como energia elétrica, petróleo e gás natural e seus derivados, carvão mineral, fontes
+    energéticas renováveis e eficiência energética, dentre outras.
+
+    O presente texto insere-se dentro do contexto do planejamento de longo prazo, que
+    contempla estudos de diversos temas ligados ao mercado de energia, com foco em análises
+    de demanda, recursos energéticos, economia da energia, evolução tecnológica, aspectos
+    socioambientais e outros temas. Os estudos sobre a expansão da demanda e oferta de
+    energia elétrica subsidiam a elaboração do Plano Decenal de Expansão de Energia (PDE) e
+    do Plano Nacional de Energia de Longo Prazo (PNE), publicações fundamentais para a
+    avaliação das estratégias de expansão da oferta de energia no médio e no longo prazo.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                               i
+Ministério de Minas e Energia
+
+
+
+
+    Sumário
+
+    1. INTRODUÇÃO ___________________________________________ 10
+
+    2. SÍNTESE DA METODOLOGIA ________________________________ 11
+
+    3. ESTRUTURA COMPUTACIONAL DO MODELO ____________________ 15
+      3.1 SEQUÊNCIA DOS SOFTWARES UTILIZADOS NA RODADA NO PLANEL           15
+
+
+    4. DADOS DE ENTRADA ______________________________________ 17
+      4.1 TABELAS DO ARQUIVO EXCEL                                         17
+      4.2 O BANCO DE DADOS ACCESS                                          18
+
+
+    5. FORMULAÇÃO DO PROBLEMA _______________________________ 22
+      5.1 FUNÇÃO OBJETIVO:                                                 22
+      5.2 RESTRIÇÕES                                                       24
+            5.2.1 Restrições de Expansão                                   24
+            5.2.2 Restrições Operativas                                    24
+            5.2.3 Restrições Ambientais                                    29
+            5.2.4 Restrições de Consumo de Combustível                     30
+      5.3 CÁLCULOS FINANCEIROS                                             31
+            5.3.1 Custo de investimento                                    31
+            5.3.2 Custos variáveis de operação                             34
+
+
+    6. OTIMIZAÇÃO ____________________________________________ 38
+
+    7. RESULTADOS ____________________________________________ 42
+      7.1 EXEMPLOS DE GRÁFICOS E TABELAS PARA ANÁLISE DE RESULTADOS        43
+
+
+    ANEXO I - TABELAS DE DADOS DE ENTRADA _______________________ 49
+            7.1.1 Dados gerais                                             49
+            7.1.2 Teto de geração das usinas a óleo diesel e combustível   50
+            7.1.3 Teto de emissão de CO2                                   50
+            7.1.4 Piso de consumo de gás natural por dia                   50
+            7.1.5 Teto de consumo de gás natural por dia                   50
+            7.1.6 Limites de acréscimo de potência por fonte               50
+      7.2 TABELAS DE DOMÍNIO                                               51
+            7.2.1 Subsistemas                                              51
+            7.2.2 Regiões                                                  51
+            7.2.3 Corredor de Intercâmbio                                  51
+            7.2.4 Tipo de expansão                                         52
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                              ii
+Ministério de Minas e Energia
+
+
+
+
+            7.2.5 Períodos do ano                                     52
+            7.2.6 Período do estudo                                   52
+      7.3 CUSTO DOS COMBUSTÍVEIS                                     52
+      7.4 CRONOGRAMAS DE DESEMBOLSO                                  53
+      7.5 CATEGORIAS DAS UNIDADES DE GERAÇÃO                         53
+      7.6 TECNOLOGIAS DAS UNIDADES DE GERAÇÃO                        53
+      7.7 HIDRELÉTRICAS EXISTENTES                                   56
+      7.8 PROJETOS HIDRELÉTRICOS                                     57
+      7.9 FATORES DE PONTA DAS HIDRELÉTRICAS                         59
+      7.10 TÉRMICAS EXISTENTES                                       59
+      7.11 RENOVÁVEIS EXISTENTES                                     61
+      7.12 BLOCOS DE PROJETOS DE USINAS TÉRMICAS E RENOVÁVEIS        62
+      7.13 INTERCÂMBIO EXISTENTE                                     63
+      7.14 PROJETOS DE INTERCÂMBIO                                   64
+      7.15 MERCADO                                                   66
+      7.16 MERCADO DE ENERGIA                                        66
+      7.17 GERAÇÃO NÃO DESPACHADA                                    66
+      7.18 COMPONENTE DE PERDAS DE INTERCÂMBIO                       67
+      7.19 MERCADO DE PONTA                                          68
+
+
+    ANEXO II - MAPA DE RELACIONAMENTOS DO BANCO DE DADOS ____________ 69
+
+    ANEXO III – CONSULTAS DO BANCO DE DADOS ________________________ 71
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                        iii
+Ministério de Minas e Energia
+
+
+
+
+    ÍNDICE DE TABELAS
+
+    Tabela 1: Comentários                                           49
+    Tabela 2: Dados Gerais                                          49
+    Tabela 3: Subsistemas                                           51
+    Tabela 4: Regiões                                               51
+    Tabela 5: Corredores de intercâmbio                             51
+    Tabela 6: Tipo de expansão                                      52
+    Tabela 7: Períodos do ano                                       52
+    Tabela 8: Período do estudo                                     52
+    Tabela 9: Custo dos combustíveis                                52
+    Tabela 10: Cronogramas de desembolso                            53
+    Tabela 11: Categorias das unidades de geração                   53
+    Tabela 12: Tecnologias das unidades de geração                  53
+    Tabela 13: Hidrelétricas existentes                             56
+    Tabela 14: Projetos hidrelétricos                               57
+    Tabela 15: Fatores de Ponta das hidrelétricas                   59
+    Tabela 16: Térmicas existentes                                  60
+    Tabela 17: Renováveis existentes                                61
+    Tabela 18: Blocos de projetos de usinas térmicas e renováveis   62
+    Tabela 19: Intercâmbio Existente                                63
+    Tabela 20: Projetos de Intercâmbio                              64
+    Tabela 21: Mercado de Energia                                   66
+    Tabela 22: Geração não despachada                               66
+    Tabela 23: Componente de perdas de intercâmbio                  67
+    Tabela 24: Mercado de Ponta                                     68
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                       iv
+Ministério de Minas e Energia
+
+
+
+
+    ÍNDICE DE FIGURAS
+
+    Figura 1: Estrutura do modelo PLANEL                                                     14
+    Figura 2: Sequência percorrida pelos dados de entrada para a importação de um caso do
+                modelo PLANEL                                                                16
+    Figura 3: Sequência de softwares utilizados em uma rodada de modelo PLANEL               16
+    Figura 4: Exemplo de construção de consulta do banco de dados                            19
+    Figura 5: Custo de investimento no ano de entrada em operação                            32
+    Figura 6: Parcelas anuais ao longo da vida útil de um projeto                            33
+    Figura 7: Valor presente das infinitas parcelas                                          34
+    Figura 8: Custo de geração para o período após o horizonte de fim de estudo.             36
+    Figura 9: Tela inicial com os comandos de resolução do modelo                            39
+    Figura 10: Tela de acompanhamento da otimização                                          40
+    Figura 11: Exemplo de rodada convergida do PLANEL                                        41
+    Figura 12: Comando para a exportação dos resultados                                      43
+    Figura 13: Tela com resumo dos resultados quinquenais da expansão da potência
+                instalada                                                                    44
+    Figura 14: Capacidade de geração e energia gerada por hidrelétricas por subsistema       45
+    Figura 15: Capacidade de geração e energia termelétrica por subsistema                   46
+    Figura 16: Capacidade e fluxo de intercâmbio                                             47
+    Figura 17: Balanço de energia dos subsistemas                                            48
+    Figura 18: Estrutura da consulta Access – Subsistemas                                    72
+    Figura 19: Estrutura da consulta Access - Comentários                                    73
+    Figura 20: Estrutura da consulta Access – Regiões                                        74
+    Figura 21: Estrutura da consulta Access – Corredores de intercâmbio entre Subsistemas    75
+    Figura 22: Estrutura da consulta Access – Divisão do ano em períodos (anual, semestral
+                ou trimestral)                                                               76
+    Figura 23: Estrutura da consulta Access – Demanda anual de energia e ponta por
+                subsistema                                                                   77
+    Figura 24: Estrutura da consulta Access – Fator de sazonalidade anual                    78
+    Figura 25: Estrutura da consulta Access – Fator de sazonalidade semestral                79
+    Figura 26: : Estrutura da consulta Access – Fator de sazonalidade trimestral             80
+    Figura 27: Estrutura da consulta Access – Categorias                                     81
+    Figura 28: : Estrutura da consulta Access – Tecnologias                                  82
+    Figura 29: Estrutura da consulta Access – UHEs existentes                                83
+    Figura 30: Estrutura da consulta Access – Energias firme e média anuais das UHEs
+                existentes                                                                   84
+    Figura 31: Estrutura da consulta Access – Complexos de projetos de UHEs                  85
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                v
+Ministério de Minas e Energia
+
+
+
+    Figura 32: Estrutura da consulta Access – Energias firme e média semestrais das UHEs
+                existentes                                                                     86
+    Figura 33: Estrutura da consulta Access – Energias firme e média trimestrais das UHEs
+                existentes                                                                     87
+    Figura 34 - Estrutura da consulta Access – Fator de Ponta das Hidrelétricas                88
+    Figura 35 - Estrutura da consulta Access – Contribuição de Ponta das hidrelétricas
+                existentes                                                                     89
+    Figura 36 - Estrutura da consulta Access – Contribuição de Ponta dos projetos de
+                hidrelétricas                                                                  90
+    Figura 37: Estrutura da consulta Access – UTEs existentes                                  91
+    Figura 38: Estrutura da consulta Access – Parâmetros das UTEs existentes                   92
+    Figura 39: Estrutura da consulta Access – Custo de combustível das UTEs existentes no
+                período do estudo                                                              93
+    Figura 40: Estrutura da consulta Access – Fatores de participação anuais das UTEs
+                existentes                                                                     94
+    Figura 41: Estrutura da consulta Access – Fatores de participação semestrais das UTEs
+                existentes                                                                     95
+    Figura 42: Estrutura da consulta Access – Fatores de participação trimestrais das UTEs
+                existentes                                                                     96
+    Figura 43: Estrutura da consulta Access – UREs existentes                                  97
+    Figura 44: Estrutura da consulta Access – Fatores de participação anuais das UREs
+                existentes                                                                     98
+    Figura 45: Estrutura da consulta Access – Fatores de participação semestrais das UREs
+                existentes                                                                     99
+    Figura 46: Estrutura da consulta Access – Fatores de participação trimestrais das UREs
+                existentes                                                                    100
+    Figura 47: Estrutura da consulta Access – Projetos hidrelétricos                          101
+    Figura 48: Estrutura da consulta Access – Atributos listados nas colunas da consulta com
+                os dados das UHEs existentes                                                  102
+    Figura 49: Estrutura da consulta Access – Energias firme e média anuais dos projetos de
+                UHEs                                                                          103
+    Figura 50: Estrutura da consulta Access – Energias firme e média semestrais dos projetos
+                de UHEs                                                                       104
+    Figura 51: Estrutura da consulta Access – Energias firme e média trimestrais dos projetos
+                de UHEs                                                                       105
+    Figura 52: Estrutura da consulta Access – Blocos de térmicas e renováveis                 106
+    Figura 53: Estrutura da consulta Access – Parâmetros dos Blocos TR                        107
+    Figura 54: Estrutura da consulta Access – Custo de combustível dos BlocosTR para cada
+                ano do estudo                                                                 107
+    Figura 55: Estrutura da consulta Access – Fatores de participação anuais dos Blocos TR 108
+    Figura 56: Estrutura da consulta Access – Fatores de participação semestrais dos Blocos
+                TR                                                                            109
+    Figura 57: Estrutura da consulta Access – Fatores de participação trimestrais dos Blocos
+                TR                                                                            110
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                 vi
+Ministério de Minas e Energia
+
+
+
+    Figura 58: Estrutura da consulta Access – Sistema de intercâmbio existente         111
+    Figura 59: Estrutura da consulta Access – Parâmetros do Sistema de intercâmbio
+                existente                                                              111
+    Figura 60: Estrutura da consulta Access – Projetos de intercâmbio                  112
+    Figura 61: Estrutura da consulta Access – Parâmetros dos projetos de intercâmbio   113
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                          vii
+Ministério de Minas e Energia
+
+
+
+  Agradecimentos:
+
+  A EPE agradece a colaboração de Sergio Henrique Ferreira da Cunha na elaboração do
+  PLANEL e do presente manual, bem como de Jorge Trinkenreich e Emílio Hiroshi Matsumura
+  quanto à revisão do material.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                        viii
+Ministério de Minas e Energia
+
+
+
+
+    (Esta página foi intencionalmente deixada em branco para o adequado alinhamento de páginas na impressão
+
+    com a opção frente e verso - “Double sided”)
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                          ix
+Ministério de Minas e Energia
+
+
+
+
+    1. Introdução
+
+    A presente Nota Técnica tem por objetivo documentar o modelo PLANEL, desenvolvido
+    pela EPE como ferramenta computacional para a elaboração de estudos de planejamento
+    da expansão da oferta de eletricidade nos estudos de longo prazo.
+
+    No âmbito dos estudos para elaboração do Plano Nacional de Energia (PNE), os estudos de
+    planejamento a longo prazo da expansão da oferta de energia elétrica no Brasil são feitos
+    com auxílio de um modelo computacional, denominado Modelo de Otimização da
+    Expansão da Oferta de Energia Elétrica – PLANEL, desenvolvido pela EPE. Este modelo
+    de otimização resolve um problema de programação linear inteira mista de grande porte cujo
+    resultado determina um cronograma anual viável de expansão das capacidades de geração e
+    de transmissão, minimizando o valor presente do custo total de expansão do sistema (custos
+    de investimento de todos os novos projetos mais custos operacionais de todo o sistema,
+    incluindo o sistema existente) no intervalo de tempo considerado.
+
+    O item a seguir apresenta uma síntese da metodologia e premissas utilizadas na definição
+    do modelo PLANEL. No capítulo 2 estão sintetizados aspectos da metodologia utilizada na
+    construção do modelo. No capítulo 3 é mostrado o arranjo computacional do modelo, com
+    os softwares envolvidos. No capítulo 4 apresenta-se a descrição e organização dos dados de
+    entrada, que contam com um banco de dados para sua estruturação. Estes dados são
+    importados para o modelo na plataforma AIMMS, preenchendo-se os parâmetros das
+    equações do modelo. No capítulo 5, apresenta-se a formulação matemática do problema
+    de otimização da expansão. O capítulo 6 mostra como se utiliza um “solver” para resolver
+    o problema de otimização de grande porte que resulta no cronograma de expansão ótima
+    do sistema elétrico. A exportação dos resultados obtidos e exemplos de tabelas e gráficos
+    elaborados para facilitar a análise desta solução são apresentados no capítulo 7.
+
+    Cabe lembrar que este manual visa retratar para o usuário o estágio atual da ferramenta
+    computacional desenvolvida, avanços metodológicos e aprimoramentos podem ser
+    agregados de maneira a contribuir para a qualidade ao processo de planejamento.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                             10
+Ministério de Minas e Energia
+
+
+
+
+    2. Síntese da metodologia
+
+    Para os estudos de longo prazo é necessária a elaboração de cronogramas de expansão que
+    permitam analisar diferentes estratégias quanto à aspectos econômicos, tecnológicos,
+    socioambientais e regulatórios que apresentem não apenas aspectos do setor elétrico, mas
+    que também permitam analisar sua interface com o sistema energético. O uso dos modelos
+    matemáticos atua como um sistema de apoio a tomada de decisão, a modelagem é sempre
+    um ensaio de representação da realidade, na qual são selecionados aspectos chaves a serem
+    representados de maneira a se obter respostas importantes frente a decisões, em especial
+    sob condições de incerteza, elemento cuja atuação tende a ser ampliada, em especial nos
+    estudos cujo horizonte é de longo prazo. E, ainda que o modelo matemático seja uma
+    simplificação da realidade, são adotadas simplificações de modo a permitir a abordagem e
+    tratamento do problema.
+
+    Em linhas gerais, este modelo constrói automaticamente alternativas viáveis de expansão do
+    sistema e seleciona dentre essas alternativas, integrando geração e transmissão, aquela que
+    resulta em menor custo total. As alternativas viáveis de expansão são constituídas por novos
+    empreendimentos de geração, a partir de diferentes fontes e tecnologias, e de reforços nas
+    interligações, capazes de assegurar um suprimento confiável e sustentável da demanda
+    prevista em cada subsistema.
+
+    Para a discretização temporal modelo de longo prazo, o ano foi dividido em quatro
+    trimestres, desta maneira, pode-se captar, ainda que simplificadamente, a sazonalidade de
+    geração de fontes renováveis, como a produção de energia eólica e a variabilidade
+    hidrológica. Do ponto de vista da demanda também esta discretização permite captar as
+    variações não apenas ao longo dos anos, mas também intra-anualmente, e desta maneira
+    propor estratégias de expansão que equacionem a oferta e demanda, tanto de energia
+    quanto de ponta para cada trimestre do ano.
+
+    Para se reduzir o esforço computacional e possibilitar a análise de um grande número de
+    alternativas de expansão, o modelo não simula a operação detalhada do sistema
+    hidrotérmico para uma amostra de possíveis cenários hidrológicos, como é feito, por
+    exemplo, no modelo NEWAVE. Ao contrário, neste modelo de planejamento da expansão, a
+    operação energética do sistema é avaliada de forma aproximada, através de três balanços
+    estáticos independentes, associados respectivamente a duas condições hidrológicas (crítica e
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                               11
+Ministério de Minas e Energia
+
+
+
+
+    média) e uma condição de atendimento de ponta, para cada subsistema, a cada período de
+    tempo.
+
+    Assim, para a condição hidrológica crítica, a produção de uma usina hidrelétrica é dada por
+    sua energia firme, definida por sua capacidade média de geração ao longo do período crítico
+    do sistema interligado nacional, enquanto que, para a condição hidrológica média, é dada
+    por sua energia média, definida por sua capacidade média de geração ao longo de todo o
+    período histórico. Além disso, o modelo verifica também se o sistema será capaz de suprir a
+    carga máxima ou demanda de ponta prevista em cada subsistema, ou seja, efetua-se um
+    terceiro balanço, em condição de ponta de cada trimestre.
+
+    A capacidade máxima de geração de uma usina hidrelétrica na hora da ponta do sistema
+    (levando-se em conta sua disponibilidade hídrica naquele momento) pode ser admitida
+    conservadoramente, por hipótese, como igual à sua capacidade máxima de produção de
+    energia em horários de ponta (admitindo-se um período de produção a plena potência de
+    cerca por uma quantidade determinada de horas por dia), verificada durante o pior trimestre
+    do ano (variação sazonal), em condição hidrológica crítica (variação anual). As demais fontes
+    têm sua capacidade de ponta admitida como proporcional à sua disponibilidade média de
+    potência no intervalo de tempo utilizado.
+
+    Em síntese, pode-se considerar que para efeito de uma análise simplificada da operação
+    energética do sistema em longo prazo, cada usina pode ser caracterizada por três atributos
+    essenciais, correspondentes aos valores de sua capacidade de produção nas condições
+    hidrológicas crítica e média, e na condição de atendimento de ponta. Para as usinas
+    renováveis (hidrelétricas, eólicas, biomassa, etc.), estes atributos correspondem aos valores
+    pré-determinados para sua geração no período considerado, com base na disponibilidade de
+    energia da fonte primária, enquanto para as usinas termelétricas, em geral, representam os
+    valores máximos de sua geração no período (a geração efetiva será calculada pelo modelo
+    admitindo-se um despacho flexível dessas termelétricas, por ordem de mérito). Dividindo-se
+    os valores da geração média de uma usina (MWmed) em cada condição de atendimento e
+    cada período por sua respectiva potência instalada (MW) obtêm-se os correspondentes
+    fatores de capacidade critico, médio e de ponta, os quais podem são importantes indicadores
+    operativos da expansão indicada.
+
+    Na avaliação dos custos de operação em cada período (parcelas da função objetivo),
+    considera-se apenas o despacho das usinas termelétricas na condição média, admitindo-se
+    que o cenário de hidrologia média ocorre na maior parte do tempo. Isto é importante para
+    que se possa interpretar que, na definição da estratégia ótima de expansão da oferta, a
+    adição de uma nova capacidade de geração ou transmissão ocorre geralmente a partir do
+    momento em que, para atender 1 MWh adicional de consumo, é mais econômico instalar
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                12
+Ministério de Minas e Energia
+
+
+
+
+    esta nova capacidade (arcando com o seu custo de investimento) do que simplesmente
+    aumentar a geração media do sistema existente (aumentando portanto o valor esperado
+    (sobre os cenários hidrológicos) do custo de operação). Em outras palavras, nessa situação o
+    custo marginal de expansão (CME) se iguala ao valor esperado do custo marginal de
+    operação (CMO), o que comumente é denominado critério econômico de expansão.
+
+    É importante ressaltar que as expansões de capacidade ocorrem não apenas devido ao
+    critério econômico, mas também para assegurar a satisfação de todas as restrições do
+    problema, em especial, os balanços energéticos em condição crítica e/ou em condição de
+    ponta. Este critério é denominado como o critério de confiabilidade.
+
+    Outro aspecto importante, e que constitui uma evolução com relação à metodologia utilizada
+    nos estudos de longo prazo realizados anteriormente, é que se constatou em estudos
+    recentes que as novas usinas hidrelétricas da Amazônia, assim como os futuros parques
+    eólicos e as usinas a biomassa de cana de açúcar a serem considerados, apresentam uma
+    acentuada variação sazonal de sua capacidade de produção ao longo do ano. Assim, tornou-
+    se necessário verificar se o sistema planejado é capaz de suprir adequadamente as
+    demandas previstas de cada subsistema ao longo de todo o ano, através de balanços
+    energéticos mais frequentes, com periodicidade pelo menos trimestral. A simples utilização
+    de balanços médios anuais ou semestrais mostrou-se excessivamente otimista e, portanto,
+    insuficiente.
+
+    O critério de confiabilidade de suprimento adotado baseia-se então em três balanços
+    estáticos simultâneos para cada subsistema, a cada trimestre do horizonte de estudo.
+    Segundo esse critério, a soma da geração das usinas e respectivos intercâmbios deve ser
+    sempre maior ou igual à carga líquida, ou seja, não deve ocorrer déficit em nenhum
+    subsistema, em nenhum trimestre, em nenhum balanço, sempre que possível. Vale ressaltar
+    que o modelo de expansão considera que, em raras condições, pode ser “ótimo” do ponto de
+    vista econômico ocorrer déficit em algum subsistema, em algum trimestre, em condição
+    hidrológica media ou crítica, ou ainda pode indicar que dada expansão o sistema não é
+    capaz de atender à demanda de ponta (caso se verifique algum déficit no balanço de ponta).
+    Nesta situação, admite-se que o custo unitário do déficit (penalidade) será constante e
+    uniforme em todos os subsistemas, podendo haver diferenciação entre o valor de penalidade
+    entre os balanços de energia (média e crítica) e ponta
+
+    A decisão econômica entre as alternativas de expansão é baseada no valor presente do fluxo
+    de caixa descontado. Em geral, tem-se adotado uma taxa de desconto de 8% ao ano,
+    uniforme ao longo do horizonte.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                               13
+Ministério de Minas e Energia
+
+
+
+
+    Como resultado das simulações, o modelo apresenta o sequenciamento temporal ótimo das
+    expansões das capacidades de geração e interligação entre subsistemas, satisfazendo todas
+    as restrições estabelecidas, a mínimo custo. A Figura 1 apresenta um diagrama esquemático
+    do modelo.
+
+
+
+
+                                  Dados de Entrada                                                                    Resultados
+
+                                                                                                Cronogramas de expansão
+                      •Demanda Trimestral de                                                    da geração e intercâmbios
+       Projeção de     energia                                                                     entre os subsistemas
+        Demanda       •Demanda de ponta
+                                                         Modelo PLANEL
+                                                                                               Capacidades instaladas
+                                                                                               anuais de geração (MW)
+                      •UHEs, UTEs, e usinas             • Função objetivo:
+                                                                                               •Por subsistema e UF
+                       renováveis do sistema            • Minimizar o valor presente do        •Por fonte
+         Sistema       existente                                    Custo Total
+        Existente     •Capacidade de                                                           •Total
+                       intercâmbio entre os                  • (Cinv + Coper + Cdef)
+                       subsistemas
+                                                                                               Produção trimestral
+                      •UHEs, UTEs, e usinas
+                       renováveis
+                                                                                               de energia (MWmed)
+       Projetos de    •Custo de investimento         Variáveis de decisão:                     •Nos períodos médio, crítico e
+                      •Capacidade de geração por                                                de ponta
+        Geração        trimestre nos períodos        •Investimento (capacidades
+                       médio, crítico e de ponta                                               •Por subsistema e UF
+                      •Custo de O&M
+                                                     adicionais de geração e                   •Por fonte
+                                                     transmissão)                              •Total
+                                                     •Operação (Fluxos de geração e
+                      • Capacidade de                transmissão)
+                        intercâmbio entre                                                        Consumo de
+        Projetos de
+       intercâmbio
+                        subsistemas                                                              combustíveis
+                      • Custo de                                                                 •Por fonte
+                        investimento                                                             •Por trimestre nos períodos
+                                                       Restrições:                                médio, crítico e de ponta
+                                                                                                 •Por subsistema e UF
+                                                       •Balanço médio
+                      •Projeção dos custos dos
+                       combustíveis utilizados         •Balanço crítico
+      Combustíveis     pelas usinas do sistema         •Balanço de ponta                          Emissões de CO2
+                       existente e projetos            •Limites inferior e superior de fluxo      • Por fonte
+                       candidatos
+                                                       •Emissões de CO2                           • Por trimestre
+                                                                                                  • Por subsistema e UF
+
+
+
+    Figura 1: Estrutura do modelo PLANEL
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                   14
+Ministério de Minas e Energia
+
+
+
+
+    3. Estrutura computacional do Modelo
+
+
+    3.1   Sequência dos softwares utilizados na rodada no PLANEL
+
+    O modelo PLANEL é composto de um código fonte, desenvolvido em plataforma AIMMS, de
+    um Otimizador (utiliza-se um “solver” comercial, capaz de resolver problemas de
+    programação linear inteira mista de grande porte, como, p.ex., o software CPLEX 12.6), de
+    planilhas EXCEL e arquivos em ACCESS contendo os dados de entrada e, os resultados
+    calculados podem ser visualizados dentro da plataforma AIMMS exportados para planilhas
+    EXCEL.
+
+    O preenchimento dos dados de entrada é feito pelo usuário em planilhas Excel, que realizam
+    cálculos preliminares. O banco de dados em Access assegura a consistência e integridade
+    das informações inseridas, como, por exemplo, não permitindo que sejam fornecidas usinas
+    repetidas ou que algum parâmetro essencial de um elemento seja deixado em branco. Além
+    disso, utiliza-se a técnica de vincular as tabelas de dados do Access às planilhas Excel de tal
+    forma que ao alterar valores nessas planilhas a nova informação é automaticamente
+    transferida para o banco de dados. O sistema Access executa automaticamente uma série
+    predefinida de consultas as quais preparam então a transferência dos dados de entrada
+    correspondentes a um “estudo de caso” no formato requerido pelo modelo PLANEL para ser
+    executado no “ambiente” AIMMS.
+
+    O comando de importação é dado a partir da tela inicial do modelo PLANEL que estiver
+    sendo executado pelo sistema AIMMS, sendo que a comunicação, para grande parte dos
+    dados importados, entre o AIMMS e o Access, é realizada através de um ODBC (Open Data
+    Base Connectivity). A sequência de importação dos dados de entrada é mostrada na Figura
+    2.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                  15
+Ministério de Minas e Energia
+
+
+
+
+      Excel                                 Access                                  AIMMS
+
+              • Preenchimento                    • Banco de dados                       • Plataforma
+                dos dados                          com consultas                          operacional do
+                                                   elaboradas a                           modelo Planel
+                                                   partir de tabelas
+                                                   vinculadas às
+                                                   planilhas do
+                                                   arquivo Excel
+
+
+    Figura 2: Sequência percorrida pelos dados de entrada para a importação de um caso do modelo PLANEL
+
+
+    O programa AIMMS constrói a função objetivo e as restrições do problema de otimização da
+    expansão, que são então fornecidas ao otimizador para que obtenha sua solução ótima. No
+    caso do modelo PLANEL, por se tratar de um problema de grande porte, faz-se necessário o
+    uso de um otimizador compatível, razão pela qual tem sido utilizado o solver CPLEX 12.6.
+
+    Ao encontrar a solução ótima, o otimizador a retorna ao programa AIMMS, que a torna
+    acessível ao usuário para visualização dos valores dos respectivos parâmetros e variáveis do
+    problema. Caso seja necessária uma análise mais minuciosa dos resultados, estes podem ser
+    exportados diretamente para um arquivo Excel de organização e visualização de resultados,
+    permitindo a elaboração de cálculos adicionais, tabelas dinâmicas, gráficos, comparação com
+    outras rodadas, etc. Tais gráficos e tabelas podem ser então facilmente exportados para
+    relatórios (em Word) e apresentações (em PowerPoint), essenciais nos estudos de
+    planejamento.
+
+
+
+
+                                Excel                 Cplex                 Aimms
+
+
+
+
+                                Access               Aimms                  Excel
+
+
+
+    Figura 3: Sequência de softwares utilizados em uma rodada de modelo PLANEL
+
+
+    Esta sequência de softwares (Figura 3) adotada na execução do modelo PLANEL permite
+    aproveitar as especificidades de cada um, de maneira a maximizar a segurança no
+    tratamento dos dados, a qualidade da solução obtida e a disponibilidade de ferramental de
+    análise numérica adequado para o usuário.
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                              16
+Ministério de Minas e Energia
+
+
+
+
+    4. Dados de Entrada
+
+
+    4.1   Tabelas do arquivo Excel
+
+    Nas tabelas de dados estão as informações referentes ao sistema existente e aos projetos
+    candidatos a expansão, bem como dados da configuração do sistema e da projeção da
+    demanda a ser atendida pelo plano de expansão resultante da rodada do PLANEL.
+
+    O parque gerador apresenta representação individualizada, permitindo que seus parâmetros
+    sejam diferenciados para cada unidade de geração, no caso do sistema existente são
+    inseridos dados de casa usina de maneira a se refletir especificidades do parque instalado,
+    para os projetos podem ser cadastradas no modelo diversas tecnologias de geração de
+    energia elétrica, com seus respectivos parâmetros operacionais e custos associados, e desta
+    maneira se verificar a sua competitividade ao longo do horizonte. Os projetos de intercâmbio
+    também podem ter sua representação individualizada, para refletir diferentes características
+    técnico-econômicas, como custos associados a potência e perdas. No caso de um grupo de
+    elementos apresentar as mesmas características, são utilizadas o uso de tabelas de domínio
+    que contém os conjuntos de dados de um determinado parâmetro de maneira a auxiliar o
+    usuário.
+
+    As projeções de demanda de energia e de ponta também são cadastradas, para juntamente
+    com os demais parâmetros que vão compor o cenário da expansão seja realizada a
+    otimização e tenha-se como resultado um cronograma de expansão ótimo do sistema de
+    geração e intercâmbio.
+
+    A entrada dos dados para uma simulação do modelo PLANEL é realizada através do
+    preenchimento de um arquivo Excel (BD_Input), contendo diversas planilhas. Em algumas
+    planilhas, os dados são preenchidos diretamente pelo usuário enquanto, em outras, são
+    gerados automaticamente em formato adequado para sua leitura e vinculação ao banco de
+    dados Access.
+
+    As instruções para o preenchimento das tabelas cujos dados são fornecidos diretamente pelo
+    usuário estão apresentadas no ANEXO I.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                               17
+Ministério de Minas e Energia
+
+
+
+
+    4.2   O Banco de Dados Access
+
+    A opção pelo uso de um banco de dados em Access permite a estruturação prévia dos dados
+    de entrada para que o AIMMS possa importá-los e utilizá-los como parâmetros em sua
+    formulação.
+
+    O banco de dados é composto por tabelas vinculadas às planilhas do arquivo Excel, que
+    foram preenchidas pelo usuário, e de consultas. As tabelas vinculadas são modificadas
+    automaticamente a cada alteração realizada nas planilhas Excel, e as consultas foram
+    geradas nos casos em que havia a necessidade de alguma ação sobre os dados, ou seja,
+    quando fosse necessária uma conjunção de informações que não poderia ser obtida
+    olhando-se simplesmente para as tabelas, sem qualquer manipulação com os dados.
+
+    O arquivo em Access é dito um banco de dados relacional, pois está baseado nas relações
+    entre os dados das diversas tabelas que o compõem, respeitadas as restrições de
+    integridade. Cada tabela é um conjunto de registros (linhas) com um ou mais campos
+    (atributos), que representam entidades como usinas, existentes ou projetos, linhas de
+    transmissão, e suas respectivas caraterísticas.
+
+    Compondo o banco de dados, a partir das informações contidas nas tabelas vinculadas, são
+    construídas as consultas, visando à garantia da consistência e integridade das informações
+    inseridas, conforme o mapa de relacionamentos do ANEXO II
+
+    Alguns     parâmetros       variam      apenas   dentro   de   um   domínio   possível   de
+    valores/características. Por exemplo, conforme mostrado na Figura 4 em uma consulta
+    com os dados de um projeto de UHE, uma vez definidos quais são os subsistemas contidos
+    no SIN, uma usina deve obrigatoriamente pertencer a apenas um deles. Estas são as
+    chamadas tabelas de domínio, que, para que seja estabelecida uma coerência entre os
+    dados, devem estar preenchidas inicialmente.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                18
+Ministério de Minas e Energia
+
+
+
+
+    Figura 4: Exemplo de construção de consulta do banco de dados
+
+
+    Para o banco de dados do modelo Planel foram construídas 35 consultas, listadas a seguir
+    com seus conteúdos e exibidas em detalhes no ANEXO III que permitem a manipulação
+    necessária dos dados.
+
+        •   con_Bloco_TR_1: Parâmetros de cada um dos Blocos TR que são invariáveis
+            anualmente.
+        •   con_Bloco_TR_2: Dados dos Blocos TR que podem variar ano a ano, como o custo
+            do combustível de cada usina.
+        •   con_Categorias: Lista de categorias, representando uma classificação geral (como
+            tipo de fonte utilizada), das unidades de geração.
+        •   con_comentarios: Lista de comentários que descrevem a rodada.
+        •   con_Complexos_UHE: Lista dos complexos de usinas hidrelétricas, que podem ser
+            um agrupamento de usinas ou um conjunto de máquinas que representa a
+            motorização de um empreendimento.
+        •   con_corredor: Lista dos corredores de intercâmbio de energia, e seus dois
+            subsistemas.
+        •   con_Demandas: Demandas anuais por subsistema, de energia e de ponta, assim
+            como os dados da compensação de perdas que foram utilizados no cálculo da
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                           19
+Ministério de Minas e Energia
+
+
+
+            demanda de energia. Também consta desta consulta a energia proveniente da
+            geração distribuída.
+        •   con_Energia_UHEexist_Anual: Energias Média e Firme anual de cada UHE
+            existente, um valor de energia para cada usina.
+        •   con_Energia_UHEexist_Semestral: Energias Média e Firme semestral de cada
+            UHE existente, dois valores de energia (um para cada semestre) para cada usina.
+        •   con_Energia_UHEexist_Trimestral: Energias Média e Firme trimestral de cada
+            UHE existente; quatro valores de energia (um para cada trimestre) para cada usina.
+        •   con_Energia_UHEproj_Anual: Energias Média e Firme anual de cada projeto de
+            UHE, um valor de energia para cada usina.
+        •   con_Energia_UHEproj_Semestral: Energias Média e Firme semestral de cada
+            projeto de UHE, dois valores de energia (um para cada semestre) para cada usina.
+        •   con_Energia_UHEproj_Trimestral: Energias Media e Firme trimestral de cada
+            projeto de UHE, quatro valores de energia (um para cada trimestre) para cada usina.
+        •   con_FatorPontaHidroTrim: Fatores de contribuição das hidrelétricas.
+        •   con_existente_URE_1: Parâmetros das usinas renováveis existentes.
+        •   con_existente_UTE_1:                Parâmetros   invariáveis   anualmente   das   usinas
+            termelétricas existentes.
+        •   con_existente_UTE_2: Parâmetros das usinas termelétricas existentes que variam
+            anualmente, ex. custo de combustível.
+        •   con_fator_sazonalidade_Anual2: Fator de sazonalidade anual por subsistema
+            das demandas de energia a de ponta.
+        •   con_fator_sazonalidade_Semestral2: Fator de sazonalidade semestral por
+            subsistema das demandas de energia a de ponta.
+        •   con_fator_sazonalidade_Trimestral2: Fator de sazonalidade trimestral por
+            subsistema das demandas de energia a de ponta.
+        •   con_FP_BlocoTR_Anual: Fatores de participação anuais dos Blocos TR para os
+            períodos médio e crítico.
+        •   con_FP_BlocoTR_Semestral: Fatores de participação semestrais dos Blocos TR
+            para os períodos médio e crítico.
+        •   con_FP_BlocoTR_Trimestral: Fatores de participação trimestrais dos Blocos TR
+            para os períodos médio e crítico.
+        •   con_FP_UREexist_Anual: Fatores de participação anuais das usinas renováveis
+            existentes para os períodos médio e crítico.
+        •   con_FP_UREexist_Semestral: Fatores de participação semestrais das usinas
+            renováveis existentes para os períodos médio e crítico.
+        •   con_FP_UREexist_Trimestral: Fatores de participação trimestrais das usinas
+            renováveis existentes para os períodos médio e crítico
+        •   con_FP_UTEexist_Anual: Fatores de participação anuais das usinas térmicas
+            existentes para os períodos médio e crítico.
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                   20
+Ministério de Minas e Energia
+
+
+
+        •   con_FP_UTEexist_Semestral: Fatores de participação semestrais das usinas
+            térmicas existentes para os períodos médio e crítico.
+        •   con_FP_UTEexist_Trimestral: Fatores de participação trimestrais das usinas
+            térmicas existentes para os períodos médio e crítico.
+        •   con_Intercambio_projetos: Parâmetros de cada um dos projetos de intercâmbio.
+        •   con_periodos: períodos em que o ano está divido (um ano, dois semestres ou
+            quatro trimestres).
+        •   con_regioes: lista com as Unidades da Federação e a região geográfica a qual
+            pertencem.
+        •   con_subsistemas: lista dos subsistemas, inclui os subsistemas em que há demanda
+            de energia e os nós de interligação.
+        •   con_Tecnologias_TE_RE: lista das tecnologias
+        •   con_UHE_existente: Lista das UHEs existentes e seus respectivos parâmetros.
+        •   con_UHE_projetos: Lista dos projetos de UHEs e seus respectivos parâmetros.
+
+
+    Lembrando que as consultas foram construídas também visando não ser necessário que o
+    usuário realize alterações no banco de dados Access a cada rodada do modelo PLANEL. O
+    preenchimento dos dados de entrada ocorre nas planilhas Excel, e estes são então
+    automaticamente manipulados para a posterior importação pelo AIMMS.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                             21
+Ministério de Minas e Energia
+
+
+
+
+    5. Formulação do problema
+
+
+    5.1      Função objetivo:
+
+    A decisão econômica entre as alternativas de expansão é baseada na minimização o valor
+    presente do custo total de expansão do sistema, que é a soma dos custos de investimento
+    de todos os projetos mais os custos operacionais de todo o sistema, incluindo o sistema
+    existente e projetos, durante todos os anos do estudo, conforme equação a seguir.
+
+
+                                        [ ∑ ∅ℎ𝑗𝑘 ∙ 𝑥ℎ𝑗𝑘 + ∑ ∅𝑟𝑗𝑘 ∙ 𝑥𝑟𝑗𝑘 + ∑ ∅𝑡𝑗𝑘 ∙ 𝑥𝑡𝑖,𝑗
+                                                                                     𝑘
+                                                                                         + ∑ ∅𝑧𝑗𝑘 ∙ 𝑥𝑧𝑗𝑘 ]
+            𝐾                            𝑗∈𝐽𝑖𝐻𝑃                    𝑗∈𝐽𝑖𝑅𝑃             𝑗∈𝐽𝑖𝑇𝑃             𝑗∈𝐽𝑖𝑍𝑃
+               1
+     𝑀𝑖𝑛 ∑            ∙
+           (1 + 𝑇𝑋 )𝑘
+           𝑘=1                                                       𝑘,𝑙               𝑘,𝑙
+                              +      ∑          𝐸ℎ̃ ∙        𝑘
+                                                          ∑ 𝛾𝑗,ℎ ∙ ℎ̃𝑗,ℎ      𝑘
+                                                                       ̂ + ∑ 𝛾𝑗,𝑟 ∙ 𝑟̃𝑗,ℎ
+                                                                                               𝑘      ̃ 𝑘,𝑙̂ + ∑ 𝛿𝑖,ℎ
+                                                                                        ̂ + ∑ 𝛾𝑗,𝑡 ∙ 𝑡𝑗,ℎ
+                                                                                                                  𝑘
+                                                                                                                    ̃∙𝜔
+                                                                                                                        𝑘,𝑙
+                                                                                                                      ̃𝑖,ℎ
+                                                                                                                         ̃
+                                  ̂ =𝑚𝑒𝑑,𝑐𝑟𝑖𝑡
+                                  ℎ                      ∀𝑗∈𝐻𝑖               ∀𝑗∈𝑅𝑖              ∀𝑗∈𝑇𝑖             𝑙=1,…,𝐿
+                          {                             [𝑙=1,…,𝐿            𝑙=1,…,𝐿            𝑙=1,…,𝐿                         ]}
+
+                                                                                                                     (Equação 5-1)
+
+
+    Onde
+
+
+    𝑘 = 1, . . , 𝐾   Anos do estudo
+
+    𝑙 = 1, . . ,4    Segmentação temporal do ano (um ano, dois semestres ou três trimestres)
+
+    𝑖 = 1, . . , 𝐼   Subsistemas
+
+    j ÎJ             Empreendimento
+
+    𝑇𝑋               Taxa de desconto
+
+    HP               Projetos hidrelétricos
+
+    RP               Projetos térmicos
+
+    TP               Projetos renováveis não hidrelétricos
+
+    ZP               Projetos de intercâmbio de energia entre dois subsistemas i
+
+    𝑥ℎ𝑗𝑘             Decisão de construção do projeto hidrelétrico j, no ano k (variável binária)
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                 22
+Ministério de Minas e Energia
+
+
+
+
+                    Decisão de construção do projeto renovável não hidrelétrico j, no ano k (variável
+    𝑥𝑟𝑗𝑘
+                    binária)
+
+    𝑥𝑡𝑗𝑘            Decisão de construção do projeto termelétrico j, no ano k (variável binária)
+
+    𝑥𝑧𝑗𝑘            Decisão de construção do projeto de intercâmbio j, no ano k (variável binária)
+
+    ∅ℎ𝑗𝑘            Custo de investimento do projeto hidrelétrico j, no ano k
+
+    ∅𝑟𝑗𝑘            Custo de investimento do projeto renovável j, no ano k
+
+    ∅𝑡𝑗𝑘            Custo de investimento do projeto termelétrico j, no ano k
+
+    ∅𝑧𝑗𝑘            Custo de investimento do projeto de intercâmbio j, no ano k
+
+    ℎ̂              Condição hidrológica
+
+    𝐸ℎ              Probabilidade de ocorrência da condição hidrológica h (média; crítica)
+
+     𝑘
+    𝛾𝑗,ℎ
+       ̂            Custo unitário de geração da usina hidrelétrica j, no ano k
+
+     𝑘
+    𝛾𝑗,𝑟            Custo unitário de geração da usina renovável j, no ano k
+
+     𝑘
+    𝛾𝑗,𝑡
+       ̂            Custo unitário de geração da usina termelétrica j, no ano k
+
+                    Produção do projeto hidrelétrico ou nova renovável j, no ano k, no trimestre l, na
+      𝑘,𝑙
+    ℎ̃𝑗,ℎ
+        ̂           condição hidrológica ℎ̂
+
+       𝑘,𝑙
+    𝑟̃𝑗,ℎ           Produção do projeto renovável j no ano k, no trimestre l, na condição hidrológica ℎ̂
+        ̂
+
+
+     ̃ 𝑘,𝑙̂         Produção do projeto termelétrico ou nova renovável j no ano k, no trimestre l, na
+    𝑡𝑗,ℎ
+                    condição hidrológica ℎ̂
+
+    𝛿𝑗𝑘             Custo do déficit de energia no ano k, na condição hidrológica ℎ̂
+
+      𝑘,𝑙           Déficit de energia no para cada subsistema i ano k, no trimestre l, na condição
+    𝜔
+    ̃𝑖,ℎ
+       ̂
+                    hidrológica ℎ̂
+
+
+    O subproblema de operação trabalha não apenas com a minimização do custo para
+    condições de hidrologia média, mas também buscando a expansão de um sistema que
+    considere o custo de operação para o cenário de hidrologia crítica. Estes dois cenários são
+    considerados na função objetivo, porém são atribuídos pesos diferentes (representados por
+    sua probabilidade Eh) a cada um deles. A consideração de ambos os cenários hidrológicos no
+    cálculo do custo de operação permite que a minimização do custo operativo do sistema
+    ocorra em todos os cenários (evitando-se despachos pouco realistas em condição crítica).
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                         23
+Ministério de Minas e Energia
+
+
+
+
+    5.2     Restrições
+
+
+
+    5.2.1        Restrições de Expansão
+
+    Cada projeto é construído uma única vez durante todo o período do estudo.
+
+
+      ∑ 𝑥ℎ𝑗𝑘 ≤ 1,                                   ∀𝑗ϵ𝐽𝑖𝐻𝑃 ; xhkj ϵ{0,1}
+    k=k0,..,K
+
+
+      ∑ 𝑥𝑟𝑗𝑘 ≤ 1,                                   ∀jϵJiRP ; xrjk ϵ{0,1}
+    k=k0 ,..,K
+
+
+      ∑ 𝑥𝑡𝑗𝑘 ≤ 1,                                   ∀jϵJiTP ; xt kj ϵ{0,1}
+    k=k0 ,..,K
+
+
+                                                                                (Equação 5-2)
+
+
+    Existem questões, como, por exemplo, a logística dos canteiros de obras e fornecimento de
+    material, que podem restringir o valor máximo de potência instalada de uma determinada
+    fonte por ano. Para representar esta restrição no longo prazo, são modelados no PLANEL os
+    acréscimos máximos de potência por fonte para cada ano do horizonte do estudo.
+
+      ∑ 𝑥ℎ𝑗𝑘 ∙ 𝑃𝑜𝑡𝑗 ≤ 𝐴𝑐𝑟𝑒𝑠𝑀𝑎𝑥𝑓𝑘
+    k=k0 ,..,K
+                                                                                (Equação 5-3)
+
+
+    Onde:
+
+
+    𝐴𝑐𝑟𝑒𝑠𝑀𝑎𝑥𝑓𝑘         Acréscimo máximo de potência da fonte f no ano k;
+
+
+
+
+    5.2.2        Restrições Operativas
+
+
+
+            5.2.2.1 Atendimento à demanda de energia
+
+    Para cada cenário hidrológico previsto, o atendimento à demanda de energia de cada
+    subsistema em cada trimestre dos anos do estudo é modelado conforme a seguir:
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                            24
+Ministério de Minas e Energia
+
+
+
+         𝑘,𝑙        𝑘,𝑙
+     ∑ ℎ̃𝑗,ℎ
+           ̂ + ∑ 𝑟̃𝑗,ℎ      ̃ 𝑘,𝑙̂ + ∑ (𝜂𝑗,𝑖𝑛 ,𝑖𝑚 ∙ 𝑧̃𝑗,𝑖
+                     ̂ + ∑ 𝑡𝑗,ℎ
+                                                      𝑘,𝑙           𝑘,𝑙
+                                                              ̂ − 𝑧̃𝑗,𝑖 ,𝑖 ,ℎ
+                                                          ,𝑖 ,ℎ             ̂) + 𝜔
+                                                                                   𝑘,𝑙
+                                                                                 ̃𝑖,ℎ    𝑘,𝑙
+                                                                                    ̂ ≥ 𝐷𝑖
+                                                              𝑛 𝑚        𝑚 𝑛
+    ∀𝑗∈𝐻𝑖            ∀𝑗∈𝑅𝑖        ∀𝑗∈𝑇𝑖      ∀𝑗∈𝐻𝑖
+                                                                                                (Equação 5-4)
+
+
+    Onde:
+
+
+    𝜂𝑗,𝑖𝑛 ,𝑖𝑚              Rendimento de uma linha j de intercâmbio de energia do subsistema 𝑖𝑛 para o
+                           subsistema 𝑖𝑚 ;
+
+
+      𝑘,𝑙
+    𝑧̃𝑗,𝑖     ̂
+          ,𝑖 ,ℎ
+                           Intercâmbio de energia do subsistema 𝑖𝑛 para o subsistema 𝑖𝑚 , no ano k, trimestre l
+          𝑛 𝑚
+                           e condição hidrológica ℎ̃.
+
+
+
+    𝐷𝑖𝑘,𝑙                  Demanda de energia do subsistema i, no ano k, trimestre l
+
+
+
+
+            •     Limites de Geração de Energia:
+
+    Usinas Hidrelétricas:
+
+      𝑘,𝑙
+    ℎ̃𝑗,ℎ     𝑘    𝑙
+        ̂ ≥ 𝑥ℎ𝑗 ∙ 𝐻𝑗,ℎ
+
+
+                                                                                                (Equação 5-5)
+
+      𝑘,𝑙              𝑙
+    ℎ̃𝑗,ℎ     𝑘
+        ̂ ≤ 𝑥ℎ𝑗 ∙ 𝐻𝑗,ℎ
+
+
+                                                                                                (Equação 5-6)
+
+
+    Onde:
+
+
+     𝑙
+    𝐻𝑗,ℎ                   Limite inferior de geração de cada hidrelétrica
+
+
+      𝑙
+    𝐻𝑗,ℎ                   Limite superior de geração de cada hidrelétrica
+
+
+    Os limites máximos de geração de uma hidrelétrica por trimestre dependem da condição
+    hidrológica na qual o problema irá simular a operação. Para o cenário de hidrologia crítica,
+    a energia máxima que uma UHE pode gerar corresponde a sua energia firme, enquanto que
+    a limitação de geração das hidrelétricas para um cenário de hidrologia média é a sua
+    energia média do respectivo trimestre do ano. Estes valores dos limites são informados ao
+    PLANEL em seu banco de dados, e resultam de simulações da operação do sistema
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                              25
+Ministério de Minas e Energia
+
+
+
+
+    hidrelétrico brasileiro com o auxílio de programas computacionais como o MSUI ou SUISHI-
+    O, realizadas com base em uma configuração estática de longo prazo do sistema.
+
+
+
+
+    Usinas Renováveis não hidráulicas e usinas termelétricas:
+
+    O cálculo dos limites de geração das usinas não hidráulicas é realizado de maneira análoga
+    para todas as usinas não hidráulicas.
+
+       𝑘,𝑙    𝑘    𝑙
+    𝑟̃𝑗,ℎ
+        ̂ ≥ 𝑥ℎ𝑗 ∙ 𝑅𝑗
+
+
+                                                                                  (Equação 5-7)
+
+       𝑘,𝑙    𝑘    𝑙
+    𝑟̃𝑗,ℎ
+        ̂ ≤ 𝑥ℎ𝑗 ∙ 𝑅𝑗,ℎ
+
+
+                                                                                  (Equação 5-8)
+
+
+    Onde:
+
+
+     𝑙
+    𝑅𝑗,ℎ                 Limite inferior de geração de cada usina
+
+
+      𝑙
+    𝑅𝑗,ℎ                 Limite superior de geração de cada usina
+
+
+    Sendo que para o cálculo dos limites superiores e inferiores, são considerados os fatores de
+    participação de todas as usinas e seus fatores de capacidades máximos e mínimos. No caso
+    de usinas com inflexibilidade de geração, este valor estará representado no seu Fator de
+    Capacidade Mínimo.
+
+    𝑅𝑗𝑙 = 𝑃𝑜𝑡𝑗 ∙ (1 − 𝑇𝐸𝐼𝐹𝑗 ) ∙ (1 − 𝐼𝑃𝑗 ) ∙ 𝐹𝐶𝑚𝑖𝑛𝑗
+
+                                                                                  (Equação 5-9)
+
+
+    Onde:
+
+
+    𝑃𝑜𝑡𝑗                 Potência da usina
+
+
+    𝑇𝐸𝐼𝐹𝑗                Taxa de indisponibilidade forçada de uma usina
+
+
+    𝐼𝑃ℎ                  Taxa de indisponibilidade programada de uma usina
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                               26
+Ministério de Minas e Energia
+
+
+
+
+    𝐹𝐶𝑚𝑖𝑛𝑗            Fator de Capacidade Mínimo da usina
+
+
+    Para representar a intermitência das fontes renováveis, utiliza-se uma variação de seus
+    fatores de participação nos trimestres do ano de maneira a indicar a disponibilidade da
+    fonte naquela determinada época. Por exemplo, ao preencher um valor igual a zero no
+    banco de dados para um trimestre em uma usina a biomassa, isso significa que naqueles
+    três meses do ano não existe combustível para a geração de energia elétrica por parte
+    daquele empreendimento.
+
+    O limite superior é então diferenciado para cada trimestre conforme a equação a seguir.
+      l
+    Rj,h = FPmedlj,ĥ ∙ 𝑃𝑜𝑡𝑗 ∙ (1 − 𝑇𝐸𝐼𝐹𝑗 ) ∙ (1 − 𝐼𝑃𝑗 ) ∙ FCmáxj
+
+                                                                                                    (Equação 5-10)
+
+
+    Onde:
+
+
+
+         𝑙
+                      Fator de participação da usina para cada trimestre em uma dada condição
+    𝐹𝑃𝑚𝑒𝑑𝑗,ℎ
+           ̂
+                      hidrológica.
+
+
+    𝐹𝐶𝑚á𝑥𝑗            Fator de Capacidade Máximo da usina
+
+
+
+
+    5.2.2.2 Atendimento à demanda de ponta
+
+    O PLANEL tem formulado também a condição de atendimento à demanda de ponta. De
+    maneira análoga ao atendimento da demanda de energia, é verificado um atendimento à
+    demanda de ponta para cada trimestre do ano, utilizando os parâmetros de contribuição
+    de cada tecnologia para cada trimestre.
+
+
+
+         𝑘,𝑙        𝑘,𝑙      ̃ 𝑘,𝑙 + ∑ (𝜂𝑗,𝑖𝑛 ,𝑖𝑚 ∙ 𝑧̃𝑗,𝑖
+                                                      𝑘,𝑙             𝑘,𝑙              𝑘,𝑙    𝑘,𝑙
+     ∑ ℎ̃𝑗,𝑝 + ∑ 𝑟̃𝑗,𝑝  + ∑ 𝑡𝑗,𝑝                         𝑛 ,𝑖𝑚 ,𝑝
+                                                                  − 𝑧̃𝑗,𝑖𝑚 ,𝑖𝑛 ,𝑝
+                                                                                  )+ 𝜔
+                                                                                     ̃𝑖,𝑝  ≥ 𝐷𝑖,𝑝
+    ∀𝑗∈𝐻𝑖        ∀𝑗∈𝑅𝑖        ∀𝑗∈𝑇𝑖       ∀𝑗∈𝐻𝑖
+                                                                                                    (Equação 5-11)
+
+
+    Onde:
+
+
+      𝑘,𝑙
+    ℎ̃𝑗,𝑝             Contribuição de cada usina hidráulica no período de ponta, no ano k, trimestre l
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                 27
+Ministério de Minas e Energia
+
+
+
+
+       𝑘,𝑙
+    𝑟̃𝑗,𝑝                    Contribuição de cada renovável não hidráulica no período de ponta, no ano k,
+                             trimestre l
+
+
+
+     ̃ 𝑘,𝑙
+    𝑡𝑗,𝑝                     Contribuição de cada termelétrica no período de ponta, no ano k, trimestre l
+
+
+      𝑘,𝑙
+    𝑧̃𝑗,𝑖𝑛 ,𝑖𝑚 ,𝑝
+                             Intercâmbio no período de ponta do subsistema 𝑖𝑛 para o subsistema 𝑖𝑚 , no ano
+                             k, trimestre l
+
+
+      𝑘,𝑙
+    𝜔
+    ̃𝑖,𝑝                     Déficit no período de ponta no ano k, trimestre l
+
+
+     𝑘,𝑙
+    𝐷𝑖,𝑝                     Demanda de ponta no ano k no subsistema i no ano k, trimestre l
+
+
+
+    De           forma    ser   apurada       a   confiabilidade   da   solução   proposta,    o   quanto        cada
+    empreendimento, tanto existente quanto projetos que participam da expansão de geração
+    podem contribuir no balanço de ponta vai depender da fonte, tecnologia e localização,
+    conforme descrito a seguir.
+
+             •      Hidrelétricas (inclusive PCHs): São definidos fatores de contribuição de ponta, de
+                    modo a refletir a disponibilidade do recurso primário (estimados por subsistema e
+                    trimestre) a serem multiplicados pela potência instalada.
+
+      𝑘,𝑙
+    ℎ̃𝑗,𝑝 = 𝑃𝑜𝑡𝑗 ∙ 𝐹𝑑𝑖𝑠𝑝𝑖𝑙
+
+                                                                                                   (Equação 5-12)
+
+
+    Onde
+
+         𝑙
+    𝐹𝑑𝑖𝑠𝑝ℎ,𝑖             Fator de disponibilidade no trimestre l da hidrelétrica j, localizada no subsistema i
+
+
+
+             •      Renováveis (exceto hidrelétricas): São definidos fatores de contribuição de ponta,
+                    de modo a refletir a disponibilidade do recurso primário (estimados por subsistema
+                    e trimestre) a serem multiplicados pela potência instalada. O modelo possui
+                    flexibilidade para se configurar os fatores conforme diferentes tecnologias, como
+                    por exemplo, para as eólicas os fatores são calculados considerando-se níveis de
+                    probabilidade das menores gerações em todas as horas, já para a biomassa, podem
+                    ser considerados os períodos de safra ao longo do ano. Enquanto que para a solar, o
+                    valor utilizado como fator de contribuição de ponta é definido de acordo com o
+                    horário considerado no estudo para a ocorrência da demanda máxima.
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                    28
+Ministério de Minas e Energia
+
+
+
+           𝑘,𝑙               𝑙
+        𝑟̃𝑗,𝑝  = 𝑃𝑜𝑡𝑗 ∙ 𝐹𝑑𝑖𝑠𝑝𝑟,𝑖
+
+                                                                                           (Equação 5-13)
+
+
+
+
+    Onde
+
+         𝑙
+    𝐹𝑑𝑖𝑠𝑝𝑟,𝑖       Fator de disponibilidade no trimestre l da usina j, associada à uma tecnologia de
+                   geração
+
+
+
+
+        •      Termelétricas: São definidos fatores de contribuição de ponta associados a cada
+               tecnologia termelétrica de geração.
+
+     ̃ 𝑘,𝑙 = 𝑃𝑜𝑡𝑗 ∙ 𝐹𝑑𝑖𝑠𝑝𝑡,𝑖
+    𝑡𝑗,𝑝                 𝑙
+
+
+                                                                                           (Equação 5-14)
+
+
+    Onde
+
+         𝑙
+    𝐹𝑑𝑖𝑠𝑝𝑡,𝑖       Fator de disponibilidade no trimestre l da termelétrica j, associada à uma tecnologia
+                   de geração
+
+
+
+
+    5.2.3      Restrições Ambientais
+
+    A crescente relevância da questão climática levou à criação Política Nacional sobre Mudança do
+    Clima1, que estabeleceu metas de redução das emissões de gases de efeito estufa (GEE). O Acordo de
+    Paris2 fortaleceu a resposta global frente às mudanças climáticas, no qual os países participantes se
+    comprometeram a reduzir suas emissões de gases de efeito estufa.
+
+    Este aspecto está internalizado na modelagem do planejamento da expansão da oferta de
+    eletricidade através da restrição de emissões totais de CO2 no SIN devido à geração de
+    energia elétrica.
+
+
+
+
+    1 Ocorrida através da promulgação da Lei 12.187/09.
+
+
+    2 Pretendida Contribuição Nacionalmente Determinada. Disponível em:
+
+    http://www.itamaraty.gov.br/images/ed_desenvsust/BRASIL-iNDC-portugues.pdf
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                         29
+Ministério de Minas e Energia
+
+
+
+                 ̃ 𝑘,𝑙̂
+             ∑𝑙 𝑡𝑗,ℎ             𝑘
+                       𝑚é𝑑𝑖𝑜
+     ∑ 𝜀𝑗 ∙ (                )≤𝐸
+      𝑇
+                    4
+    𝑗∈𝐽
+
+
+                                                                                            (Equação 5-15)
+
+
+    Onde:
+
+
+    𝜀𝑗                      Coeficiente de emissão de CO2 da termelétrica [tonCO2/MWh];
+
+
+
+             ̃ 𝑘,𝑙̂
+          ∑ 𝑡𝑗,ℎ            Soma da geração de energia, nos quatro trimestres do ano, da termelétrica em
+                  𝑚é𝑑𝑖𝑜
+            𝑙               cenário de hidrologia média;
+
+
+        𝑘
+    𝐸                       Limite de geração de CO2 pelo SIN [tonCO2]
+
+
+
+
+    5.2.4             Restrições de Consumo de Combustível
+
+    Para abordar o acoplamento dos setores elétrico e energético, foram inseridas no modelo
+    restrições de consumo de combustíveis. Focada especialmente na restrição de consumo de
+    combustíveis fósseis no horizonte de longo prazo, os limites máximos de utilização de um
+    determinado combustível podem ser determinados ano a ano. Para comportar situações de
+    hidrologia crítica, onde há uma maior necessidade de geração termelétrica, os limites
+    podem variar a cada cenário hidrológico.
+
+                 ̃ 𝑘,𝑙̂
+             ∑𝑙 𝑡𝑗,ℎ            𝑘
+     ∑ 𝜌𝑗 ∙ (           ) ≤ 𝐹ℎ̂
+      𝑇
+               4
+    𝑗∈𝐽
+
+
+                                                                                            (Equação 5-16)
+
+
+    Onde:
+
+
+    𝜌𝑗                      Coeficiente de consumo de combustível da termelétrica;
+
+
+
+       ̃ 𝑘,𝑙̂
+    ∑ 𝑡𝑗,ℎ                  Soma da geração de energia, nos quatro trimestres do ano, da termelétrica, para
+      𝑙                     condição hidrológica ℎ̃
+
+
+            𝑘
+    𝐹ℎ̂                     Limite superior de consumo de combustível em um ano, por cenário hidrológico
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                          30
+Ministério de Minas e Energia
+
+
+
+
+                        para condição hidrológica ℎ̃
+
+
+
+    Caso algum subsistema contemple uma restrição de utilização mínima de combustíveis,
+    como o gás natural, por exemplo, inclui-se uma restrição que estabelece valores de
+    utilização de uma quantidade mínima de um determinado combustível para a de geração
+    termelétrica.
+
+                 ̃ 𝑘,𝑙̂
+             ∑𝑙 𝑡𝑗,ℎ
+     ∑ 𝜌𝑗 ∙ (           ) ≥ 𝐹𝑖𝑘
+      𝑇
+               4
+    𝑗∈𝐽𝑖
+
+
+                                                                                   (Equação 5-17)
+
+
+    Onde:
+
+
+    𝐹𝑖𝑘                 Limite inferior de consumo de combustível em um ano, para cada
+                        subsistema.
+
+
+
+
+    5.3     Cálculos Financeiros
+
+
+
+    5.3.1     Custo de investimento
+
+    O portfólio de opções para a expansão da oferta é composto de usinas hidrelétricas, eólicas
+    e termelétricas que utilizam diversos combustíveis, tanto fósseis quanto renováveis, e
+    variadas tecnologias de funcionamento.
+
+    O custo de investimento das usinas hidrelétricas depende de características do projeto
+    dimensionado para o aproveitamento de cada potencial hidráulico. Este custo varia devido a
+    fatores como potência instalada, altura da barragem, tipo de turbina, custos ambientais, etc.
+
+    Já para as demais fontes de energia elétrica, nos estudos de longo prazo, pode-se utilizar
+    custos modulares de construção das usinas. Para tal devem ser consideradas características
+    dos empreendimentos que incluem o tipo de combustível utilizado, tecnologia de geração
+    (ex: motores, turbina a gás em ciclo simples ou ciclo combinado, turbina a vapor, etc.),
+    custos operacionais fixos, custos ambientais, instalação de equipamentos para redução de
+    emissões de GEE, vida útil, dentre outros.
+
+    Portanto, esta diversidade de alternativas que compõem os projetos candidatos à
+    composição do parque gerador precisa de um tratamento financeiro que torne todas as
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                 31
+Ministério de Minas e Energia
+
+
+
+
+    usinas comparáveis entre si do ponto de vista do custo de investimento, ainda que
+    apresentem, para cada tipo de empreendimento, diferentes modalidades de desembolso,
+    vida útil e duração do período de construção.
+
+    Para a contabilização de todos estes parâmetros dos empreendimentos foi utilizada a
+    perpetuidade. No caso do custo de investimento, as parcelas constantes anuais do custo de
+    capital (com juros durante a construção) a serem pagas durante a vida útil são consideradas
+    como um pagamento de infinitas parcelas, conforme metodologia descrita a seguir.
+
+    No modelo PLANEL, o procedimento do cálculo segue as seguintes etapas:
+
+        a) Cada empreendimento tem um valor de investimento, ou custo de capital, que é
+            desembolsado em P(i) parcelas. Este conjunto de ND parcelas de desembolso
+            caracteriza o cronograma de desembolso. Calcula-se o custo de investimento Cop no
+            ano de entrada em operação do empreendimento, com NC anos de construção
+            conforme a (Equação 5-18).
+
+           𝑁𝐷
+
+    𝐶𝑂𝑃 = ∑ 𝑃(𝑖) ∙ (1 + 𝑇𝑥 )(𝑁𝐶 −𝑖)
+           𝑖=1
+
+                                                                                       (Equação 5-18)
+
+
+
+
+                       Figura 5: Custo de investimento no ano de entrada em operação
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                    32
+Ministério de Minas e Energia
+
+
+
+
+        b) Para a obtenção de parcelas anuais R (Figura 6) a serem pagas durante toda a vida
+            útil NV do projeto, agrega-se os custos fixos anuais de operação e manutenção CF ao
+            valor anualizado de COP.
+
+                   𝑇𝑥 ∙ (1 + 𝑇𝑥 )𝑁𝑉
+    𝑅 = [𝐶𝑂𝑃 ∙ (                    )] + 𝐶𝐹
+                   (1 + 𝑇𝑥 )𝑁𝑉 − 1
+
+                                                                                          (Equação 5-19)
+
+
+
+
+                          Figura 6: Parcelas anuais ao longo da vida útil de um projeto
+
+
+        c) Para tornar os projetos com diferentes valores de vida útil comparáveis entre si, faz-
+            se a extensão de sua vida útil para o infinito e calcula-se então o valor presente VP da
+            série infinita de parcelas R.
+
+                  (1 + 𝑇𝑥 )𝑁𝑉 − 1            1          1           𝑅
+    𝑉𝑃 = 𝑅 ∙ [(                 𝑁  )] = 𝑅 ∙ ( −               𝑁
+                                                                 )=
+                  𝑇𝑥 ∙ (1 + 𝑇𝑥 ) 𝑉           𝑇𝑥 𝑇𝑥 ∙ (1 + 𝑇𝑥 ) 𝑉    𝑇𝑥
+
+                                                                                          (Equação 5-20)
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                       33
+Ministério de Minas e Energia
+
+
+
+
+    Figura 7: Valor presente das infinitas parcelas
+
+
+        d) Este valor de VP é utilizado na função objetivo, onde conforme mostrado na (Equação
+              5-1), onde todos os custos de investimentos dos projetos (usinas e intercâmbios)
+              serão trazidos a valor presente ao primeiro ano do estudo.
+
+
+
+    5.3.2     Custos variáveis de operação
+
+    A função objetivo do modelo PLANEL faz a minimização não apenas da soma dos custos de
+    investimento, mas também dos custos de operação do sistema (existente e expansão).
+    Portanto, torna-se necessário um tratamento que reflita os custos operacionais de cada fonte
+    de geração.
+
+    O custo variável de geração de qualquer usina, conforme definido na (Equação 5-21),
+    depende do valor da energia gerada em cada trimestre e dos custos unitários de operação e
+    manutenção (O&M variável) somados ao custo de combustível3 projetado para cada ano do
+    estudo.
+
+         𝐶𝑢𝑠𝑡𝑜 𝐺𝑒𝑟𝑎çã𝑜 (𝑗, 𝑡, 𝑙) = [𝐶𝑢𝑠𝑡𝑜 𝑂&𝑀𝑣𝑎𝑟 (𝑗) + 𝐶𝑢𝑠𝑡𝑜 𝐶𝑜𝑚𝑏𝑢𝑠𝑡í𝑣𝑒𝑙(𝑗, 𝑡)] ∙ 𝐺𝑒𝑟𝑎çã𝑜(𝑗, 𝑡, 𝑙)
+
+                                                                                          (Equação 5-21)
+
+
+
+
+    Onde:
+
+
+
+
+    3 Custo de combustível informado em R$/MWh na planilha do banco de dados do PLANEL.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                        34
+Ministério de Minas e Energia
+
+
+
+
+    𝑗                  Usina;
+
+
+
+    𝑡                  Ano do estudo;
+
+
+
+    𝑙                  Trimestre
+
+
+
+    A seguir são mostrados como os custos variáveis de operação e manutenção (O&M variável)
+    e custos de combustível são considerados no modelo.
+
+        •   Hidrelétricas
+
+    O custo variável de todas as hidrelétricas (UHEs e PCHs) não inclui custo de combustível,
+    apenas valores de O&Mvar, para o sistema existente e para os projetos.
+
+        •   Termelétricas e eólicas
+
+    Atualmente o modelo PLANEL adota o mesmo tratamento para o custo de operação das
+    usinas termelétricas e eólicas. A diferenciação ocorre apenas entre empreendimentos
+    existentes e os projetos.
+
+    Para as usinas existentes, o valor do custo de operação de cada ano segue a (Equação
+    5-21), onde os valores resultantes para cada ano do estudo são trazidos a valor presente na
+    função objetivo.
+
+    Para os projetos, o cálculo do custo de operação é dividido em etapas que compõem o valor
+    a ser contabilizado na função objetivo. Para valores decorrentes de gastos com a operação
+    dentro do horizonte do estudo, o modelo calcula a política operativa de cada usina. Após
+    este horizonte, a perpetuidade reflete os gastos em operação dos projetos. O cálculo do
+    custo de operação, dividido em etapas, é mostrado a seguir e exibido na Figura 8.
+
+        1. Período entre o ano inicial do estudo e o ano final do estudo (Nf):
+
+    O custo variável para cada trimestre dos anos do estudo é dado pela (Equação 5-21), sendo
+    que o valor da geração da usina é o valor calculado pelo modelo, buscando a minimização
+    dos custos operacionais de todo o sistema.
+
+        2. Período de 5 anos iniciado no ano de fim de estudo:
+
+    Após o ano horizonte, considera-se que haverá um crescimento linear da geração das usinas
+    termelétricas durante 5 anos. No ano de fim de estudo, a geração de cada usina está em seu
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                              35
+Ministério de Minas e Energia
+
+
+
+
+    limite inferior (LInf) e vai aumentando gradativamente até o quinto ano após o fim do
+    horizonte quando a geração alcançará seu limite superior (LSup). E o valor presente destas
+    parcelas é descontado para o ano de fim de estudo (Equação 5-22).
+
+                            [𝑘 ∙ 𝐿𝑆𝑢𝑝 + (5 − 𝑘) ∙ 𝐿𝐼𝑛𝑓 ]⁄5
+    𝑉𝑃𝑇𝐶𝑜𝑝𝑒𝑟 = ∑
+                                      (1 + 𝑇𝑥 )𝑘
+                 𝑘=1,..,5
+
+
+                                                                                   (Equação 5-22)
+
+
+        3. Período posterior aos 5 anos até o infinito:
+
+    Após a geração da usina atingir seu limite superior 5 anos após o fim do horizonte,
+    considera-se que este valor se estabiliza até infinito, e tais valores podem então ser
+    descontados conforme a (Equação 5-23).
+
+                  𝑅𝐶𝑜𝑝𝑒𝑟
+    𝑉𝑃𝑂&𝑀𝑣𝑎𝑟 =
+                    𝑇𝑥
+
+                                                                                   (Equação 5-23)
+
+
+
+
+    Figura 8: Custo de geração para o período após o horizonte de fim de estudo.
+
+
+    Posteriormente, todas essas parcelas de custo de geração são descontadas para o ano de
+    início de estudo.
+
+    Para térmicas cuja atuação seja especialmente para a ponta, o valor de do custo operacional
+    até o infinito é ponderado pela duração considerada da ponta. Desta maneira, usinas
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                36
+Ministério de Minas e Energia
+
+
+
+
+    totalmente flexíveis não são penalizadas por um custo de geração médio ao longo de todo o
+    ano, e sim ponderado pela parcela de horas do ano que são consideradas como demanda
+    máxima.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                            37
+Ministério de Minas e Energia
+
+
+
+
+    6. Otimização
+
+    O PLANEL tem como objetivo encontrar um cronograma de expansão de unidades geradoras
+    e linhas de transmissão no horizonte do estudo que minimize o valor presente da soma dos
+    custos de investimento e operação, sujeito a restrições de viabilidade tais como atendimento
+    à demanda, limites mínimos e máximos de capacidade de geração e intercâmbio,
+    disponibilidade de combustível, dentre outras.
+
+    Por se tratar de um problema de grande porte, cuja formulação pode conter inclusive um
+    elevado número de variáveis inteiras. O modelo permite que variáveis inteiras sejam
+    totalmente ou parcialmente convertidas em variáveis contínuas de modo a reduzir tempo
+    computacional para o encontro de uma solução ótima.
+
+     A solução do problema de otimização é feita com auxílio de um “solver” especializado
+    (utiliza-se no momento o “solver” CPLEX 12.6) que é chamado para resolver o modelo
+    matemático, ou seja, o problema de programação linear inteira mista de grande porte.
+
+    O comando de resolução do modelo fica na tela inicial do PLANEL, e pode ser acionado após
+    a importação dos dados. Existe também um botão de comando que realiza estes dois
+    procedimentos em sequência, conforme indicado na Figura 9. Após este comando, o solver
+    CPLEX iniciará os cálculos para a resolução do problema de otimização.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                               38
+Ministério de Minas e Energia
+
+
+
+
+       Comando de resolução
+           do modelo
+
+
+       Comando de importação
+        dos dados de entrada e
+         resolução do modelo
+
+
+
+
+    Figura 9: Tela inicial com os comandos de resolução do modelo
+
+
+    O monitoramento do processo de convergência do algoritmo até a obtenção da solução
+    ótima final pode ser realizado através de uma janela denominada “Progress Window”, junto
+    à tela inicial. Nela podem ser monitorados: o tempo de solução, os valores da função
+    objetivo correspondentes às melhores soluções linear e inteira obtidas até o momento, assim
+    como a diferença (“gap”) entre elas (Figura 10). A Figura 11 apresenta uma tela contendo o
+    resultado final convergido4 de uma rodada do modelo PLANEL.
+
+
+
+
+    4 Uma rodada é classificada como convergida quando é possível encontrar uma solução viável, dita “ótima”, ou
+
+    seja, uma expansão que satisfaça todas as restrições do problema, e que minimize a função objetivo até um
+    certo ponto, determinado conforme o critério de parada especificado para a execução do solver (valor do gap de
+    integralidade, número de iterações ou tempo máximo de processamento)
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                39
+Ministério de Minas e Energia
+
+
+
+
+       A “Progress Window” auxilia no
+            acompanhamento do
+        procedimento de importação
+            dos dados de entrada.
+
+
+            Model Type: MIP (indica que
+        resolução refere-se a um problema
+           de programação linear inteira
+                      mista)
+
+
+
+
+    Figura 10: Tela de acompanhamento da otimização
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL         40
+Ministério de Minas e Energia
+
+
+
+
+                                                         Indicação do status
+                                                        do procedimento de
+                                                               solução
+
+
+    Figura 11: Exemplo de rodada convergida do PLANEL
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                            41
+Ministério de Minas e Energia
+
+
+
+
+    7. Resultados
+
+    O modelo PLANEL fornece como resultado um plano ótimo de expansão no horizonte do
+    estudo, que consiste em um cronograma de instalação de novas usinas e de reforços na
+    capacidade de intercâmbio entre subsistemas, além das linhas de transmissão assim como
+    os valores trimestrais da geração de energia de cada usina e de intercâmbio entre os
+    subsistemas, nas três condições de balanço consideradas pelo modelo.
+
+    Para cada ano, calculam-se também os acréscimos e a potência instalada, que podes ser
+    agregada por subsistema, UF, fonte de energia e/ou tecnologia de geração. Com relação aos
+    valores de geração e de intercâmbio entre os subsistemas, os resultados são analisados nas
+    condições hidrológicas média e crítica, assim como no atendimento à ponta com
+    discretização trimestral.
+
+    Após uma rodada convergida do PLANEL, os resultados podem ser observados e analisados
+    dentro da plataforma operacional AIMMS, mas também podem ser exportados para o
+    formato de planilhas no Excel para futuras análises por outros usuários, sem a necessidade
+    de dispor de licença do software AIMMS. Assim, a Figura 3 sintetiza o caminho
+    computacional percorrido pela informação desde a entrada até a saída.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                             42
+Ministério de Minas e Energia
+
+
+
+
+           Comando para a
+        exportação da solução
+        para um arquivo Excel
+
+
+
+
+    Figura 12: Comando para a exportação dos resultados
+
+
+
+
+    Para que a exportação seja realizada corretamente, o arquivo de destino deve estar situado
+    na mesma pasta que os arquivos que compõem o código fonte do PLANEL, e ter o mesmo
+    nome que o declarado no procedimento de exportação.
+
+    A seguir estão alguns exemplos de gráficos e tabelas criados no Excel que podem ser
+    utilizados na análise dos resultados.
+
+
+
+    7.1    Exemplos de gráficos e tabelas para análise de resultados
+
+    O procedimento de exportação dos resultados insere no arquivo de saída do Excel diversas
+    tabelas de dados com agrupamentos dos resultados anuais e/ou trimestrais, por fonte de
+    geração, subsistema, Unidade da Federação, dentre outros. Estes dados podem ser a
+    potência instalada, acumulada ou incremental em um ano, a geração nos períodos
+    hidrológicos médio e crítico, contribuição no período de ponta, intercâmbios entre
+    subsistemas, conforme visto da Figura 13 a Figura 17.
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                             43
+Ministério de Minas e Energia
+
+
+
+
+    Figura 13: Tela com resumo dos resultados quinquenais da expansão da potência instalada
+
+
+    A Figura 14 e a Figura 15 estão mais exemplos que podem ser utilizados na análise dos
+    resultados. A partir da saída exportada pelo AIMMS, foram construídos gráficos para cada
+    fonte de geração e subsistema da energia gerada por trimestre nos períodos médio, crítico e
+    de ponta.
+
+    Pode ser observada através da linha em azul (Figura 14), a expressiva sazonalidade da
+    energia gerada por trimestre proveniente da geração hidráulica nos subsistemas da região
+    Norte, ou seja, as barras na cor cinza indicam a capacidade máxima (em MWmédio) de
+    energia a ser gerada no trimestre proveniente do parque instalado (resultado da expansão
+    ótima do SIN), enquanto que as barras de cor laranja representam a energia proveniente
+    dos projetos que estão disponíveis para a instalação no ano respectivo, chamados aqui de
+    margem de energia.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                 44
+Ministério de Minas e Energia
+
+
+
+
+    Figura 14: Capacidade de geração e energia gerada por hidrelétricas por subsistema
+
+
+    De maneira análoga, porém exibindo resultados para o período médio, a Figura 15 exibe os
+    resultados para algumas fontes termelétricas como o carvão (nacional e importado) e a
+    nuclear, onde se observa o potencial disponível (barras verticais em laranja) ou não nos
+    subsistemas exibidos, e geração de energia (linha azul) em complementaridade com a
+    geração hidrelétrica, cujo potencial a ser aproveitado no SIN indica uma crescente
+    sazonalidade ao longo do ano.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                            45
+Ministério de Minas e Energia
+
+
+
+
+    Figura 15: Capacidade de geração e energia termelétrica por subsistema
+
+
+    A expansão da malha de intercâmbio entre os subsistemas também tem sua análise mais
+    criteriosamente analisada com o uso do Excel, a Figura 16 exibe as capacidades e fluxos
+    para cada arco entre dois subsistemas. As barras verticais em cinza indicam as capacidades,
+    que, se representadas como positivas no eixo vertical significam valores da direção “De →
+    Para” conforme o título do gráfico, e se negativas representam o sentido “Para → De”, da
+    capacidade de intercâmbio de energia.
+
+    Os fluxos nos período médio, crítico e de ponta, são identificados pelas linhas, azul,
+    vermelha e verde, respectivamente. E também obedecem à convenção do sentido do fluxo
+    de energia das capacidades. Por exemplo, no gráfico de intercâmbio do Norte para
+    Imperatriz exibido na Figura 16, os valores de fluxo positivos indicam um fluxo de energia do
+    Norte para Imperatriz, enquanto que valores negativos demonstram que há energia sendo
+    transportada de Imperatriz para o Norte.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                46
+Ministério de Minas e Energia
+
+
+
+
+    Figura 16: Capacidade e fluxo de intercâmbio
+
+
+    Para uma análise dos balanços dos subsistemas, ou seja, para cada trimestre, se uma região
+    pode ser caracterizada como importadora ou exportadora de energia e como os mercados
+    são supridos com auxílio do sistema de transmissão, foram criados gráficos como os da
+    Figura 17. Neles, a representação dos subsistemas mostra sua energia gerada e seu
+    mercado, enquanto que o intercâmbio obedece à mesma convenção de sinais exibida na
+    Figura 16.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                             47
+Ministério de Minas e Energia
+
+
+
+
+    Figura 17: Balanço de energia dos subsistemas
+
+
+    Diversos outros gráficos e tabelas podem ser elaborados conforme se verifique a
+    necessidade de resultados específicos serem analisados, cabe deixar claro aqui que, a
+    ferramenta computacional foi estruturada de maneira viabilizar que, dada a complexidade de
+    um estudo de longo prazo, aspectos fundamentais possam ser analisados em detalhes para
+    assim contribuir para o processo de planejamento do setor energético neste horizonte.
+
+
+
+
+     (Esta página foi intencionalmente deixada em branco para o adequado alinhamento de páginas na impressão
+
+    com a opção frente e verso - “double sided”)
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                           48
+Ministério de Minas e Energia
+
+
+
+
+    ANEXO I - Tabelas de Dados de Entrada
+
+        1.1. Comentários
+
+    Podem ser inseridos tantos comentários quantos forem necessários de maneira a resumir o
+    conjunto de dados do cenário do arquivo que contém os dados de entrada da simulação.
+
+    Planilha: tab_comentários
+
+
+    Tabela 1: Comentários
+
+       Título da
+                                   Descrição                            Observação
+        coluna
+                        Enumeração dos
+    cod_comentario
+                        comentários
+                        Descrição de aspectos
+                                                          Em geral, o primeiro comentário é o
+    comentario          relativos ao conjunto do
+                                                          título que dará nome a rodada.
+                        arquivo.
+
+    2. Constantes
+
+    A planilha de constantes apresenta blocos com conjuntos de valores que são importados
+    diretamente pelo AIMMS, não sendo, portanto vinculados ao Access.
+
+    Planilha: tab_constantes
+
+
+
+    7.1.1    Dados gerais
+
+    Tabela 2: Dados Gerais
+
+       Título da coluna           Unidade              Descrição              Observação
+                                                 Taxa de desconto dos
+    taxa_desconto                                custos de investimento
+                                                   e operação futuros.
+                                                    Taxa de desconto
+    taxa_cambio                                 utilizada para converter
+                                                valores de US$ para R$.
+                                                                           Valor do ano a partir
+                                                                             do qual todas as
+    ano_inic_estudo                  Ano        Ano de início do estudo
+                                                                             simulações irão
+                                                                                 ocorrer.
+                                                                            Último ano as ser
+    ano_fim_estudo                   Ano         Ano de fim do estudo        considerado nas
+                                                                               simulações.
+                                                  Custo do déficit de
+    custo_deficit                 R$/MWh
+                                                       energia
+                                                  Custo do déficit de
+    custo_deficit_ponta           R$/MWh
+                                                        ponta
+    prob_ano_critico                 p.u.          Probabilidade de
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                      49
+Ministério de Minas e Energia
+
+
+
+
+                                                 acontecimento de um
+                                                       ano crítico.
+                                                Custo fixo de operação
+                                                                            UHEs e PCHs utilizam
+    custo_fixo_O&M_UHE           R$/kWano          e manutenção das
+                                                                             este mesmo valor.
+                                                  usinas hidrelétricas.
+                                                Custo fixo de operação
+    custo_fixo_O&M_Interl          R$/KW           e manutenção dos
+                                                     intercâmbios.
+                                                    Custo variável de
+    custo_var_O&M_UHE             R$/MWh        operação e manutenção
+                                                das usinas hidrelétricas.
+
+
+
+
+    7.1.2    Teto de geração das usinas a óleo diesel e combustível
+
+
+    Para os anos em que houver limitação na geração (em MWmed) das usinas a óleo diesel e
+    combustível, devem ser preenchidos os totais destes valores máximos de energia a ser
+    gerada a cada ano, na condição hidrológica media, pelas UTEs que utilizam estes
+    combustíveis.
+
+
+
+    7.1.3    Teto de emissão de CO2
+
+
+    Valor máximo do total de emissões de CO2, em milhões de toneladas, permitido em um ano
+    para a geração de eletricidade.
+
+
+
+    7.1.4    Piso de consumo de gás natural por dia
+
+    Parâmetro que pode ser definido anualmente, e representa o piso de consumo diário de gás
+    natural, em condição média, para os subsistemas onde houver necessidade do
+    estabelecimento de um valor mínimo para o consumo diário de gás natural no ano, em
+    Mm3/dia.
+
+
+
+    7.1.5    Teto de consumo de gás natural por dia
+
+    Para cada cenário de período médio, crítico e de ponta são definidos valores de teto de
+    consumo diário de gás natural, em Mm3/dia. Diferentemente dos valores de piso, que são
+    definidos por subsistema, o teto de consumo de gás natural indica o máximo valor do
+    energético que pode ser consumido ao ano pelas termelétricas de todo o SIN.
+
+
+
+    7.1.6    Limites de acréscimo de potência por fonte
+
+    Valor máximo de potência por fonte a ser instalada anualmente no SIN.
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                      50
+Ministério de Minas e Energia
+
+
+
+
+    7.2     Tabelas de Domínio
+
+    Conjuntos de parâmetros que caracterizam o estudo e diversas entidades, como unidades de
+    geração, linhas de transmissão, dentre outros.
+
+
+
+    7.2.1    Subsistemas
+
+    Planilha: tab_subsistemas
+
+    Tabela 3: Subsistemas
+
+        Título da coluna                                   Descrição
+    cod_subsistema                                Número associado ao subsistema
+    nome_subsistema                                   Nome do subsistema
+
+
+
+    7.2.2    Regiões
+
+    Planilha: tab_regioes
+
+    Tabela 4: Regiões
+
+      Título da coluna                                    Descrição
+    cod_UF                                Número associado à unidade da federação
+    UF                                        Sigla da unidade da federação (UF)
+    Nome                                        Nome da unidade da federação
+    Regiao                      Região geográfica na qual a unidade da federação está localizada
+
+
+
+    7.2.3    Corredor de Intercâmbio
+
+    Planilha: tab_corredor
+
+    Tabela 5: Corredores de intercâmbio
+
+       Título da coluna                          Descrição                      Observação
+                                      Número associado ao corredor de
+    cod_corredor                       intercâmbio existente entre dois
+                                                subsistemas
+    Nome                              Nome do corredor de intercâmbio
+    subsistema_de                 Subsistema vértice do arco de intercâmbio
+                                  Subsistema vértice do arco de intercâmbio    Os subsistemas
+                                                                                “de” e “para”
+    subsistema_para
+                                                                                 devem ser
+                                                                                  diferentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                   51
+Ministério de Minas e Energia
+
+
+
+
+    7.2.4    Tipo de expansão
+
+    Planilha: tab_tipo_expansao
+
+    Tabela 6: Tipo de expansão
+
+             Título da coluna                                      Descrição
+               cod_expansao                      Tipo de expansão do projeto de geração ou de
+                                                                  intercâmbio
+                                                         Descrição do tipo de expansão
+                                            1: Expansão opcional
+             nome_expansao
+                                            2: Expansão obrigatória
+                                            3: Não considerar o empreendimento
+
+
+
+    7.2.5    Períodos do ano
+
+    Planilha: tab_periodos
+
+    Tabela 7: Períodos do ano
+
+             Título da coluna                                     Descrição
+                 Cod_ano                               Código associado ao ano no estudo
+                    Ano                              Lista dos anos que compõem o estudo
+
+
+
+    7.2.6    Período do estudo
+
+    Planilha: tab_PeriodoEstudo
+
+    Tabela 8: Período do estudo
+
+       Título da coluna                         Descrição                     Observação
+          Cod_periodo                                                  Conforme ao discretização do
+                                    Código associado ao período do      estudo, os períodos do ano
+                                                 ano                     podem ser trimestres (4),
+                                                                         semestres (2), ou ano (1)
+                                                                         Exemplo: 1° semestre; 2°
+          Nome_periodo                 Nome do período do ano
+                                                                                semestre
+
+
+    7.3     Custo dos combustíveis
+
+    Planilha: tab_tipo_Combustivel
+
+    Tabela 9: Custo dos combustíveis
+
+      Título da coluna            Unidade                Descrição               Comentários
+       cod_combustivel                          Código associado combustível
+      nome_combustivel                             Nome do combustível
+            Ano 1                 R$/MWh          Custos dos combustíveis
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                   52
+Ministério de Minas e Energia
+
+
+
+
+                                                relativos ao primeiro ano do
+                                                           estudo
+                                                  Custos dos combustíveis
+             Ano 2              R$/MWh          relativos ao segundo ano do
+                                                           estudo
+                                                                                  Deve existir uma
+                                                                                coluna com os custos
+             Ano n              R$/MWh               Ano n do estudo
+                                                                                dos combustíveis para
+                                                                                 cada ano do estudo
+
+
+
+    7.4    Cronogramas de desembolso
+
+    Planilha: cod_desembolso
+
+    Tabela 10: Cronogramas de desembolso
+
+       Título da coluna                      Descrição                            Observação
+                                   Código associado cronograma de
+          cod_desembolso
+                                             desembolso
+            # parcelas            Número de parcelas de desembolso
+                                                                           A soma dos percentuais de
+                                                                           desembolso nas colunas 1 a
+                                   Percentual do desembolso que será          9 deve ser igual a 1,
+           Colunas 1 a 9
+                                      pago no ano correspondente               significando que o
+                                                                             montante total do custo
+                                                                                   será pago
+
+
+
+    7.5    Categorias das unidades de geração
+
+    Planilha: tab_cod_categoria
+
+    Tabela 11: Categorias das unidades de geração
+
+      Título da coluna                     Descrição                             Observação
+        cod_categoria           Número atribuído a cada categoria
+                                   das unidades de geração
+                                                                            Em geral a categoria está
+       nome_categoria                    Nome da categoria
+                                                                          associada à fonte de geração
+
+
+
+    7.6    Tecnologias das unidades de geração
+
+    Planilha: tab_Tecnologias_TE_RE
+
+    Tabela 12: Tecnologias das unidades de geração
+
+      Título da coluna          Unidade               Descrição                    Observação
+                                                Número atribuído a cada
+       cod_tecnologia
+                                                tecnologia das unidades
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                     53
+Ministério de Minas e Energia
+
+
+
+
+                                                      de geração
+      nome_tecnologia                             Nome da tecnologia
+                                                 Potência típica de uma
+           Potencia                MW
+                                                  unidade de geração
+                                                  Fator de capacidade
+            FCmin                  p.u.
+                                                        mínimo
+                                                  Fator de capacidade
+            FCmax                  p.u.
+                                                        máximo
+                                                                            Contribuição de energia da
+                                                 Fator de participação do     tecnologia associada à
+         FPcrit_trim1              p.u.         primeiro trimestre do ano     potência disponível, no
+                                                    em período crítico      período crítico, no primeiro
+                                                                                  trimestre do ano
+                                                                            Contribuição de energia da
+                                                 Fator de participação do     tecnologia associada à
+         FPcrit_trim2              p.u.         segundo trimestre do ano      potência disponível, no
+                                                    em período crítico      período crítico, no segundo
+                                                                                  trimestre do ano
+                                                                            Contribuição de energia da
+                                                Fator de participação do      tecnologia associada à
+         FPcrit_trim3              p.u.         terceiro trimestre do ano     potência disponível, no
+                                                    em período crítico      período crítico, no terceiro
+                                                                                  trimestre do ano
+                                                                            Contribuição de energia da
+                                                Fator de participação do      tecnologia associada à
+         FPcrit_trim4              p.u.         quarto trimestre do ano       potência disponível, no
+                                                   em período crítico        período crítico, no quarto
+                                                                                  trimestre do ano
+                                                                            Contribuição de energia da
+                                                 Fator de participação do     tecnologia associada à
+        FPmed_trim1                p.u.         primeiro trimestre do ano     potência disponível, no
+                                                    em período médio        período médio, no primeiro
+                                                                                  trimestre do ano
+                                                                            Contribuição de energia da
+                                                 Fator de participação do     tecnologia associada à
+        FPmed _trim2               p.u.         segundo trimestre do ano      potência disponível, no
+                                                    em período médio        período médio, no segundo
+                                                                                  trimestre do ano
+                                                                            Contribuição de energia da
+                                                Fator de participação do      tecnologia associada à
+        FPmed _trim3               p.u.         terceiro trimestre do ano     potência disponível, no
+                                                    em período médio        período médio, no terceiro
+                                                                                  trimestre do ano
+                                                                            Contribuição de energia da
+                                                Fator de participação do      tecnologia associada à
+        FPmed _trim4               p.u.         quarto trimestre do ano       potência disponível, no
+                                                   em período médio          período médio, no quarto
+                                                                                  trimestre do ano
+                                   p.u.         Fator de contribuição de
+        FPonta_trim1                               ponta no primeiro
+                                                    trimestre do ano
+        FPonta_trim2               p.u.         Fator de contribuição de
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                      54
+Ministério de Minas e Energia
+
+
+
+
+                                                    ponta no segundo
+                                                     trimestre do ano
+                                   p.u.          Fator de contribuição de
+        FPonta_trim3                            ponta no terceiro trimestre
+                                                          do ano
+                                   p.u.          Fator de contribuição de
+        FPonta_trim4                            ponta no quarto trimestre
+                                                          do ano
+                                                     Taxa esperada de
+             TEIF                  p.u.
+                                                 indisponibilidade forçada
+                                                     Indisponibilidade
+              IP                   p.u.
+                                                        programada
+                                                                                A atribuição dos códigos
+                                                   Número da categoria
+        cod_categoria                                                            das categorias está na
+                                                  associada à tecnologia
+                                                                              tabela “tab_cod_categoria”.
+                                                                                A atribuição dos códigos
+                                                 Número do combustível         dos combustíveis está na
+      cod_combustivel
+                                                 associado à tecnologia                   tabela
+                                                                                “tab_tipo_Combustivel”.
+                                                    Número de anos de
+     #_anos_construção            Anos          duração da construção do
+                                                      empreendimento
+                                                 Número de anos de vida
+           Vida_util              Anos
+                                                 útil do empreendimento
+                                                 Eficiência na geração de
+          Eficiencia               p.u.
+                                                        eletricidade
+                                                Coeficiente de emissão de
+     Coef_Emissao_CO2           tCO2/MWh
+                                                             CO2
+                                Milhões de       Valor do investimento do
+        custo_capital
+                                    R$                     projeto
+                                                Número do cronograma de        A atribuição dos códigos
+      cod_desembolso                              desmbolso associado à        dos combustíveis está na
+                                                         tecnologia           tabela “cod_desembolso”.
+                                                   Custo de conexão do
+                                Milhões de
+       custo_conexao                                empreendimento ao
+                                    R$
+                                                  sistema de transmissão
+                                                                               Desde que estes valores
+                                                    Custos ambientais
+                                Milhões de                                     não estejam previamente
+       custo_ambiental                          relativos à construção do
+                                    R$                                           incluídos no custo de
+                                                    empreendimento
+                                                                                        capital.
+                                                 Custo fixo de operação e
+         custoOMfixo             R$/kW
+                                                       manutenção
+                                                    Custo variável de
+         custoOMvar             R$/MWh
+                                                 operação e manutenção
+                                                  Consumo específico de
+         ConsumEsp                              combustível na geração de
+                                                       eletricidade
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                       55
+Ministério de Minas e Energia
+
+
+
+
+    7.7   Hidrelétricas existentes
+
+    Parque hidrelétrico existente individualizado com suas características.
+
+    Planilha: tab_UHE_existente
+
+
+    Tabela 13: Hidrelétricas existentes
+
+     Título da coluna        Unidade              Descrição                    Observação
+                                            Número atribuído a cada
+     cod_projeto_UHE
+                                           UHE do sistema existente.
+                                           Código da UHE no modelo
+          Cod_NW
+                                                   Newave
+                                                                         Pode ocorrer do nome da
+                                            Nome da UHE no modelo
+          Nome_NW                                                        usina estar abreviado no
+                                                   Newave
+                                                                                 Newave
+           Nome                                  Nome da UHE
+          Potência              MW              Potência da UHE
+                                           Bacia na qual a usina está
+            Bacia
+                                                   localizada
+                                            Rio no qual a usina está
+             Rio
+                                                   localizada
+                                           Coordenada geográfica da
+          Latitude
+                                                      UHE
+                                           Coordenada geográfica da
+          Longitude
+                                                      UHE
+                                                                          Em caso de UHEs situadas
+                                            Unidade da federação na     em rios de divisa de estados,
+             UF
+                                           qual a UHE está localizada     apenas um deles deve ser
+                                                                          preenchido neste campo.
+                                          Número subsistema ao qual     A atribuição dos códigos dos
+      cod_subsistema                         a UHE está conectada        subsistemas do SIN está na
+                                                  eletricamente           tabela “tab_subsistemas”.
+                                               Taxa esperada de
+            TEIF                p.u.
+                                           indisponibilidade forçada
+                                               Indisponibilidade
+             IP                 p.u.
+                                                   programada
+                                           Energia firme da usina no
+        Efirme_trim1         MWmed
+                                              1° trimestre do ano
+                                           Energia firme da usina no
+        Efirme_trim2         MWmed
+                                              2° trimestre do ano
+                                           Energia firme da usina no
+        Efirme_trim3         MWmed
+                                              3° trimestre do ano
+                                           Energia firme da usina no
+        Efirme_trim4         MWmed
+                                              4° trimestre do ano
+                                           Energia gerada pela usina
+       Emedia_trim1          MWmed          em período médio no 1°
+                                                trimestre do ano
+                                           Energia gerada pela usina
+       Emedia_trim2          MWmed          em período médio no 2°
+                                                trimestre do ano
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                    56
+Ministério de Minas e Energia
+
+
+
+
+                                           Energia gerada pela usina
+       Emedia_trim3           MWmed         em período médio no 3°
+                                               trimestre do ano
+                                           Energia gerada pela usina
+       Emedia_trim4           MWmed         em período médio no 4°
+                                               trimestre do ano
+                                              Ano de entrada em         Ano de entrada em operação
+       Data_Ent_Op               Ano
+                                              operação da usina             da primeira máquina
+                                                                         Pode-se utilizar o valor de
+                                                                        O&M variável de para todas
+                                          Custo variável de operação     as UHEs como definido na
+          custoOMvar          R$/MWh      e manutenção das usinas          “tab_constantes”, e/ou
+                                          hidrelétricas.                 especificar estes custos de
+                                                                          maneira diferenciada por
+                                                                                    usina.
+                                                                        A atribuição dos códigos das
+                                                Número da tecnologia
+       cod_tecnologia                                                    tecnologias está na tabela
+                                                associada ao projeto
+                                                                         “tab_Tecnologias_TE_RE”.
+
+
+
+
+    7.8    Projetos hidrelétricos
+
+    Planilha: tab_UHE_projetos
+
+    Tabela 14: Projetos hidrelétricos
+
+     Título da coluna         Unidade             Descrição                   Observação
+                                            Número atribuído a cada
+     cod_projeto_UHE                         projeto de UHE a ser
+                                                 considerado.
+                                           Código da UHE no modelo
+           Cod_NW
+                                                   Newave
+                                                                        Pode ocorrer do nome da
+                                            Nome da UHE no modelo
+          Nome_NW                                                        usina estar abreviado no
+                                                   Newave
+                                                                                 Newave
+                                                                        Não deve haver UHEs com
+            Nome                                   Nome da UHE
+                                                                               nomes iguais
+           Potência              MW             Potência da UHE
+                                           Bacia na qual a usina está
+            Bacia
+                                                   localizada
+                                            Rio no qual a usina está
+             Rio
+                                                   localizada
+                                           Coordenada geográfica da
+           Latitude
+                                                      UHE
+                                           Coordenada geográfica da
+          Longitude
+                                                      UHE
+                                                                        Em caso de UHEs situadas
+                                                                           em rios de divisa de
+                                            Unidade da federação na
+              UF                                                        estados, apenas um deles
+                                           qual a UHE está localizada
+                                                                        deve ser preenchido neste
+                                                                                 campo.
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                   57
+Ministério de Minas e Energia
+
+
+
+
+                                                                            A atribuição dos códigos
+                                          Número subsistema ao qual
+                                                                            dos subsistemas do SIN
+      cod_subsistema                        a UHE está conectada
+                                                                                  está na tabela
+                                                eletricamente
+                                                                               “tab_subsistemas”.
+                                                                               Campo preenchido
+                                                                              somente em caso de
+                                                                                 necessidade de
+                                                                          representar a motorização
+                                                                             de usinas de potência
+                                              Código do complexo
+                                                                          elevada, ou condicionar a
+       Cod_complexo                       hidrelétrico ao qual a usina,
+                                                                           instalação de uma UHE a
+                                            ou parte dela pertence.
+                                                                                    outra (as).
+                                                                            A atribuição dos códigos
+                                                                            dos subsistemas do SIN
+                                                                                  está na tabela
+                                                                                “tab_complexos”.
+                                               Taxa esperada de
+            TEIF                p.u.
+                                           indisponibilidade forçada.
+                                                Indisponibilidade
+             IP                 p.u.
+                                                   programada
+                                           Energia firme da usina no
+        Efirme_trim1         MWmed
+                                              1° trimestre do ano
+                                           Energia firme da usina no
+        Efirme_trim2         MWmed
+                                              2° trimestre do ano
+                                           Energia firme da usina no
+        Efirme_trim3         MWmed
+                                              3° trimestre do ano
+                                           Energia firme da usina no
+        Efirme_trim4         MWmed
+                                              4° trimestre do ano
+                                           Energia gerada pela usina
+       Emedia_trim1          MWmed          em período médio no 1°
+                                                trimestre do ano
+                                           Energia gerada pela usina
+       Emedia_trim2          MWmed          em período médio no 2°
+                                                trimestre do ano
+                                           Energia gerada pela usina
+       Emedia_trim3          MWmed          em período médio no 3°
+                                                trimestre do ano
+                                           Energia gerada pela usina
+       Emedia_trim4          MWmed          em período médio no 4°
+                                                trimestre do ano
+                                              Tipo de expansão do
+                                              projeto hidrelétrico:       A atribuição dos códigos
+                                          1: Expansão opcional               dos para o tipo de
+       cod_expansao
+                                          2: Expansão obrigatória         expansão está na tabela
+                                          3: Não considerar o              “tab_tipo_expansao”.
+                                          empreendimento
+                                             Ano a partir do qual o
+                                             empreendimento está
+        data_minima             Ano            disponível para ser
+                                               considerado como
+                                             candidato a expansão.
+       data_maxima              Ano          Ano a partir do qual o
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                        58
+Ministério de Minas e Energia
+
+
+
+
+                                            empreendimento pode
+                                           deixar de ser considerado
+                                          como candidato a expansão
+       vida_util_UHE           Anos            Vida útil da usina
+                              Milhões      Valor do investimento do
+        custo_capital
+                              de R$                 projeto
+                                                                              A atribuição dos códigos
+                                           Código do cronograma de
+                                                                                dos cronogramas de
+      cod_desembolso                       desembolso associado ao
+                                                                             desembolso está na tabela
+                                              projeto hidrelétrico
+                                                                                 “cod_desembolso”.
+                              Milhões      Custo de conexão da usina
+       custo_conexão
+                              de R$        ao sistema de transmissão
+                                                                              Desde que estes valores
+                                           Custos ambientais relativos
+                              Milhões                                         não estejam previamente
+      custo_ambiental                           à construção do
+                              de R$                                             incluídos no custo de
+                                                empreendimento
+                                                                                   capital da UHE.
+                                                                              A atribuição dos códigos
+                                                Número da tecnologia           das tecnologias está na
+       cod_tecnologia
+                                                associada ao projeto                    tabela
+                                                                             “tab_Tecnologias_TE_RE”.
+
+
+
+
+    7.9   Fatores de Ponta das hidrelétricas
+
+    Planilha: tab_FatorPontaHidro
+
+    Tabela 15: Fatores de Ponta das hidrelétricas
+
+     Título da coluna        Unidade                   Descrição                     Observação
+                                                                               A atribuição dos códigos
+                                                Número do subsistema ao
+                                                                               dos subsistemas do SIN
+      cod_subsistema                              qual a hidrelétrica está
+                                                                                    está na tabela
+                                                 conectada eletricamente
+                                                                                 “tab_subsistemas”.
+                                             Nome do subsistema ao
+     nome_subsistema                          qual a hidrelétrica está
+                                             conectada eletricamente
+                                             Fator de contribuição de
+     FpontaHidro_trim1          p.u.
+                                           ponta no primeiro trimestre
+                                p.u.         Fator de contribuição de
+     FpontaHidro_trim2
+                                           ponta no segundo trimestre
+                                p.u.       Fator de contribuição de
+     FpontaHidro_trim3
+                                           ponta no terceiro trimestre
+                                p.u.       Fator de contribuição de
+     FpontaHidro_trim4
+                                           ponta no quarto trimestre
+
+
+
+
+    7.10 Térmicas existentes
+
+    Planilha: tab_UTE_existente
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                         59
+Ministério de Minas e Energia
+
+
+
+
+    Tabela 16: Térmicas existentes
+
+     Título da coluna        Unidade                   Descrição                  Observação
+                                                 Número atribuído a UTE
+    cod_existente_UTE
+                                                        existente.
+                                                Código da UTE no modelo
+          Cod_NW
+                                                         Newave
+        nome_usina                                    Nome da UTE
+                                                Unidade da federação na
+             UF
+                                                qual a UTE está localizada
+                                                                             A atribuição dos códigos
+                                            Número subsistema ao qual
+                                                                             dos subsistemas do SIN
+      cod_subsistema                          a UTE está conectada
+                                                                                  está na tabela
+                                                  eletricamente
+                                                                               “tab_subsistemas”.
+          Potencia               MW                Potência da UTE
+                                                  Taxa esperada de
+            TEIF                 p.u.
+                                             indisponibilidade forçada.
+                                                   Indisponibilidade
+             IP                  p.u.
+                                                     programada
+                                                Fator de capacidade
+            FCmin                p.u.
+                                                        mínimo
+                                                Fator de capacidade
+           FCmax                 p.u.
+                                                        máximo
+                                              Fator de participação do
+        FPcrit_trim1             p.u.        primeiro trimestre do ano
+                                                  em período crítico
+                                              Fator de participação do
+        FPcrit_trim2             p.u.        segundo trimestre do ano
+                                                  em período crítico
+                                              Fator de participação do
+        FPcrit_trim3             p.u.         terceiro trimestre do ano
+                                                  em período crítico
+                                              Fator de participação do
+        FPcrit_trim4             p.u.       quarto trimestre do ano em
+                                                    período crítico
+                                              Fator de participação do
+       FPmed_trim1               p.u.        primeiro trimestre do ano
+                                                  em período médio
+                                              Fator de participação do
+       FPmed _trim2              p.u.        segundo trimestre do ano
+                                                  em período médio
+                                              Fator de participação do
+       FPmed _trim3              p.u.         terceiro trimestre do ano
+                                                  em período médio
+                                              Fator de participação do
+       FPmed _trim4              p.u.       quarto trimestre do ano em
+                                                    período médio
+                                                 Ano de entrada em
+       Data_Ent_Op               Ano
+                                                 operação da usina
+                                             Ano de aposentadoria da
+      Data_Saida_Op              Ano
+                                                         usina
+        custoOMfixo             R$/kW        Custo fixo de operação e
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                       60
+Ministério de Minas e Energia
+
+
+
+
+                                                   manutenção
+                                            Custo variável de operação
+        custoOMvar            R$/MWh
+                                                  e manutenção
+                                                                            A atribuição dos códigos
+                                                 Número do combustível      dos combustíveis está na
+      cod_combustivel
+                                                 associado à tecnologia               tabela
+                                                                            “tab_tipo_Combustivel”.
+                                              Consumo específico de
+        ConsumEsp                           combustível na geração de
+                                                    eletricidade
+                                             Eficiência na geração de
+          Eficiencia            p.u.
+                                                    eletricidade
+                                            Coeficiente de emissão de
+     Coef_Emissao_CO2        tCO2/MWh
+                                                        CO2
+                                                                             A atribuição dos códigos
+                                                 Número da tecnologia         das tecnologias está na
+       cod_tecnologia
+                                                   associada a UTE                     tabela
+                                                                            “tab_Tecnologias_TE_RE”.
+
+
+
+    7.11 Renováveis existentes
+
+    Planilha: tab_URE_existente
+
+    Tabela 17: Renováveis existentes
+
+     Título da coluna        Unidade                Descrição                     Observação
+                                             Número atribuído a URE
+    cod_existente_URE
+                                                    existente.
+                                            Código da URE no modelo
+          Cod_NW
+                                                     Newave
+        nome_usina                                Nome da URE
+                                            Unidade da federação na
+             UF
+                                            qual a URE está localizada
+                                                                             A atribuição dos códigos
+                                            Número subsistema ao qual
+                                                                             dos subsistemas do SIN
+      cod_subsistema                          a URE está conectada
+                                                                                  está na tabela
+                                                  eletricamente
+                                                                               “tab_subsistemas”.
+          Potencia              MW                   Potência da URE
+                                                   Fator de capacidade
+           FCmin                p.u.
+                                                          mínimo
+                                                   Fator de capacidade
+           FCmax                p.u.
+                                                         máximo
+                                                 Fator de participação do
+        FPcrit_trim1            p.u.            primeiro trimestre do ano
+                                                    em período crítico
+                                                 Fator de participação do
+        FPcrit_trim2            p.u.            segundo trimestre do ano
+                                                    em período crítico
+                                                 Fator de participação do
+        FPcrit_trim3            p.u.
+                                                terceiro trimestre do ano
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                       61
+Ministério de Minas e Energia
+
+
+
+
+                                                   em período crítico
+                                               Fator de participação do
+        FPcrit_trim4             p.u.        quarto trimestre do ano em
+                                                     período crítico
+                                               Fator de participação do
+       FPmed_trim1               p.u.         primeiro trimestre do ano
+                                                   em período médio
+                                               Fator de participação do
+       FPmed _trim2              p.u.         segundo trimestre do ano
+                                                   em período médio
+                                               Fator de participação do
+       FPmed _trim3              p.u.          terceiro trimestre do ano
+                                                   em período médio
+                                               Fator de participação do
+       FPmed _trim4              p.u.        quarto trimestre do ano em
+                                                     período médio
+                                                   Taxa esperada de
+            TEIF                 p.u.
+                                              indisponibilidade forçada.
+                                                    Indisponibilidade
+              IP                 p.u.
+                                                      programada
+                                                  Ano de entrada em
+       Data_Ent_Op               Ano
+                                                  operação da usina
+                                              Custo fixo de operação e
+        custoOMfixo             R$/kW
+                                                      manutenção
+                                             Custo variável de operação
+        custoOMvar            R$/MWh
+                                                     e manutenção
+                                                                             A atribuição dos códigos
+                                                Número do combustível        dos combustíveis está na
+      cod_combustivel
+                                                associado à tecnologia                 tabela
+                                                                             “tab_tipo_Combustivel”.
+                                                                             A atribuição dos códigos
+                                                Número da tecnologia          das tecnologias está na
+       cod_tecnologia
+                                                  associada à URE                      tabela
+                                                                            “tab_Tecnologias_TE_RE”.
+
+
+
+    7.12 Blocos de projetos de usinas térmicas e renováveis
+
+    Planilha: tab_Bloco_TE_RE_projetos
+
+    Tabela 18: Blocos de projetos de usinas térmicas e renováveis
+
+     Título da coluna         Unidade                Descrição                    Observação
+                                                Número atribuído a UTE
+         cod_Bloco
+                                                     existente.
+                                                                             A atribuição dos códigos
+                                                Número da tecnologia          das tecnologias está na
+       cod_tecnologia
+                                                  associada à URE                      tabela
+                                                                            “tab_Tecnologias_TE_RE”.
+                                              Unidade da federação no
+             UF
+                                             qual o bloco está localizado
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                      62
+Ministério de Minas e Energia
+
+
+
+
+                                                                         A atribuição dos códigos
+                                            Número subsistema ao qual
+                                                                         dos subsistemas do SIN
+      cod_subsistema                          o bloco está conectado
+                                                                              está na tabela
+                                                   eletricamente
+                                                                           “tab_subsistemas”.
+                                              Quantidade máxima de
+                                             blocos da tecnologia que
+          maxBloc
+                                             podem ser instalados na
+                                           região no ano determinado.
+      Nome_BlocoTR                                Nome do bloco
+                                               Tipo de expansão do
+                                                     projeto:            A atribuição dos códigos
+                                           1: Expansão opcional             dos para o tipo de
+       cod_expansao
+                                           2: Expansão obrigatória       expansão está na tabela
+                                           3: Não considerar o            “tab_tipo_expansao”.
+                                           empreendimento
+                                              Ano a partir do qual o
+                                              empreendimento está
+        data_minima             Ano             disponível para ser
+                                                considerado como
+                                              candidato a expansão.
+                                              Ano a partir do qual o
+                                              empreendimento pode
+       data_maxima              Ano
+                                            deixar de ser considerado
+                                           como candidato a expansão
+
+
+
+    7.13 Intercâmbio Existente
+
+    O intercâmbio existente entre os subsistemas do SIN. O preenchimento das linhas de
+    transmissão existentes pode ser simplificado através da utilização de um arco de intercâmbio
+    representando, de maneira aproximada, um conjunto de linhas existentes entre dois
+    subsistemas. Ou seja, não há a necessidade de representar cada linha de transmissão
+    existente individualmente, pois pode-se representar a capacidade total de intercâmbio entre
+    os dois subsistemas.
+
+    Planilha: tab_Intercambio_existente
+
+    Tabela 19: Intercâmbio Existente
+
+          Título da coluna              Unidade            Descrição              Observação
+                                                    Número atribuído à linha
+        cod_intercambio_exist
+                                                    de transmissão existente
+                                                        Nome da linha de
+       nome_intercambio_exist
+                                                     transmissão existente
+                                                                                 A atribuição dos
+                                                       Código do corredor
+                                                                                    códigos dos
+                                                     associado aos vértices
+                                                                                  corredores de
+             cod_corredor                               (subsistema “de” e
+                                                                               intercâmbio está na
+                                                     subsistema “para”) da
+                                                                                      tabela
+                                                      linha de transmissão
+                                                                                  “tab_corredor”
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                   63
+Ministério de Minas e Energia
+
+
+
+
+                                                      Capacidade de
+                                                   intercâmbio entre o
+        Limite_Interc_de_para            MWmed
+                                                    subsistema “de” e
+                                                    subsistema “para”
+                                                      Capacidade de
+                                                   intercâmbio entre o
+        Limite_Interc_para_de            MWmed
+                                                   subsistema “para” e
+                                                     subsistema “de”
+                                                  Perdas no sistema de
+                                                   intercâmbio entre o
+     Perdas_intercambio_de_para            p.u.
+                                                    subsistema “de” e
+                                                    subsistema “para”
+                                                  Perdas no sistema de
+                                                   intercâmbio entre o
+     Perdas_intercambio_para_de            p.u.
+                                                   subsistema “para” e
+                                                     subsistema “de”
+                                                   Ano de entrada em
+             Data_Ent_Op                          operação da linha de
+                                                       transmissão
+                                                                           Utilizado casa esteja
+                                                    Ano de saída de         prevista a redução
+            Data_Saida_Op                         operação da linha de      da capacidade de
+                                                      transmissão           intercâmbio entre
+                                                                             dois subsistemas
+
+
+
+    7.14 Projetos de Intercâmbio
+
+    Os projetos de intercâmbio podem ser entendidos um acréscimo (“delta”) de capacidade
+    entre dois subsistemas já interconectados, ou como alternativas de conexão entre duas
+    regiões ainda não interligadas no ano inicial do estudo.
+
+    Planilha: tab_Intercambio_projetos
+
+    Tabela 20: Projetos de Intercâmbio
+
+          Título da coluna              Unidade        Descrição              Observação
+        cod_intercambio_proj                       Número atribuído ao
+                                                   Nome do projeto de
+       nome_intercambio_proj
+                                                      intercâmbio
+                                                                             A atribuição dos
+                                                    Código do corredor
+                                                                                códigos dos
+                                                  associado aos vértices
+                                                                               corredores de
+             cod_corredor                            (subsistema “de” e
+                                                                           intercâmbio está na
+                                                  subsistema “para”) da
+                                                                                   tabela
+                                                   linha de transmissão
+                                                                              “tab_corredor”
+                                                                            Limite máximo de
+                                                  Potência do projeto de      intercâmbio no
+                Potencia                   MW
+                                                       intercâmbio          projeto no período
+                                                                                 de ponta
+        Limite_Interc_de_para            MWmed       Capacidade de
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                64
+Ministério de Minas e Energia
+
+
+
+
+                                                       intercâmbio entre o
+                                                        subsistema “de” e
+                                                        subsistema “para”
+                                                          Capacidade de
+                                                       intercâmbio entre o
+        Limite_Interc_para_de            MWmed
+                                                       subsistema “para” e
+                                                         subsistema “de”
+                                                      Perdas no sistema de
+                                                       intercâmbio entre o
+     Perdas_intercambio_de_para            p.u.
+                                                        subsistema “de” e
+                                                        subsistema “para”
+                                                      Perdas no sistema de
+                                                       intercâmbio entre o
+     Perdas_intercambio_para_de            p.u.
+                                                       subsistema “para” e
+                                                         subsistema “de”
+                                                      Tipo de expansão do         A atribuição dos
+                                                    projeto de intercâmbio:     códigos dos para o
+                                                   1: Expansão opcional          tipo de expansão
+            cod_expansao
+                                                   2: Expansão obrigatória         está na tabela
+                                                   3: Não considerar o         “tab_tipo_expansao”
+                                                   empreendimento                        .
+                                                     Ano a partir do qual o
+                                                     empreendimento está
+             data_minima                                disponível para ser
+                                                        considerado como
+                                                     candidato a expansão.
+                                                     Ano a partir do qual o
+                                                     empreendimento pode
+             data_maxima                                   deixar de ser
+                                                        considerado como
+                                                     candidato a expansão
+                                                   Número de anos de vida
+                Vida_util
+                                                    útil do empreendimento
+                                         Milhões   Valor do investimento do
+             custo_capital
+                                         de R$                projeto
+                                                                                  A atribuição dos
+                                                   Número do cronograma             códigos dos
+           cod_desembolso                          de desmbolso associado      combustíveis está na
+                                                        à tecnologia                    tabela
+                                                                                “cod_desembolso”.
+                                                                                  Desde que estes
+                                                       Custos ambientais        valores não estejam
+                                         Milhões
+           custo_ambiental                         relativos à construção do        previamente
+                                         de R$
+                                                       empreendimento          incluídos no custo de
+                                                                                       capital.
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                    65
+Ministério de Minas e Energia
+
+
+
+
+    7.15 Mercado
+
+
+
+    7.16 Mercado de Energia
+
+    Planilha: Mercado
+
+    Tabela 21: Mercado de Energia
+
+      Título da coluna          Unidade                  Descrição                  Comentários
+                                                                                   A atribuição dos
+                                                 Código do subsistema o qual         códigos dos
+       cod_subsistema                           haverá a projeção do mercado     subsistemas do SIN
+                                                      exibida nesta linha           está na tabela
+                                                                                 “tab_subsistemas”.
+                                                    Mercados relativos ao
+            Ano 1                MWmed
+                                                     primeiro ano do estudo
+                                                Mercados relativos ao segundo
+            Ano 2                MWmed
+                                                       ano do estudo
+                                                                                   Deve existir uma
+                                                                                coluna com os valores
+                                                 Mercados relativos ao ano n
+            Ano n                MWmed                                            dos mercados nos
+                                                         do estudo
+                                                                                  subsistemas para
+                                                                                 cada ano do estudo
+
+
+
+    7.17 Geração não despachada
+
+    Projeção por subsistema do montante de energia injetada na rede proveniente de geração
+    não despachada centralizadamente.
+
+    Os valores inseridos nesta tabela representam a parcela de energia que obrigatoriamente
+    será gerada através de pequenas centrais pulverizadas em diversos locais do SIN.
+
+    Esta energia pode ser proveniente de fontes como, por exemplo, solar fotovoltaica, resíduos
+    líquidos urbanos, resíduos sólidos urbanos, resíduos sólidos agrícolas e resíduos sólidos
+    pecuários.
+
+    Planilha: GerNaoDesp
+
+    Tabela 22: Geração não despachada
+
+      Título da coluna          Unidade                  Descrição                  Comentários
+                                                                                   A atribuição dos
+                                                 Código do subsistema o qual
+                                                                                     códigos dos
+                                                haverá a projeção da geração
+       cod_subsistema                                                            subsistemas do SIN
+                                                não despachada exibida nesta
+                                                                                    está na tabela
+                                                            linha
+                                                                                 “tab_subsistemas”.
+            Ano 1                MWmed            Geração não despachada
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                    66
+Ministério de Minas e Energia
+
+
+
+
+                                                 relativa ao primeiro ano do
+                                                            estudo
+                                                  Geração não despachada
+             Ano 2               MWmed           relativa ao segundo ano do
+                                                            estudo
+                                                                                    Deve existir uma
+                                                                                 coluna com os valores
+                                                  Geração não despachada            de geração não
+             Ano n               MWmed
+                                                 relativa ao ano n do estudo        despachada nos
+                                                                                   subsistemas para
+                                                                                  cada ano do estudo
+
+
+
+    7.18 Componente de perdas de intercâmbio
+
+    Caso a projeção de demanda e energia por subsistema já inclua a parcela relativa às perdas
+    nos intercâmbios, este valor pode ser descontado para não haver dupla contagem com as
+    perdas     nos     arcos     de    intercâmbio      existente,   já   descriminados   na    tabela
+    “tab_Intercambio_existente”. Neste caso serão preenchidos os montantes de energia
+    estimados relativos às perdas de energia no sistema de transmissão. Caso a projeção não
+    contemple estas perdas, não há a necessidade de preenchimento desta tabela.
+
+    Planilha: CompPerdasIntercambio
+
+    Tabela 23: Componente de perdas de intercâmbio
+
+      Título da coluna          Unidade                  Descrição                   Comentários
+                                                                                    A atribuição dos
+                                                 Código do subsistema o qual
+                                                                                      códigos dos
+                                                haverá a projeção da perda de
+       cod_subsistema                                                             subsistemas do SIN
+                                                    energia no intercâmbio
+                                                                                     está na tabela
+                                                 existente exibida nesta linha
+                                                                                  “tab_subsistemas”.
+                                                Projeção da perda de energia
+                                                  no intercâmbio existente
+             Ano 1               MWmed
+                                                 relativa ao primeiro ano do
+                                                            estudo
+                                                Projeção da perda de energia
+                                                 no intercâmbio existente a
+             Ano 2               MWmed
+                                                 relativa ao segundo ano do
+                                                            estudo
+                                                                                    Deve existir uma
+                                                                                 coluna com os valores
+                                                Projeção da perda de energia     projeção da perda de
+             Ano n               MWmed            no intercâmbio existente             energia no
+                                                 relativa ao ano n do estudo     intercâmbio existente
+                                                                                 nos subsistemas para
+                                                                                  cada ano do estudo
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                     67
+Ministério de Minas e Energia
+
+
+
+
+    7.19 Mercado de Ponta
+
+    Projeção por subsistema do mercado de ponta de eletricidade.
+
+    Planilha: MercadoPonta
+
+    Tabela 24: Mercado de Ponta
+
+      Título da coluna          Unidade                 Descrição                 Comentários
+                                                                                 A atribuição dos
+                                                Código do subsistema o qual
+                                                                                   códigos dos
+                                                   haverá a projeção do
+       cod_subsistema                                                          subsistemas do SIN
+                                                 mercado de ponta exibida
+                                                                                  está na tabela
+                                                        nesta linha
+                                                                               “tab_subsistemas”.
+                                                Mercados de ponta relativos
+            Ano 1                  MW
+                                                ao primeiro ano do estudo
+                                                Mercados de ponta relativos
+            Ano 2                  MW
+                                                 ao segundo ano do estudo
+                                                                                 Deve existir uma
+                                                                              coluna com os valores
+                                                Mercados de ponta relativos      dos mercados de
+            Ano n                  MW
+                                                    ao ano n do estudo              ponta nos
+                                                                                subsistemas para
+                                                                               cada ano do estudo
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                       68
+Ministério de Minas e Energia
+
+
+
+
+              ANEXO II - Mapa de Relacionamentos do Banco de Dados
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                        69
+Ministério de Minas e Energia
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL   70
+Ministério de Minas e Energia
+
+
+
+
+                          ANEXO III – Consultas do Banco de Dados
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                       71
+Ministério de Minas e Energia
+
+
+
+
+    Figura 18: Estrutura da consulta Access – Subsistemas
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL               72
+Ministério de Minas e Energia
+
+
+
+
+    Figura 19: Estrutura da consulta Access - Comentários
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL               73
+Ministério de Minas e Energia
+
+
+
+
+    Figura 20: Estrutura da consulta Access – Regiões
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL           74
+Ministério de Minas e Energia
+
+
+
+
+    Figura 21: Estrutura da consulta Access – Corredores de intercâmbio entre Subsistemas
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                               75
+Ministério de Minas e Energia
+
+
+
+
+    Figura 22: Estrutura da consulta Access – Divisão do ano em períodos (anual, semestral ou trimestral)
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                               76
+Ministério de Minas e Energia
+
+
+
+
+    Figura 23: Estrutura da consulta Access – Demanda anual de energia e ponta por subsistema
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                   77
+Ministério de Minas e Energia
+
+
+
+
+    Figura 24: Estrutura da consulta Access – Fator de sazonalidade anual
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                               78
+Ministério de Minas e Energia
+
+
+
+
+    Figura 25: Estrutura da consulta Access – Fator de sazonalidade semestral
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                   79
+Ministério de Minas e Energia
+
+
+
+
+                                                  FsazP_trimestral:
+                                                  SeImed([tab_periodos.cod_periodo]=1;[FsazP_1];SeImed([tab_periodos.cod_periodo]=2;[FsazP_2];SeIme
+                                                  d([tab_periodos.cod_periodo]=3;[FsazP_3];SeImed([tab_periodos.cod_periodo]=4;[FsazP_4];0))))
+
+                                            FsazE_trimestral:
+                                            SeImed([tab_periodos.cod_periodo]=1;[FsazE_1];SeImed([tab_periodos.cod_periodo]=2;[FsazE_2];SeImed(
+                                            [tab_periodos.cod_periodo]=3;[FsazE_3];SeImed([tab_periodos.cod_periodo]=4;[FsazE_4];0))))
+
+
+
+
+    Figura 26: : Estrutura da consulta Access – Fator de sazonalidade trimestral
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                                     80
+Ministério de Minas e Energia
+
+
+
+
+    Figura 27: Estrutura da consulta Access – Categorias
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL              81
+Ministério de Minas e Energia
+
+
+
+
+    Figura 28: : Estrutura da consulta Access – Tecnologias
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                 82
+Ministério de Minas e Energia
+
+
+
+
+    Figura 29: Estrutura da consulta Access – UHEs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                   83
+Ministério de Minas e Energia
+
+
+
+
+    Figura 30: Estrutura da consulta Access – Energias firme e média anuais das UHEs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                     84
+Ministério de Minas e Energia
+
+
+
+
+    Figura 31: Estrutura da consulta Access – Complexos de projetos de UHEs
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                 85
+Ministério de Minas e Energia
+
+
+
+
+                                                Efirme_semestral:
+                                                SeImed([tab_periodos.cod_periodo]=1;([Efirme_trim1]+[Efirme_trim2])/2;SeImed([tab_periodos.cod_peri
+                                                odo]=2;([Efirme_trim3]+[Efirme_trim4])/2))
+
+
+                                            Emedia_semestral:
+                                            SeImed([tab_periodos.cod_periodo]=1;([Emedia_trim1]+[Emedia_trim2])/2;SeImed([tab_periodos.cod_perio
+                                            do]=2;([Emedia_trim3]+[Emedia_trim4])/2))
+
+
+
+
+    Figura 32: Estrutura da consulta Access – Energias firme e média semestrais das UHEs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                                         86
+Ministério de Minas e Energia
+
+
+
+
+                                              Efirme_trimestral:
+                                              SeImed([tab_periodos.cod_periodo]=1;[Efirme_trim1];SeImed([tab_periodos.cod_periodo]=2;[Efirme_trim2];Se
+                                              Imed([tab_periodos.cod_periodo]=3;[Efirme_trim3];SeImed([tab_periodos.cod_periodo]=4;[Efirme_trim4];0))))
+
+
+                                       Emedia_trimestral:
+                                       SeImed([tab_periodos.cod_periodo]=1;[Emedia_trim1];SeImed([tab_periodos.cod_periodo]=2;[Emedia_trim2];SeImed
+                                       ([tab_periodos.cod_periodo]=3;[Emedia_trim3];SeImed([tab_periodos.cod_periodo]=4;[Emedia_trim4];0))))
+
+
+
+
+    Figura 33: Estrutura da consulta Access – Energias firme e média trimestrais das UHEs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                                         87
+Ministério de Minas e Energia
+
+
+
+
+     Figura 34 - Estrutura da consulta Access – Fator de Ponta das Hidrelétricas
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                      88
+Ministério de Minas e Energia
+
+
+
+
+    Figura 35 - Estrutura da consulta Access – Contribuição de Ponta das hidrelétricas existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                       89
+Ministério de Minas e Energia
+
+
+
+
+    Figura 36 - Estrutura da consulta Access – Contribuição de Ponta dos projetos de hidrelétricas
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                        90
+Ministério de Minas e Energia
+
+
+
+
+    Figura 37: Estrutura da consulta Access – UTEs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                   91
+Ministério de Minas e Energia
+
+
+
+
+    Figura 38: Estrutura da consulta Access – Parâmetros das UTEs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                  92
+Ministério de Minas e Energia
+
+
+
+
+    Figura 39: Estrutura da consulta Access – Custo de combustível das UTEs existentes no período do estudo
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                 93
+Ministério de Minas e Energia
+
+
+
+
+    Figura 40: Estrutura da consulta Access – Fatores de participação anuais das UTEs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                      94
+Ministério de Minas e Energia
+
+
+
+
+    Figura 41: Estrutura da consulta Access – Fatores de participação semestrais das UTEs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                          95
+Ministério de Minas e Energia
+
+
+
+
+    Figura 42: Estrutura da consulta Access – Fatores de participação trimestrais das UTEs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                           96
+Ministério de Minas e Energia
+
+
+
+
+    Figura 43: Estrutura da consulta Access – UREs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                   97
+Ministério de Minas e Energia
+
+
+
+
+    Figura 44: Estrutura da consulta Access – Fatores de participação anuais das UREs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                      98
+Ministério de Minas e Energia
+
+
+
+
+                                  FPcritico_semestral:
+                                  SeImed([tab_periodos.cod_periodo]=1;([FPcrit_trim1]+[FPcrit_trim2])/2;SeImed([tab_periodos.cod_periodo]=2;([FPcrit_trim3]+
+                                  [FPcrit_trim4])/2))
+
+
+                                 FPmedio_semestral:
+                                 SeImed([tab_periodos.cod_periodo]=1;([FPmed_trim1]+[FPmed_trim2])/2;SeImed([tab_periodos.cod_periodo]=2;([FPmed_trim3]
+                                 +[FPmed_trim4])/2))
+
+
+
+
+    Figura 45: Estrutura da consulta Access – Fatores de participação semestrais das UREs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                                              99
+Ministério de Minas e Energia
+
+
+
+
+                                    FPmedio_trimestral:
+                                    SeImed([tab_periodos.cod_periodo]=1;[FPmed_trim1];SeImed([tab_periodos.cod_periodo]=2;[FPmed_trim2];SeImed([tab_pe
+                                    riodos.cod_periodo]=3;[FPmed_trim3];SeImed([tab_periodos.cod_periodo]=4;[FPmed_trim4];0))))2))
+
+
+                                      FPcritico_trimestral:
+                                      SeImed([tab_periodos.cod_periodo]=1;[FPcrit_trim1];SeImed([tab_periodos.cod_periodo]=2;[FPcrit_trim2];SeImed([tab_pe
+                                      riodos.cod_periodo]=3;[FPcrit_trim3];SeImed([tab_periodos.cod_periodo]=4;[FPcrit_trim4];0))))
+
+
+
+
+    Figura 46: Estrutura da consulta Access – Fatores de participação trimestrais das UREs existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                                          100
+Ministério de Minas e Energia
+
+
+
+
+    Figura 47: Estrutura da consulta Access – Projetos hidrelétricos
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                          101
+Ministério de Minas e Energia
+
+
+
+
+    Figura 48: Estrutura da consulta Access – Atributos listados nas colunas da consulta com os dados das UHEs
+    existentes
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                102
+Ministério de Minas e Energia
+
+
+
+
+    Figura 49: Estrutura da consulta Access – Energias firme e média anuais dos projetos de UHEs
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                      103
+Ministério de Minas e Energia
+
+
+
+
+                                 Efirme_semestral:
+                                 SeImed([tab_periodos.cod_periodo]=1;([Efirme_trim1]+[Efirme_trim2])/2;SeImed([tab_periodos.cod_periodo]
+                                 =2;([Efirme_trim3]+[Efirme_trim4])/2))
+
+                                 Emedia_semestral:
+                                 SeImed([tab_periodos.cod_periodo]=1;([Emedia_trim1]+[Emedia_trim2])/2;SeImed([tab_periodos.cod_period
+                                 o]=2;([Emedia_trim3]+[Emedia_trim4])/2))
+
+
+
+
+    Figura 50: Estrutura da consulta Access – Energias firme e média semestrais dos projetos de UHEs
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                            104
+Ministério de Minas e Energia
+
+
+
+
+                                Efirme_trimestral:
+                                SeImed([tab_periodos.cod_periodo]=1;[Efirme_trim1];SeImed([tab_periodos.cod_periodo]=2;[Efirme_trim2];SeI
+                                med([tab_periodos.cod_periodo]=3;[Efirme_trim3];SeImed([tab_periodos.cod_periodo]=4;[Efirme_trim4];0))))
+
+
+                                Emedia_trimestral:
+                                SeImed([tab_periodos.cod_periodo]=1;[Emedia_trim1];SeImed([tab_periodos.cod_periodo]=2;[Emedia_trim2];SeI
+                                med([tab_periodos.cod_periodo]=3;[Emedia_trim3];SeImed([tab_periodos.cod_periodo]=4;[Emedia_trim4];0))))
+
+
+
+
+    Figura 51: Estrutura da consulta Access – Energias firme e média trimestrais dos projetos de UHEs
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                           105
+Ministério de Minas e Energia
+
+
+
+
+    Figura 52: Estrutura da consulta Access – Blocos de térmicas e renováveis
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                   106
+Ministério de Minas e Energia
+
+
+
+
+    Figura 53: Estrutura da consulta Access – Parâmetros dos Blocos TR
+
+
+
+
+    Figura 54: Estrutura da consulta Access – Custo de combustível dos BlocosTR para cada ano do estudo
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                             107
+Ministério de Minas e Energia
+
+
+
+
+    Figura 55: Estrutura da consulta Access – Fatores de participação anuais dos Blocos TR
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                108
+Ministério de Minas e Energia
+
+
+
+
+                                FPcritico_trimestral:
+                                SeImed([tab_periodos.cod_periodo]=1;([FPcrit_trim1]+[FPcrit_trim2])/2;SeImed([tab_periodos.cod_periodo]=2;
+                                ([FPcrit_trim3]+[FPcrit_trim4])/2))
+
+
+                                FPmedio_trimestral:
+                                SeImed([tab_periodos.cod_periodo]=1;([FPmed_trim1]+[FPmed_trim2])/2;SeImed([tab_periodos.cod_periodo]=2
+                                ;([FPmed_trim3]+[FPmed_trim4])/2))
+
+
+
+
+    Figura 56: Estrutura da consulta Access – Fatores de participação semestrais dos Blocos TR
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                           109
+Ministério de Minas e Energia
+
+
+
+
+                                 FPcritico_trimestral:
+                                 SeImed([tab_periodos.cod_periodo]=1;[FPcrit_trim1];SeImed([tab_periodos.cod_periodo]=2;[FPcrit_trim2];SeI
+                                 med([tab_periodos.cod_periodo]=3;[FPcrit_trim3];SeImed([tab_periodos.cod_periodo]=4;[FPcrit_trim4];0))))
+
+
+                                 FPmedio_trimestral:
+                                 SeImed([tab_periodos.cod_periodo]=1;[FPmed_trim1];SeImed([tab_periodos.cod_periodo]=2;[FPmed_trim2];SeI
+                                 med([tab_periodos.cod_periodo]=3;[FPmed_trim3];SeImed([tab_periodos.cod_periodo]=4;[FPmed_trim4];0))))
+
+
+
+
+    Figura 57: Estrutura da consulta Access – Fatores de participação trimestrais dos Blocos TR
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                                                            110
+Ministério de Minas e Energia
+
+
+
+
+    Figura 58: Estrutura da consulta Access – Sistema de intercâmbio existente
+
+
+
+
+    Figura 59: Estrutura da consulta Access – Parâmetros do Sistema de intercâmbio existente
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                                  111
+Ministério de Minas e Energia
+
+
+
+
+    Figura 60: Estrutura da consulta Access – Projetos de intercâmbio
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                           112
+Ministério de Minas e Energia
+
+
+
+
+    Figura 61: Estrutura da consulta Access – Parâmetros dos projetos de intercâmbio
+
+
+
+
+    NOTA TÉCNICA PR 004/22 – Manual do PLANEL                                          113
+

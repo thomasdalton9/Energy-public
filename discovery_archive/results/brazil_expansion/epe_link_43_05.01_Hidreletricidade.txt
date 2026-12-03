@@ -1,0 +1,978 @@
+           PLANO NACIONAL DE ENERGIA
+
+
+
+         Hid ele icidade
+His oricamen e a hidrele ricidade em sido a principal fon e de geração do sis ema elé rico brasileiro represen ando
+q ase     da capacidade ins alada do parq e gerador nacional em o bro de              Essa fon e reno á el associada às
+o ras fon es reno á eis eólica solar fo o ol aica e biomassa permi i q e o Brasil i esse papel de des aq e no cenário
+in ernacional ma e q e poss i ma das ma ri es com o maior ní el de par icipação de energia reno á el do m ndo
+ cerca de     da ma ri elé rica Além da al a par icipação de reno á eis o sis ema apresen a ainda bai a emissão de
+gases de efei o es fa GEE carac erís ica q e dis ing e o sis ema elé rico brasileiro da média m ndial
+Para man er a ele ada par icipação de fon es reno á eis e as bai as emissões no longo pra o o apro ei amen o
+hidrelé rico ainda represen a m elemen o impor an e de ampliação de ofer a de energia elé rica no sis ema in erligado
+nacional ra endo di ersos benefícios à ma ri elé rica brasileira Den re es es des acam se as sinergias com o ras
+fon es reno á eis a fle ibilidade opera i a e a capacidade de arma enamen o de energia em se s reser a órios q e
+pode ser sada em horas do dia na a sência de en os e o irradiação solar a men ando a confiabilidade do s primen o
+de energia Adicionalmen e os reser a órios de sinas hidrelé ricas podem pro er ma série de ser iços não energé icos
+como con role de cheias irrigação s primen o de ág a para cons mo h mano recreação e ser iços de na egação
+
+Estimativa dos Recursos
+
+No PNE      foi indicado m po encial hidrelé rico brasileiro de    GW compos o por aq ele já apro ei ado a é en ão
+   GW aq ele in en ariado       GW e o es imado       GW Desde en ão par e do po encial in en ariado foi cons r ída
+o es á em cons r ção e par e do po encial es imado foi in en ariado
+Sendo assim para fins de cômp o do po encial hidrelé rico brasileiro para o PNE          foi a ali ado o po encial
+apro ei ado e op o se por considerar somen e o po encial in en ariado compos o pelos apro ei amen os selecionados
+nos es dos de in en ários hidrelé ricos apro ados pela Aneel referência j lho de        de ido à disponibilidade e
+confiabilidade de informações acerca dos apro ei amen os
+O res l ado do le an amen o indico m po encial hidrelé rico de   GW sendo        GW em operação e cons r ção a é
+     e GW de po encial hidrelé rico in en ariado er Tabela     Nes e mon an e por an o es ão incl ídas as UHEs e
+os proje os hidrelé ricos menores de MW q e se encon ra am com es dos de in en ário concl ídos e apro ados pela
+Aneel Os apro ei amen os es ão dis rib ídos por pra icamen e odas as regiões hidrográficas do Brasil er Fig ra
+no en an o merece des aq e o fa o de a maior par e dos grandes proje os in en ariados se concen rar nas regiões
+hidrográficas Ama ônica e do Tocan ins Arag aia
+Des aca se q e o po encial hidrelé rico in en ariado é compos o por di ersos es dos de in en ários hidrelé ricos
+reali ados no Brasil ao longo dos l imos anos podendo par e das carac erís icas desses apro ei amen os es arem
+desa ali adas A a ali ação de es dos de in en ários mais an igos promo eria ma melhor ac rácia nos alores do
+po encial hidrelé rico brasileiro o seja as no as condições socioambien ais ecnológicas orçamen árias podem compor
+ ma no a sol ção ó ima para di ersas bacias hidrográficas refinando esse alor po encial
+
+
+
+
+                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                   6
+                                                                                  PLANO NACIONAL DE ENERGIA
+
+                            Tabela 5. Potencial hidrel trico brasileiro para os estudos de longo prazo
+
+                                                                       Projetos de at
+                                                         UHEs                                  Total          Participa o
+                   Etapa                                                   30 MW
+                                                         (GW)                                  (GW)               (%)
+                                                                            (GW)
+
+         Opera o e constru o(1)                           102                 6                 108              62%
+
+    Potencial hidrel trico inventariado                    52                16                 68               38%
+
+    Potencial hidrel trico do PNE 2050                    154                22                 176              100%
+No as    Considera apenas     da po ência de I aip   sina binacional
+
+
+
+
+           Figura 25 - Distribui      o do potencial hidrel trico (UHEs) do PNE 2050 por regi o hidrogr fica
+
+
+
+
+                                                                            EMPRESA DE PESQUISA ENERGÉTICA
+           PLANO NACIONAL DE ENERGIA
+
+Perspectivas Tecnológicas
+
+Mesmo com mais de m séc lo de e periência na implan ação e operação de sinas hidrelé ricas pelo m ndo o
+desen ol imen o ecnológico des a fon e con in a a i o com di ersas inicia i as p l eri adas ao longo da cadeia
+prod i a isando a red ção de c s os o a men o da disponibilidade e da ida il a melhoria do desempenho o
+aprimoramen o das ferramen as e mé odos de proje o de sim lação e de predição do compor amen o o a men o da
+confiabilidade a melhoria nos sis emas de medição a melhoria no moni oramen o e diagnós ico de falhas e de anomalias
+operacionais a red ção dos pra os de fabricação cons r ção e mon agem a red ção de impac os ambien ais en re
+o ras linhas de desen ol imen o
+
+Embora o parq e hidrelé rico brasileiro no se desen ol imen o enha acompanhado as grandes endências ecnológicas
+do se or alg mas ino ações êm sido apon adas em ar igos acadêmicos e p blicações especiali adas sobre es a fon e
+Essas no as ecnologias lidam com q es ões desde aspec os cons r i os a sis emas de moni oramen o baseado em
+n ens como por e emplo a ili ação de polímeros reforçados com fibra de carbono para reparo e reforços de
+   b lações o so de sa éli e para o moni oramen o de emissões de gases de efei o es fa a comp ação em n em
+in egrando informações de si ação disponibilidade e perdas para o gerenciamen o da operação das plan as o do
+próprio sis ema a ili ação de micro rbinas in eligen es operando ser iços a iliares em sinas e is en es o so de
+sis emas de moni oramen o ac s ico para de ec ar e classificar problemas mecânicos o so de eíc los operados
+remo amen e para inspeção s baq á ica de barragens a ecnologia de cons r ção mod lar de sinas para red ção de
+c s os além de o ras ecnologias digi ais relacionadas à medição e ao moni oramen o de dados discre os e con ín os
+de q alq er na re a
+
+Com a red ção rela i a da capacidade de arma enamen o do sis ema fren e ao crescimen o da demanda e a crescen e
+pene ração das fon es reno á eis de geração ariá el não con rolá el como a eólica e a fo o ol aica a possibilidade de
+fle ibilidade operacional das hidrelé ricas em ganhando impor ância no sis ema elé rico brasileiro Ainda m danças
+reg la órias e opera i as no sis ema elé rico brasileiro podem fa orecer o desen ol imen o de ecnologias já ili adas
+em o ros países como as Usinas Hidrelé ricas Re ersí eis UHR ra endo como an agens a pro imidade com cen ros
+de carga a possibilidade de reser a órios menores e em alg ns casos com m o ambos reser a órios fora do c rso
+d ág a UHR circ i o semiaber o o fechado respec i amen e
+
+Desafios Principais
+
+    Melhor compreensão e esclarecimento do papel da geração hidrelétrica e dos reservatórios no futuro do sistema
+    elétrico brasileiro
+     O planejamen o do sis ema elé rico se desdobra em dis in as dimensões écnica ecnológica econômica social
+     c l ral ambien al polí ica q e se inserem em con e os amplos e in erligados a o ras polí icas p blicas como
+     a ambien al e a indigenis a por e emplo Por an o as melhores escolhas para o País de em represen ar ma
+     conciliação dessas dis in as dimensões por e es confli an es
+     Com a inserção cada e maior de fon es de energia reno á eis não con rolá eis como as fon es eólica e solar de
+     na re a in ermi en e a operação das sinas hidrelé ricas em sido modificada e s a impor ância para a operação
+     e seg rança do sis ema em a men ado Ao con rário dessas o ras fon es menos con rolá eis as hidrelé ricas
+     mesmo as sinas a fio d ág a poss em m cer o gra de ges ão dos rec rsos e conseq en emen e a possibilidade
+     de a endimen o aos req isi os de capacidade fle ibilidade e di ersos ser iços ancilares Alg mas hidrelé ricas ainda
+     poss em reser a órios de reg lari ação com maior capacidade de arma enamen o do rec rso e f ncionam como
+     ba erias do sis ema pois podem arma enar ág a nos momen os de ele ada ofer a de bai o c s o e rbinar q ando
+     ho er necessidade para o sis ema con rib indo para o imi ação do so dos rec rsos e dos c s os de operação
+     En re an o de e se considerar o bai o crescimen o da capacidade de arma enamen o por hidrelé ricas nos l imos
+     anos e o fa o de q e a maior par e do po encial in en ariado ainda não e plorado es ar na Ama ônia região mais
+     sensí el do pon o de is a socioambien al e q e pode enfren ar mais dific ldades para a e pansão de no os
+     empreendimen os Vale ressal ar q e es es empreendimen os da Ama ônia apresen am significa i a capacidade de
+     geração de energia com carac erís icas hidrológicas bem marcadas mas q e podem ra er benefícios para o SIN
+     decorren es da complemen aridade en re regimes hidrológicos das demais regiões
+
+
+
+                                                                  EMPRESA DE PESQUISA ENERGÉTICA
+                                                                    PLANO NACIONAL DE ENERGIA
+
+Economicamen e des acam se ainda disc ssões no âmbi o da moderni ação do se or elé rico brasileiro para no o
+modelo de mercado em q e o ros ser iços além do a endimen o ao req isi o de energia do sis ema possam
+compor a rem neração dos geradores Essa condição pode proporcionar no os modelos de negócios e ala ancar o
+desen ol imen o de no os proje os
+As q es ões socioambien ais q e serão e ploradas no pró imo i em ambém represen am impor an e desafio para
+o se or especialmen e de ido à locali ação da maior par e do po encial es ar na Ama ônia q e é ma região de
+al a sensibilidade
+Dessa forma para o planejador é impor an e a aliar diferen es cenários de desen ol imen o do parq e hidrelé rico
+nacional considerando as dis in as dimensões de modo a compreender os benefícios e impac os para o sis ema e
+o meio ambien e de cada ní el de inserção das hidrelé ricas proporcionando mais elemen os para a omada de
+decisão
+Complexidade socioambiental para a expansão hidrelétrica
+O po encial hidrelé rico in en ariado se locali a predominan emen e em áreas de al a sensibilidade socioambien al
+sobre do na região Ama ônica q e em me ade de s a e ensão cober a por áreas legalmen e pro egidas A
+sensibilidade socioambien al de ma região é refle ida den re o ras ra ões nas polí icas de pro eção ambien al
+nos confli os sociais e is en es e nas disc ssões acerca da implan ação de UHEs
+No le an amen o reali ado Fig ra      erifico se q e    do po encial hidrelé rico in en ariado apresen a alg m
+ ipo de sobreposição a áreas legalmen e pro egidas do erri ório nacional como erras indígenas TI erri órios
+q ilombolas TQ o nidades de conser ação UC
+
+
+
+
+           Figura 26 Potencial Hidrel trico Inventariado e Interfer ncia em reas Protegidas
+
+Em relação às UHEs q e se sobrepõem a nidades de conser ação há incer e as associadas aos encaminhamen os
+desses proje os ma e q e são encon radas dific ldades de se conciliar os propósi os de ma UC com a e pansão
+de ofer a de energia
+Já q an o às UHEs q e se sobrepõem a erras indígenas além da di ersidade socioc l ral do confli o de in eresses
+e do diálogo com esses po os são obser ados desafios j rídicos e polí icos an o na dific ldade de reg lamen ação
+dos disposi i os legais e norma i os referen es à e ploração dos rec rsos hídricos nessas áreas ar igo         da
+Cons i ição Federal CF q an o nas incer e as acerca dos mecanismos de cons l a pre is os em acordos
+in ernacionais Con enção n          da Organi ação In ernacional do Trabalho        OIT Como as com nidades
+q ilombolas ambém são con empladas na Con enção as UHEs q e sobrepõem a erri órios q ilombolas foram
+colocadas no mesmo gr po apesar de não ser necessária a reg lamen ação do ar igo            da CF para e ploração
+dos rec rsos hídricos em erri órios q ilombolas
+É m i o impor an e en idar esforços para o es abelecimen o de dire ri es formais para orien ar a cons r ção de
+diálogo par icipa i o com a sociedade ci il po os indígenas e radicionais considerando a con inen alidade de se
+ erri ório e a comple idade da di ersidade c l ral social e ambien al além dos confli os de in eresses sociais e
+polí icos
+
+
+
+
+                                                                EMPRESA DE PESQUISA ENERGÉTICA
+       PLANO NACIONAL DE ENERGIA
+
+Para mediar a sol ção essa gama de elemen os obser ados apresen a m arcabo ço j rídico pec liar e específico
+q e se refle e em desafio a ser perseg ido pelo Go erno para q e possam ser aplicados procedimen os legalmen e
+e igidos especialmen e para os mecanismos de cons l a a po os indígenas e com nidades radicionais dire amen e
+afe adas
+Ao longo dos anos a cons r ção de empreendimen os hidrelé ricos s sci o q es ionamen os de gr pos da
+sociedade ci il dada a preoc pação rela i a à dimensão de impac os sociais e ambien ais Es es fa os con rib íram
+para m incremen o das m l iplas in er enções j diciais com refle o na dinâmica do processo de licenciamen o
+ambien al c jo cenário a al reforça q e a e pansão hidrelé rica no longo pra o precede de ar ic lações
+ins i cionais a par icipação da sociedade desde as e apas iniciais do planejamen o energé ico e q ando
+necessário aperfeiçoamen os de a os norma i os
+Modernização e repotenciação de usinas hidrelétricas
+Do a al mon an e de mais de          GW ins alado es ima se como conj n o de sinas elegí eis à moderni ação
+ repo enciação cerca de       GW dis rib ídos em      sinas em odos os s bsis emas O incremen o de capacidade
+por meio de ações de recapaci ação com ampliação es imada de             a     na po ência ins alada e ganhos de
+eficiência por melhor engenharia de proje o e de rec peração da capacidade de geração incremen ariam a geração
+hidrá lica com efei os econômicos posi i os para odo o sis ema No m ndo é obser ada ambém a moderni ação
+de hidrelé ricas para se incremen ar ainda mais as condições de fle ibilidade na operação a men o do n mero de
+paradas e par idas rampa de geração mais rápida en re o ros endo em is a os efei os da maior par icipação de
+fon es não con rolá eis nas ma ri es elé ricas
+Os es dos reali ados pela EPE a é o momen o indicam q e par e do po encial de ações de moderni ação pode não
+se iabili ar somen e a ra és dos ganhos de energia firme mas q e há o ros ganhos q e poderiam ser cap rados
+ reser a de po ência por e emplo o q e em sendo disc ido no âmbi o da moderni ação do se or elé rico
+brasileiro
+O ro fa or q e merece a enção é o ac m lo de sedimen os nos reser a órios hidrelé ricos q e pode le ar à
+red ção grad al da capacidade de arma enamen o energé ico A a aliação desse processo de assoreamen o em
+reg lamen ação pre is a pela ANEEL desde       como premissa rele an e para o melhor gerenciamen o dos
+sedimen os e dos rec rsos hídricos q e poderão ser o imi ados considerando no as ecnologias o melhores
+prá icas de con role disponí eis
+Atualização do potencial hidrelétrico brasileiro
+O po encial hidrelé rico brasileiro refle e as condições de a aliação écnica econômica e socioambien al ado adas
+na época em q e os es dos são reali ados Assim se alor pode ariar já q e as ecnologias es ão em cons an e
+e ol ção e os parâme ros sados para a a aliação do po encial se modificam ao longo do empo
+A no a config ração da ma ri elé rica brasileira pode ainda impac ar a forma de aloração dos benefícios das
+hidrelé ricas infl enciando a definição das concepções cons r i as e das carac erís icas écnicas Conhecendo
+melhor o papel das UHEs para o se or elé rico os ser iços pres ados e se s a rib os de fle ibilidade fa se
+necessário aprimorar as me odologias e ferramen as de a aliação desse po encial an o do pon o de is a de
+capacidade q an o de a ali ação dos c s os
+Nesse sen ido a a ali ação de es dos de in en ários mais an igos promo eria ma melhor ac rácia nos alores
+do po encial hidrelé rico brasileiro o seja as no as condições socioambien ais ecnológicas orçamen árias podem
+compor ma no a sol ção ó ima para di ersas bacias hidrográficas refinando esse alor po encial
+Embora desde       haja pre isão legal para des inação dos rec rsos da Con a Reser a Global de Re ersão ao c s eio
+dos es dos de in en ário e iabilidade foi obser ada ma red ção de a i idades de in es idores radicionais para
+a elaboração desses es dos A forma de ressarcimen o dos c s os dos es dos após a o orga do empreendimen o
+possi elmen e represen a ma barreira para o desen ol imen o de no os es dos endo em is a os riscos
+associados à dinâmica do se or e o longo pra o para s a e ec ção incl indo a possibilidade de arq i amen o dos
+es dos den re o ros desafios para a concl são dos es dos
+
+
+
+
+                                                            EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                              0
+                                                                         PLANO NACIONAL DE ENERGIA
+
+    Vulnerabilidade da geração hidrelétrica por efeito das mudanças climáticas
+     O ro foco de disc ssão pela grande incer e a q e ra ao planejamen o da e pansão hidrelé rica é a infl ência
+     das m danças climá icas nos regimes hidrológicos e a lnerabilidade do sis ema fren e às possí eis al erações de
+      a ões A ariabilidade das a ões na rais é ind ora de impac o sobre a geração de energia principalmen e
+     hidrelé rica Es dos disponí eis a é o momen o apon am possí el red ção na precipi ação de alg mas regiões o
+     q e pode ra er efei os nega i os para a geração do parq e ins alado e para a iabilidade econômica de sinas
+     f ras
+     Tendo em is a a impor ância das hidrelé ricas no sis ema elé rico brasileiro é e iden e a necessidade de se
+     aprof ndar nas ameaças q e a am sobre as sinas e s as lnerabilidades indi id ais e sis êmicas Ressal a se a
+     impor ância de se considerar medidas de adap ação da operação e do planejamen o de forma a cons r ir m
+     por fólio de geração resilien e às al erações climá icas como por e emplo com a ampliação da capacidade de
+     arma enamen o das hidrelé ricas
+    Expansão da integração energética na América do Sul por meio de UHEs
+     Os países fron eiriços do Brasil sobre do Bolí ia Per Parag ai e Argen ina poss em m significa i o po encial
+     hidrelé rico es imado q e dependem de acordos in ernacionais para a consolidação de m proje o de in egração
+     energé ica regional
+     A in egração energé ica na América do S l por meio de UHEs pode se dar por dois caminhos apro ei amen os
+     binacionais a e emplo da hidrelé rica de I aip cons r ídos de forma com m o mesmo li remen e financiados
+     porém com comerciali ação para os s ários finais bem definidas o por e por ação impor ação ia cone ão en re
+     os sis emas elé ricos com conseq en e necessidade de coordenação opera i a m a harmoni ação reg la ória
+     normas écnicas com ns compromissos con ra ais a c mprir e mecanismos de sol ção de con ro érsias
+     Para e ol ir nessa direção é necessário reali ar m esforço de ar ic lação e en ol imen o dos go ernos para
+     alinhamen o dos obje i os e a ançar nas disc ssões sobre os aspec os reg la órios os modelos comerciais e as
+     q es ões de go ernança a fim de ornar a in egração possí el no hori on e no plano nacional
+     Sob o pon o de is a écnico econômico e socioambien al a iabilidade da implemen ação dos proje os hidrelé ricos
+     em es do especialmen e locali ados na fron eira com as regiões Nor e e Cen ro Oes e do Brasil de em considerar
+     os ele ados in es imen os para a cons r ção de infraes r ra de ransmissão a é os principais cen ros de carga do
+     Brasil
+
+
+Exercícios Quantitativos
+
+Os e ercícios q ali a i os relacionados às perspec i as de e pansão das hidrelé ricas il s ram os seg in es aspec os no
+hori on e do PNE
+
+        Q al o efei o da res rição de e pansão de UHEs com in erferência em áreas pro egidas na e ol ção da ma ri
+        elé rica
+        Q al o efei o das m danças climá icas sobre a geração hidrelé rica
+        Q al a real compe i i idade das PCHs
+        Q al a compe i i idade rela i a da moderni ação do parq e hidrelé rico
+        Q al impac o ma maior in egração hidrelé rica com países da América do S l pode er na ma ri elé rica
+        Q al o papel q e o parq e hidrelé rico pode er em m sis ema elé rico com maior parcela de ecnologias de
+        geração com po ca despachabilidade
+
+A primeira q es ão aborda dire amen e ma das q es ões de in eresse para o planejador do se or no desenho da s a
+es ra égia de longo pra o conforme lis a na página        por con a do po encial in en ariado ainda disponí el e não
+  ili ado e os significa i os desdobramen os sobre a e ol ção da ma ri elé rica da e pansão hidrelé rica As demais
+q es ões ra am de o ros aspec os considerados nos desafios o q e aj dam a dar ma isão mais abrangen e das
+perspec i as da e ol ção da geração hidrelé rica no hori on e do PNE
+
+
+
+
+                                                                      EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                          1
+           PLANO NACIONAL DE ENERGIA
+
+    Restrição à expansão de UHEs com interferência em áreas protegidas
+
+De modo a aprof ndar o desafio da comple idade ambien al e se s efei os sobre a e pansão são comparados q a ro
+casos seg in es    odo o po encial in en ariado ofer ado   res rição à e pansão de UHEs com in erferência em áreas
+pro egidas UC e TI     res rição à e pansão de UHEs com in erferência em UC      res rição à e pansão de UHEs com
+in erferência em TI a par ir des e pon o q ando ho er menção ao po encial em TI es e engloba as UHEs com
+in erferência em TQ Es a análise é fei a no con e o do cenário Desafio da Expansão em q e a demanda de energia
+elé rica em      é e es maior do q e no ano base
+
+        Todo Potencial Todo potencial inventariado disponível ofertado
+    Nes e caso foi ofer ado odo o po encial in en ariado de UHEs acima de     MW Ressal a se q e para q e essa
+    e pansão acon eça é necessário q e a perspec i a a al de e ol ção f ra de c s os se confirme e haja
+    encaminhamen o nas ra a i as para a e ploração do po encial das UHEs q e in erferem em áreas pro egidas
+
+    Um primeiro res l ado a se des acar é q e fren e à perspec i a dos c s os das diferen es ecnologias e fon es nem
+     odo o po encial hidrelé rico in en ariado disponí el de erá ser ili ado Em o ras pala ras caso as perspec i as
+    de c s os das demais fon es e ecnologias se confirmem par e desse po encial hidrelé rico de e con in ar in ocado
+    para fins de geração de energia elé rica mesmo considerando ma e pansão es ri amen e pelo méri o econômico
+    dos proje os Além disso há fa ores relacionados à acei abilidade social de no os empreendimen os hidrelé ricos
+    q e acabam criando barreiras a essa e pansão da capacidade mesmo q e haja compe i i idade dos proje os Esses
+    fa ores já são a almen e percebidos em di ersos proje os em desen ol imen o Nesses casos há q e se pensar sob
+    a ó ica da polí ica energé ica em no os ins r men os de negociação sobre a alocação dos c s os e benefícios dos
+    no os proje os hidrelé ricos isando a des ra ar a s a iabili ação
+
+    Adicionalmen e mesmo em m cenário com ele ação significa i a da demanda de energia elé rica no hori on e
+    analisado como o po encial in en ariado disponí el das UHEs é rela i amen e peq eno a fon e red s a
+    par icipação rela i a na ma ri elé rica no hori on e a é      Em ermos de capacidade ins alada s a par icipação
+    rela i a cairia pela me ade de       em        para      em        compensada por ma e pansão na par icipação
+    rela i a das reno á eis não hídricas biomassa e eólica solar de cerca de   para     c ja bai a despachabilidade
+    enseja ambém ma e pansão de complemen ação de po ência de mais de GW no hori on e
+
+        Exceto UC e TI Restrição à expansão de UHEs com interferência em áreas protegidas UC e TI
+    Dado o desafio da implan ação de UHEs q e in erferem em áreas pro egidas op o se no o ro e remo por sim lar
+    o caso em q e nenh m proje o de UHE com in erferência em áreas pro egidas é disponibili ado Como res l ado o
+    acréscimo de capacidade das UHEs selecionadas cai q ase        GW em         em relação ao caso em q e odo o
+    po encial in en ariado é disponibili ado Fig ra   Es a sol ção req er maior e pansão de odo o conj n o res an e
+    de fon es especialmen e cen rada em reno á eis não hídricas c ja par icipação rela i a na capacidade ins alada
+     o al sobe para mais de       Com isso a men a se ambém a necessidade de po ência complemen ar para GW
+    Ressal a se ainda o a men o adicional GW do conj n o de ermelé ricas a comb s í eis fósseis e n cleares de
+    GW para GW em relação ao caso em q e odo o po encial in en ariado es á disponí el No fim há ma e pansão
+    adicional de mais de GW q ando apenas as UHEs sem in erferência em áreas pro egidas es ão disponí eis na ces a
+    de e pansão
+
+        Exceto UC Restrição à expansão de UHEs com interferência em UC
+    Ao a aliar a res rição à e pansão de UHEs com in erferência em UC o seja con ando se na ces a de e pansão com
+    o conj n o de UHEs sem in erferência e o po encial de UHEs com in erferência apenas em TIs obser a se q e o
+    res l ado não fica m i o dis an e da e pansão em q e apenas o po encial hidrelé rico sem in erferência é
+    disponibili ado O seja boa par e da diferença en re as e pansões em q e odo o po encial in en ariado disponí el
+    é ofer ado e aq ele em q e apenas o po encial sem in erferência é considerado corresponde ao conj n o com
+    in erferência em erras indígenas e q ilombolas TI q e represen a grande par e do po encial disponí el Além disso
+    a red ção na e pansão hidrelé rica é bem menor GW em relação ao caso com odo o po encial in en ariado
+    disponí el
+
+
+
+                                                                EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                2
+                                                                                          PLANO NACIONAL DE ENERGIA
+
+          Exceto TI Restrição à expansão de UHEs com interferência em TI
+    Como is o no caso an erior a res rição à e pansão em TI mas não em UC apro ima a sol ção des e caso àq ele do
+    caso em q e apenas as UHEs q e não apresen am in erferência são consideradas na ces a de e pansão As UHEs em
+    áreas com in erferência em TI consideradas apresen am carac erís icas q e as ornam mais compe i i as do q e
+    aq elas em áreas com in erferências em UCs No en an o ao analisar o conj n o de UHEs obser o se q e não há
+    relação en re o ipo de in erferência UC o TI e o c s o de in es imen o da sina A diferença refle ida no res l ado
+    se de em f nção de o ras carac erís icas específicas do gr po de sinas
+
+
+
+
+                              Todo Potencial de UHE:             Exceto UC:                  Exceto TI:                   Exceto UC e TI:
+ Casos relativos a todo o
+                               I c     d     e ca      E c e     a      e UHE c     E c  e a        e UHE c      C      de a a e a        a e a
+ potencial inventariado
+                              e a ad de UHE ac a de       e e     c a e U dade de        e e    c a e Te a           UHE e       e e    cae
+de UHEs acima de 30 MW
+                                     30 MW                      C     e a           I d e a ( c Q        b a )             ea     e da
+
+ VPL do Custo Total da
+ Gera o Centralizada                  723                          726                         737                             742
+     (R$ bilh es)
+
+
+                         Figura 27 Casos comparados relativos            complexidade socioambiental das UHEs
+
+
+
+          Efeito da incerteza de custos das UHEs em áreas com interferência
+    Como ários proje os em áreas de in erferência necessi am de ma a ali ação dos se s c s os foi fei o m e ercício
+    hipo é ico em q e somen e os proje os em área de in erferência i eram se CAPEX dobrado O res l ado Fig ra
+        s gere q e es e significa i o acréscimo de CAPEX afe a o res l ado da compe i i idade das UHEs em áreas com
+    in erferência eq i alendo à e ol ção da ma ri elé rica em q e a e pansão con a apenas com a ces a de proje os de
+    UHEs q e não in erferem em áreas de pro eção Em o ras pala ras é necessário a aliar a compe i i idade dos
+    proje os de UHEs em áreas de in erferência o seja re isi ar os c s os des es proje os para os q ais os es dos de
+     iabilidade e in en ários precisam ser eq acionados nes as áreas
+
+
+
+
+                                                                                    EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                                                  3
+        PLANO NACIONAL DE ENERGIA
+
+
+
+
+ Casos relativos a todo o potencial                                                                   Exceto TI:
+                                      Todo Potencial de UHE:             Exceto UC:
+ inventariado de UHEs acima de 30                                                            E c e a        e UHE c
+                                       I c     d     e ca      E c e     a      e UHE c
+ MW com CAPEX dobrado nas UHEs                                                                e e   c a e Te a I d e a
+                                      e a ad de UHE ac a de       e e     c a e U dade de
+    com interfer ncia em reas                                                                     ( c Q        b a )
+                                             30 MW                      C     e a
+             protegidas
+
+       VPL do Custo Total da
+       Gera o Centralizada                   741                           742                         741
+           (R$ bilh es)
+
+
+   Figura 28 Casos comparados com dobro de custos nas UHEs com interfer ncia em reas protegidas
+
+
+
+    Entrada das UHEs com interferência somente após
+De modo a analisar o impac o q e ma disc ssão mais es endida dos benefícios e c s os das UHEs com in erferência
+pode er sobre a e ol ção do sis ema foi cond ido m e ercício em q e a en rada das UHEs com in erferência
+ocorre somen e após         Fig ra      Em ermos compara i os há ma red ção de GW na po ência de ins alada
+de UHE em        mos rando q e a compe i i idade rela i a des es proje os decresce no empo A pos ergação da
+en rada de UHEs a par ir de       res l a em ma sol ção com alor presen e do c s o o al da geração cen rali ada
+maior In eressan e no ar q e a s bs i ição das hidrelé ricas pos ergadas como apon ado an eriormen e é fei a
+por m conj n o de fon es na sim lação com e pansão de reno á eis não hídricas e ermelé ricas a comb s í eis
+fósseis
+
+
+
+
+                                                                        EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                         4
+                                                                                             PLANO NACIONAL DE ENERGIA
+
+
+
+
+                                                               Todo Potencial de UHE:                    Todo o Potencial somente ap s 2040:
+   Casos relativos a todo o potencial inventariado de
+                                                         I c      d     e ca     e a ad           Ae   a      de   a   e UHE c        e e    cae
+                 UHEs acima de 30 MW
+                                                               de UHE ac a de 30 MW                    ea      e da c e          e ea      2040
+
+
+     VPL do Custo Total da Gera o Centralizada
+                    (R$ bilh es)
+                                                                       723                                             733
+
+
+            Figura 29 Avalia             o da posterga   o da entrada das UHEs com interfer ncia somente ap s 2040
+
+
+
+     Considerações sobre os impactos das mudanças climáticas
+
+A par ir dos dados de es do Efei o das M danças Climá icas na Geração de Ele ricidade LIMA e al        os impac os
+das m danças climá icas sobre geração hidrelé rica foram represen ados por ma red ção na energia média e crí ica das
+ sinas dos s bsis emas Nor e e Nordes e na fai a de      para o parq e e is en e e    para o parq e f ro onde os
+modelos climá icos endem a concordar com ma maior red ção na precipi ação De modo conser ador foi considerado
+q e os s bsis emas S des e Cen ro Oes e e S l permanecem inal erados sem red ção pois na realidade os modelos
+climá icos apon am no hori on e de longo pra o a men o da a ão no S l e sinais di ergen es o ne ros na região
+S des e
+
+O res l ado des e e ercício Fig ra      mos ra q e grande par e do po encial hidrelé rico incl si e as UHEs com
+in erferência em áreas pro egidas UC e TI dei a de ser economicamen e iá el se ho er red ção da energia nos
+pa amares indicados se apro imando da sol ção em ermos de po ência ins alada ao fim de          em q e apenas o
+po encial sem in erferência é apresen ado Em conseq ência há m a men o da e pansão das reno á eis não hídricas
+ e a complemen ação de po ência decorren e mas ambém das ermelé ricas a comb s í eis fósseis ra ificando o fa o
+de q e não há ma nica fon e q e s bs i a a hidrele ricidade
+
+No en an o em m con e o de m danças climá icas é esperada q e a e pansão das ermelé ricas ambém seja
+condicionada ao con role de emissões de GEE ampliando as perspec i as para as ecnologias com CCS Nesse caso a
+e pansão ermelé rica é red ida q ase à me ade o q e é compensado por maior e pansão das reno á eis não hídricas
+e por decorrência há a men o adicional da complemen ação de po ência le ando a ma po ência ins alada o al maior
+em cerca de GW
+
+
+
+
+                                                                                          EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                                                   5
+                PLANO NACIONAL DE ENERGIA
+
+
+
+
+                                                                                                              Com restri o a emiss es:
+                                           Sem restri   o sobre emiss es:
+                                                                                                E   a    da   e e     ca c d c ada a ec         a
+                              N       a     e e          ae a        da e    e    ca
+                                                                                                                  e     e a GEE
+                             Todo Potencial de UHE:                  Exceto UC e TI:          Todo Potencial de UHE:              Exceto UC e TI:
+  Casos relativos a todo o
+                              I c     d     e ca            C      de a a e a        a e a     I c     d     e ca        C      de a a e a        a e a
+  potencial inventariado
+                             e a ad de UHE ac a de              UHE e       e e    cae        e a ad de UHE ac a de          UHE e       e e    cae
+ de UHEs acima de 30 MW
+                                    30 MW                             ea     e da                    30 MW                         ea     e da
+
+  VPL do Custo Total da
+  Gera o Centralizada                870                                  872                           936                            940
+      (R$ bilh es)
+
+
+              Figura 30 Expans o com redu                 o de disponibilidade h drica com e sem restri                es de emiss es
+
+
+
+      Análise sobre a competitividade relativa da PCH
+
+O ra q es ão impor an e di respei o à e pansão de PCH no hori on e do PNE         Conforme apon ado no PDE
+há m elenco significa i o de empreendimen os de PCHs ainda não apro ei ados com po encial de geração de benefícios
+para a ma ri elé rica brasileira como as sinergias com o ras fon es reno á eis complemen ariedade e capacidade de
+arma enamen o no hori on e de c r o pra o ipicamen e por alg mas horas De modo a abarcar a di ersidade de
+proje os de PCH foram ili ados pa amares de c s o para represen ar essa di ersidade nos e ercícios de modelagem
+
+Os res l ados da análise q an i a i a fei a para o PNE     Fig ra   s gerem q e o es oq e mais compe i i o de PCHs
+ de     GW conhecido em              de eria se esgo ar logo na primeira década do e ercício sem considerar aq i
+impedimen os ambien ais o sociais q e por en ra possam e is ir no f ro bem com pressão sobre a capacidade de
+en rega dos fornecedores de eq ipamen os q e possam inflacionar os preços o a rasar cronogramas de en rada Há m
+conj n o m po co menos compe i i o de apro imadamen e GW q e en raria de acordo com o caso analisado
+a ingindo m pa amar má imo de          GW res ando q ase GW de po encial não e plorado a é o fim do hori on e por
+ra ões da s a menor compe i i idade com as demais fon es disponí eis
+
+Ao comparar o res l ado das sim lações do PNE         com a e pansão pre is a do PDE       capacidade ins alada
+esperada de     GW em        percebemos ma diferença de acréscimo en re os res l ados em comparação com o ano
+base         enq an o o PDE       considera ma e pansão de cerca de       GW a é     sendo     GW de e pansão
+indica i a nes a base de comparação no PNE        as sim lações indicariam ma e pansão en re    GW a       GW
+a ingindo se ma capacidade ins alada o al de PCH en re GW e GW em
+
+A diferença pode ser e plicada pela na re a dos planos e as informações incorporadas em cada e ercício Nos es dos
+do PDE são le ados em con a o his órico da par icipação da fon e nos leilões a capacidade ind s rial de fornecimen o
+de eq ipamen os os po enciais de cada ecnologia as incidências rib árias en re o ros elemen os para condicionar
+
+
+                                                                                        EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                                                     6
+                                                                         PLANO NACIONAL DE ENERGIA
+
+as dire ri es de polí ica energé ica em relação à e pansão da fon e Em par ic lar no PDE          foi considerada ma
+indicação de e pansão de PCH com limi e s perior de       MW por ano a par ir de      No PNE         em primeiro l gar
+ rabalha se com m cenário com m crescimen o mais acelerado da demanda de energia elé rica e por an o mais
+desafiador em ermos e pansão da capacidade de geração Além disso no PNE analisa se a compe i i idade rela i a das
+fon es a par ir das e ol ções de c s o de in es imen o e operação em relação ao benefício energé ico apor ado por cada
+ ecnologia Essa análise compara i a en re o PNE e o PDE permi e nes e caso a aliar se a e pansão mais compe i i a é
+pron amen e implemen á el o se há barreiras c jos c s os não es ejam o almen e e plici ados no problema de modo
+a gerar e en ais descasamen os en re as e pansões do PDE e PNE É o q e parece ser o caso das PCH em relação aos
+riscos do negócio ocando o financiamen o licenciamen o ambien al c s os e cronograma de cons r ção e c
+
+Assim a discrepância de res l ados em relação à e pansão de PCH nos dois planos no hori on e a é    s gere q e há
+o ros limi adores à compe i i idade das PCHs q e não es ão de idamen e incorporados nos e ercícios q an i a i os e
+q e por an o merecem ma análise mais c idadosa para ra ar adeq adamen e as possí eis barreiras à e pansão da
+fon e
+
+
+
+
+                            Figura 31 Perspectiva de expans o das PCHs no PNE 2050
+
+
+
+
+Com o obje i o de ra er maior ransparência para a disc ssão de c s os não aparen es das PCH m i o relacionados aos
+riscos do negócio apresen amos m e ercício adicional em q e o CAPEX de odas as PCH foi d plicado O res l ado
+ Fig ra    indica ma e pansão mais aderen e à considerada no PDE           s gerindo q e ais c s os não aparen es
+das PCH são significa i os Os mo i os por rás de ais c s os merecem ma análise mais c idadosa para a aliar se há
+alg m impedi i o reg la ório o de polí ica energé ica q e le a à menor compe i i idade da fon e Se como apon ado
+na in rod ção alg ns desses limi adores es i erem associados às polí icas energé icas o reg la órias igen es fa se
+necessário desde q e de idamen e f ndamen adas em análises consis en es de c s o benefício s a reorien ação na
+direção de des ra ar o po encial compe i i o da fon e
+
+
+
+
+                                                                     EMPRESA DE PESQUISA ENERGÉTICA
+                PLANO NACIONAL DE ENERGIA
+
+
+
+
+             Figura 32 Expans o das PCHs na hip tese de custos dobrados em rela                             o aos valores estimados
+
+
+
+
+      Análise sobre a competitividade da modernização ou repotenciação do parque hidrelétrico
+
+Para a aliar a compe i i idade da moderni ação o repo enciação do parq e hidrelé rico brasileiro ili o se a base
+de     GW de po encial de      sinas em odos os s bsis emas com mais de        anos de operação e po ência ins alada
+s perior a     MW conforme EPE          A par ir da es ima i a de ganhos écnicos da ordem en re   a     o acréscimo
+de po ência es imado seria de    GW a GW a c s os bas an es compe i i os Como mos ra a Fig ra       a moderni ação
+do parq e hidrelé rico apresen a se como al erna i a compe i i a de e pansão da capacidade ins alada dimin indo o
+ alor presen e líq ido do c s o o al em relação ao caso sem repo enciação nos casos compará eis Todo po encial s
+Todo Po encial E ce o UC e TI ao mesmo empo em q e se a men a a par icipação de UHEs na ma ri elé rica em
+
+
+
+
+                                                                                                              Com repotencia o:
+                                             Sem repotencia   o
+                                                                                       I c   e       e ca     de a e d   a   e de     c ba    e
+
+                             Todo Potencial de UHE:           Exceto UC e TI:           Todo Potencial de UHE:                Exceto UC e TI:
+  Casos relativos a todo o
+                              I c     d     e ca       C    de a a e a        a e a      I c     d     e ca            C    de a a e a        a e a
+  potencial inventariado
+                             e a ad de UHE ac a de       UHE e       e e    cae         e a ad de UHE ac a de            UHE e       e e    cae
+ de UHEs acima de 30 MW
+                                    30 MW                      ea     e da                     30 MW                           ea     e da
+
+  VPL do Custo Total da
+  Gera o Centralizada                723                           742                               713                            732
+      (R$ bilh es)
+
+
+                                              Figura 33 Expans o com repotencia                  o
+
+
+                                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                        PLANO NACIONAL DE ENERGIA
+
+     Ampliação da cesta de projetos de hidrelétricas por meio de maior integração com países da América do Sul
+
+Além do Po encial Hidrelé rico Brasileiro de   GW e o po encial considerado por meio de repo enciação     GW a
+ces a de proje os de UHEs pode ser ampliada considera elmen e por meio de In egração Energé ica com o ros países
+da América do S l     GW em proje os binacionais e   GW em o ros proje os in ernacionais na América do S l o q e
+ele aria o po encial o al para    GW considerado no PNE      Fig ra
+
+
+
+
+      Figura 34 Potencial Hidrel trico incluindo repotencia     o e projetos internacionais na Am rica do Sul
+
+Para a aliar a iabilidade da in egração energé ica com países da América La ina o seg in e por fólio de sinas
+in ernacionais foi adicionado Tabela      le ando se em con a a disponibilidade de informações para a reali ação dos
+e ercícios q an i a i os Ressal a se q e não necessariamen e esse gr po de sinas em o mesmo ní el de de alhamen o
+dos es dos de in en ário brasileiro por an o o po encial real pode ariar bas an e Além disso não foram a aliadas
+in erferências em áreas pro egidas para as sinas in ernacionais
+
+
+
+
+                                                                     EMPRESA DE PESQUISA ENERGÉTICA
+           PLANO NACIONAL DE ENERGIA
+
+                                            Ta    a 6. P                a     a
+                                                                                      P      aI  a
+                      U     a                           L    a
+                                                                                            (MW)
+                La Guitarra                                Peru                              220
+                  A a Cuá                        Paraguai / Argentina                        270
+                  Man 270                                  Peru                              286
+           Amplia      o de Yaciretá             Paraguai / Argentina                        465
+             Tampo-Pto. Prado                              Peru                              620
+                    Vizcatá                                Peru                              750
+                Cuquipampa                                 Peru                              800
+                 Cumba 4                                   Peru                              825
+                  La Balsa                                 Peru                              915
+                 Urub 320                                  Peru                              942
+            Cachuela Esperanza                     Bol via (50 hz)                           990
+                 Panambi                          Argentina / Brasil                        1.050
+                 Sumabeni                                  Peru                             1.074
+                      Garabi                      Argentina / Brasil                        1.150
+                    Ina 200                                Peru                             1.355
+               Paquitzapango                               Peru                             1.379
+                 Rentema                                   Peru                             1.525
+               Itat       Itacora                Paraguai / Argentina                       1.600
+                       Bala                        Bol via (50 hz)                          1.680
+          Corpus Christi (Pindo- )               Paraguai / Argentina                       2.880
+                R o Grande                         Bol via (50 hz)                          2.882
+               Guajará-Mirim                       Bol via (50 hz)                          3.000
+           Pongo de Manseriche                       Peru (60hz)                            7.550
+                      Total                                                                 33.998
+
+Fonte: Elabora o a partir de fontes diversas.
+
+
+Por con a da dific ldade de dispor de alores efe i os dos proje os nos países i inhos considero se como parâme ro
+as sinas na região Nor e do Brasil em ir de da maior similaridade das condições de cons r ção área de
+desen ol imen o e de amanho Para a aliar s a compe i i idade foram escolhidas as de c s os bai os mas adicionado
+o c s o de ransmissão a é a fron eira com o Brasil Assim à capacidade a al de in ercâmbio en re Brasil e os países
+fron eiriços de       MW foi oferecida a possibilidade de e pansão do sis ema de ransmissão em a é           MW
+adicionais
+
+De acordo com a Fig ra    os res l ados mos ram q e mais de      do por fólio de sinas in ernacionais apresen ado
+ eq i alen e a GW é incorporada à e pansão Em comparação com a sol ção sem in egração com países da América
+do S l há ma diferença na config ração final a depender se as UHEs com in erferência em áreas pro egidas es ão à
+disposição para e pansão Caso es ejam disponí eis a e pansão hidrelé rica a men a marginalmen e        GW con ra
+     GW podendo ha er s bs i ição de proje os nacionais por in ernacionais a depender de s a compe i i idade
+rela i a
+
+Se por o ro lado ho er limi ação da e pansão de UHE em áreas com in erferência em UC o TI as sinas hidrelé ricas
+da América do S l podem s bs i ir par e desse po encial não disponí el Em relação ao caso sem in egração a po ência
+ins alada de UHE em       cresce    GW para       GW In eressan e no ar q e esse a men o da par icipação de UHE
+ocorre em s bs i ição a ma menor par icipação das fon es reno á eis não hídricas incl i UTEs a biomassa e das fon es
+
+
+
+                                                                   EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                0
+                                                                                                PLANO NACIONAL DE ENERGIA
+
+ ermelé ricas não reno á eis e cl i UTEs a biomassa res l ando em ma ma ri elé rica com                                                 GW a menos de
+capacidade ins alada em
+
+
+
+
+                                                                                                          Com maior integra o Am rica do Sul:
+                                    Sem maior integra   o   Am rica do Sul
+                                                                                                 Inclui cesta de projetos internacionais conforme Tabela 6
+
+Casos relativos a todo o   Todo Potencial de UHE:               Exceto UC e TI:                                                         Exceto UC e TI:
+                                                                                               Todo Potencial de UHE:
+potencial inventariado      I c     d     e ca           Considera na expans o apenas                                            Considera na expans o apenas
+                                                                                         I c      d     e ca     e a ad
+ de UHEs acima de 30       e a ad de UHE ac a de        UHEs sem interfer ncia em reas                                          UHEs sem interfer ncia em reas
+                                                                                               de UHE ac a de 30 MW
+          MW                      30 MW                           protegidas                                                              protegidas
+
+VPL do Custo Total da
+Gera o Centralizada               723                                 742                              719                                    730
+    (R$ bilh es)
+
+
+
+                                          Figura 35 Expans o com usinas da Am rica do Sul
+
+Es es res l ados s gerem q e se os c s os das sinas hidrelé ricas da América La ina es i erem nos pa amares aq i
+considerados em orno de R            kW o menos elas podem ser ma es ra égia al erna i a à e pansão de UHEs
+brasileiras especialmen e q ando há res rição à s a e pansão naq eles proje os com in erferência em áreas pro egidas
+Por o ro lado a implan ação de no os corredores de ransmissão na região Ama ônica ra desafios in rínsecos
+relacionados a dific ldades de acesso ele ados c s os econômicos e impac os socioambien ais q e precisam ser
+c idadosamen e analisados
+
+
+
+        Um novo papel para as hidrelétricas na operação do sistema elétrico
+
+Desde o séc lo passado as hidrelé ricas ass miram papel cen ral no a endimen o às crescen es necessidades de energia
+elé rica do Brasil q e b sco    ili ar o se far o po encial hidrelé rico dei ando apenas ma fa ia minori ária para a
+geração ermelé rica com comb s í eis fósseis No séc lo XXI imos q e o po encial hidrelé rico ainda ine plorado em
+sido cada e mais desafiador de se desen ol er enq an o no as fon es e ecnologias se apresen am como al erna i as
+compe i i as e ambém reno á eis Os e ercícios apresen ados nes e rela ório do PNE       confirmam esse prognós ico
+
+Nesse sen ido a ampliação da ofer a hidrelé rica não conseg irá acompanhar o ri mo de crescimen o da demanda por
+energia no Brasil ao longo das pró imas décadas res l ando em grad al perda de par icipação rela i a na nossa ma ri
+Toda ia isso não significa perda de rele ância das hidrelé ricas Pelo con rário o parq e hidrelé rico e is en e com se s
+es oq es de ág a nos reser a órios conec ado a m sis ema de ransmissão de dimensões con inen ais seg irá sendo
+a i o e remamen e alioso para a compe i i idade do s primen o de energia elé rica no Brasil Isso se de e a ma ra ão
+f ndamen al as hidrelé ricas conferem ele ada fle ibilidade para a operação do sis ema n m con e o de significa i a
+
+
+                                                                                          EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                                                                 1
+           PLANO NACIONAL DE ENERGIA
+
+e pansão das fon es eólica e solar idas como não despachá eis Em o ras pala ras as hidrelé ricas podem den ro de
+cer os limi es a men ar o dimin ir s a geração para aj dar a compensar a ariação das o ras fon es reno á eis
+permi indo ili ar mais eficien emen e os rec rsos reno á eis disponí eis e red indo a necessidade de acionamen o
+das ermelé ricas fósseis
+
+Toda ia à medida em q e as energias eólica e solar oc pam ma fa ia maior da ma ri elé rica brasileira é preciso re er
+a forma de ili ar os reser a órios das hidrelé ricas pois a demanda por fle ibilidade opera i a ai a men ando
+significa i amen e Como ili ar os reser a órios da forma mais nobre possí el
+
+Alg ns e ercícios de sim lação permi em sinali ar os principais efei os dessas m danças no médio e longo pra o
+
+O primeiro e ercício aq i apresen ado fa so de alg mas simplificações na represen ação do sis ema para nos aj dar a
+en ender a m dança esperada no compor amen o sa onal ariações ao longo dos meses do ano da geração hidrelé rica
+nas décadas f ras U ili ando o modelo NEWAVE para reali ar sim lações es á icas q ando não há e ol ção do
+mercado e da e pansão d ran e o período de es do e aj s adas ao cri ério de s primen o a al ili ando as séries
+his óricas de afl ência foram comparados dois casos i o primeiro considerando o parq e gerador a al mais a ofer a
+con ra ada a é          e ii o seg ndo com ma ri e pandida a é              considerando o caso em q e a ofer a de
+hidrelé ricas se res ringe às q e não afe em dire amen e áreas legalmen e pro egidas Para complemen ar a análise
+ambos os casos ambém foram sim lados com séries sin é icas de afl ências apresen ando o mesmo padrão de
+res l ados ob idos com so das séries his óricas Para fins des e e ercício ado o se o mesmo perfil da carga a al para
+represen ar o mercado cons midor f ro Também se ado o a mesma forma da sa onalidade e de proporcionalidade
+das sinas reno á eis f ras q e a ofer a informada ao Modelo de Decisão de In es imen o MDI no es do do PDE
+
+
+Os res l ados ob idos Fig ras    e   indicam q e com a maior en rada de reno á eis ariá eis não con rolá eis na
+ma ri o perfil sa onal de arma enamen o dos reser a órios do SIN se acha a em relação ao q e se obser a a almen e
+Enq an o a sa onalidade a al é bem marcada pelos períodos secos e ch osos do s bsis ema SE CO o de maior
+capacidade de arma enamen o no País a complemen ariedade sa onal das demais fon es reno á eis fa com q e haja
+ m a men o da ofer a de energia reno á el não hidrelé rica nos períodos secos Esse a men o é de al proporção q e
+red a necessidade de cons mir os es oq es de ág a nos períodos secos para e i ar cons mo de comb s í eis nas
+ ermelé ricas de forma q e não se orna necessário red ir an o os ní eis dos reser a órios no seg ndo semes re
+
+
+
+
+      Figura 36 Gera    o e armazenamento M dio: parque gerador atual mais geradoras contratadas at 2019
+
+
+
+
+                                                                 EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                 2
+                                                                       PLANO NACIONAL DE ENERGIA
+
+
+
+
+         Figura 37 Gera    o e armazenamento m dio com grande inser       o de renov veis n o-control veis
+
+O seg ndo e ercício aq i apresen ado b sca erificar o compor amen o esperado das hidrelé ricas n ma escala de empo
+mais c r a por meio de modelagem do sis ema com maior refinamen o gran laridade espacial e emporal Nes e caso
+  ili amos a mesma me odologia empregada para a aliação de s primen o de po ência no PDE
+
+Como res l ado erifica se q e se por m lado a ariação sa onal no ní el dos reser a órios de e ser menos acen ada
+no f ro por o ro os es oq es de ág a podem f ncionar como m p lmão q e inspira e e pira ao longo dos dias em
+escala de horas o min os para aj dar a compensar as ariações na demanda de energia e na ofer a das fon es eólica e
+solar presen es em larga escala na ma ri f ra A preser ação dos ní eis dos reser a órios por mais empo em ní eis
+ele ados disponibili a ma q eda d ág a s ficien e para a ender ao req isi o de geração nos horários mais crí icos do
+sis ema o chamado s primen o de po ência O ol me de ág a es ocado nos reser a órios permi e o con role da
+  ariação das a ões afl en es respei ando as res rições hidrá licas ambien ais de o ros sos da ág a pro endo
+fle ibilidade a bai o c s o e permi indo ma melhor ges ão do sis ema Não fossem as hidrelé ricas ha eria ma pressão
+m i o maior para a en rada de geração ermelé rica fle í el encarecendo a con a final da energia
+
+Embora es dos mais de alhados sejam necessários para a aliar as implicações em ermos de operação os res l ados
+claramen e apon am para a necessidade de rea aliação dos a ais desenhos reg la ório e de mercado a almen e
+ igen es Será cada e mais necessário q e a es r ra de rem neração aos agen es dê o de ido sinal para a o imi ação
+no so dos rec rsos energé icos Isso significa q e o preço da energia de e refle ir o se efe i o alor o escasse para
+o cons midor de forma q e os geradores in is am e operem as sinas da melhor forma possí el mais econômica sob a
+ó ica sis êmica As propos as apresen adas no âmbi o do GT Moderni ação do Se or Elé rico em                 apon am
+j s amen e nessa direção
+
+
+
+Recomendações
+
+    Endereçar efeitos do novo papel das UHEs na operação do sistema avanços metodológicos e desenho de mercado
+    Para compreender e iabili ar o no o papel das sinas hidrelé ricas na operação do sis ema é necessário incorporar
+    a anços me odológicos q e permi am já nos es dos de planejamen o da e pansão ob er informações s ficien es
+    sobre a operação f ra É preciso desen ol er as a ais ferramen as e mé odos considerando sempre o trade off
+    en re o esforço comp acional q e na ralmen e ende a ser ele ado para sis emas de grande por e como o
+    brasileiro e os de alhes q e cap rem as principais informações opera i as
+
+
+                                                                    EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                       3
+       PLANO NACIONAL DE ENERGIA
+
+
+Além disso o desenho de mercado na medida do possí el de e ser a ali ado de modo a permi ir q e as sinas
+sejam rem neradas pelo efe i o ser iço en reg e o seja não só pela s a prod ção de energia elé rica mas ambém
+pela s a habilidade e disponibilidade para pres ar o ros ser iços como de fle ibilidade e capacidade permi indo
+q e no os modelos de negócio se iabili em
+
+Ampliar os esforços de comunicação e diálogo com a sociedade em todas as etapas do processo
+Os res l ados dos e ercícios q an i a i os mos ram a impor ância do apro ei amen o do po encial hidrelé rico
+in en ariado para amparar a energia de base no Brasil com des aq es para indispensá el melhoria na ar ic lação
+in erse orial e ampliação do diálogo social e da com nicação com os di ersos a ores in eressados no sen ido de
+promo er ma par icipação q alificada do go erno da sociedade e do se or prod i o nas di ersas e apas do
+planejamen o se orial
+
+É compromisso do go erno brasileiro o for alecimen o da seg rança j rídica para con ra os e ser iços Para an o é
+de f ndamen al impor ância con rib ir para a man enção e o aprimoramen o da q alidade dos es dos de
+planejamen o o esforço para promo er a go ernança a re isão e reg lamen ação das norma i as aplicá eis e
+necessárias ao desen ol imen o se orial e o for alecimen o na relação ins i cional dos órgãos en ol idos
+
+Ademais é f ndamen al o disciplinamen o do papel das ins i ições na apro ação e acompanhamen o dos es dos
+de In en ário e de Viabilidade bem como da forma de se financiamen o além da definição de prioridade para q ais
+bacias o in en ário hidrelé rico poderá ser re isado e como conseq ência os se s es dos de iabilidade mais
+premen es
+
+Promover agenda de diálogo para definir a compensação para as comunidades indígenas e os procedimentos de
+consulta
+Os res l ados q an i a i os mos ram q e a e ploração do po encial hidrelé rico em erras indígenas o   erri órios
+q ilombolas red iria o o al de emissões do se or elé rico
+É de especial impor ância a ançar nas ra a i as in ergo ernamen ais com is as à reg lamen ação das dire ri es
+para cons l a dos po os indígenas e com nidades radicionais bem como sobre a e ploração dos rec rsos hídricos
+em erras indígenas no Brasil de forma a es abelecer as formas de compensação e da par icipação econômica dessas
+com nidades nos res l ados da la ra como pre ê o ar igo       da Cons i ição Federal
+
+Ampliar a integração entre temas de energia e meio ambiente
+A in eração e a elaboração de es dos q e en ol am o se or elé rico e o se or ambien al na fase de planejamen o
+de proje os hidrelé ricos con rib em para a an ecipação de q es ões e a disc ssão de es ra égias relacionadas ao
+desen ol imen o dos proje os
+Nesse sen ido é necessário e ol ir nas disc ssões sobre es dos com ma abordagem es ra égica como ma
+a aliação sis êmica para proje os hidrelé ricos de modo a promo er ma efe i a in egração en re os diferen es
+a ores en ol idos no desen ol imen o de proje os hidrelé ricos e a sis ema i ação dos aspec os rele an es para a
+ omada de decisão sobre os proje os
+Além disso é f ndamen al maior ar ic lação ins i cional e a par icipação dos di ersos se ores da sociedade
+sobre do do se or ambien al em odas as e apas de planejamen o e não apenas no processo de licenciamen o
+ambien al Nesse sen ido ho e inicia i as do go erno promo endo processos de ar ic lação en re as pas as de
+energia e de meio ambien e a par ir de disc ssões e es dos es r ran es com obje i o de definir es ra égias q e
+conciliem as polí icas de conser ação ambien al e de geração de energia As inicia i as já omadas não foram
+a reladas a m procedimen o consolidado e norma i ado o q e ra inseg ranças ao processo como m odo e
+incer e as q an o ao so dos res l ados alcançados e a con in idade dos es dos No caso de PCHs a maior
+in egração com órgãos es ad ais de meio ambien e pode ser m fa or significa i o para a maior e pansão des a
+fon e
+
+
+
+
+                                                              EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                            4
+                                                                        PLANO NACIONAL DE ENERGIA
+
+Aumentar a articulação entre o setor elétrico e as instituições ligadas à questão hídrica
+Os reser a órios das hidrelé ricas especialmen e aq eles com capacidade de reg lari ação de a ões podem
+fa orecer os sos m l iplos da ág a sobre do ao ampliar a ofer a do rec rso hídrico em regiões com défici Esse
+benefício é obser ado em alg ns reser a órios e is en es e poderá ocorrer em proje os f ros
+Sob essa perspec i a é necessário a ançar nas a aliações sobre a e ol ção das demandas desses o ros sos da
+ág a e nas formas de incorporá las nos processos de planejamen o do se or elé rico iden ificando de maneira
+obje i a os c s os e benefícios de cada m dos se ores an o para as hidrelé ricas e is en es q an o para a
+e pansão É necessário er isão clara acerca das perdas energé icas res l an es das re iradas de res rições impos as
+e dos responsá eis por arcar com os c s os de implan ação e operação das di ersas es r ras como por e emplo
+ecl sas para a ransposição de embarcações
+Nesse sen ido é f ndamen al promo er a ar ic lação com a ANA órgãos ges ores de rec rsos hídricos es ad ais e
+demais ins i ições ligadas à q es ão hídrica de modo a propiciar a in egração en re as polí icas p blicas dos
+di ersos se ores com foco na melhor ili ação da ág a
+Estimular a elaboração de Inventários Hidrelétricos Participativos
+A almen e alg ns es dos de in en ário es ão sendo elaborados no forma o de In en ários Hidrelé ricos
+Par icipa i os Esse forma o propõe incl ir os órgãos ambien ais e possi elmen e o ras ins i ições na fase de
+iden ificação dos apro ei amen os hidrelé ricos O primeiro es do de in en ário nesse modelo foi apro ado em
+      para o rio Pardo em ação in egrada en re Aneel e Imas l órgão ambien al do Ma o Grosso do S l
+A par ir da in eração com os órgãos ambien ais na fase de planejamen o b sca se melhorar a dinâmica do processo
+de implan ação de m proje o e assim an ecipar q es ões crí icas a men ando a seg rança e a pre isibilidade do
+andamen o dos empreendimen os Cabe ressal ar q e por enq an o o processo ocorre apenas para in en ários
+de PCHs Dessa forma é desejá el es im lar a ili ação do forma o de In en ário Hidrelé rico Par icipa i o para
+pró imos in en ários hidrelé ricos q e enham a ser elaborados
+Aprimorar regras e ações que incentivem a modernização das UHEs
+O en elhecimen o do parq e e o conseq en e desgas e das máq inas e igirá no os in es imen os pois o
+f ncionamen o do parq e ins alado req er boas condições écnicas para operar Tra a se de m problema de cará er
+ine i á el den ro do hori on e do PNE       q ando odas as sinas a almen e ins aladas es arão elegí eis para
+repo enciação e moderni ação
+No en an o os res l ados q an i a i os s gerem q e a repo enciação pode ser ma al erna i a bara a de rec perar
+e e en almen e a men ar a eficiência das máq inas e conseq en emen e a geração de UHEs Por an o de e se
+direcionar esforços para es abelecer m conj n o de mecanismos de incen i o capa es de promo er in es imen os
+em repo enciação e moderni ação de hidrelé ricas seja d ran e o período de concessão seja no momen o de
+reno ação da o orga
+
+Rever o Manual de Inventário e as Instruções para os Estudos de Viabilidade
+A re isão do Man al de In en ário e das Ins r ções para Es dos de Viabilidade EVTE podem aj dar na red ção da
+assime ria de informações no processo compe i i o da o orga de sinas hidrelé ricas asseg rando melhor
+q alidade dos es dos e maior ransparência
+A a ali ação dos cri érios de s primen o do sis ema ensejará a necessidade de ma no a me odologia q e possa
+iden ificar e s gerir no as carac erís icas para os apro ei amen os na comparação de al erna i as e ind ir a
+possibilidade de no os modelos de negócio
+
+Equacionar a viabilidade financeira dos estudos de inventário e viabilidade
+É necessário ampliar disc ssões para incen i ar o desen ol imen o de no os es dos passando por q es ões como
+responsabilidades o rem neração pelo desen ol imen o dos es dos de in en ário de iabilidade e ambien ais
+alocação de riscos e a rib ições do empreendedor e do Es ado
+
+
+
+
+                                                                     EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                                     5
+       PLANO NACIONAL DE ENERGIA
+
+Melhorar a compreensão dos efeitos das mudanças climáticas na capacidade de geração das hidrelétricas em
+operação e nos potenciais de recursos inventariados
+A impor ância da geração hidrelé rica para o sis ema elé rico brasileiro e idencia a necessidade de se aprof ndar
+no conhecimen o das conseq ências das al erações climá icas na operação e no planejamen o da e pansão da
+ofer a sobre do no q e ange a ariação das afl ências aos reser a órios das UHEs e se s desdobramen os na
+geração de energia e na seg rança das es r ras en re o ros aspec os Para an o é necessária a re isão das
+me odologias e processos de planejamen o de maneira a incorporar os efei os das al erações climá icas nas
+análises
+
+Estruturar as bases de dados e de informações com vistas à maior integração com países da América do Sul
+Para a in egração energé ica regional baseada em UHEs é necessário re omar os es dos de in en ário e po encial
+Os países s l americanos ainda poss em m conj n o considerá el de proje os de geração q e podem con rib ir
+para ma maior in egração energé ica regional e se apresen am como opções de e pansão dos parq es geradores
+dos países en ol idos Além disso são necessários an o a es r ração de ma base de dados com carac erís icas
+ niformes dos países en ol idos q an o maior acesso à informação sobre polí icas se oriais e de reg lação do se or
+em cada país
+
+
+
+
+                                                            EMPRESA DE PESQUISA ENERGÉTICA
+                                                                                                              6
+                                   PLANO NACIONAL DE ENERGIA
+Mapa do Caminho Hidreletricidade
+                                   EMPRESA DE PESQUISA ENERGÉTICA
+
