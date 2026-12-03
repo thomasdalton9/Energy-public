@@ -1,0 +1,18 @@
+# Editable assumptions of the 2036-2050 extension (south_america/newave/long_horizon.py). A BLANK value = the derived default
+# (shown with its status on the workbook sheet 'Assumptions 2036-2050'); a number overrides it (status OVERRIDE).
+# submarket: SE/CO, S, NE, N or blank/all. parameters: load_growth_pct (% a year, 2036 on; e.g. EPE PNE 2050 rates),
+# cover_ratio (supply / load held), cover_floor (min additions per MW of load growth, default 1), margin_scale (x on the needed additions),
+# hydro_usable_share, battery_per_mw_added, mix_wind, mix_solar, mix_mmgd, mix_biomass, mix_gas, mix_rd
+# (mix_<item>: weights, renormalised over the six non-battery items), gas_cvu / rd_cvu (R$/MWh), gas_inflexible_share / rd_inflexible_share (0-1).
+parameter,submarket,value,note
+load_growth_pct,SE/CO,,
+load_growth_pct,S,,
+load_growth_pct,NE,,
+load_growth_pct,N,,
+cover_ratio,SE/CO,,
+cover_ratio,S,,
+cover_ratio,NE,,
+cover_ratio,N,,
+margin_scale,all,,
+gas_cvu,all,,
+rd_cvu,all,,
