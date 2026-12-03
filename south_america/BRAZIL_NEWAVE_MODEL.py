@@ -54,6 +54,7 @@ sys.path.insert(0, os.path.join(HERE, "newave"))
 
 import newave_inputs as ni  # noqa: E402
 import fuel_index  # noqa: E402
+import fuel_groups  # noqa: E402
 import plant_dispatch as pdisp  # noqa: E402
 import sddp  # noqa: E402
 import long_horizon  # noqa: E402
@@ -102,7 +103,7 @@ ZERO_CVU_MIN_ONLY = True                        # a plant at CVU 0 keeps only it
 
 
 def build(scenario="committed", start=None, horizon_end=None, system_scale=None, deck_schedules="auto",
-          out_of_merit=None, vmin_month_only=False, vmin_mode=None, extend_growth=None):
+          out_of_merit=None, vmin_month_only=False, vmin_mode=None, extend_growth=None, coal_phaseout="off"):
     """system_scale (back-test only): {"load": {sub: f}, "wind": {sub: f}, "solar": {sub: f}} scales the deck's
     sistema.dat market (not the c_adic ANDE/MMGD loads), the wind parks + EOL non-simulated and the solar parks + UFV
     non-simulated by submarket, so a past start runs on the system of its time.
@@ -117,7 +118,11 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
     as a switch) = only the shortfall of the penalisation month itself counts.
     extend_growth: months after Dec 2035 follow newave/long_horizon.py (load growth by submarket and generic capacity
     additions holding the 2035 supply / load cover). None (default) = on only when horizon_end is after Dec 2035, so a
-    run to 2035 is unchanged; True / False force it."""
+    run to 2035 is unchanged; True / False force it.
+    coal_phaseout: 'off' (default, nothing changes), 'dates' (retirement months of newave/coal_phaseout.csv) or 'all-YYYY[-MM]'
+    (every coal plant retires then, an ASSUMPTION scenario): gmax and gmin of a retired plant are 0 from its month on
+    (newave/fuel_groups.py). A retirement after Dec 2035 is replaced by the long-horizon generic additions (its cover-ratio rule
+    counts the thermal availability of 2035 and of every later month); one before 2036 is not."""
     ree = ni.ree_table()
     plants = ni.hydro_plants()
     state, ear_day = ni.ree_state(ree, CACHE)
@@ -424,6 +429,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
                 if v > 0:
                     gmax_t[t_][j_] = max(gmax_t[t_][j_], v)
                     gmin_t[t_][j_] = max(gmin_t[t_][j_], min(v, gmax_t[t_][j_]))
+    coal_info = fuel_groups.apply_phaseout(coal_phaseout, th, th_list, months, gmax_t, gmin_t)
     if lh.active:                               # generic additions after Dec 2035 (newave/long_horizon.py)
         th, th_list, gmax_t, gmin_t, BAT, N = lh.add_capacity(dict(
             months=months, th=th, th_list=th_list, gmax_t=gmax_t, gmin_t=gmin_t, L=L, N=N, BAT=BAT, SHP=SHP, net_b=net_b,
@@ -433,6 +439,30 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
         if cvu_t is not None and len(th_list) > len(cvu_t[0]):    # generic plants added: flat CVU, appended in th_list order
             extra = th.loc[th_list[len(cvu_t[0]):], "cvu"].values.astype(float)
             cvu_t = [np.concatenate([np.asarray(c, float), extra]) for c in cvu_t]
+    # non-dispatchable generation by source (average MW, by submarket) for the 'Generation by fuel' sheets: the deck's
+    # non-simulated blocks (1 PCH small hydro, 2 PCT biomass, 3 EOL wind, 4 UFV solar, 5-7 the MMGD versions of 1-3, 8 UFV MMGD)
+    # + equivalent parks (pee.csv) + PDE 2035 additions + long-horizon generic additions; the remainder against N is kept
+    ND_SRC = {}
+    zero_T = np.zeros(len(months))
+    tagk = {"SE": 1, "S": 2, "NE": 3, "N": 4}
+    for k in (1, 2, 3, 4):
+        def ns(b, k=k):
+            return nsim_t[(k, b)].reindex(months).values.astype(float) if (k, b) in nsim_t.columns else zero_T
+        def park(pref, k=k):
+            return sum((WS_detail[c].reindex(months).values.astype(float) for c in WS_detail.columns
+                        if c.startswith(pref) and tagk[c.split("_")[1]] == k), zero_T)
+        def pdeadd(item, k=k):
+            return (PDE_DETAIL[item].reindex(months).values.astype(float) * float(shares[item].get(k, 0.0))
+                    if item in PDE_DETAIL.columns else zero_T)
+        def ext(item, k=k):
+            return lh.ext_nd[item][k].reindex(months).values.astype(float) if lh.active and item in lh.ext_nd else zero_T
+        d = {"Small hydro": ns(1) + ns(5), "Biomass (non-dispatchable)": ns(2) + ns(6) + pdeadd("biomass") + ext("biomass"),
+             "Wind": ns(3) + ns(7) + park("EOL") + pdeadd("wind") + ext("wind"),
+             "Solar (centralised)": ns(4) + park("UFV") + pdeadd("solar") + ext("solar"),
+             "Solar (MMGD)": ns(8) + pdeadd("mmgd") + ext("mmgd")}
+        d["Other non-dispatchable (remainder vs model total)"] = N.loc[months, k].values.astype(float) - sum(d.values())
+        for nm, v in d.items():
+            ND_SRC[(k, nm)] = v
     p = dict(
         T=T, n_report=n_report, months=months, month=[m.month for m in months], hours=[sddp.month_hours(m) for m in months],
         discount=sddp.discount_factors(T, DISCOUNT), n_ree=R, n_th=len(th_list), n_sub=K, nodes=nodes,
@@ -474,7 +504,8 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
                 UNUSE=UNUSE, UNUSE_TAB=UNUSE_TAB, NWF=NWF, fio_u=fio_u, sto_u=sto_u,
                 vmin_pct=vmin_pct, vmin_mode=vmin_mode, vmin_month=int(vmin_month), rees=rees, th_list=th_list, deficit=deficit, sched_info=sched_info,
                 ad_info=ad_info, oom_info=oom_info, cvar=(cvar_alpha, cvar_lambda, cvar_src), zero_cvu=zero_info,
-                fuel_sheets=fuel_sheets, fuel_info=fuel_info, long_horizon=lh)
+                fuel_sheets=fuel_sheets, fuel_info=fuel_info, long_horizon=lh, coal_info=coal_info,
+                coal_mode=coal_phaseout, ND_SRC=pd.DataFrame(ND_SRC, index=months))
     return p, meta
 
 
@@ -509,6 +540,81 @@ def ons_cmo_weekly():
 
 def pct(a, q):
     return np.percentile(a, q, axis=0)
+
+
+def _fuel_chart(wb, df, title, y_title, sheet_name, kind, date_format):
+    """Chart sheet like xlsx_charts.add_chart_sheet but without folding series into 'Other' (every source keeps its own
+    fixed fuel colour, xlsx_charts.fuel_colour)."""
+    if sheet_name in wb.sheetnames:
+        del wb[sheet_name]
+    ws = wb.create_sheet(sheet_name, 1 if len(wb.sheetnames) > 1 else None)
+    xlsx_charts.write_table(ws, df, date_format)
+    chart = xlsx_charts.build_chart(ws, df, df.shape[1], title, y_title, kind, date_format, width=28, height=13)
+    ws.add_chart(chart, f"{chr(ord('A') + min(df.shape[1] + 2, 20))}2")
+
+
+def fuel_report(p, meta, sim, n, months, gen):
+    """'Generation by fuel' (monthly average MW), 'Generation by fuel annual' (GW, SIN), the chart frames and the fuel map."""
+    subs = ["SE/CO", "S", "NE", "N"]
+    th, th_list, rees, ree = meta["th"], meta["th_list"], meta["rees"], meta["ree"]
+    fm, present = fuel_groups.fuel_tables(sim["thermal"], th, th_list, n, months, None, subs)
+    fmap, fmap_note = fuel_groups.plant_map(th, th_list)
+    nd = meta["ND_SRC"].loc[months[:n]]
+    ndn = list(dict.fromkeys(c[1] for c in nd.columns))
+    out = pd.DataFrame(index=months[:n])
+    hyd_sub = {}
+    for k, s in enumerate(subs):
+        hidx = [i for i, r in enumerate(rees) if ree.at[r, "submarket"] == k + 1]
+        hyd_sub[s] = sim["hydro"][:, :n, hidx].sum(axis=2, dtype=np.float64).mean(axis=0)
+    out["SIN Hydro (REE model) MW"] = sum(hyd_sub.values())
+    for g in present:
+        out[f"SIN {g} MW"] = fm[f"SIN {g} MW"]
+    th_sum = sum(fm[f"SIN {g} MW"] for g in present)
+    out["SIN thermal total MW (sum of fuels)"] = th_sum
+    out["check: fuels minus 'Generation' thermal MW"] = th_sum - sim["thermal"][:, :n, :].sum(axis=2, dtype=np.float64).mean(axis=0)
+    for nm in ndn:
+        out[f"SIN {nm} MW"] = sum(nd[(k, nm)] for k in (1, 2, 3, 4))
+    out["SIN deficit MW"] = sim["deficit"][:, :n, :].sum(axis=2, dtype=np.float64).mean(axis=0)
+    for k, s in enumerate(subs):
+        out[f"{s} Hydro (REE model) MW"] = hyd_sub[s]
+        for g in present:
+            out[f"{s} {g} MW"] = fm[f"{s} {g} MW"]
+        for nm in ndn:
+            out[f"{s} {nm} MW"] = nd[(k + 1, nm)]
+    for g in present:
+        out[f"SIN {g} P10 MW"] = fm[f"SIN {g} P10 MW"]
+        out[f"SIN {g} P90 MW"] = fm[f"SIN {g} P90 MW"]
+    out = out.round(1)
+    out.index.name = "month"
+    # chart groups: fixed fuel-colour names (xlsx_charts.fuel_colour)
+    c = pd.DataFrame(index=months[:n])
+    c["Hydro"] = out["SIN Hydro (REE model) MW"] + out["SIN Small hydro MW"]
+    for g, nm in (("Gas", "Gas"), ("Nuclear", "Nuclear"), ("Coal", "Coal"), ("Oil", "Oil")):
+        if g in present:
+            c[nm] = fm[f"SIN {g} MW"]
+    c["Bioenergy"] = (fm["SIN Biomass/Other MW"] if "Biomass/Other" in present else 0.0) + out["SIN Biomass (non-dispatchable) MW"]
+    c["Wind"] = out["SIN Wind MW"]
+    c["Solar"] = out["SIN Solar (centralised) MW"]
+    c["Rooftop solar"] = out["SIN Solar (MMGD) MW"]
+    oth = out["SIN Other non-dispatchable (remainder vs model total) MW"].copy()
+    for g in ("Demand response", "Unmapped"):
+        if g in present:
+            oth = oth + fm[f"SIN {g} MW"]
+    c["Other"] = oth
+    hrs = np.array([sddp.month_hours(m) for m in months[:n]], float)
+    yrs = np.array([m.year for m in months[:n]])
+    ann = pd.DataFrame({col: [float((c[col].values * hrs)[yrs == y].sum() / hrs[yrs == y].sum() / 1000.0) for y in sorted(set(yrs))]
+                        for col in c.columns}, index=sorted(set(yrs)))
+    ann["Thermal total (all fuels)"] = [
+        float(((fm[[f"SIN {g} MW" for g in present]].sum(axis=1).values * hrs)[yrs == y]).sum() / hrs[yrs == y].sum() / 1000.0) for y in ann.index]
+    ann["months covered"] = [int((yrs == y).sum()) for y in ann.index]
+    ann = ann.round(3)
+    ann.index.name = "year (annual average GW)"
+    chart_y = ann.drop(columns=["Thermal total (all fuels)", "months covered"]).copy()
+    chart_y = chart_y.loc[:, (chart_y.abs() > 1e-9).any()]
+    chart_y.index = pd.to_datetime([f"{y}-01-01" for y in chart_y.index])
+    chart_m = (c / 1000.0).loc[:, (c.abs() > 1e-9).any()]
+    return out, ann, chart_y, chart_m, fmap, fmap_note
 
 
 def report(p, meta, log, sim, out_path, run_s):
@@ -592,6 +698,7 @@ def report(p, meta, log, sim, out_path, run_s):
         "mean MW whole horizon": sim["thermal"][:, :n, :].mean(axis=(0, 1)).round(1),
     }, index=pd.Index(meta["th_list"], name="deck code")).sort_values("CVU R$/MWh")
 
+    gbf, gbf_year, gbf_chart_y, gbf_chart_m, fmap, fmap_note = fuel_report(p, meta, sim, n, months, gen)
     rtab = pd.DataFrame({
         "REE": ree.loc[rees, "name"].values, "ONS name": ree.loc[rees, "ons_name"].values,
         "submarket": [subs[int(x) - 1] for x in ree.loc[rees, "submarket"]],
@@ -666,6 +773,8 @@ def report(p, meta, log, sim, out_path, run_s):
                "CVaR lambda", "discount rate (annual)", "SDDP iterations", "lower bound (million R$, discounted)",
                "simulated scenarios", "run time (min)"])
     summary.index.name = "item"
+    if meta.get("coal_mode", "off") != "off":
+        summary.loc["coal phase-out"] = f"--coal-phaseout {meta['coal_mode']} (sheet 'Coal phase-out')"
 
     notes = [
         "SCENARIO",
@@ -821,6 +930,25 @@ def report(p, meta, log, sim, out_path, run_s):
         "POTEF date, e.g. Portocem I 1,572 MW from Oct 2026) now enter on those dates; where ONS lists such a plant at CVU 0 "
         "the deck's clast CVU is used instead (ASSUMPTION: 0 = not declared yet).",
         "",
+        "GENERATION BY FUEL AND COAL PHASE-OUT",
+        "'Generation by fuel' (monthly average MW, mean of the simulated scenarios, SIN and per submarket; P10 / P90 of the SIN "
+        "total per thermal fuel) and 'Generation by fuel annual' (annual average GW, SIN; the first year counts only the months "
+        "reported, see 'months covered') show the whole mix. Thermal plants are grouped by the deck's own fuel label "
+        "(clast.dat TIPO COMB.; PDE 2035 decks' clast.d35; generic extension plants: gas or demand response): Gas = Gas, GNL, "
+        "Gas Proces; Coal = Carvao; Oil = Oleo, Diesel; Nuclear; Biomass/Other = Biomassa, BIOCOMB; Demand response = RD; "
+        "a label outside this table is listed as Unmapped, never guessed (sheet 'Fuel map'; " + fmap_note + "). The fuel groups "
+        "add up to the thermal generation of 'Generation'. Hydro = the REE model's generation (run-of-river and reservoir plants); "
+        "small hydro, non-dispatchable biomass, wind, centralised solar and distributed solar (MMGD) are the model's must-run "
+        "injections (deck non-simulated blocks, equivalent parks, PDE additions, long-horizon generic additions), not simulated "
+        "outputs. Batteries and the deficit are not in the chart.",
+        (f"COAL PHASE-OUT (--coal-phaseout {meta['coal_mode']}): gmax and gmin of a retired coal plant are 0 from its retirement month "
+         "(sheet 'Coal phase-out'; dates from south_america/newave/coal_phaseout.csv, status SOURCED / ASSUMPTION per plant, or one "
+         "ASSUMPTION date for every coal plant). A retirement after Dec 2035 is replaced by the long-horizon generic additions "
+         "(their cover-ratio rule counts the thermal availability of 2035 and of each later month); a retirement before 2036 is not "
+         "replaced - the supply is simply lower." if meta.get("coal_mode", "off") != "off" else
+         "COAL PHASE-OUT: off (every coal plant keeps its deck availability and, in the extension, never retires unless its deck "
+         "schedule ends)."),
+        "",
         "METHOD",
         f"SDDP with Benders cuts on stored energy and the standardised inflow of the previous month; risk measure "
         f"(1 - {CVAR_LAMBDA}) E + {CVAR_LAMBDA} CVaR_{CVAR_ALPHA} on each stage's openings (deck cvar.dat); {POST_MONTHS} "
@@ -829,14 +957,15 @@ def report(p, meta, log, sim, out_path, run_s):
         "policy over sampled scenarios (mean and P10/P50/P90).",
     ]
     sheets = {"Summary": summary, "PDE hydro": meta["hyd_tab"], "CMO": cmo_tab, "CMO by block": cmo_blk, "vs ONS CMO": cmp_, "ONS CMO weekly": weekly, "Storage": sto,
-              "Generation": gen, "Thermals": thp, "REEs": rtab, "REE functions": ftab, "Run-of-river losses": ltab,
+              "Generation": gen, "Generation by fuel": gbf, "Generation by fuel annual": gbf_year, "Fuel map": fmap,
+              "Coal phase-out": meta.get("coal_info"), "Thermals": thp, "REEs": rtab, "REE functions": ftab, "Run-of-river losses": ltab,
               "Unusable inflow": unuse, "First-month inflow": meta.get("FIRST_INFO"), "Convergence": conv,
               "Inflow model": inflow_tab(meta)}
     sheets.update(meta.get("fuel_sheets") or {})      # 'Fuel-indexed CVU' + its inputs (fuel_index.py)
     sheets.update(meta["long_horizon"].report_sheets())
     sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
     xlsx_notes.write_workbook(out_path, sheets, notes,
-                              {"SCENARIO", "WHAT THIS IS", "UNITS", "INPUTS AND SOURCES", "SIMPLIFICATIONS (vs NEWAVE)", "THERMAL DISPATCH DATA (deck)", "METHOD"})
+                              {"SCENARIO", "WHAT THIS IS", "UNITS", "INPUTS AND SOURCES", "SIMPLIFICATIONS (vs NEWAVE)", "THERMAL DISPATCH DATA (deck)", "GENERATION BY FUEL AND COAL PHASE-OUT", "METHOD"})
 
     from openpyxl import load_workbook
     wb = load_workbook(out_path)
@@ -853,6 +982,11 @@ def report(p, meta, log, sim, out_path, run_s):
     xlsx_charts.add_chart_sheet(out_path, gen[[f"{s} thermal MW" for s in subs]].rename(columns=lambda c: c[:-3]),
                                 f"Brazil NEWAVE-style model: thermal generation by submarket, mean (average MW) - {label}",
                                 "MW", kind="stacked_bar", sheet_name="Chart - Thermal", wb=wb)
+    if gbf_chart_y is not None:
+        _fuel_chart(wb, gbf_chart_y, f"Brazil NEWAVE-style model: generation by source, SIN annual average (GW) - {label}",
+                    "GW (annual average)", "Chart - Generation by fuel", "stacked_bar", "%Y")
+        _fuel_chart(wb, gbf_chart_m, f"Brazil NEWAVE-style model: generation by source, SIN monthly average, mean of scenarios (GW) - {label}",
+                    "GW (monthly average)", "Chart - Gen by fuel monthly", "stacked_area", "%Y-%m")
     xlsx_charts.save_atomic(wb, out_path)
     return cmo_tab, sto, gen
 
@@ -869,6 +1003,9 @@ def main():
                     help="last reported month YYYY-MM (default HORIZON_END); months after the PDE 2035 horizon follow long_horizon.py")
     ap.add_argument("--extend-growth", choices=["auto", "on", "off"], default="auto",
                     help="growing load and generic capacity after Dec 2035 (newave/long_horizon.py); auto = on only when --horizon-end is after 2035-12")
+    ap.add_argument("--coal-phaseout", default="off", metavar="{off,dates,all-YYYY}",
+                    help="retire coal plants: off (default); dates = retirement months of south_america/newave/coal_phaseout.csv "
+                    "(blank = no retirement); all-YYYY[-MM] = every coal plant retires then (ASSUMPTION scenario)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--workers", type=int, default=1, help="parallel worker processes for the forward / backward passes")
     ap.add_argument("--forwards", type=int, default=None, help="forward scenarios per iteration (default = --passes)")
@@ -905,7 +1042,7 @@ def main():
     t0 = time.time()
     args.out = args.out or os.path.join(os.path.dirname(OUT), SCENARIOS[args.scenario].replace(".xlsx", sfx + ".xlsx"))
     p, meta = build(args.scenario, horizon_end=(args.horizon_end + "-01") if args.horizon_end else None,
-                    extend_growth={"auto": None, "on": True, "off": False}[args.extend_growth])
+                    extend_growth={"auto": None, "on": True, "off": False}[args.extend_growth], coal_phaseout=args.coal_phaseout)
     print(f"Model: {p['months'][0]:%b %Y} to {p['months'][p['n_report'] - 1]:%b %Y} (+{POST_MONTHS} post-study), "
           f"{p['n_ree']} REEs, {p['n_th']} thermal plants, {p['n_flow']} interchange links; CVU {meta['cvu_info']}; "
           f"storage as of {pd.Timestamp(meta['ear_day']).date()}", flush=True)

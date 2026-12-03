@@ -1,0 +1,10 @@
+deck_code,plant_name,retirement_month,status,source_basis,mw_installed_deck
+24,J.LACERDA C,2041-01,SOURCED,"Lei 15.269/2025 art. 9 (inserts art. 3-D in Lei 10.848/2004): capacity-reserve contract of qualifying domestic-coal plants 'tera seu termo final em 31 de dezembro de 2040' (law pp.12-14); Jorge Lacerda also contracted under Lei 14.299/2022 (PDE 2035 report pp.72, 93). Off from Jan 2041.",330.0
+25,J.LACERDA B,2041-01,SOURCED,"As J.LACERDA C: Lei 15.269/2025 art. 3-D par.1 I, term ends 31 Dec 2040; Lei 14.299/2022.",220.0
+26,J.LACERDA A1,2041-01,SOURCED,"As J.LACERDA C: Lei 15.269/2025 art. 3-D par.1 I, term ends 31 Dec 2040; Lei 14.299/2022.",80.0
+27,J.LACERDA A2,2041-01,SOURCED,"As J.LACERDA C: Lei 15.269/2025 art. 3-D par.1 I, term ends 31 Dec 2040; Lei 14.299/2022.",110.0
+107,PAMPA SUL,2041-01,ASSUMPTION,"Domestic coal; no end date in the PDE 2035 NEWAVE deck. Retired with the Lei 15.269/2025 end-2040 term for domestic coal; whether it qualifies under art. 3-D (CCEAR in force 31 Dec 2022 ending by 2028, or CDE coal reimbursement) was not verified.",345.0
+156,CANDIOTA 3,2041-01,ASSUMPTION,"Domestic coal (0 MW in the PDE 2035 NEWAVE deck, CVU 0 here). Press reports a new contract to 2040 under Lei 15.269/2025 (not opened); retired at the law's 31 Dec 2040 term.",350.0
+163,P. PECEM II,2028-09,SOURCED,"EPE PDE 2035 final report (Nov 2026) Anexo I-2 p.525: decommissioned at contract end ago/28; same date in PDE 2035 NEWAVE expt.d35. Off from Sep 2028.",365.0
+167,P. PECEM I,2027-08,SOURCED,"EPE PDE 2035 final report (Nov 2026) Anexo I-2 p.525: decommissioned at contract end jul/27; same date in PDE 2035 NEWAVE expt.d35. Off from Aug 2027.",720.0
+176,PORTO ITAQUI,2028-01,SOURCED,"EPE PDE 2035 final report (Nov 2026) Anexo I-2 p.525: decommissioned at contract end dez/27; same date in PDE 2035 NEWAVE expt.d35. Off from Jan 2028.",360.0
