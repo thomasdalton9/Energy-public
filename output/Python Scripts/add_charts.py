@@ -1115,6 +1115,35 @@ def brent_forward_curve(p):
     return out
 
 
+def ttf_forward_curve(p):
+    """Dutch TTF (americas/TTF_FORWARD_CURVE.py): front-month monthly mean since 2021, forward curve now vs earlier, daily front month."""
+    fm = by_date(read(p, "Front month"), "trade_date")
+    out = [spec("Front month monthly", monthly_mean(fm[[FRONT]].rename(columns={FRONT: "TTF front month (monthly average)"}), "2021-01-01"),
+                "Dutch TTF natural gas, front-month futures (monthly average)", "EUR/MWh", "line", "%b/%y"),
+           spec("Front month daily", daily(fm[[FRONT]].rename(columns={FRONT: "TTF front month"}), "2025-01-01"),
+                "Dutch TTF natural gas, front-month futures (daily)", "EUR/MWh", "line", "%b/%y")]
+    try:
+        snap = by_date(read(p, "Snapshots"), "contract_month").apply(pd.to_numeric, errors="coerce")
+        if len(snap.dropna(how="all")):
+            out.append(spec("Curve now vs earlier", snap.dropna(how="all"),
+                            "Dutch TTF forward curve by contract month: latest vs 1, 3, 6, 12 months earlier", "EUR/MWh", "line", "%b/%y"))
+    except Exception:   # noqa: BLE001
+        pass
+    return out
+
+
+FRONT = "TTF_front_EUR_per_MWh"
+
+
+def fx_eur_brl_usd(p):
+    """EUR, BRL and USD exchange rates (Fed H.10, americas/FX_EUR_BRL_USD.py)."""
+    d = by_date(read(p, "Data"), "date")
+    return [spec("Reais per euro", daily(d[["BRL_per_EUR"]].rename(columns={"BRL_per_EUR": "BRL per EUR (H.10 cross)"}).dropna(), "2021-01-01"),
+                 "Brazilian reais per euro (Federal Reserve H.10 cross, daily)", "BRL per EUR", "line", "%b/%y"),
+            spec("Reais per dollar", daily(d[["BRL_per_USD"]].rename(columns={"BRL_per_USD": "BRL per USD (H.10)"}).dropna(), "2021-01-01"),
+                 "Brazilian reais per US dollar (Federal Reserve H.10, daily)", "BRL per USD", "line", "%b/%y")]
+
+
 def henry_hub(p):
     raw = by_date(read(p, "Data"), "date")
     cols = [c for c in ("Henry_Hub_USD_per_MMBtu", "Henry_Hub_front_month_USD_per_MMBtu") if c in raw.columns]
@@ -3332,6 +3361,8 @@ REGISTRY = {
     "henry_hub_daily.xlsx": henry_hub,
     "brent_wti_daily.xlsx": brent_wti,
     "brent_forward_curve.xlsx": brent_forward_curve,
+    "ttf_forward_curve.xlsx": ttf_forward_curve,
+    "fx_eur_brl_usd_daily.xlsx": fx_eur_brl_usd,
     "us_gas.xlsx": us_gas,
     "texas_gas_monthly.xlsx": texas_gas,
     "texas_production_forecast.xlsx": texas_production_forecast,
