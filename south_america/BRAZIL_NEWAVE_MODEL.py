@@ -85,6 +85,8 @@ SCENARIO_NOTE = {
 OUT = os.path.join(REPO, "output", "Data and Chart Outputs", "brazil_newave_model.xlsx")
 RAIN_FORECAST = False                           # add the forecast-rain term to the first-month inflow (newave/rain_inputs.py; off by default)
 FIRST_INFLOW = True                              # first month on the inflow forecast (False = PAR expectation)
+CELBA3 = dict(mw=101.0, start="2029-08-01")   # SOURCED: owner's offtake table (101 MW contracted, from Aug 2029)
+CELBA3_ON = True                              # --celba3 off removes it
 CACHE = os.environ.get("NEWAVE_CACHE")          # optional local cache of ONS parquet files
 HORIZON_END = "2035-12-01"                       # last reported month (PDE 2035 horizon)
 SCENARIOS = {"committed": "brazil_newave_model.xlsx", "pde": "brazil_newave_model_pde2035.xlsx"}
@@ -213,6 +215,18 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
     if len(extra):
         extra = extra[extra.cvu.notna()]
         th = pd.concat([th, extra])
+    # Celba III (NFE, Barcarena, North): 101 MW from Aug 2029 on the LNG offtake contract (owner's table: 10 TBtu/yr, Aug 2029 -
+    # Jul 2044, 105% JKM); economic dispatch, GTMIN 0 (take-or-pay is NOT must-run: unburned LNG is resold or kept); CVU path set
+    # by fuel_index (JKM-indexed). ASSUMPTION: additional to the decks' thermal fleet (no deck plant for it was found).
+    celba3_info = None
+    if CELBA3_ON:
+        c3_start = pd.Timestamp(CELBA3["start"])
+        th = pd.concat([th, pd.DataFrame([dict(
+            plant="CELBA3", name="CELBA III", submarket=4, status="NE", mw_installed=CELBA3["mw"], mw_avail=CELBA3["mw"],
+            cvu=1000.0, fuel="GAS", cvu_source="Celba III: 1.05 x JKM (fuel_index)", start=c3_start)]).set_index("plant")])
+        x_av["CELBA3"] = [CELBA3["mw"] if m >= c3_start else 0.0 for m in months]
+        x_gm["CELBA3"] = 0.0
+        celba3_info = f"CELBA III {CELBA3['mw']:g} MW North from {c3_start:%b %Y}, GTMIN 0 (ASSUMPTION, not in the decks)"
     # exph.dat plants of the PMO deck (ESTRELA): machines by date as run-of-river energy and maximum generation
     _hx_tab, hx_ena, hx_gh = dd.hydro_expansion(months, list(ree.index))
     hyd_ena = hyd_ena.add(hx_ena, fill_value=0.0)
@@ -1030,11 +1044,28 @@ def main():
     ap.add_argument("--ttf-fuel-share", type=float, default=None, help="fuel share of the reference CVU (default 0.90, ASSUMPTION)")
     ap.add_argument("--ttf-file", default=None)
     ap.add_argument("--fx-file", default=None)
+    ap.add_argument("--jkm-plants", default="259,CELBA3", help="plants whose CVU follows JKM x USD/BRL (deck code or CELBA3; "
+                    "default 259 PortoCem I at 1.15 x JKM and Celba III at 1.05 x JKM; 'none' = flat / TTF-only)")
+    ap.add_argument("--celba-jkm", action="store_true", help="sensitivity: CELBA 2 (240) CVU = 0.90 x JKM x 7.3 x USD/BRL instead of its TTF fit")
+    ap.add_argument("--jkm-lt-usd", type=float, default=None, help="long-run JKM in US$/MMBtu (ASSUMPTION; default = the TTF "
+                    "long-run level in US$/MMBtu when --ttf-lt-usd / --ttf-lt is set), same glide as TTF")
+    ap.add_argument("--jkm-file", default=None, help="jkm_forward_curve.xlsx path")
+    ap.add_argument("--jkm-lag", type=int, default=None, help="months between the JKM index month and the CVU month (default 1, ASSUMPTION)")
+    ap.add_argument("--celba3", choices=["on", "off"], default="on", help="add Celba III (101 MW, North, from Aug 2029)")
+    ap.add_argument("--hh-usd", type=float, default=None, help="Henry Hub US$/MMBtu for the Alunorte price on the 'Terminal' sheets "
+                    "(default: henry_hub_daily.xlsx actual months, then the last front-month close held flat)")
     pdisp.cli_args(ap)
     args = ap.parse_args()
+    global CELBA3_ON
+    CELBA3_ON = args.celba3 == "on"
+    if not CELBA3_ON and "CELBA3" in args.plants.upper():
+        args.plants = ",".join(x for x in args.plants.split(",") if "CELBA3" not in x.upper())
     fuel_index.configure(plants=fuel_index.parse_plants(args.ttf_plants), fuel_share=args.ttf_fuel_share, lag=args.ttf_lag,
                          long_run=args.ttf_lt, ttf_xlsx=args.ttf_file, fx_xlsx=args.fx_file,
-                         long_run_usd=args.ttf_lt_usd, glide_to=args.ttf_glide_to)
+                         long_run_usd=args.ttf_lt_usd, glide_to=args.ttf_glide_to,
+                         jkm_plants=fuel_index.parse_jkm_plants(args.jkm_plants), celba_jkm=args.celba_jkm,
+                         jkm_lt_usd=args.jkm_lt_usd, jkm_xlsx=args.jkm_file, jkm_lag=args.jkm_lag)
+    pdisp.HH_USD = args.hh_usd
     sfx = ("_" + args.tag.strip()) if args.tag.strip() else ""
     global POST_MONTHS
     if args.post_months is not None:

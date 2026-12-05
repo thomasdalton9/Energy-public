@@ -1135,6 +1135,24 @@ def ttf_forward_curve(p):
 FRONT = "TTF_front_EUR_per_MWh"
 
 
+def jkm_forward_curve(p):
+    """JKM LNG (americas/JKM_FORWARD_CURVE.py): front-month monthly mean since 2021, forward curve now vs earlier, daily front month."""
+    col = "JKM_front_USD_per_MMBtu"
+    fm = by_date(read(p, "Front month"), "trade_date")
+    out = [spec("Front month monthly", monthly_mean(fm[[col]].rename(columns={col: "JKM front month (monthly average)"}), "2021-01-01"),
+                "JKM LNG, front-month futures (monthly average)", "USD/MMBtu", "line", "%b/%y"),
+           spec("Front month daily", daily(fm[[col]].rename(columns={col: "JKM front month"}), "2025-01-01"),
+                "JKM LNG, front-month futures (daily)", "USD/MMBtu", "line", "%b/%y")]
+    try:
+        snap = by_date(read(p, "Snapshots"), "contract_month").apply(pd.to_numeric, errors="coerce")
+        if len(snap.dropna(how="all")):
+            out.append(spec("Curve now vs earlier", snap.dropna(how="all"),
+                            "JKM LNG forward curve by contract month: latest vs 1, 3, 6, 12 months earlier", "USD/MMBtu", "line", "%b/%y"))
+    except Exception:   # noqa: BLE001
+        pass
+    return out
+
+
 def fx_eur_brl_usd(p):
     """EUR, BRL and USD exchange rates (Fed H.10, americas/FX_EUR_BRL_USD.py)."""
     d = by_date(read(p, "Data"), "date")
@@ -3362,6 +3380,7 @@ REGISTRY = {
     "brent_wti_daily.xlsx": brent_wti,
     "brent_forward_curve.xlsx": brent_forward_curve,
     "ttf_forward_curve.xlsx": ttf_forward_curve,
+    "jkm_forward_curve.xlsx": jkm_forward_curve,
     "fx_eur_brl_usd_daily.xlsx": fx_eur_brl_usd,
     "us_gas.xlsx": us_gas,
     "texas_gas_monthly.xlsx": texas_gas,
