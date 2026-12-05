@@ -23,7 +23,7 @@ on:
       plants:
         description: "Thermal plants whose dispatch distribution is written to brazil_newave_plant_dispatch.xlsx (deck names or numbers, comma separated; blank = the default pair, 'none' = no plant workbook)"
         required: false
-        default: "NT BARCARENA,PORTOCEM I"
+        default: "NT BARCARENA,PORTOCEM I,CELBA3"
       horizon_end:
         description: "Last reported month YYYY-MM (blank = 2035-12; later months hold the PDE 2035 system)"
         required: false
@@ -65,6 +65,7 @@ jobs:
         run: |
           python3 americas/TTF_FORWARD_CURVE.py --probe || true
           timeout 1200 python3 americas/TTF_FORWARD_CURVE.py ${{ hashFiles('output/Data and Chart Outputs/ttf_forward_curve.xlsx') == '' && '--start 2021-01-01' || '' }} || true
+          timeout 1200 python3 americas/JKM_FORWARD_CURVE.py ${{ hashFiles('output/Data and Chart Outputs/jkm_forward_curve.xlsx') == '' && '--start 2021-01-01' || '' }} || true
           timeout 600 python3 americas/FX_EUR_BRL_USD.py || true
       - name: Run
         env:
@@ -74,7 +75,7 @@ jobs:
             --iterations "${{ github.event.inputs.iterations || '150' }}" \
             --budget-min "${{ github.event.inputs.budget_min || '50' }}" \
             --sims "${{ github.event.inputs.sims || '200' }}" \
-            --plants "${{ github.event.inputs.plants || 'NT BARCARENA,PORTOCEM I' }}" \
+            --plants "${{ github.event.inputs.plants || 'NT BARCARENA,PORTOCEM I,CELBA3' }}" \
             ${{ github.event.inputs.horizon_end && format('--horizon-end {0}', github.event.inputs.horizon_end) || '' }} \
             ${{ matrix.ttf != '' && format('--ttf-lt-usd {0} --tag ttf{0}', matrix.ttf) || '' }} \
             ${{ github.event.inputs.extra_args }}
@@ -82,7 +83,7 @@ jobs:
         if: always()
         run: |
           mkdir -p "output/Python Scripts"
-          cp south_america/BRAZIL_NEWAVE_MODEL.py south_america/newave/newave_inputs.py south_america/newave/sddp.py south_america/newave/ree_energy.py south_america/newave/deck_dates.py south_america/newave/plant_dispatch.py south_america/newave/fuel_index.py americas/TTF_FORWARD_CURVE.py americas/FX_EUR_BRL_USD.py xlsx_charts.py xlsx_notes.py "output/Python Scripts/" || true
+          cp south_america/BRAZIL_NEWAVE_MODEL.py south_america/newave/newave_inputs.py south_america/newave/sddp.py south_america/newave/ree_energy.py south_america/newave/deck_dates.py south_america/newave/plant_dispatch.py south_america/newave/fuel_index.py americas/TTF_FORWARD_CURVE.py americas/JKM_FORWARD_CURVE.py americas/FX_EUR_BRL_USD.py xlsx_charts.py xlsx_notes.py "output/Python Scripts/" || true
       - name: Commit
         if: always()
         run: |
@@ -93,7 +94,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f "$F" "output/Python Scripts" || true
           [ -f "$PF" ] && git add -f "$PF" || true
-          for X in "output/Data and Chart Outputs/ttf_forward_curve.xlsx" "output/Data and Chart Outputs/fx_eur_brl_usd_daily.xlsx"; do [ -f "$X" ] && git add -f "$X" || true; done
+          for X in "output/Data and Chart Outputs/ttf_forward_curve.xlsx" "output/Data and Chart Outputs/jkm_forward_curve.xlsx" "output/Data and Chart Outputs/fx_eur_brl_usd_daily.xlsx"; do [ -f "$X" ] && git add -f "$X" || true; done
           git diff --cached --quiet || git commit -m "Brazil NEWAVE-style model (${{ matrix.scenario }}): ${SFX}): automated update"
           for i in 1 2 3 4 5; do
             { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
