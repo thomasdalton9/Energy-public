@@ -99,10 +99,11 @@ def load_growth_pde():
 
 
 class LongHorizon:
-    def __init__(self, start, deck_end, extend=None, cache=None):
+    def __init__(self, start, deck_end, extend=None, cache=None, high_re=None):
         self.start, self.deck_end, self.cache = pd.Timestamp(start), pd.Timestamp(deck_end), cache
         self.active = bool(extend) if extend is not None else self.deck_end > LAST_PLAN
         self.ov = _overrides() if self.active else {}
+        self.hre = high_re if (high_re is not None and high_re.on) else None      # --high-re on (newave/high_re.py)
         self.rows = []          # assumption table rows
         self.g = None
         self.ctx_out = {}
@@ -253,6 +254,11 @@ class LongHorizon:
                       f"over this submarket's other additions ({tot:,.0f}); batteries add no energy so they do not count as supply")
         self.mix = mix
 
+        # ---- higher-renewables case (--high-re on): gas share moved to wind / solar, centralised RE lifted to the PNE 2050 level
+        extra_nd = {i: pd.DataFrame(0.0, index=months, columns=list(subs)) for i in ITEMS_ND}
+        extra_bat = pd.DataFrame(0.0, index=months, columns=list(subs))
+        if self.hre is not None:
+            extra_nd, extra_bat = self._high_re(c, months, gap, mix, add, batt_ratio)
         # ---- non-dispatchable additions: net load and N
         SHP = c["SHP"]
         ext_nd = {i: pd.DataFrame(0.0, index=months, columns=list(subs)) for i in ITEMS_ND}
@@ -260,14 +266,14 @@ class LongHorizon:
         for t, m in enumerate(months):
             for i in ITEMS_ND:
                 for k in subs:
-                    mw = float(gap.at[m, k] * mix[k][i])
+                    mw = float(gap.at[m, k] * mix[k][i] + extra_nd[i].at[m, k])
                     if mw <= 0:
                         continue
                     ext_nd[i].at[m, k] = mw
                     net_b[t][k - 1] = net_b[t][k - 1] - mw * SHP[(m, k, i)]
                     N.at[m, k] = N.at[m, k] + mw
         # ---- batteries
-        ext_bat = pd.DataFrame({k: gap[k] * mix[k]["battery"] for k in subs}, index=months)
+        ext_bat = pd.DataFrame({k: gap[k] * mix[k]["battery"] for k in subs}, index=months) + extra_bat
         BAT.loc[months, list(subs)] = BAT.loc[months, list(subs)].values + ext_bat.values
         # ---- generic thermal plants (one gas, one demand-response plant per submarket)
         th_rows, ext_th = [], {}
@@ -316,6 +322,81 @@ class LongHorizon:
                   "none: the dashboard's hydro growth is power-only (no energy, no plant list); the decks' own new hydro plants enter by their dates")
         self._table(c, months, th, th_list, gmax_t, hyd, nd, BAT)
         return th, th_list, gmax_t, gmin_t, BAT, N
+
+    def _high_re(self, c, months, gap, mix, add, batt_ratio):
+        """--high-re on, 2036-2050. Moves the base mix's gas share to wind and centralised solar IN PLACE (mix), then adds the extra
+        centralised wind / solar / biomass (and batteries) that lift installed centralised non-hydro RE on a straight line from the
+        2035 PDE capacity to the PNE 2050 level. Returns (extra_nd, extra_bat). Rows go to hre.rows (sheet 'High RE case')."""
+        import high_re as hr
+        hre, subs = self.hre, (1, 2, 3, 4)
+        cap = hre.cap if hre.cap is not None else hr.dash_capacity_gw()
+        hre.cap = cap
+        cf = hr.capacity_factors(cap)
+        hre.cap_cf = cf
+        for it in hr.C_ITEMS + ("mmgd",):
+            hre.row("2036-2050", f"capacity factor of {it} (2035 dashboard generation / capacity)", 2035, "SIN", round(cf[it], 4),
+                    "MWmed per MW", "DERIVED", hr.SRC_DASH + " 'Geracao eletrica' and 'Capacidade instalada total', 2035")
+        # 1. no new gas: its share goes to wind and centralised solar in proportion to their base shares
+        bpg = self._ov("high_re_battery_per_gas_mw")
+        bpg_v = 1.0 if bpg is None else bpg
+        hre.row("2036-2050", "battery power added per MW of generic gas the base mix would have added", 2036, "all", bpg_v, "MW per MW",
+                "OVERRIDE" if bpg is not None else "ASSUMPTION",
+                "firm-capacity replacement of the avoided generic gas by 4 h batteries (the model's BAT); editable (long_horizon_assumptions.csv high_re_battery_per_gas_mw)")
+        gas_avoided = {}
+        for k in subs:
+            g = mix[k]["gas"]
+            gas_avoided[k] = gap[k] * g
+            tw = mix[k]["wind"] + mix[k]["solar"]
+            if tw > 0:
+                mix[k]["wind"] += g * mix[k]["wind"] / tw
+                mix[k]["solar"] += g * mix[k]["solar"] / tw
+            else:
+                mix[k]["solar"] += g
+            mix[k]["gas"] = 0.0
+            hre.row("2036-2050", "base-mix gas share moved to wind and centralised solar (new gas = 0, new coal = 0)", "2036-2050", hr.SUBS[k],
+                    round(g, 4), "share of added energy supply", "DERIVED",
+                    "PDE 2035 reference 2031-35 additions (see 'Assumptions 2036-2050'); the shifted shares are wind "
+                    f"{mix[k]['wind']:.4f}, solar {mix[k]['solar']:.4f}; the case rule 'no new gas or coal' is the owner's")
+        # 2. centralised non-hydro RE on a straight line to the PNE 2050 level
+        target, base35 = hre.target_gw(months)
+        gap_inst = sum(gap[k] * mix[k][i] / (cf[i] * 1000.0) for k in subs for i in hr.C_ITEMS)
+        extra_gw = (target - base35 - gap_inst).clip(lower=0.0)      # total (cover additions + extra) = max(line, cover additions): never falls
+        extra_gw[months <= LAST_PLAN] = 0.0
+        inc = {i: float(cap.at[2035, i] - cap.at[2030, i]) for i in hr.C_ITEMS}
+        tot = sum(inc.values())
+        ish = {i: inc[i] / tot for i in hr.C_ITEMS}
+        for i in hr.C_ITEMS:
+            hre.row("2036-2050", f"split of the extra centralised RE: {i}", "2036-2050", "SIN", round(ish[i], 4), "share of installed GW", "DERIVED",
+                    hr.SRC_DASH + f" 'Capacidade instalada total' 2030->2035 additions ({inc[i]:.2f} of {tot:.2f} GW)")
+        extra_nd = {i: pd.DataFrame(0.0, index=months, columns=list(subs)) for i in ITEMS_ND}
+        extra_bat = pd.DataFrame(0.0, index=months, columns=list(subs))
+        for i in hr.C_ITEMS:
+            for k in subs:
+                tk = sum(add[i][kk] for kk in subs)
+                sk = add[i][k] / tk if tk > 0 else 0.25
+                extra_nd[i][k] = extra_gw * 1000.0 * ish[i] * sk * cf[i]
+                hre.row("2036-2050", f"submarket split of the extra {i}", "2036-2050", hr.SUBS[k], round(sk, 4), "share", "DERIVED",
+                        f"base mix: PDE 2035 reference {RATE_FROM}->{RATE_TO} {i} additions by submarket ({add[i][k]:,.0f} of {tk:,.0f} MWmed)")
+        for k in subs:
+            extra_bat[k] = sum(extra_nd[i][k] for i in hr.C_ITEMS) * batt_ratio[k] + gas_avoided[k] * bpg_v
+        hre.extra_nd = extra_nd
+        hre.row("2036-2050", "target: centralised non-hydro renewables (wind + solar + biomass) installed, 2050", 2050, "SIN", hr.TARGET_GW_2050,
+                "GW", "SOURCED", hr.SRC_PNE)
+        hre.row("2036-2050", "2035 start of the line: centralised wind + solar + biomass installed", 2035, "SIN", round(base35, 2), "GW", "SOURCED",
+                hr.SRC_DASH + " 'Capacidade instalada total' 2035 (49.55 + 29.19 + 22.75)")
+        for y in range(2036, 2051):
+            m = pd.Timestamp(y, 12, 1)
+            if m not in months:
+                continue
+            hre.row("2036-2050", "path of centralised non-hydro RE installed (straight line 2035 -> 2050)", y, "SIN", round(float(target[m]), 1), "GW",
+                    "ASSUMPTION", "linear between the 2035 PDE capacity and the 2050 PNE level")
+            hre.row("2036-2050", "of which from the cover-ratio additions (gas share moved to wind/solar)", y, "SIN", round(base35 + float(gap_inst[m]), 1), "GW",
+                    "DERIVED", "2035 capacity + gap additions / capacity factor")
+            hre.row("2036-2050", "extra centralised RE added to reach the line", y, "SIN", round(float(extra_gw[m]), 1), "GW", "DERIVED",
+                    "max(0, line - cover-ratio additions); the total never falls because the cover-ratio additions do not")
+            hre.row("2036-2050", "extra batteries (power)", y, "SIN", round(float(extra_bat.loc[m].sum()), 0), "MW", "ASSUMPTION",
+                    "base battery ratio x extra RE + avoided gas MW x the ratio above")
+        return extra_nd, extra_bat
 
     def _thermal_param(self, name, k, c):
         ovr = self._ov(name, k)

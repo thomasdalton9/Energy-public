@@ -58,6 +58,7 @@ import fuel_groups  # noqa: E402
 import plant_dispatch as pdisp  # noqa: E402
 import sddp  # noqa: E402
 import long_horizon  # noqa: E402
+import high_re  # noqa: E402
 import xlsx_charts  # noqa: E402
 import xlsx_notes  # noqa: E402
 
@@ -103,7 +104,7 @@ ZERO_CVU_MIN_ONLY = True                        # a plant at CVU 0 keeps only it
 
 
 def build(scenario="committed", start=None, horizon_end=None, system_scale=None, deck_schedules="auto",
-          out_of_merit=None, vmin_month_only=False, vmin_mode=None, extend_growth=None, coal_phaseout="off"):
+          out_of_merit=None, vmin_month_only=False, vmin_mode=None, extend_growth=None, coal_phaseout="off", high_re_mode="off"):
     """system_scale (back-test only): {"load": {sub: f}, "wind": {sub: f}, "solar": {sub: f}} scales the deck's
     sistema.dat market (not the c_adic ANDE/MMGD loads), the wind parks + EOL non-simulated and the solar parks + UFV
     non-simulated by submarket, so a past start runs on the system of its time.
@@ -122,7 +123,9 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
     coal_phaseout: 'off' (default, nothing changes), 'dates' (retirement months of newave/coal_phaseout.csv) or 'all-YYYY[-MM]'
     (every coal plant retires then, an ASSUMPTION scenario): gmax and gmin of a retired plant are 0 from its month on
     (newave/fuel_groups.py). A retirement after Dec 2035 is replaced by the long-horizon generic additions (its cover-ratio rule
-    counts the thermal availability of 2035 and of every later month); one before 2036 is not."""
+    counts the thermal availability of 2035 and of every later month); one before 2036 is not.
+    high_re_mode: 'off' (default, nothing changes) or 'on' (newave/high_re.py): EPE's MMGD Superior trajectory to 2035 and, after
+    2035, no new gas and centralised non-hydro renewables lifted to the PNE 2050 100%-renewable level; coal phase-out stays separate."""
     ree = ni.ree_table()
     plants = ni.hydro_plants()
     state, ear_day = ni.ree_state(ree, CACHE)
@@ -160,7 +163,8 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
             yr = min(m.year, pd.Timestamp(pde_load.index.max()).year)
             load_factor[m] = float(pde_load[pd.Timestamp(yr, m.month, 1)] / pde_load[ref])
     L = L.mul(load_factor, axis=0)
-    lh = long_horizon.LongHorizon(start, deck_end, extend_growth, CACHE)
+    hre = high_re.HighRE(high_re.parse(high_re_mode))
+    lh = long_horizon.LongHorizon(start, deck_end, extend_growth, CACHE, high_re=hre)
     if lh.active:
         L = lh.extend_load(L)
     SHP = {}                                    # unit block shape of each additions source (long_horizon)
@@ -194,6 +198,12 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
         return v / v.sum()
     shares = {"mmgd": share("UFV MMGD"), "biomass": share("PCT"), "wind": park_share("EOL"), "solar": park_share("UFV")}
     PDE_ADD, PDE_DETAIL = ni.pde_renewables(months, shares, scenario)
+    if hre.on:                                  # MMGD 'Superior' (EPE Caderno MMGD p.10): extra MWmed on top of the PDE MMGD additions
+        mm_extra = hre.mmgd(months, shares["mmgd"]).reindex(months).fillna(0.0)
+        PDE_DETAIL = PDE_DETAIL.copy()
+        PDE_DETAIL["mmgd"] = PDE_DETAIL["mmgd"] + mm_extra
+        for k in PDE_ADD.columns:
+            PDE_ADD[k] = PDE_ADD[k] + mm_extra * float(shares["mmgd"].get(k, 0.0))
     N = N_small + WS + PDE_ADD.reindex(columns=L.columns, fill_value=0)
     # thermal plants added from the PDE 2035 decks: base deck (contracted, e.g. Angra 3) in both scenarios,
     # reference deck (contracted + indicative) in the PDE scenario
@@ -504,7 +514,7 @@ def build(scenario="committed", start=None, horizon_end=None, system_scale=None,
                 UNUSE=UNUSE, UNUSE_TAB=UNUSE_TAB, NWF=NWF, fio_u=fio_u, sto_u=sto_u,
                 vmin_pct=vmin_pct, vmin_mode=vmin_mode, vmin_month=int(vmin_month), rees=rees, th_list=th_list, deficit=deficit, sched_info=sched_info,
                 ad_info=ad_info, oom_info=oom_info, cvar=(cvar_alpha, cvar_lambda, cvar_src), zero_cvu=zero_info,
-                fuel_sheets=fuel_sheets, fuel_info=fuel_info, long_horizon=lh, coal_info=coal_info,
+                fuel_sheets=fuel_sheets, fuel_info=fuel_info, long_horizon=lh, coal_info=coal_info, high_re=hre,
                 coal_mode=coal_phaseout, ND_SRC=pd.DataFrame(ND_SRC, index=months))
     return p, meta
 
@@ -776,6 +786,8 @@ def report(p, meta, log, sim, out_path, run_s):
     if meta.get("coal_mode", "off") != "off":
         summary.loc["coal phase-out"] = f"--coal-phaseout {meta['coal_mode']} (sheet 'Coal phase-out')"
 
+    if meta["high_re"].on:
+        summary.loc["higher-renewables case"] = "--high-re on (sheet 'High RE case')"
     notes = [
         "SCENARIO",
         label + ". " + SCENARIO_NOTE[meta["scenario"]],
@@ -948,6 +960,14 @@ def report(p, meta, log, sim, out_path, run_s):
          "replaced - the supply is simply lower." if meta.get("coal_mode", "off") != "off" else
          "COAL PHASE-OUT: off (every coal plant keeps its deck availability and, in the extension, never retires unless its deck "
          "schedule ends)."),
+        (("HIGHER-RENEWABLES CASE (--high-re on, newave/high_re.py; no complete official case exists, built from two official pieces): "
+          "to 2035 EPE's MMGD 'Superior' trajectory (97.8 GW / 15.2 GWmed in 2035 vs 78.1 GW / 12.1 GWmed base, Caderno MMGD e Baterias p.10; "
+          "yearly path interpolated from 2029, ASSUMPTION) added to the PDE MMGD additions with the model's MMGD submarket shares and block shape; "
+          "2036-2050 no new gas or coal (the base mix's gas share goes to wind and solar) and centralised wind + solar + biomass lifted on a straight "
+          "line (ASSUMPTION) from the 2035 PDE capacity to 249 GW in 2050 (PNE 2050 report p.87-88 Fig 23, 100% renovavel, Todo Potencial de UHE), with "
+          "batteries added beside; the coal phase-out is its own switch. Every input and its SOURCED / DERIVED / ASSUMPTION status is on 'High RE case'.")
+         if meta["high_re"].on else
+         "HIGHER-RENEWABLES CASE: off (--high-re off; EPE's MMGD base trajectory and the PDE-mix generic additions)."),
         "",
         "METHOD",
         f"SDDP with Benders cuts on stored energy and the standardised inflow of the previous month; risk measure "
@@ -961,6 +981,17 @@ def report(p, meta, log, sim, out_path, run_s):
               "Coal phase-out": meta.get("coal_info"), "Thermals": thp, "REEs": rtab, "REE functions": ftab, "Run-of-river losses": ltab,
               "Unusable inflow": unuse, "First-month inflow": meta.get("FIRST_INFO"), "Convergence": conv,
               "Inflow model": inflow_tab(meta)}
+    if meta["high_re"].on:
+        hre = meta["high_re"]
+        hr_tab = pd.DataFrame(hre.rows)
+        cap_tab = high_re.capacity_table(meta, p)
+        hr_tab = pd.concat([hr_tab, pd.DataFrame([{"block": "Result: SIN installed capacity (GW, December)", "item": it, "year": y,
+                                                   "submarket": "SIN", "value": round(float(v), 1), "unit": "GW", "status": "DERIVED",
+                                                   "source": "model inputs: dashboard capacity <= 2035 + additions / 2035 capacity factor; "
+                                                             "thermal = deck availability by fuel group; hydro = GHmax of the REE model"}
+                                                  for it, r in cap_tab.iterrows() for y, v in r.items() if pd.notna(v)])], ignore_index=True)
+        hr_tab.insert(0, "n", range(1, len(hr_tab) + 1))
+        sheets["High RE case"] = hr_tab
     sheets.update(meta.get("fuel_sheets") or {})      # 'Fuel-indexed CVU' + its inputs (fuel_index.py)
     sheets.update(meta["long_horizon"].report_sheets())
     sheets = {k: v for k, v in sheets.items() if v is not None and not v.empty}
@@ -1006,6 +1037,9 @@ def main():
     ap.add_argument("--coal-phaseout", default="off", metavar="{off,dates,all-YYYY}",
                     help="retire coal plants: off (default); dates = retirement months of south_america/newave/coal_phaseout.csv "
                     "(blank = no retirement); all-YYYY[-MM] = every coal plant retires then (ASSUMPTION scenario)")
+    ap.add_argument("--high-re", default="off", choices=["off", "on"],
+                    help="higher-renewables case (newave/high_re.py): MMGD Superior to 2035 (EPE) and, after 2035, no new gas and centralised "
+                    "non-hydro renewables lifted to the PNE 2050 100%%-renewable level; combine with --coal-phaseout")
     ap.add_argument("--out", default=None)
     ap.add_argument("--workers", type=int, default=1, help="parallel worker processes for the forward / backward passes")
     ap.add_argument("--forwards", type=int, default=None, help="forward scenarios per iteration (default = --passes)")
@@ -1042,7 +1076,7 @@ def main():
     t0 = time.time()
     args.out = args.out or os.path.join(os.path.dirname(OUT), SCENARIOS[args.scenario].replace(".xlsx", sfx + ".xlsx"))
     p, meta = build(args.scenario, horizon_end=(args.horizon_end + "-01") if args.horizon_end else None,
-                    extend_growth={"auto": None, "on": True, "off": False}[args.extend_growth], coal_phaseout=args.coal_phaseout)
+                    extend_growth={"auto": None, "on": True, "off": False}[args.extend_growth], coal_phaseout=args.coal_phaseout, high_re_mode=args.high_re)
     print(f"Model: {p['months'][0]:%b %Y} to {p['months'][p['n_report'] - 1]:%b %Y} (+{POST_MONTHS} post-study), "
           f"{p['n_ree']} REEs, {p['n_th']} thermal plants, {p['n_flow']} interchange links; CVU {meta['cvu_info']}; "
           f"storage as of {pd.Timestamp(meta['ear_day']).date()}", flush=True)
