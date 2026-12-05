@@ -26,13 +26,18 @@ import pandas as pd
 import xlsx_charts
 import xlsx_notes
 
-DEFAULT_PLANTS = "NT BARCARENA,PORTOCEM I"
+DEFAULT_PLANTS = "NT BARCARENA,PORTOCEM I,CELBA3"
+HH_USD = None                     # --hh-usd: flat Henry Hub for the Alunorte price on the Terminal sheets (None = workbook)
 TOL_MW = 1.0                      # a month "above the minimum" / "any generation" / "full output" is judged within 1 MW
 CARGO_MMBTU = 3.4e6               # ASSUMPTION: one standard ~170,000 m3 LNG cargo = 3.4 TBtu
-# ASSUMPTION: HHV heat rates, MMBtu per MWh sent out. NOT found in the deck (clasgas.dat is empty, term.dat / clast.dat
-# carry CVU only), nor in the opened ANEEL / EPE material; engineering ranges: single-shaft combined cycle about 6.3-7.2,
-# large simple cycle about 8.5-9.6 (HHV). Edit with --heat-rates or on the workbook's 'Plants' sheet ('LNG live').
-DEFAULT_HEAT_RATE = {240: 6.2, 259: 9.0}   # 240: DERIVED from its TTF-indexed CVU fit (fuel_index.EXPLICIT b = 1.82 MWh gas/MWh); 259: ASSUMPTION
+# HHV heat rates, MMBtu per MWh sent out. 240 and 259: DERIVED from the offtake table (NFE LNG contracts, owner, Dec 2026) as
+# contract TBtu / (MW x 8,760 h): PortoCem 100e6 / (1,571.89 x 8,760) = 7.26, Celba II 40e6 / (624 x 8,760) = 7.32 -> 7.3 for both.
+# CELBA3: ASSUMPTION at the same level (its 10 TBtu/yr over 101 MW would be 11.3, more than the 101 MW contracted can burn).
+# Edit with --heat-rates or on the workbook's 'Plants' sheet ('LNG live').
+DEFAULT_HEAT_RATE = {240: 7.3, 259: 7.3, "CELBA3": 7.3}
+HR_LABEL = {240: "DERIVED (offtake table: 40 TBtu / (624 MW x 8,760 h) = 7.32)",
+            259: "DERIVED (offtake table: 100 TBtu / (1,571.89 MW x 8,760 h) = 7.26)",
+            "CELBA3": "ASSUMPTION (Celba II / PortoCem level; 10 TBtu / (101 MW x 8,760 h) would be 11.3)"}
 FALLBACK_HEAT_RATE = 8.0
 EXC_STEPS = list(range(0, 101, 5))
 
@@ -74,8 +79,7 @@ def parse_heat_rates(spec, plants):
     hr = {}
     for pl in plants:
         hr[pl["code"]] = (DEFAULT_HEAT_RATE.get(pl["code"], FALLBACK_HEAT_RATE),
-                          ("DERIVED (CVU fit, fuel_index.py)" if pl["code"] == 240 else "ASSUMPTION")
-                          + ("" if pl["code"] in DEFAULT_HEAT_RATE else " (generic default, set --heat-rates)"))
+                          HR_LABEL.get(pl["code"], "ASSUMPTION (generic default, set --heat-rates)"))
     for tok in [x for x in str(spec or "").split(",") if x.strip()]:
         k, _, v = tok.rpartition("=")
         for pl in plants:
@@ -421,6 +425,205 @@ def cargo_chart_sheet(wb, sheet, ann, keys, title):
 # ---------------------------------------------------------------------------------------------------------------
 # workbook
 # ---------------------------------------------------------------------------------------------------------------
+# ---------------------------------------------------------------------------------------------------------------
+# Barcarena terminal: take-or-pay offtake contracts (owner's table, Dec 2026)
+# ---------------------------------------------------------------------------------------------------------------
+TERMINAL_FROM, TERMINAL_TO = 2027, 2050
+HH_DEFAULT = 5.4                  # ASSUMPTION, used only if henry_hub_daily.xlsx is absent (the owner's slide implies about 5.4)
+# key, deck plant (None = industrial), TBtu per year, first month, last month (inclusive), price formula, start status
+CONTRACTS = [
+    dict(key="Alunorte", plant=None, tbtu=24.0, start="2027-01", end="2050-06", kind="HH", a=1.15, b=6.04,
+         start_status="ASSUMPTION (Jan 2027)", formula="115% Henry Hub + US$6.04/MMBtu"),
+    dict(key="Celba II", plant=240, tbtu=40.0, start="2027-01", end="2050-06", kind="JKM", a=0.90, b=0.0,
+         start_status="ASSUMPTION (Jan 2027; plant already operating)", formula="90% JKM"),
+    dict(key="PortoCem", plant=259, tbtu=100.0, start="2027-01", end="2041-07", kind="JKM", a=1.15, b=0.0,
+         start_status="ASSUMPTION (Jan 2027)", formula="115% JKM"),
+    dict(key="Celba III", plant="CELBA3", tbtu=10.0, start="2029-08", end="2044-07", kind="JKM", a=1.05, b=0.0,
+         start_status="SOURCED (Aug 2029)", formula="105% JKM"),
+]
+NFE_COST_SHARE = 0.90             # NFE's LNG cost = 90% JKM (DERIVED: the table's Celba II spread is 0)
+
+
+def _hh_series(months):
+    """Henry Hub US$/MMBtu by month -> (Series, label). Workbook actual months, then the last front-month close held flat."""
+    if HH_USD is not None:
+        return pd.Series(float(HH_USD), index=months), "ASSUMPTION: --hh-usd flat %.2f US$/MMBtu" % HH_USD
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                        "output", "Data and Chart Outputs", "henry_hub_daily.xlsx")
+    try:
+        d = pd.read_excel(path, sheet_name="Data", index_col=0)
+        d.index = pd.to_datetime(d.index)
+        spot = d["Henry_Hub_USD_per_MMBtu"].dropna()
+        fut = d["Henry_Hub_front_month_USD_per_MMBtu"].dropna()
+        sm = spot.groupby(spot.index.to_period("M")).mean()
+        last_c = float(fut.iloc[-1])
+        last_d = fut.index[-1].date()
+        cm = spot.index.max().to_period("M") - 1
+        vals = []
+        for m in months:
+            k = m.to_period("M")
+            vals.append(float(sm[k]) if (k <= cm and k in sm.index) else last_c)
+        return pd.Series(vals, index=months), ("henry_hub_daily.xlsx: EIA spot monthly mean for complete past months (SOURCED), after that the last "
+                                               "front-month close %.2f (%s) held flat (ASSUMPTION; no Henry Hub forward in the repo)" % (last_c, last_d))
+    except Exception as e:   # noqa: BLE001
+        return pd.Series(HH_DEFAULT, index=months), "ASSUMPTION: flat %.1f US$/MMBtu (henry_hub_daily.xlsx unreadable: %s)" % (HH_DEFAULT, type(e).__name__)
+
+
+def terminal_tables(R, plants, hr):
+    """Contract volume, burn, unburned volume and NFE margin by offtaker, monthly and annual, 2027-2050."""
+    import fuel_index
+    months, hours = R["months"], R["hours"]
+    sel = (months.year >= TERMINAL_FROM) & (months.year <= TERMINAL_TO)
+    if not sel.any():
+        return None
+    mm = months[sel]
+    jkm = fuel_index.STATE.get("jkm")
+    if jkm is None:
+        try:
+            jkm = fuel_index.JKMSeries(fuel_index.JKM_XLSX, fuel_index.JKM_CSV, None, None, "", False)
+        except Exception as e:   # noqa: BLE001
+            print("  Terminal sheets skipped: no JKM series (%s)" % e, flush=True)
+            return None
+    lag = fuel_index.JKM_LAG
+    jk = [jkm.price(m.to_period("M") - lag) for m in mm]
+    jkm_v = np.array([x[0] for x in jk])
+    hh, hh_label = _hh_series(mm)
+    nfe_cost = NFE_COST_SHARE * jkm_v
+    codes = {pl["code"] for pl in plants}
+    S = next(iter(R["lng_mmbtu"].values())).shape[0]
+    mon = pd.DataFrame(index=mm)
+    mon.index.name = "month"
+    mon["JKM US$/MMBtu (index month = month less lag)"] = jkm_v
+    mon["Henry Hub US$/MMBtu"] = hh.values
+    mon["NFE LNG cost US$/MMBtu (0.90 x JKM)"] = nfe_cost
+    store, total_margin = {}, np.zeros(len(mm))
+    for c in CONTRACTS:
+        k = c["key"]
+        a, b = pd.Period(c["start"], "M"), pd.Period(c["end"], "M")
+        act = np.array([a <= m.to_period("M") <= b for m in mm])
+        vol = np.where(act, c["tbtu"] / 12.0, 0.0)                          # flat monthly profile (ASSUMPTION)
+        price = c["a"] * (jkm_v if c["kind"] == "JKM" else hh.values) + c["b"]
+        margin = vol * (price - nfe_cost)                                    # TBtu x US$/MMBtu = US$ million
+        total_margin += margin
+        mon[f"{k} contract TBtu"] = vol
+        burn = None
+        if c["plant"] in codes:
+            burn = R["lng_mmbtu"][c["plant"]][:, sel] / 1e6                  # (S, n) TBtu
+            for lab, q in (("mean", None), ("P10", 10), ("P90", 90)):
+                mon[f"{k} burn TBtu {lab}"] = burn.mean(axis=0) if q is None else np.percentile(burn, q, axis=0)
+            un = np.where(act[None, :], vol[None, :] - burn, np.nan)
+            for lab, q in (("mean", None), ("P10", 10), ("P90", 90)):
+                mon[f"{k} unburned TBtu {lab}"] = np.nanmean(un, axis=0) if q is None else np.nanpercentile(un, q, axis=0) if act.any() else np.nan
+        mon[f"{k} contract price US$/MMBtu"] = np.where(act, price, np.nan)
+        mon[f"{k} NFE margin US$m"] = margin
+        store[k] = dict(vol=vol, burn=burn, act=act, margin=margin)
+    mon["Total NFE margin US$m"] = total_margin
+    # annual
+    yrs = sorted(set(mm.year))
+    ann = pd.DataFrame(index=pd.Index(yrs, name="year"))
+    for c in CONTRACTS:
+        k, st = c["key"], store[c["key"]]
+        ann[f"{k} contract TBtu"] = [st["vol"][mm.year == y].sum() for y in yrs]
+        if st["burn"] is not None:
+            by = np.stack([st["burn"][:, mm.year == y].sum(axis=1) for y in yrs], axis=1)
+            uy = np.stack([np.where(st["act"][mm.year == y][None, :], st["vol"][mm.year == y][None, :] - st["burn"][:, mm.year == y],
+                                    0.0).sum(axis=1) for y in yrs], axis=1)
+            for lab, q in (("mean", None), ("P10", 10), ("P90", 90)):
+                ann[f"{k} burn TBtu {lab}"] = by.mean(axis=0) if q is None else np.percentile(by, q, axis=0)
+            for lab, q in (("mean", None), ("P10", 10), ("P90", 90)):
+                ann[f"{k} unburned TBtu {lab}"] = uy.mean(axis=0) if q is None else np.percentile(uy, q, axis=0)
+        ann[f"{k} NFE margin US$m"] = [st["margin"][mm.year == y].sum() for y in yrs]
+    ann["Total NFE margin US$m"] = [total_margin[mm.year == y].sum() for y in yrs]
+    ann.insert(0, "JKM US$/MMBtu (mean)", [jkm_v[mm.year == y].mean() for y in yrs])
+    ann.insert(1, "Henry Hub US$/MMBtu (mean)", [hh.values[mm.year == y].mean() for y in yrs])
+    inp = pd.DataFrame([{
+        "offtaker": c["key"], "deck plant": ("industrial (no plant)" if c["plant"] is None else str(c["plant"])),
+        "contract TBtu per year": c["tbtu"], "first month": c["start"], "start status": c["start_status"], "last month (inclusive)": c["end"],
+        "price formula": c["formula"], "take-or-pay": "yes (owner's table)",
+        "heat rate MMBtu/MWh": (hr[c["plant"]][0] if c["plant"] in hr else None),
+        "heat rate status": (hr[c["plant"]][1] if c["plant"] in hr else "n/a"),
+        "implied utilisation at contract volume = TBtu / (MW x heat rate x 8,760 h)": None} for c in CONTRACTS]).set_index("offtaker")
+    inp.loc["(index)"] = [None] * inp.shape[1]
+    inp = inp.drop("(index)")
+    extra = pd.DataFrame({"item": ["NFE LNG cost", "Henry Hub", "JKM", "JKM index month", "monthly volume profile", "end months",
+                                   "margin definition", "unburned definition"],
+                          "value / basis": ["0.90 x JKM US$/MMBtu: DERIVED (the table gives Celba II at 90% JKM with spread 0)",
+                                            hh_label, "; ".join(jkm.src) + "; long-run: " + jkm.lr_label,
+                                            "JKM of month m - %d (ASSUMPTION, same lag as the CVU)" % lag,
+                                            "annual TBtu / 12 per month (ASSUMPTION; no seasonal profile in the table)",
+                                            "contract active from its first month to its last month inclusive (ASSUMPTION on reading 'until')",
+                                            "contract volume x (contract price - NFE LNG cost), US$ million; take-or-pay so paid on the full volume, "
+                                            "regardless of burn; deterministic (no scenario spread)",
+                                            "contract TBtu - burn TBtu in the months the contract is active; negative = burn above the contract "
+                                            "volume (bought elsewhere); unburned LNG is resold or kept (no resale margin modelled)"]})
+    return dict(monthly=mon.round(4), annual=ann.round(4), inputs=inp, extra=extra, hh_label=hh_label, jkm=jkm)
+
+
+def _terminal_charts(wb, T, label):
+    from openpyxl.chart import BarChart, LineChart, Reference
+    from openpyxl.chart.shapes import GraphicalProperties
+    from openpyxl.drawing.line import LineProperties
+    ann = T["annual"]
+    idx = pd.DatetimeIndex([pd.Timestamp(int(y), 1, 1) for y in ann.index])
+    keys = [c["key"] for c in CONTRACTS]
+    # 1. volume vs burn by offtaker
+    sheet = "Chart Terminal volume"
+    if sheet in wb.sheetnames:
+        del wb[sheet]
+    ws = wb.create_sheet(sheet)
+    t = pd.DataFrame(index=idx)
+    for k in keys:
+        t[f"{k} contract TBtu"] = ann[f"{k} contract TBtu"].values
+    burn_keys = [k for k in keys if f"{k} burn TBtu mean" in ann.columns]
+    for k in burn_keys:
+        t[f"{k} burn TBtu (mean)"] = ann[f"{k} burn TBtu mean"].values
+    xlsx_charts.write_table(ws, t, "%Y")
+    n = len(t) + 1
+    cats = Reference(ws, min_col=1, min_row=2, max_row=n)
+    bar = BarChart()
+    bar.type, bar.grouping, bar.overlap, bar.gapWidth = "col", "stacked", 100, 40
+    bar.add_data(Reference(ws, min_col=2, max_col=1 + len(keys), min_row=1, max_row=n), titles_from_data=True)
+    bar.set_categories(cats)
+    pal = ["8C8C8C", xlsx_charts.fuel_colour("Gas", 0), xlsx_charts._lighten(xlsx_charts.fuel_colour("Gas", 0), 0.45), "C9A66B"]
+    for s_, c_ in zip(bar.series, pal):
+        s_.graphicalProperties = GraphicalProperties(solidFill=c_, ln=LineProperties(noFill=True))
+    ln = LineChart()
+    ln.add_data(Reference(ws, min_col=2 + len(keys), max_col=1 + t.shape[1], min_row=1, max_row=n), titles_from_data=True)
+    ln.set_categories(cats)
+    for s_, (c_, d_) in zip(ln.series, (("252525", None), ("6B6B6B", "dash"), ("A83232", "sysDot"))):
+        _style_line(s_, c_, 22225, d_)
+    bar += ln
+    _finish(bar, f"Barcarena terminal: take-or-pay contract volume (bars) vs simulated gas burn (lines), TBtu per year - {label}",
+            "TBtu per year", "yyyy", len(t))
+    ws.add_chart(bar, f"{chr(ord('A') + min(t.shape[1] + 2, 20))}2")
+    # 2. margin by offtaker
+    sheet = "Chart Terminal margin"
+    if sheet in wb.sheetnames:
+        del wb[sheet]
+    ws = wb.create_sheet(sheet)
+    m = pd.DataFrame(index=idx)
+    for k in keys:
+        m[f"{k} NFE margin US$m"] = ann[f"{k} NFE margin US$m"].values
+    m["Total"] = ann["Total NFE margin US$m"].values
+    xlsx_charts.write_table(ws, m, "%Y")
+    n = len(m) + 1
+    cats = Reference(ws, min_col=1, min_row=2, max_row=n)
+    bar = BarChart()
+    bar.type, bar.grouping, bar.overlap, bar.gapWidth = "col", "stacked", 100, 40
+    bar.add_data(Reference(ws, min_col=2, max_col=1 + len(keys), min_row=1, max_row=n), titles_from_data=True)
+    bar.set_categories(cats)
+    for s_, c_ in zip(bar.series, pal):
+        s_.graphicalProperties = GraphicalProperties(solidFill=c_, ln=LineProperties(noFill=True))
+    ln = LineChart()
+    ln.add_data(Reference(ws, min_col=2 + len(keys), max_col=2 + len(keys), min_row=1, max_row=n), titles_from_data=True)
+    ln.set_categories(cats)
+    _style_line(ln.series[0], "252525", 22225)
+    bar += ln
+    _finish(bar, f"Barcarena terminal: NFE margin by offtaker = volume x (contract price - 0.90 x JKM), US$ million per year - {label}",
+            "US$ million per year", "yyyy", len(m))
+    ws.add_chart(bar, f"{chr(ord('A') + min(m.shape[1] + 2, 20))}2")
+
+
 def _tag(name):
     return re.sub(r"[^A-Za-z0-9 ]", "", name).strip().title()[:12]
 
@@ -459,7 +662,7 @@ def write_workbook(out_path, p, meta, sim, plants, hr, cargo, label, run_s=None,
           ("Nameplate MW", "deck expt.dat POTEF (last entry)", "SOURCED"),
           ("Availability MW and must-run minimum MW by month", "deck term.dat + dated expt.dat (POTEF, FCMAX, TEIFT, IPTER, GTMIN) + manutt.dat, as built by the model", "SOURCED"),
           ("CVU R$/MWh", "ONS PMO CVU list where published (clast.dat of the deck otherwise); constant in the LP over the horizon", "SOURCED"),
-          ("Heat rate MMBtu/MWh", "no figure in the deck (clasgas.dat empty), ANEEL or EPE files opened; engineering range, see 'Plants'", "ASSUMPTION"),
+          ("Heat rate MMBtu/MWh", "240 and 259: contract TBtu / (MW x 8,760 h) from the owner's offtake table; CELBA3: ASSUMPTION (see 'Plants'); none in the deck (clasgas.dat empty)", "DERIVED / ASSUMPTION"),
           ("LNG cargo size", f"{cargo:,.0f} MMBtu", "ASSUMPTION"),
           ("Generation, CMO, probabilities, capacity factor", "simulation of the trained SDDP policy", "DERIVED"),
           ("Gas burn MMBtu / cargoes", "generation MWh x heat rate; MMBtu / cargo size", "DERIVED (from the ASSUMPTIONs above)")]
@@ -476,6 +679,18 @@ def write_workbook(out_path, p, meta, sim, plants, hr, cargo, label, run_s=None,
         charts.append(("mon", pl, tg, r))
     sheets["LNG monthly"] = R["lng_tables"]["monthly"]
     sheets["LNG annual"] = R["lng_tables"]["annual"]
+    # --- Barcarena terminal take-or-pay (owner's offtake table)
+    T = terminal_tables(R, plants, hr)
+    if T is not None:
+        sheets["Terminal annual"] = T["annual"]
+        sheets["Terminal monthly"] = T["monthly"]
+        sheets["Terminal inputs"] = T["inputs"]
+        sheets["Terminal basis"] = T["extra"].set_index("item")
+        st.append(("Terminal contracts (volume, price formula, end dates)", "owner's NFE offtake table (take-or-pay): Alunorte 24 TBtu/yr to Jun 2050; Celba II 40 to Jun 2050; PortoCem 100 to Jul 2041; Celba III 10 from Aug 2029 to Jul 2044", "SOURCED"))
+        st.append(("Terminal start months (Alunorte, PortoCem, Celba II)", "Jan 2027", "ASSUMPTION"))
+        st.append(("NFE LNG cost", "0.90 x JKM (Celba II price, spread 0)", "DERIVED"))
+        st.append(("Henry Hub for Alunorte", T["hh_label"], "SOURCED / ASSUMPTION"))
+        sheets["Input status"] = pd.DataFrame(st, columns=["input", "source / basis", "status"]).set_index("input")
     # --- LNG live (formulas on the per-plant annual GWh percentiles, heat rates and cargo size)
     live = []
     for pl in plants:
@@ -529,10 +744,18 @@ def write_workbook(out_path, p, meta, sim, plants, hr, cargo, label, run_s=None,
         "from the GWh percentiles with Excel formulas that read the heat rates on 'Plants' and the cargo size on 'LNG inputs': edit those cells to see other values (the 'Both plants' columns on "
         "'LNG monthly'/'LNG annual' and the charts use the values at run time; change them with --heat-rates and --cargo-mmbtu).",
         "",
+        "TERMINAL TAKE-OR-PAY (sheets 'Terminal annual', 'Terminal monthly', 'Terminal inputs', 'Terminal basis', charts)",
+        "NFE's offtake contracts for the Barcarena terminal (owner's table, take-or-pay): Alunorte 24 TBtu/yr to Jun 2050 at 115% Henry Hub + US$6.04; Celba II 40 TBtu/yr to Jun 2050 at 90% JKM; "
+        "PortoCem 100 TBtu/yr to Jul 2041 at 115% JKM; Celba III 10 TBtu/yr from Aug 2029 to Jul 2044 at 105% JKM. Burn = simulated MWh x heat rate (mean, P10, P90 across scenarios); "
+        "unburned = contract - burn while the contract is active; NFE margin = contract volume x (contract price - 0.90 x JKM) in US$ million (take-or-pay: paid on the full volume, so the margin does "
+        "not depend on dispatch). Dispatch itself stays economic (CVU against CMO): the contracts are not modelled as must-run, the unburned LNG is resold or kept (no resale margin). "
+        "Start months for Alunorte, PortoCem and Celba II are an ASSUMPTION (Jan 2027). Details and labels on 'Terminal basis'.",
+        "",
         "INPUT STATUS",
         "See the 'Input status' sheet (SOURCED / DERIVED / ASSUMPTION for every input).",
     ]
-    titles = {"WHAT THIS IS", "UNITS", "PROBABILITIES", "MUST-RUN IN THE MODEL", "DISPATCH-DURATION SHEETS", "LNG VIEW", "INPUT STATUS"}
+    titles = {"WHAT THIS IS", "UNITS", "PROBABILITIES", "MUST-RUN IN THE MODEL", "DISPATCH-DURATION SHEETS", "LNG VIEW", "INPUT STATUS",
+              notes[[i for i, l in enumerate(notes) if l.startswith("TERMINAL TAKE-OR-PAY")][0]]}
     sheets["LNG live"] = live.set_index("plant")
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
     xlsx_notes.write_workbook(out_path, sheets, notes, titles)
@@ -591,6 +814,8 @@ def write_workbook(out_path, p, meta, sim, plants, hr, cargo, label, run_s=None,
                     f"{top}: LNG cargoes per month across scenarios (P10-P90 band, P50, mean) - {label}", "cargoes per month", gas)
     cargo_chart_sheet(wb, "Chart LNG cargoes", lt["annual"], lt["keys"],
                       f"LNG cargoes per year for {top.lower()} (mean by plant, bars; P10 / P50 / P90 of the total, lines) - {label}")
+    if T is not None:
+        _terminal_charts(wb, T, label)
     xlsx_charts.save_atomic(wb, out_path)
     return R
 
