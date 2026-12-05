@@ -36,6 +36,10 @@ on:
         description: 'Long-run TTF cases in US$/MMBtu as a JSON list of strings (["8","12"]); [""] = default curve. Each case is its own job and its workbooks get the suffix _ttf<value>'
         required: false
         default: '[""]'
+      cases:
+        description: 'System cases as a JSON list (["base","coal2040","highre"]): base = deck/PDE coal; coal2040 = --coal-phaseout dates; highre = --high-re on --coal-phaseout dates. Non-base cases add _<case> to the workbook names'
+        required: false
+        default: '["base"]'
       extra_args:
         description: "Extra model arguments (e.g. --forwards 12 --sel 1)"
         required: false
@@ -53,6 +57,7 @@ jobs:
       matrix:
         scenario: ${{ fromJSON(github.event.inputs.scenarios || '["committed","pde"]') }}
         ttf: ${{ fromJSON(github.event.inputs.ttf_lt_usd || '[""]') }}
+        case: ${{ fromJSON(github.event.inputs.cases || '["base"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,6 +71,20 @@ jobs:
           python3 americas/TTF_FORWARD_CURVE.py --probe || true
           timeout 1200 python3 americas/TTF_FORWARD_CURVE.py ${{ hashFiles('output/Data and Chart Outputs/ttf_forward_curve.xlsx') == '' && '--start 2021-01-01' || '' }} || true
           timeout 600 python3 americas/FX_EUR_BRL_USD.py || true
+      - name: Case arguments
+        id: case
+        run: |
+          case "${{ matrix.case }}" in
+            base) A="" ;;
+            coal2040) A="--coal-phaseout dates" ;;
+            highre) A="--high-re on --coal-phaseout dates" ;;
+            *) echo "unknown case ${{ matrix.case }}"; exit 1 ;;
+          esac
+          T=""; [ -n "${{ matrix.ttf }}" ] && T="ttf${{ matrix.ttf }}"
+          [ "${{ matrix.case }}" != base ] && T="${T:+${T}_}${{ matrix.case }}"
+          echo "args=$A" >> "$GITHUB_OUTPUT"
+          echo "tag=$T" >> "$GITHUB_OUTPUT"
+          echo "sfx=${T:+_$T}" >> "$GITHUB_OUTPUT"
       - name: Run
         env:
           PYTHONUNBUFFERED: "1"
@@ -76,17 +95,19 @@ jobs:
             --sims "${{ github.event.inputs.sims || '200' }}" \
             --plants "${{ github.event.inputs.plants || 'NT BARCARENA,PORTOCEM I' }}" \
             ${{ github.event.inputs.horizon_end && format('--horizon-end {0}', github.event.inputs.horizon_end) || '' }} \
-            ${{ matrix.ttf != '' && format('--ttf-lt-usd {0} --tag ttf{0}', matrix.ttf) || '' }} \
+            ${{ matrix.ttf != '' && format('--ttf-lt-usd {0}', matrix.ttf) || '' }} \
+            ${{ steps.case.outputs.tag != '' && format('--tag {0}', steps.case.outputs.tag) || '' }} \
+            ${{ steps.case.outputs.args }} \
             ${{ github.event.inputs.extra_args }}
       - name: Copy scripts
         if: always()
         run: |
           mkdir -p "output/Python Scripts"
-          cp south_america/BRAZIL_NEWAVE_MODEL.py south_america/newave/newave_inputs.py south_america/newave/sddp.py south_america/newave/ree_energy.py south_america/newave/deck_dates.py south_america/newave/plant_dispatch.py south_america/newave/fuel_index.py americas/TTF_FORWARD_CURVE.py americas/FX_EUR_BRL_USD.py xlsx_charts.py xlsx_notes.py "output/Python Scripts/" || true
+          cp south_america/BRAZIL_NEWAVE_MODEL.py south_america/newave/newave_inputs.py south_america/newave/sddp.py south_america/newave/ree_energy.py south_america/newave/deck_dates.py south_america/newave/plant_dispatch.py south_america/newave/fuel_index.py south_america/newave/fuel_groups.py south_america/newave/long_horizon.py americas/TTF_FORWARD_CURVE.py americas/FX_EUR_BRL_USD.py xlsx_charts.py xlsx_notes.py "output/Python Scripts/" || true
       - name: Commit
         if: always()
         run: |
-          SFX="${{ matrix.ttf != '' && format('_ttf{0}', matrix.ttf) || '' }}"
+          SFX="${{ steps.case.outputs.sfx }}"
           if [ "${{ matrix.scenario }}" = pde ]; then F="output/Data and Chart Outputs/brazil_newave_model_pde2035$SFX.xlsx"; PF="output/Data and Chart Outputs/brazil_newave_plant_dispatch_pde2035$SFX.xlsx"; else F="output/Data and Chart Outputs/brazil_newave_model$SFX.xlsx"; PF="output/Data and Chart Outputs/brazil_newave_plant_dispatch$SFX.xlsx"; fi
           [ -f "$F" ] || { echo "No workbook (run failed before writing it)."; exit 0; }
           git config user.name "github-actions[bot]"
@@ -94,7 +115,7 @@ jobs:
           git add -f "$F" "output/Python Scripts" || true
           [ -f "$PF" ] && git add -f "$PF" || true
           for X in "output/Data and Chart Outputs/ttf_forward_curve.xlsx" "output/Data and Chart Outputs/fx_eur_brl_usd_daily.xlsx"; do [ -f "$X" ] && git add -f "$X" || true; done
-          git diff --cached --quiet || git commit -m "Brazil NEWAVE-style model (${{ matrix.scenario }}): ${SFX}): automated update"
+          git diff --cached --quiet || git commit -m "Brazil NEWAVE-style model (${{ matrix.scenario }}${SFX}): automated update"
           for i in 1 2 3 4 5; do
             { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
             sleep $((i * 5))
