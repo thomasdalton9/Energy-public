@@ -16,3 +16,4 @@ cover_ratio,N,,
 margin_scale,all,,
 gas_cvu,all,,
 rd_cvu,all,,
+high_re_battery_per_gas_mw,all,,MW of 4 h batteries per MW of generic gas the base mix would add (--high-re on only; default 1.0 ASSUMPTION)
