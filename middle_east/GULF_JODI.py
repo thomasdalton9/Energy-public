@@ -252,6 +252,47 @@ def oil_wide(long):
     return pd.concat([w, pd.DataFrame(tot)], axis=1)
 
 
+OIL_STORE_KEY = ["REF_AREA", "TIME_PERIOD", "ENERGY_PRODUCT", "FLOW_BREAKDOWN", "UNIT_MEASURE"]
+
+
+def merge_oil_store(stored, new):
+    """Append new JODI oil rows to the stored csv rows, never dropping a stored row.
+
+    New keys are appended (first_seen = today); a key already stored takes the new value only when its month is
+    inside the revision window (last REVISION_MONTHS months of the new file), otherwise the stored value stays;
+    last_updated records when a value last changed. Rows JODI no longer publishes are kept as stored."""
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    new = new.fillna("").astype(str).copy()
+    new = new.drop_duplicates(OIL_STORE_KEY, keep="last")
+    if stored is None or not len(stored):
+        new["first_seen"] = today
+        new["last_updated"] = today
+        return new
+    stored = stored.fillna("").astype(str).copy()
+    for c in ("first_seen", "last_updated"):
+        if c not in stored:
+            stored[c] = "before " + today
+    stored = stored.drop_duplicates(OIL_STORE_KEY, keep="last").set_index(OIL_STORE_KEY)
+    new = new.set_index(OIL_STORE_KEY)
+    periods = pd.to_datetime(new.index.get_level_values("TIME_PERIOD"), format="%Y-%m", errors="coerce")
+    cutoff = periods.max() - pd.DateOffset(months=EG.REVISION_MONTHS - 1)
+    in_window = pd.Series(periods >= cutoff, index=new.index)
+    common = new.index.intersection(stored.index)
+    upd = [k for k in common if in_window[k] and new.at[k, "OBS_VALUE"] != stored.at[k, "OBS_VALUE"]]
+    for c in new.columns:
+        if c not in stored:
+            stored[c] = ""
+    if upd:
+        stored.loc[upd, new.columns] = new.loc[upd, new.columns].values
+        stored.loc[upd, "last_updated"] = today
+    add = new.loc[new.index.difference(stored.index)].copy()
+    add["first_seen"] = today
+    add["last_updated"] = today
+    log(f"JODI oil store: {len(stored)} stored, {len(add)} appended, {len(upd)} revised in window")
+    out = pd.concat([stored, add]).reset_index()
+    return out.sort_values(OIL_STORE_KEY).reset_index(drop=True)
+
+
 # ------------------------------------------------------------------ io
 
 def now():
@@ -320,9 +361,11 @@ def main():
             got, r = fetch_oil(rel_prev, force=a.full or oil_stored is None)
             rels += r
             if got is not None and len(got):
-                oil_long = got.drop(columns=["date"])
+                oil_long = merge_oil_store(oil_stored, got.drop(columns=["date"]))
                 os.makedirs(os.path.dirname(OIL_STORE), exist_ok=True)
-                oil_long.to_csv(OIL_STORE, index=False, compression="gzip")
+                tmp = OIL_STORE + ".tmp"
+                oil_long.to_csv(tmp, index=False, compression="gzip")
+                os.replace(tmp, OIL_STORE)
         except Exception as e:  # noqa: BLE001
             log(f"JODI oil failed: {type(e).__name__}: {e}; stored oil kept")
             notes_run.append(f"oil fetch failed this run: {type(e).__name__}")
