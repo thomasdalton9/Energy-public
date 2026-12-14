@@ -53,6 +53,8 @@ def series_chart(spec, path):
     df = xlsx_charts.prepare(df, spec.get("line_cols", ()) if spec["kind"] != "line" else ())[0]   # fold only the bars, not the lines
     if df.empty:
         return False
+    if spec.get("show_gaps"):   # opt-in: unreported months stay blank so the line breaks (dropna above removed them)
+        df = df.reindex(pd.date_range(df.index.min(), df.index.max(), freq="MS"))
     fig, ax = plt.subplots(figsize=(10, 5))
     annual = spec.get("date_format") == "%Y"
     x = df.index

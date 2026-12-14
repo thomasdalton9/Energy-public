@@ -4029,6 +4029,15 @@ REGISTRY.update({
 
 
 # ---- Gulf gas and oil, JODI fallback (middle_east/GULF_JODI.py) ----
+def _gaps(s):
+    """Months a country did not report stay as blank rows, so lines break there instead of bridging the gap."""
+    d = s["df"]
+    s["df"] = d.reindex(pd.date_range(d.index.min(), d.index.max(), freq="MS"))
+    s["df"].index.name = d.index.name
+    s["show_gaps"] = True
+    return s
+
+
 def gulf_jodi(p):
     """Per-country gas (Bcf/d) and oil (kb/d) lines plus Gulf totals; every series is JODI (fallback), as reported."""
     out = []
@@ -4055,7 +4064,7 @@ def gulf_jodi(p):
             d = d[[c for c in d.columns if d[c].abs().sum() > 0]]
             d.columns = [c.replace(n + " | ", "").replace(" (Bcf/d)", "") for c in d.columns]
             if len(d) and len(d.columns):
-                out.append(spec(f"{n} gas"[:31], d, f"{n} gas balance (JODI fallback)", "Bcf/d (monthly average)", "line"))
+                out.append(_gaps(spec(f"{n} gas"[:31], d, f"{n} gas balance (JODI fallback)", "Bcf/d (monthly average)", "line")))
         oc = [c for c in o.columns if c.startswith(n + " |") and c.endswith("(KBD)") and any(
             k in c for k in ("Crude production", "Crude exports", "Crude refinery intake", "Crude direct use", "Fuel oil demand"))]
         if oc:
@@ -4063,7 +4072,7 @@ def gulf_jodi(p):
             d = d[[c for c in d.columns if d[c].abs().sum() > 0]]
             d.columns = [c.replace(n + " | ", "").replace(" (KBD)", "") for c in d.columns]
             if len(d) and len(d.columns):
-                out.append(spec(f"{n} oil"[:31], d, f"{n} crude and fuel oil (JODI fallback)", "thousand b/d", "line"))
+                out.append(_gaps(spec(f"{n} oil"[:31], d, f"{n} crude and fuel oil (JODI fallback)", "thousand b/d", "line")))
     return out
 
 
