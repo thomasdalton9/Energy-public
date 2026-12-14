@@ -1,0 +1,1 @@
+{"BASEPRICE_petrol":"{value:142.94,value2:122.26,value3:0,value4:0}","DATA_petrol":"2026-12-06"}

@@ -1,0 +1,1 @@
+{"BASEPRICE_diesel":"8501","BASEPRICE_petrol":"8854","DATA_diesel":"2026-12-11","DATA_petrol":"2026-12-11"}
