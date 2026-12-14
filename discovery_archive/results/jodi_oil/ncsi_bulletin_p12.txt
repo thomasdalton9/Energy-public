@@ -1,0 +1,52 @@
+12
+2026
+طفنلا تارداص يلامجإ يف عافترا The Increase in the total
+يف طفنلا رعس طسوتم يف عافترإ The Increase in average oil price
+م2026 ربوتكأ رهش ةياهن ىتح 2.4% amount of oil exported at end رهشلاب ةنراقم م2026 ربوتكأ رهش 15.0% Oct 2026 compared to the
+ماعلا نم ةلثامملا ةرتفلاب ةنراقم of Oct 2026 compared to the
+قباسلا previous month
+.قباسلا same period in 2025
+9
+9- Oil & Gas Sector
+ربوتكأ ةياهن - ةلمجلا
+ريغتلا ةبسن ⁽²⁾2026 ⁽²⁾2026 ⁽²⁾2026
+Total (End - Oct)
+Changes %
+Item ⁽¹⁾2025 نايبلا
+ربوتكأ - رياني ربوتكأ ربمتبس سطسغُأ
+⁽²⁾2026 ⁽¹⁾2025
+Jan - Oct Oct Sep Aug
+(26/25)
+(000) BBL (000) ليمرب
+Oil Production 12.5 341,021.6 303,240.4 35,878.0 35,123.2 36,217.1 365,754.4 طفنلا جاتنإ
+Daily Average Production 12.5 1,121.8 997.5 1,157.4 1,170.8 1,168.3 1,002.0 يمويلا جاتنلإا طسوتم
+Average Price (US$/BBL) 15.8 83.1 71.7 87.8 76.4 79.1 71.0 )ليمرب/رلاود(رعسلا طسوتم
+Total Exports 2.4 262,661.1 256,557.8 26,824.1 26,797.9 27,104.2 307,960.9 تارداصلا يلامجا
+ربوتكأ ةياهن - ةلمجلا
+ريغتلا ةبسن ⁽²⁾2026 ⁽²⁾2026 ⁽²⁾2026
+Total (End - Oct)
+Changes %
+Item ⁽¹⁾2025 نايبلا
+ربوتكأ - رياني ربوتكأ ربمتبس سطسغُأ
+⁽²⁾2026 ⁽¹⁾2025
+Jan - Oct Oct Sep Aug
+(26/25)
+MNCM بعكم رتم نويلم
+Natural Gas يعيبطلا زاغلا
+Imports+Local Production 5.8 50,275.8 47,502.6 4,967.1 4,828.4 5,500.9 57,055.6 داريتسلاا + يلحملا جاـــتنلإا
+-Associated 9.3 11,583.9 10,599.5 1,203.4 1,219.8 1,282.7 12,851.0 بحاصم
+-Non Associated + Import 4.8 38,692.0 36,903.1 3,763.7 3,608.6 4,218.2 44,204.6 داريتسلاا + بحاصم ريغ
+Uses :- 5.8 50,275.8 47,502.6 4,967.1 4,828.4 5,500.9 57,055.6 - : تامادختسلاا
+1 -Power generations⁽³⁾ 13.5 14,891.2 13,125.5 1,532.6 1,612.9 1,738.5 15,494.3 ⁽³⁾ةقاطلا ديلوت تاطحم -1
+2 -Industries Area ⁽⁴⁾ -32.9 157.3 234.5 16.1 15.2 15.1 281.2 ⁽⁴⁾ ةيعانصلا قطانملا - 2
+3 -Industries Projects 4.1 24,191.9 23,235.2 2,312.2 2,009.3 2,535.5 28,107.7 ةيعانصلا عيراشملا - 3
+4 -Oil Fields⁽⁵⁾ 1.2 11,035.4 10,907.4 1,106.2 1,191.0 1,211.8 13,172.3 ⁽⁵⁾ طفنلا لوقح - 4
+(1) Preliminary يئدبم )1(
+(2) Primary يلوأ )2(
+(3) Includes Gas Consumption at power generation plants in the Sultanate, plants عافدلا ةرازول ةعباتلا تاطحملاو ةنطلسلا يف ةقاطلا ديلوت تاطحم يف زاغلا كلاهتسا لمشي )3(
+belonging to the Ministry of Defense, S.Q.U. plant and gas consumption plants طفنلا تاكرشل ةعباتلا تاطحملا يف زاغلا كلاهتسا ىلإ ةفاضلإاب ،سوباق ناطلسلا ةعماج ةطحمو
+belonging to oil and gas companies. .زاغلاو
+(4) Includes Industrial areas and consumption by Oman LNG. . لاسملا يعيبطلا زاغلل ةينامعلا ةكرشلا كلاهتساو ةيعانصلا قطانملا لمشي )4(
+(5) Includes Loss,meters discrepancies,deflation factor .صلقتلا لماعمو تادادعلا تاقورفو دقافلا لمشي )5(
+Note: Non-Associated Gas includes imports داريتسلاا لمشي بحاصم ريغ زاغلا :ةظحلام
+Source : Ministry of Energy and Minerals نداعملاو ةقاطلا ةرازو : ردصملا

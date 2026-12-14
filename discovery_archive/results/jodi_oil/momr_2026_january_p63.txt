@@ -1,0 +1,34 @@
+World Oil Supply
+DoC crude oil production
+Total DoC crude oil production averaged 42.83 mb/d in December 2025, which is 238 tb/d lower, m-o-m.
+Table 5 - 7: DoC crude oil production based on secondary sources, tb/d
+Secondary Change
+sources 2024 2025 2Q25 3Q25 4Q25 Oct 25 Nov 25 Dec 25 Dec/Nov
+Algeria 905 934 920 941 963 955 964 970 6
+Congo 253 259 257 262 259 264 253 261 8
+Equatorial Guinea 57 54 55 51 50 47 45 58 13
+Gabon 222 227 232 226 222 225 215 227 12
+IR Iran 3,257 3,261 3,296 3,239 3,193 3,204 3,188 3,187 -1
+Iraq 4,163 4,011 3,957 3,995 4,094 4,098 4,064 4,119 55
+Kuwait 2,429 2,475 2,431 2,488 2,564 2,552 2,565 2,576 11
+Libya 1,092 1,296 1,290 1,310 1,294 1,282 1,291 1,311 21
+Nigeria 1,426 1,516 1,529 1,524 1,496 1,496 1,491 1,500 10
+Saudi Arabia 8,978 9,472 9,179 9,705 10,043 10,000 10,051 10,078 27
+UAE 2,950 3,143 2,994 3,259 3,373 3,361 3,378 3,382 4
+Venezuela 867 935 925 944 936 958 956 896 -60
+Total OPEC 26,600 27,582 27,064 27,945 28,489 28,442 28,459 28,564 105
+Azerbaijan 481 460 461 458 456 458 455 453 -2
+Bahrain 176 184 183 184 183 182 184 183 -1
+Brunei 79 86 83 85 89 88 89 90 2
+Kazakhstan 1,539 1,776 1,824 1,855 1,666 1,720 1,759 1,522 -237
+Malaysia 347 343 345 340 336 337 336 335 -1
+Mexico 1,578 1,457 1,461 1,468 1,446 1,455 1,448 1,435 -12
+Oman 766 777 763 785 804 798 805 809 5
+Russia 9,197 9,129 8,995 9,201 9,346 9,357 9,377 9,304 -73
+Sudan 29 24 26 25 21 21 22 18 -4
+South Sudan 72 113 108 141 130 140 135 116 -19
+Total Non-OPEC DoC 14,263 14,349 14,250 14,543 14,476 14,556 14,610 14,267 -344
+Total DoC 40,863 41,932 41,314 42,488 42,965 42,998 43,069 42,831 -238
+Notes: Totals may not add up due to independent rounding, given available secondary sources to date.
+Source: OPEC.
+OPEC Monthly Oil Market Report – January 2026 53
