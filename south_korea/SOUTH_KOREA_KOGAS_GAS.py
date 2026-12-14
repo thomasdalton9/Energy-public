@@ -214,7 +214,7 @@ def main():
         store[sheet] = merge(store.get(sheet), new, keys)
         rel[pk] = {"dataset": pk, "sheet": sheet, "file_name": name, "download_id": fid, "rows": len(new),
                    "first": str(new[keys[0]].min())[:10], "last": str(new[keys[0]].max())[:10],
-                   "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+                   "read": pd.Timestamp.now('UTC').strftime("%Y-%m-%d")}
         changed = True
         print(f"  {pk} {sheet}: {name} ({len(new)} rows to {str(new[keys[0]].max())[:10]})")
         time.sleep(1)

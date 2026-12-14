@@ -23,9 +23,11 @@ Cells the source prints as '-' , 'x' or '***' (nil / confidential) are blank. No
 
 Sheet 'Releases': every workbook read (url, kind, Last-Modified, length, months held, read date).
 
-Incremental: the committed workbook is the history store. A source workbook is downloaded again only when its
-Last-Modified or length differs from the one on 'Releases' (or it has not been read yet); a newer workbook's months
-replace stored ones (order: fiscal-year workbooks oldest first, then the monthly workbooks oldest first).
+Incremental: the committed workbook is the history store. A source workbook is read once (a revision is posted under a
+new file name); only the newest fiscal-year workbook and the two newest monthly ones are checked again and re-read
+when their Last-Modified or length differs from the one on 'Releases'. A newer workbook's months replace stored ones
+(order: fiscal-year workbooks oldest first, then the monthly workbooks oldest first). The site answers HTTP 202 (no
+file) to quick request bursts, so requests are spaced 6 seconds apart and retried.
 
     python3 japan/JAPAN_METI_GAS.py --out "output/Data and Chart Outputs/japan_meti_gas_monthly.xlsx"
 """
@@ -89,18 +91,22 @@ BYGAS = {f"{g}|{k}|1,000MJ": f"{ge}_{v}_GJ" for g, ge in _GASES.items() for k, v
 SHEETS = (("生産・購入", "Gas", GAS), ("原料", "Feedstock", FEED), ("購入量内訳", "Production by gas", BYGAS))
 
 
+PAUSE = 6      # seconds between requests: the METI site answers HTTP 202 (no file) to quick request bursts
+
+
 def get(url, method="GET", tries=4):
     last = None
     for i in range(tries):
         try:
             r = requests.request(method, url, headers=UA, timeout=(15, 120))
-            if r.status_code == 202:            # the METI site answers 202 (no file) to quick bursts
+            if r.status_code == 202:
                 raise requests.RequestException("HTTP 202")
             r.raise_for_status()
             return r
         except requests.RequestException as e:
             last = e
-            time.sleep(4 * (i + 1))
+            if i < tries - 1:
+                time.sleep(20 * (i + 1))
     raise last
 
 
@@ -228,19 +234,26 @@ def main():
             merge(store, parse(open(f, "rb").read()))
         changed = True
     else:
-        for url, kind, label in listing():
-            try:
-                h = get(url, "HEAD").headers
-                lm, ln = h.get("Last-Modified", ""), str(h.get("Content-Length", ""))
-            except requests.RequestException as e:
-                print(f"  HEAD failed {url}: {e}")
-                continue
+        files = listing()
+        # a workbook already on 'Releases' is not requested again (a revision gets a new file name), except the newest
+        # fiscal-year workbook and the two newest monthly ones, whose Last-Modified / length are checked
+        recheck = {u for u, k, _ in [x for x in files if x[1] == "fiscal year"][-1:] + [x for x in files if x[1] == "monthly"][-2:]}
+        for url, kind, label in files:
             old = seen.get(url)
-            if old is not None and str(old.get("last_modified", "")) == lm and str(old.get("length", "")) == ln and lm:
+            if old is not None and url not in recheck:
                 continue
-            time.sleep(2)
+            lm = ln = ""
             try:
-                got = parse(get(url).content)
+                time.sleep(PAUSE)
+                if old is not None:
+                    h = get(url, "HEAD").headers
+                    lm, ln = h.get("Last-Modified", ""), str(h.get("Content-Length", ""))
+                    if str(old.get("last_modified", "")) == lm and str(old.get("length", "")) == ln and lm:
+                        continue
+                    time.sleep(PAUSE)
+                r = get(url)
+                lm, ln = r.headers.get("Last-Modified", ""), str(r.headers.get("Content-Length") or len(r.content))
+                got = parse(r.content)
             except Exception as e:  # noqa: BLE001 - one unreadable workbook must not stop the others
                 print(f"  FAILED {url}: {e}")
                 continue
@@ -251,10 +264,9 @@ def main():
             idx = next(iter(got.values())).index
             seen[url] = {"url": url, "kind": kind, "label": label, "last_modified": lm, "length": ln,
                          "first_month": idx.min().strftime("%Y-%m"), "last_month": idx.max().strftime("%Y-%m"),
-                         "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+                         "read": pd.Timestamp.now('UTC').strftime("%Y-%m-%d")}
             changed = True
-            print(f"  read {url}: {idx.min():%Y-%m} to {idx.max():%Y-%m}")
-            time.sleep(2)
+            print(f"  read {url}: {idx.min():%Y-%m} to {idx.max():%Y-%m}", flush=True)
     if not store:
         print("nothing parsed and no stored workbook")
         sys.exit(1)
@@ -291,8 +303,9 @@ NOTES = [
     "Cells the source prints as '-', 'x' or '***' are blank. Nothing is filled or estimated.",
     "",
     "UPDATES",
-    "1st and 15th of each month. The workbook is the history store: a source workbook is read again only when its "
-    "Last-Modified or length changes (sheet 'Releases'); a newer workbook's months replace stored ones. From Jan 2021.",
+    "1st and 15th of each month. The workbook is the history store: a source workbook is read once, the newest ones again "
+    "when their Last-Modified or length changes (sheet 'Releases'); a newer workbook's months replace stored ones. "
+    "From Jan 2021.",
 ]
 TITLES = {"UNITS", "SOURCE", "UPDATES"}
 

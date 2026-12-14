@@ -53,8 +53,9 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
       "Accept-Language": "ko-KR,ko;q=0.9"}
 DEFAULT_OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "output", "Data and Chart Outputs",
                            "south_korea_kesis_monthly.xlsx")
-# list_no of full-history .xlsx issues tried in this order on the first run: the March 2025 issue (the last .xlsx one), then
-# the September 2024 issue (layout verified, discovery_archive/results/jktc/p4)
+# list_no of .xlsx issues tried in this order on the first run until one gives the whole monthly history with the stock
+# level: the March 2025 issue (already a 25-month window, so not used) and the September 2024 issue (full history from
+# Jan 1997 to Jun 2024; layout verified, discovery_archive/results/jktc/p4)
 BASES = (640, 615)
 BASE = max(BASES)
 MAX_WALK = 6          # older issues read at most in one run to close a gap
@@ -323,7 +324,7 @@ def main():
         merge(store, got, newer)
         idx = got["Gas overview"].index
         done[no] = {"list_no": no, "seq": seq, "title": title, "layout": layout, "first_month": idx.min().strftime("%Y-%m"),
-                    "last_month": idx.max().strftime("%Y-%m"), "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+                    "last_month": idx.max().strftime("%Y-%m"), "read": pd.Timestamp.now('UTC').strftime("%Y-%m-%d")}
         changed = True
         print(f"  read {title} (list_no {no}): {layout}, {idx.min():%Y-%m} to {idx.max():%Y-%m}, tables {list(got)}")
         return idx
@@ -348,7 +349,8 @@ def main():
                 except Exception as e:  # noqa: BLE001
                     print(f"  base issue {title} FAILED: {e}")
                 time.sleep(2)
-                if "Gas overview" in store and "Stock_kt" in store["Gas overview"]:
+                if "Gas overview" in store and "Stock_kt" in store["Gas overview"] and \
+                        store["Gas overview"].index.min().year < 2010:      # full history with the stock level
                     break
                 done.pop(no, None)
                 store.clear()

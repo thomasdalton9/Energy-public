@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 OUT = os.path.join(ROOT, "output", "Data and Chart Outputs")
 RES = os.path.join(ROOT, "discovery_archive", "results", "jktc", "run")
 JOBS = [
-    ("japan/JAPAN_METI_GAS.py", "japan_meti_gas_monthly.xlsx", 150),
+    ("japan/JAPAN_METI_GAS.py", "japan_meti_gas_monthly.xlsx", 900),
     ("japan/JAPAN_CUSTOMS_ORIGIN.py", "japan_energy_imports_by_origin_monthly.xlsx", 330),
     ("south_korea/SOUTH_KOREA_KOGAS_GAS.py", "south_korea_gas_kogas.xlsx", 240),
     ("south_korea/SOUTH_KOREA_KESIS_MONTHLY.py", "south_korea_kesis_monthly.xlsx", 200),
@@ -30,7 +30,10 @@ def run(cmd, limit):
 
 def main():
     os.makedirs(RES, exist_ok=True)
-    only = sys.argv[1:]
+    # the second line of discovery_archive/jktc/RUN, if any, names the scripts to run (substring match)
+    with open(os.path.join(ROOT, "discovery_archive", "jktc", "RUN"), encoding="utf-8") as f:
+        only = sys.argv[1:] or f.read().split("\n")[1:2][0:1]
+    only = [o.strip() for o in only if o.strip()]
     lines = []
     for script, wbname, limit in JOBS:
         if only and not any(o in script for o in only):
@@ -43,7 +46,7 @@ def main():
             rc, out, secs = run([sys.executable, "add_charts.py", path], 120)
             lines.append(f"--- add_charts {wbname} rc {rc} {secs:.0f}s\n{out[-1500:]}")
             print(lines[-1], flush=True)
-    with open(os.path.join(RES, "log.txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(RES, "log.txt" if not only else "log_" + "_".join(os.path.basename(o) for o in only) + ".txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
 
