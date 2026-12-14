@@ -16,10 +16,10 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pandas requests pdfplumber lxml
-      - name: Probe 1
+      - name: Probe 2
         env:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
-        run: python3 -u discovery_archive/jodi_oil/JODI_OIL_PROBE.py
+        run: python3 -u discovery_archive/jodi_oil/JODI_OIL_PROBE2.py
       - name: Commit results
         if: always()
         run: |
