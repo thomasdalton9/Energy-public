@@ -4028,6 +4028,64 @@ REGISTRY.update({
 })
 
 
+# ---- Gulf gas and oil, JODI fallback (middle_east/GULF_JODI.py) ----
+def gulf_jodi(p):
+    """Per-country gas (Bcf/d) and oil (kb/d) lines plus Gulf totals; every series is JODI (fallback), as reported."""
+    out = []
+    try:
+        g = by_date(read(p, "Gas monthly (JODI fallback)"), "date").apply(pd.to_numeric, errors="coerce")
+    except ValueError:
+        g = pd.DataFrame()
+    try:
+        t = by_date(read(p, "Gulf gas total (JODI fallback)"), "date")
+    except ValueError:
+        t = pd.DataFrame()
+    try:
+        o = by_date(read(p, "Oil monthly (JODI fallback)"), "date").apply(pd.to_numeric, errors="coerce")
+    except ValueError:
+        o = pd.DataFrame()
+    start = pd.Timestamp("2015-01-01")
+    if len(t):
+        tc = [c for c in t.columns if c.startswith("Gulf total |")]
+        tt = t[tc].apply(pd.to_numeric, errors="coerce")
+        tt.columns = [c.replace("Gulf total | ", "").replace(" (Bcf/d)", "") for c in tc]
+        tt = tt[[c for c in ("Production", "Consumption (gross inland deliveries, observed)", "Of which electricity and heat",
+                             "LNG exports", "Pipeline exports", "Pipeline imports") if c in tt]]
+        tt = tt[tt.index >= start].dropna(how="all")
+        if len(tt):
+            out.append(spec("Gulf gas", tt, "Gulf gas production, consumption and exports, all 8 countries (JODI fallback)",
+                            "Bcf/d (monthly average)", "line"))
+    if len(o):
+        oc = [c for c in o.columns if c.startswith("Gulf total |") and "(KBD)" in c and any(
+            k in c for k in ("Crude production", "Crude exports", "Crude refinery intake", "Crude direct use"))]
+        if oc:
+            ot = o.loc[o.index >= start, oc].dropna(how="all")
+            ot.columns = [c.replace("Gulf total | ", "").replace(" (KBD)", "") for c in oc]
+            out.append(spec("Gulf crude", ot, "Gulf crude production, exports, refinery intake and direct burn (JODI fallback)",
+                            "thousand b/d", "line"))
+    countries = ["Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait", "Oman", "Bahrain", "Iraq", "Iran"]
+    for n in countries:
+        gc = [c for c in g.columns if c.startswith(n + " |") and c.endswith("(Bcf/d)") and "Stock change" not in c]
+        if gc:
+            d = g.loc[g.index >= start, gc].dropna(how="all")
+            d = d[[c for c in d.columns if d[c].abs().sum() > 0]]
+            d.columns = [c.replace(n + " | ", "").replace(" (Bcf/d)", "") for c in d.columns]
+            if len(d) and len(d.columns):
+                out.append(spec(f"{n} gas"[:31], d, f"{n} gas balance (JODI fallback)", "Bcf/d (monthly average)", "line"))
+        oc = [c for c in o.columns if c.startswith(n + " |") and c.endswith("(KBD)") and any(
+            k in c for k in ("Crude production", "Crude exports", "Crude refinery intake", "Crude direct use", "Fuel oil demand"))]
+        if oc:
+            d = o.loc[o.index >= start, oc].dropna(how="all")
+            d = d[[c for c in d.columns if d[c].abs().sum() > 0]]
+            d.columns = [c.replace(n + " | ", "").replace(" (KBD)", "") for c in d.columns]
+            if len(d) and len(d.columns):
+                out.append(spec(f"{n} oil"[:31], d, f"{n} crude and fuel oil (JODI fallback)", "thousand b/d", "line"))
+    return out
+
+
+REGISTRY["gulf_jodi_gas_oil_monthly.xlsx"] = gulf_jodi
+
+
 # ---- Morocco (africa/morocco_charts.py) ----
 def _morocco(p):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "africa"))
