@@ -1,0 +1,426 @@
+﻿
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-NPP8R2VV');</script>
+<!-- End Google Tag Manager -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+  <meta http-equiv="Content-Style-Type" content="text/css" />
+  <meta http-equiv="Content-Script-Type" content="text/javascript" />
+  <title>石油統計（確報）（METI/経済産業省）</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0">
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="経済産業省のホームページです。石油統計に関する情報を掲載しています。">
+  <meta name="keywords" content="経済産業省,経産省,経済産業,METI,統計,石油統計">
+  <link href="/favicon.ico" rel="shortcut icon" />
+  <link href="/jquery/jquery-ui.css" rel="stylesheet" type="text/css" />
+  <script type="text/javascript" src="/jquery/jquery.js"></script>
+  <script type="text/javascript" src="/jquery/jquery.cookie.js"></script>
+  <link rel="stylesheet" href="https://www.meti.go.jp/css_2017/style.css" media="screen">
+  <link rel="stylesheet" href="/css_2017/print.css" media="print">
+  <link rel="stylesheet" href="/icomoon/style.css">
+  <script src="/js_2017/jquery-3.2.1.min.js"></script>
+  <script src="/js_2017/jquery-migrate.js"></script>
+  <script src="/js_2017/jquery.matchHeight-min.js"></script>
+  <script src="/js_2017/base.js"></script>
+  <script src="/js_2017/ewbc.min.js" id="pt_loader"></script>
+  <script>
+    $(function () {
+      // #で始まるアンカーをクリックした場合に処理
+      $('a[href^="#"]').click(function () {
+        // スクロールの速度
+        var speed = 400; // ミリ秒
+        // アンカーの値取得
+        var href = $(this).attr("href");
+        // 移動先を取得
+        var target = $(href == "#" || href == "" ? 'html' : href);
+        // 移動先を数値で取得
+        var position = target.offset().top;
+        // スムーススクロール
+        $('body,html').animate({ scrollTop: position }, speed, 'swing');
+        if (href == "#pagetop") {
+          $('h1.top_logo a').focus();
+        }
+        return false;
+      });
+    });
+  </script>
+  <style>
+    table tr th {
+      background-color: #F6F6F6;
+      text-align: left;
+      font-weight: bold;
+    }
+    .thColor {
+      background-color: #005985;
+      color: #fff;
+    }
+    .thColor2 {
+      background-color:  #e0e0e0;
+    }
+    table tr td {
+      padding: 0.5em;
+    }
+    ul:not(:first-child) li {
+      list-style: none;
+    }
+    ul li {
+      margin: 1em 0;
+    }
+  </style>
+</head>
+
+<body id="pagetop">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NPP8R2VV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  <script src="/js_2017/header.js"></script>
+  <script src="/js_2017/msearch.js"></script>
+  <noscript>
+    <div class="jsOn">すべての機能をご利用いただくにはJavascriptを有効にしてください。Javascriptを無効のまま閲覧される方は<a href="/sitemap/index.html">サイトマップからページをご覧ください。</a></div>
+  </noscript>
+  <div id="main">
+    <div class="bg-g">
+      <div class="w1000">
+        <div class="clearfix">
+          <div class="btn pc">
+            <div class="border-btn">
+              <a href="/statistics/index.html">統計トップページに戻る</a>
+            </div>
+            <div class="border-btn">
+              <a href="javascript:void(0)" onclick="window.print();return false;" tabindex="110"><span class="icon-copy"></span>印刷</a>
+            </div>
+          </div>
+          <!-- Breadcrumb List -->
+          <div class="pan">
+            <ol>
+              <li><a href="/">経済産業省ホーム</a></li>
+              <li><a tabindex="100" href="/statistics/index.html">統計</a></li>
+              <li>石油統計（確報）</li>
+            </ol>
+          </div>
+        </div>
+        <h1 id="MainContentsArea">石油統計</h1>
+      </div>
+    </div>
+    <div class="w1000 sp clearfix">
+      <div class="btn btn_en">
+        <div class="border-btn">
+          <a href="/statistics/index.html">統計トップページに戻る</a>
+        </div>
+      </div>
+    </div>
+    <div class="w1000">
+      <h2>統計表一覧</h2>
+      <div class="boxGrey" style="padding: 1em;">
+        <ul class="linkC">
+<!--
+          <li><a href="#menu0">速報</a>　<a href="https://www.meti.go.jp/english/statistics/tyo/sekiyuso/index.html">(Preliminary Report on Petroleum Statistics)</a></li>
+-->
+          <li><a href="#menu0">速報</a></li>
+          <li><a href="https://www.meti.go.jp/english/statistics/tyo/sekiyuso/index.html">Preliminary Report on Petroleum Statistics</a></li>
+          <li><a href="#menu1">確報（資源・エネルギー統計（石油））(Monthly Report of Mineral Resources and Petroleum Products Statistics(Petroleum))</a></li>
+          <li><a href="#menu2">年報(Yearbook of Mineral Resources and Petroleum Products Statistics(Petroleum))</a></li>
+        </ul>
+      </div>
+
+      <br>
+      <hr>
+      <br>
+
+      <h2 id="menu0">■速報</h2>
+      <p>「石油統計速報」の名称で公表しています。</a>
+      <p><a href="https://www.meti.go.jp/statistics/tyo/sekiyuso/index.html">最新の石油統計速報は、こちらからご覧ください。</a></p>
+      <p>生産関係のデータは<b>「経済産業省生産動態統計速報」</b>をご覧ください。</a></p>
+
+      <br>
+      <hr>
+      <br>
+
+      <h2 id="menu1">■確報（資源・エネルギー統計（石油））</h2>
+
+      <h3>(1)時系列表（Historical Data）</h3>
+      <table cellspacing="0" cellpadding="0" width="95%" border="0">
+        <tr>
+          <th class="thColor" width="120" scope="col"></th>
+          <th class="thColor" scope="col">Excelファイル</th>
+          <th class="thColor" scope="col">PDFファイル</th>
+          <th class="thColor" scope="col">公表日(Release date)</th>
+        </tr>
+
+        <tr class="color05">
+          <th class="thColor2" colspan="4" scope="col">令和８年(2026)</th>
+        </tr>
+
+         <tr>
+          <th scope="row">11月(Nov)</th>
+          <td></td>
+          <td></td>
+          <td>2027年1月18日（月）13:30予定</td>
+         </tr>
+
+         <tr>
+          <th scope="row">10月(Oct)</th>
+          <td><a href="xls/se202610kakji.xlsx">(XLSX/67KB)</a></td>
+          <td><a href="pdf/se202610kakji.pdf">(PDF/526KB)</a></td>
+          <td>2026年12月14日（月）13:30</td>
+         </tr>
+
+         <tr>
+          <th scope="row">9月(Sep)</th>
+          <td><a href="xls/se202609kakji.xlsx">(XLSX/67KB)</a></td>
+          <td><a href="pdf/se202609kakji.pdf">(PDF/530KB)</a></td>
+          <td>2026年11月16日（月）13:30</td>
+         </tr>
+
+         <tr>
+          <th scope="row">8月(Aug)</th>
+          <td><a href="xls/se202608kakji.xlsx">(XLSX/67KB)</a></td>
+          <td><a href="pdf/se202608kakji.pdf">(PDF/529KB)</a></td>
+          <td>2026年10月15日（木）13:30</td>
+         </tr>
+
+         <tr>
+          <th scope="row">7月(Jul)</th>
+          <td><a href="xls/se202607kakji.xlsx">(XLSX/67KB)</a></td>
+          <td><a href="pdf/se202607kakji.pdf">(PDF/529KB)</a></td>
+          <td>2026年9月14日（月）13:30</td>
+         </tr>
+
+         <tr>
+          <th scope="row">6月(Jun)</th>
+          <td><a href="xls/se202606kakji.xlsx">(XLSX/67KB)</a></td>
+          <td><a href="pdf/se202606kakji.pdf">(PDF/529KB)</a></td>
+          <td>2026年8月17日（月）13:30</td>
+         </tr>
+
+　　　　 <tr>
+          <th scope="row">5月(May)</th>
+          <td><a href="xls/se202605kakji.xlsx">(XLSX/68KB)</a></td>
+          <td><a href="pdf/se202605kakji.pdf">(PDF/526KB)</a></td>
+          <td>2026年7月14日（火）13:30</td>
+         </tr>
+
+         <tr>
+          <th scope="row">4月(Apr)</th>
+          <td><a href="xls/se202604kakji.xlsx">(XLSX/66KB)</a></td>
+          <td><a href="pdf/se202604kakji.pdf">(PDF/526KB)</a></td>
+          <td>2026年6月12日（金）13:30</td>
+         </tr>
+
+         <tr>
+          <th scope="row">3月(Mar)</th>
+          <td><a href="xls/se202603kakji.xlsx">(XLSX/66KB)</a></td>
+          <td><a href="pdf/se202603kakji.pdf">(PDF/526KB)</a></td>
+          <td>2026年5月19日（火）13:30</td>
+         </tr>
+
+         <tr>
+          <th scope="row">2月(Feb)</th>
+          <td><a href="xls/se202602kakji.xlsx">(XLSX/66KB)</a></td>
+          <td><a href="pdf/se202602kakji.pdf">(PDF/526KB)</a></td>
+          <td>2026年4月14日（火）13:30</td>
+         </tr>
+
+         <tr>
+          <th scope="row">1月(Jan)</th>
+          <td><a href="xls/se202601kakji.xlsx">(XLSX/66KB)</a></td>
+          <td><a href="pdf/se202601kakji.pdf">(PDF/526KB)</a></td>
+          <td>2026年3月19日（木）13:30</td>
+         </tr>
+         
+       </table>
+          <p>※　年間補正において(10)潤滑油及び(12)グリースの2022年以前の公表値に修正が発生したため、<a href="pdf/202402seigohyo.pdf">正誤情報</a>をまとめましたので<br>
+             　　ご覧下さい。（令和6年4月12日）</p>
+
+      </table>
+          <p>※　年間補正において(6)ジェット燃料油、(12)グリース及び(13)液化石油ガスの2023年以前の公表値に修正が発生したため、<br>
+           　　<a href="pdf/202502seigohyo.pdf">正誤情報</a>をまとめましたのでご覧下さい。（令和7年4月14日）</p>
+
+      <h3>(2)製品月表（Monthly Data）</h3>
+      <table cellspacing="0" cellpadding="0" width="95%" border="0">
+
+       <tr class="color05">
+          <th class="thColor2" colspan="4" scope="col">令和８年(2026)</th>
+        </tr>
+
+        <tr>
+          <th scope="row">11月(Nov)</th>
+          <td></td>
+          <td></td>
+          <td>2027年1月18日（月）13:30予定</td>
+        </tr>
+        
+        <tr>
+          <th scope="row">10月(Oct)</th>
+          <td><a href="xls/se202610kakse.xlsx">(XLSX/52KB)</a></td>
+          <td><a href="pdf/se202610kakse.pdf">(PDF/446KB)</a></td>
+          <td>2026年12月14日（月）13:30</td>
+        </tr>
+
+        <tr>
+          <th scope="row">9月(Sep)</th>
+          <td><a href="xls/se202609kakse.xlsx">(XLSX/52KB)</a></td>
+          <td><a href="pdf/se202609kakse.pdf">(PDF/446KB)</a></td>
+          <td>2026年11月16日（月）13:30</td>
+        </tr>
+
+        <tr>
+          <th scope="row">8月(Aug)</th>
+          <td><a href="xls/se202608kakse.xlsx">(XLSX/52KB)</a></td>
+          <td><a href="pdf/se202608kakse.pdf">(PDF/446KB)</a></td>
+          <td>2026年10月15日（木）13:30</td>
+        </tr>
+
+
+        <tr>
+          <th scope="row">7月(Jul)</th>
+          <td><a href="xls/se202607kakse.xlsx">(XLSX/52KB)</a></td>
+          <td><a href="pdf/se202607kakse.pdf">(PDF/436KB)</a></td>
+          <td>2026年9月14日（月）13:30</td>
+        </tr>
+
+        <tr>
+          <th scope="row">6月(Jun)</th>
+          <td><a href="xls/se202606kakse.xlsx">(XLSX/52KB)</a></td>
+          <td><a href="pdf/se202606kakse.pdf">(PDF/436KB)</a></td>
+          <td>2026年8月17日（月）13:30</td>
+        </tr>
+
+        <tr>
+          <th scope="row">5月(May)</th>
+          <td><a href="xls/se202605kakse.xlsx">(XLSX/59KB)</a></td>
+          <td><a href="pdf/se202605kakse.pdf">(PDF/438KB)</a></td>
+          <td>2026年7月14日（火）13:30</td>
+        </tr>
+       
+　　　　<tr>
+          <th scope="row">4月(Apr)</th>
+          <td><a href="xls/se202604kakse.xlsx">(XLSX/51KB)</a></td>
+          <td><a href="pdf/se202604kakse.pdf">(PDF/438KB)</a></td>
+          <td>2026年6月12日（金）13:30</td>
+        </tr>
+
+        <tr>
+          <th scope="row">3月(Mar)</th>
+          <td><a href="xls/se202603kakse.xlsx">(XLSX/52KB)</a></td>
+          <td><a href="pdf/se202603kakse.pdf">(PDF/444KB)</a></td>
+          <td>2026年5月19日（火）13:30</td>
+        </tr>
+
+        <tr>
+          <th scope="row">2月(Feb)</th>
+          <td><a href="xls/se202602kakse.xlsx">(XLSX/52KB)</a></td>
+          <td><a href="pdf/se202602kakse.pdf">(PDF/439KB)</a></td>
+          <td>2026年4月14日（火）13:30</td>
+        </tr>
+
+        <tr>
+          <th scope="row">1月(Jan)</th>
+          <td><a href="xls/se202601kakse.xlsx">(XLSX/51KB)</a></td>
+          <td><a href="pdf/se202601kakse.pdf">(PDF/438KB)</a></td>
+          <td>2026年3月19日（木）13:30</td>
+        </tr>
+
+        
+      </table>
+
+      <br>
+      <hr>
+      <br>
+
+      <h2 id="menu2">■年報（Yearbook）</h2>
+      <p>数値の修正につきましては、経済産業省生産動態統計の<a href="../seidou/result-3.html">正誤情報</a>も併せてご覧ください。</p>
+
+      <h3 id="2025">令和７年(2025)</h3>
+      <ul>
+        <li><a href="xls/h2dhhpe2025k.xlsx">年報（石油）</a>　　　　　(XLSX/338KB)</li>
+        <li><a href="pdf/h2dhhpe2025k.pdf">年報（石油）</a>　　　　　(PDF/3.4MB)</li>
+      </ul>
+
+      <h3 id="2024">令和６年(2024)</h3>
+      <ul>
+        <li><a href="xls/h2dhhpe2024k.xlsx">年報（石油）</a>　　　　　(XLSX/336KB)</li>
+        <li><a href="pdf/h2dhhpe2024k.pdf">年報（石油）</a>　　　　　(PDF/3.3MB)
+      <br>
+      <br>
+          令和７年年報の公表に伴い、<a href="pdf/h2dhh2025kre.pdf">正誤情報</a>をまとめましたのでご覧下さい。<br>（令和8年6月30日）
+        </li>
+      </ul>
+
+      <h3 id="2023">令和５年(2023)</h3>
+      <ul>
+        <li><a href="xls/h2dhhpe2023k.xlsx">年報（石油）</a>　　　　　(XLSX/348KB)</li>
+        <li><a href="pdf/h2dhhpe2023k.pdf">年報（石油）</a>　　　　　(PDF/1.3MB)
+      <br>
+      <br>
+          令和６年年報の公表に伴い、<a href="pdf/h2dhh2024kre.pdf">正誤情報</a>をまとめましたのでご覧下さい。<br>（令和7年6月23日）
+        </li>
+      </ul>
+
+      <h3 id="2022">令和４年(2022)</h3>
+      <ul>
+        <li><a href="xls/h2dhhpe2022k.xlsx">年報（石油）</a>　　　　　(XLSX/358KB)</li>
+        <li>
+          <a href="pdf/h2dhhpe2022k.pdf">年報（石油）</a>　　　　　(PDF/1.4MB)
+          <br>
+          <br>
+          令和５年年報の公表に伴い、<a href="pdf/h2dhh2023kre.pdf">正誤情報</a>をまとめましたのでご覧下さい。<br>（令和6年6月24日）
+          </li>
+      </ul>
+
+      <h3 id="2021">令和３年(2021)</h3>
+      <ul>
+        <li><a href="xls/h2dhhpe2021k.xlsx">年報（石油）</a>　　　　　(XLSX/374KB)</li>
+        <li>
+          <a href="pdf/h2dhhpe2021k.pdf">年報（石油）</a>　　　　　(PDF/1.4MB)
+          <br>
+          <br>
+          令和４年年報の公表に伴い、<a href="pdf/h2dhh2022kre.pdf">正誤情報</a>をまとめましたのでご覧下さい。<br>（令和5年6月26日）
+        </li>
+      </ul>
+
+     
+        
+    
+      <br>
+      <h3 id="menu3"><a href="archives.html">令和2年(2020)以前の年報(PDF)はこちらへ</a></h3>
+
+      <h3 id="menu4"><a href="../seidou/archives/index.html">平成18年(2006)以前の年報(PDF)はこちらへ</a></h3>
+      <br>
+
+      <h2>【問い合わせ先】</h2>
+      <dl>
+        <dt>経済産業省　資源エネルギー庁　資源・燃料部　政策課(統計担当)</dt>
+        <dd>
+          電話番号　03-3501-2773(ダイヤルイン)<br>
+          E-mail　<a href="mailto:bzl-toukei-houkoku@meti.go.jp">bzl-toukei-houkoku@meti.go.jp</a>
+        </dd>
+      </dl>
+      <br>
+
+      <div class="boxAdobe">
+        <ul class="lnkLst">
+          <li class="clearfix"><a href="http://get.adobe.com/jp/reader/"><img src="/img_2017/template/Get_Adobe.png" alt="Adobe Reader" width="158" height="39">ダウンロード（Adobeサイトへ）<img src="/img_2017/template/icon_link.gif" width="13" height="13" alt="外部リンク"></a></li>
+        </ul>
+      </div>
+      <!-- contents area -->
+      <div class=" b-top">
+        <p>
+          最終更新日：2026.12.14
+        </p>
+      </div>
+    </div>
+  </div>
+  <script src="/js_2017/footer.js"></script>
+</body>
+
+</html>

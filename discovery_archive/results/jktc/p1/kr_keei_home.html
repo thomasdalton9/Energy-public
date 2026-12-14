@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+
+
+
+
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="_csrf_parameter" content="_csrf" /><meta name="_csrf_header" content="X-XSRF-TOKEN" /><meta name="_csrf" content="edf0c728-92fa-421a-b509-6dde27d4c932" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,user-scalable=yes" />
+
+<meta name="title" content="에너지경제연구원" />
+<meta name="description" content="에너지경제연구원" />
+<meta name="keyword" content="" />
+<meta name="author" content="에너지경제연구원" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="에너지경제연구원" />
+<meta property="og:title" content="에너지경제연구원" />
+<meta property="og:url" content="https://www.keei.re.kr/?" />
+<meta property="og:description" content="에너지경제연구원" />
+<meta property="og:image" content="/main/img/main/openGraph.png" />
+
+<title>에너지경제연구원</title>
+
+<!-- 공통 CSS -->
+<link rel="stylesheet" href="/css/board.css" />
+<link rel="stylesheet" href="/css/common.css" />
+<link rel="stylesheet" href="/css/default.css" />
+<link rel="stylesheet" href="/main/css/layout.css" />
+<link rel="stylesheet" href="/main/css/layout_respond.css" />
+
+<!-- 메인 CSS -->
+<link rel="stylesheet" href="/main/css/main.css" />
+<link rel="stylesheet" href="/main/css/main_respond.css" />
+<link rel="stylesheet" href="/main/css/main_es.css" />
+
+
+<!-- 공통 JS -->
+<script src="/jquery/js/jquery-3.7.1.min.js"></script>
+<script src="/jquery/js/jquery-migrate-3.4.1.min.js"></script>
+<script src="/js/global.js"></script>
+<script src="/jquery/js/fn.js"></script>
+<script src="/jquery/js/swiper-bundle.min.js"></script>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-0XWJCSVSP3"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-0XWJCSVSP3');
+</script>
+
+
+
+</head>
+<body>
+
+<p id="skip_nav">
+	<a href="#contents">본문으로 바로가기</a>
+</p>
+
+<div id="hiddenLayer" style="display:none"></div>
+<div class="mw" id="mw_temp" style="display:none;"></div>
+
+<div id="wrap">
+	
+	
+	
+
+
+
+
+
+<link rel="stylesheet" href="/css/topbanner.css" />
+<script src="/jquery/js/jquery.bxslider.min.js"></script>
+<script type="text/javascript">
+//<![CDATA[
+	//
+	function setCookie( name, value, expiredays ) {
+		var expire_date = new Date() ;  //오늘날짜를  대입값으로 설정한다.
+		expire_date.setDate(expire_date.getDate() + expiredays) ;
+		document.cookie = name + "=" + escape( value ) + "; path=/" + "; expires=" + expire_date.toGMTString() + ";";		
+	}
+	$(function() {
+		if( getCookie("topbanner") != "done" ) {
+			$('.topbanner').addClass('active');
+		}else{
+			$('.topbanner').removeClass('active');
+		}
+	});
+	// 
+</script>
+
+<div class="topbanner">
+	<a href="" class="control open">
+		상단배너
+		<span class="count"><strong class="count">0</strong>건</span>
+	</a>
+	
+	<div class="group">
+		<ul class="list">
+	
+			
+			<li><img src="/upload/topbanner/a1/20261214181054165.jpg" alt="KEEI 에너지안보 전략 포럼" /></li>
+	
+			<li><a href="https://www.keei.re.kr/board.es?mid=a10201010000&bid=0005&list_no=128688&act=view&act=view&list_no=128688" target="_self"><img src="/upload/topbanner/a1/20261202173829682.jpg" alt="2026년 에너지경제연구원 홈페이지 고객만족도 조사" /></a></li>
+			
+	
+		</ul>
+	    <a href="" class="control close">닫기</a>
+	    <a href="" class="control close oneday">오늘하루열지않기</a>
+   	</div>
+</div>
+
+<script>
+	//팝업 갯수
+	$('.topbanner .open .count').text($(".topbanner .list > li").length);
+
+	//탑배너 열고 닫기
+	$('.topbanner').find('.control').on('click', function() {
+		if ( $(this).hasClass('open') == true ) {
+			$('.topbanner').addClass('active');
+		}
+		else {
+			$('.topbanner').removeClass('active');
+			if ( $(this).hasClass('oneday') == true ) {
+				setCookie("topbanner", "done", 1);
+			}
+		}
+		return false;
+	});
+	
+	// 탑배너 슬라이드
+	var $topbanner = $('.topbanner .list');
+	if($(".topbanner .list > li").length > 1){
+		$topbanner.bxSlider
+		({
+			mode        : 'vertical',
+			controls    : false,
+			auto        : true,
+			adaptiveHeight: true,
+			autoHover   : true
+		});
+	}
+</script>
+
+
+
+	
+
+
+
+<script type="text/javascript">
+//<![CDATA[
+	//
+	function setCookie( name, value, expiredays ) {
+		var expire_date = new Date() ;  //오늘날짜를  대입값으로 설정한다.
+		expire_date.setDate(expire_date.getDate() + expiredays) ;
+		document.cookie = name + "=" + escape( value ) + "; path=/" + "; expires=" + expire_date.toGMTString() + ";";		
+	}
+	// 
+	function check_close(id, arg) {
+		if (document.getElementById(id).checked) {
+			setCookie(arg, "done", 1);
+		}
+		else
+		{
+			setCookie(arg, "f", 1);
+		}
+	}
+	// 팝업 오픈
+
+//]]>
+</script>
+<link href="/ease_src/hotissue/hotissue.css" rel="stylesheet" type="text/css" />
+
+
+			<div id="layerPopup0" style="width:500px; height:625px; top:300px;left:1000px; position:absolute; z-index:999999;">
+				<div class="popup_cont" style="width:500px; height:625px; ">
+					<a href="https://www.keei.re.kr/board.es?mid=a10201010000&bid=0005&act=view&list_no=126792" target="_blank"><img src="/upload/popup/a1/20261126170333558.png" onerror="this.src='/error/img/noimage.jpg'" width="500" height="625 alt="에너지경제연구원 직원 사칭 보이스피싱 사기 주의 안내" /></a>
+				</div>
+				<div class="close">
+					<span class="form_check">
+						<input type="checkbox" style="cursor:hand;" name="join" id="join0" onclick="check_close('join0', 'layerPopup0');" /> 
+						<label for="join0" class="font_c4">오늘 하루 열지 않습니다.</label>
+					</span>
+					
+					<a href="#" onclick="closeLayer('layerPopup0'); return false;" >닫기</a>
+				</div>
+			</div>
+			<script type="text/javascript">
+				if( getCookie("layerPopup0") == "done" ) {
+					document.getElementById("layerPopup0").style.display = "none";
+				}
+			</script>
+
+
+	
+	<header id="header">
+		<div class="header_wrap">
+			
+
+<h1 id="logo"><a href="/main/"><img src="/main/img/layout/logo.svg" alt="에너지경제연구원"></a></h1>
+
+<div id="hnb">
+    <ul class="hnb2">
+        <li class="insight"><a href="/menu.es?mid=a10103020000">세계 에너지시장 인사이트</a></li>
+        <li class="open_info"><a href="/menu.es?mid=a10400000000">정보공개</a></li>
+        <li class="lang">
+            
+            <a href="/eng">EN <span class="hidden">영문 사이트</span></a>
+        </li>
+    </ul>
+</div>
+
+<div class="search">
+    <a href="" class="control open">열기</a>
+
+    <div class="group">
+        <div class="form">
+            <form action="/aivorySearch" onsubmit="return headValidateForm()">
+                <input type="hidden" id="mid" name="mid" value="a10700000000">
+
+                <label for="head_keyWord">검색</label>
+                <input type="text" placeholder="검색어를 입력해 주세요" class="search_keyword" id="head_keyWord" name="keyWord" title="검색" />
+                <button type="submit" name="button">검색</button>
+            </form>
+            <script>
+                function headValidateForm() {
+                    var keyword = document.getElementById("head_keyWord").value;
+                    if (keyword.trim() === "") {
+                        alert("검색어를 입력하세요.");
+                        return false; // 폼 제출 막기
+                    }
+                    return true;
+                }
+            </script>
+        </div>
+
+        <a href="" class="control close">닫기</a>
+    </div>
+</div>
+			
+			<nav id="gnb1">
+				
+
+<ul id="head_menu" class="topmenu">
+	<li class="lnb1 mnfirst">
+		<a href="/menu.es?mid=a10101000000">연구</a>
+		<div class="submenu" style="display:none;">
+			
+
+<p class="desc">
+    <strong class="title">연구</strong>
+    <span class="txt">에너지 정책 분야 국책연구기관으로서 <br>에너지정책 연구를 선도합니다.</span>
+</p>
+			<ul class="sub01">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10101010000">연구보고서</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101010000">전체보기</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101020000">기본연구보고서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101030000">수시연구보고서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101040000">이슈리포트</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101050000">자체연구보고서</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10102010000">간행물</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102010000">전체보기</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102020000">국제유가/시장동향</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102030000">국제원유 시황과 유가 전망</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102040000">에너지포커스</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102050000">세계 원전시장 인사이트</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102060000">에너지경제연구</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03"><a href="/menu.es?mid=a10103010000">세계 에너지시장 인사이트</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10103010000">인사이트 원문보기</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10103020000">인사이트 상세보기</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub04"><a href="/menu.es?mid=a10104000000">과거자료</a></li>
+				<li class="sub06 sublast"><a href="https://kesis.keei.re.kr/" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">통계/동향</a></li>
+			</ul>
+			
+
+		</div>
+	</li>
+	<li class="lnb2">
+		<a href="/menu.es?mid=a10201000000">소통</a>
+		<div class="submenu" style="display:none;">
+			
+
+<p class="desc">
+    <strong class="title">소통</strong>
+    <span class="txt">에너지경제연구원의 <br>새로운 소식을 전하고 소통합니다.</span>
+</p>
+			<ul class="sub02">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10201010000">공지사항</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201010000">공지사항</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201020000">주요행사</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10202010000">에너지 주요소식</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202010000">주요뉴스</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202020000">보도자료</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202030000">기고 및 인용자료</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03"><a href="/menu.es?mid=a10203010000">SNS 소식</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203010000">블로그</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203020000">유튜브</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub04"><a href="/menu.es?mid=a10204010000">인재채용</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10204010000">채용안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10204020000">채용공고</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10204050000">KEEI 인재상</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub05"><a href="/menu.es?mid=a10205000000">입찰공고</a></li>
+				<li class="sub06"><a href="/menu.es?mid=a10206010000">자료실</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10206010000">에너지 인포그래픽</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10206020000">세미나/발표자료</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub07"><a href="/menu.es?mid=a10207000000">MOU 현황</a></li>
+				<li class="sub08"><a href="/menu.es?mid=a10208000000">논문모집안내</a></li>
+				<li class="sub09"><a href="/menu.es?mid=a10209000000">연구과제 제안</a></li>
+				<li class="sub10"><a href="/menu.es?mid=a10210010000">소식지</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10210010000">소식지 신청/해지</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10210020000">지난 소식지 보기</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub11 sublast"><a href="/menu.es?mid=a10211010000">청정수소인증제</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10211010100">청정수소인증제 개요</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10211020100">공지 및 문의</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10211030000">신청서 제출</a></li>
+						</ul>
+					</div>
+				</li>
+			</ul>
+			
+
+		</div>
+	</li>
+	<li class="lnb3">
+		<a href="/menu.es?mid=a10301000000">소개</a>
+		<div class="submenu" style="display:none;">
+			
+
+<p class="desc">
+    <strong class="title">소개</strong>
+    <span class="txt">에너지 정책 싱크탱크, <br>에너지경제연구원을 소개합니다.</span>
+</p>
+			<ul class="sub03">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10301000000">기관소개</a></li>
+				<li class="sub02"><a href="/menu.es?mid=a10302010000">원장실</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302010000">인사말</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302020000">약력</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302030000">원장동정</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302040000">역대원장</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03"><a href="/menu.es?mid=a10303000000">연혁</a></li>
+				<li class="sub07"><a href="/menu.es?mid=a10307010000">조직안내</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10307010000">조직도</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10307020100">부서별 소개</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub08"><a href="/menu.es?mid=a10308010000">홍보관</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308010000">홍보자료</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308020000">연차보고서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308030000">CI 소개</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308040000">홍보동영상</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308050000">사진갤러리</a></li>
+							<li class="lnb-detail-item"><a href="https://www.keei.re.kr/40th" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">디지털 역사관</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub04"><a href="/menu.es?mid=a10304010000">인권경영</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304010100">인권경영 지침 및 헌장</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304020000">인권경영 추진현황</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304040000">인권침해 신고 및 구제 절차</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub05"><a href="/menu.es?mid=a10305010000">윤리경영</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10305010000">윤리경영 전략체계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10305020000">윤리경영 추진체계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10305030000">윤리경영 규범</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub06"><a href="/menu.es?mid=a10306010000">ESG경영</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10306010100">ESG경영</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10306020000">ESG경영 추진현황</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub09 sublast"><a href="/menu.es?mid=a10309000000">오시는 길</a></li>
+			</ul>
+			
+
+		</div>
+	</li>
+	<li class="lnb4 mnlast">
+		<a href="/menu.es?mid=a10401000000">정보공개</a>
+		<div class="submenu" style="display:none;">
+			
+
+
+			<ul class="sub04">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10401010000">정보공개</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10401010000">정보공개 안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10401020100">정보공개 제도안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10401030000">정보공개청구</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10402010000">사전정보공표</a></li>
+				<li class="sub03"><a href="/menu.es?mid=a10403010000">공공데이터</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10403010000">공공데이터 제도안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10403020000">공공데이터 제공목록</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10403030000">공공데이터 제공신청</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub04"><a href="/menu.es?mid=a10404000000">사업실명제</a></li>
+				<li class="sub05"><a href="/menu.es?mid=a10405000000">경영공시</a></li>
+				<li class="sub06"><a href="/menu.es?mid=a10406000000">해외연수출장</a></li>
+				<li class="sub07"><a href="/menu.es?mid=a10407010000">고객센터</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407010000">홈페이지 이용안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407030000">시설물 이용안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407040000">퇴직자증명신청 안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407050000">자주하는 질문</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407060000">질문과 답변</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407070000">개선의견</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub08 sublast"><a href="/menu.es?mid=a10408010000">신고·민원</a></li>
+			</ul>
+			
+
+		</div>
+	</li>
+</ul>
+
+
+			</nav>
+		</div>
+			
+		<nav id="gnb2">
+		
+			
+			
+				<a href="" class="control open">열기</a>
+				<div class="tit_box">
+					<h3>전체메뉴</h3>
+					<p>에너지경제연구원의 새로운<br>소식을 전하고 소통합니다.</p>
+				</div>
+				
+
+<ul id="head_menu_all" class="topmenu_all">
+	<li class="lnb1 mnfirst">
+		<a href="/menu.es?mid=a10101000000">연구</a>
+		<div class="submenu">
+			<ul class="sub01">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10101010000">연구보고서</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101010000">전체보기</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101020000">기본연구보고서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101030000">수시연구보고서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101040000">이슈리포트</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10101050000">자체연구보고서</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10102010000">간행물</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102010000">전체보기</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102020000">국제유가/시장동향</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102030000">국제원유 시황과 유가 전망</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102040000">에너지포커스</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102050000">세계 원전시장 인사이트</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102060000">에너지경제연구</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03"><a href="/menu.es?mid=a10103010000">세계 에너지시장 인사이트</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10103010000">인사이트 원문보기</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10103020000">인사이트 상세보기</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub04"><a href="/menu.es?mid=a10104000000">과거자료</a></li>
+				<li class="sub06 sublast"><a href="https://kesis.keei.re.kr/" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">통계/동향</a></li>
+			</ul>
+		</div>
+	</li>
+	<li class="lnb2">
+		<a href="/menu.es?mid=a10201000000">소통</a>
+		<div class="submenu">
+			<ul class="sub02">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10201010000">공지사항</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201010000">공지사항</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201020000">주요행사</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10202010000">에너지 주요소식</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202010000">주요뉴스</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202020000">보도자료</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202030000">기고 및 인용자료</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03"><a href="/menu.es?mid=a10203010000">SNS 소식</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203010000">블로그</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203020000">유튜브</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub04"><a href="/menu.es?mid=a10204010000">인재채용</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10204010000">채용안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10204020000">채용공고</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10204050000">KEEI 인재상</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub05"><a href="/menu.es?mid=a10205000000">입찰공고</a></li>
+				<li class="sub06"><a href="/menu.es?mid=a10206010000">자료실</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10206010000">에너지 인포그래픽</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10206020000">세미나/발표자료</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub07"><a href="/menu.es?mid=a10207000000">MOU 현황</a></li>
+				<li class="sub08"><a href="/menu.es?mid=a10208000000">논문모집안내</a></li>
+				<li class="sub09"><a href="/menu.es?mid=a10209000000">연구과제 제안</a></li>
+				<li class="sub10"><a href="/menu.es?mid=a10210010000">소식지</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10210010000">소식지 신청/해지</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10210020000">지난 소식지 보기</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub11 sublast"><a href="/menu.es?mid=a10211010000">청정수소인증제</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10211010100">청정수소인증제 개요</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10211020100">공지 및 문의</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10211030000">신청서 제출</a></li>
+						</ul>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</li>
+	<li class="lnb3">
+		<a href="/menu.es?mid=a10301000000">소개</a>
+		<div class="submenu">
+			<ul class="sub03">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10301000000">기관소개</a></li>
+				<li class="sub02"><a href="/menu.es?mid=a10302010000">원장실</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302010000">인사말</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302020000">약력</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302030000">원장동정</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302040000">역대원장</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03"><a href="/menu.es?mid=a10303000000">연혁</a></li>
+				<li class="sub07"><a href="/menu.es?mid=a10307010000">조직안내</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10307010000">조직도</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10307020100">부서별 소개</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub08"><a href="/menu.es?mid=a10308010000">홍보관</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308010000">홍보자료</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308020000">연차보고서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308030000">CI 소개</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308040000">홍보동영상</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10308050000">사진갤러리</a></li>
+							<li class="lnb-detail-item"><a href="https://www.keei.re.kr/40th" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">디지털 역사관</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub04"><a href="/menu.es?mid=a10304010000">인권경영</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304010100">인권경영 지침 및 헌장</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304020000">인권경영 추진현황</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304040000">인권침해 신고 및 구제 절차</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub05"><a href="/menu.es?mid=a10305010000">윤리경영</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10305010000">윤리경영 전략체계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10305020000">윤리경영 추진체계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10305030000">윤리경영 규범</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub06"><a href="/menu.es?mid=a10306010000">ESG경영</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10306010100">ESG경영</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10306020000">ESG경영 추진현황</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub09 sublast"><a href="/menu.es?mid=a10309000000">오시는 길</a></li>
+			</ul>
+		</div>
+	</li>
+	<li class="lnb4 mnlast">
+		<a href="/menu.es?mid=a10401000000">정보공개</a>
+		<div class="submenu">
+			<ul class="sub04">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10401010000">정보공개</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10401010000">정보공개 안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10401020100">정보공개 제도안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10401030000">정보공개청구</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10402010000">사전정보공표</a></li>
+				<li class="sub03"><a href="/menu.es?mid=a10403010000">공공데이터</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10403010000">공공데이터 제도안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10403020000">공공데이터 제공목록</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10403030000">공공데이터 제공신청</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub04"><a href="/menu.es?mid=a10404000000">사업실명제</a></li>
+				<li class="sub05"><a href="/menu.es?mid=a10405000000">경영공시</a></li>
+				<li class="sub06"><a href="/menu.es?mid=a10406000000">해외연수출장</a></li>
+				<li class="sub07"><a href="/menu.es?mid=a10407010000">고객센터</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407010000">홈페이지 이용안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407030000">시설물 이용안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407040000">퇴직자증명신청 안내</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407050000">자주하는 질문</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407060000">질문과 답변</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10407070000">개선의견</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub08 sublast"><a href="/menu.es?mid=a10408010000">신고·민원</a></li>
+			</ul>
+		</div>
+	</li>
+</ul>
+
+
+				<a href="" class="control close">닫기</a>
+			
+		
+		</nav>
+	</header>
+	<main id="main" >
+		<div class="main_wrap">
+
+
+
+<div id="visual">
+	<div class="wrap">
+		<div class="txt">
+			<h3>국가에너지<br>자원정책 개발의 요람</h3>
+			<p class="s_tit">저탄소 친환경 사회를 선도하고 탄소중립을 함께합니다</p>
+			<div class="search">
+				<form action="/aivorySearch" onsubmit="return validateForm()">
+					<input type="hidden" id="mid" name="mid" value="a10700000000">
+					<input type="text" id="main_keyWord" name="keyWord" placeholder="검색어를 입력하세요.">
+					<button type="submit" class="btn"><i class="ti ti-search"></i><span class="sr_only">검색</span></button>
+				</form>
+
+				<script>
+					function validateForm() {
+						var keyword = document.getElementById("main_keyWord").value;
+						if (keyword.trim() === "") {
+							alert("검색어를 입력하세요.");
+							return false; // 폼 제출 막기
+						}
+						return true;
+					}
+				</script>
+			</div>
+		</div>
+		<div class="box_cotainer web">
+			<div class="box_list">
+				<div class="type1"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0108010000,0108020000,0108030000,0108040000,0108050000,0108060000,0108070000,0108080000">
+						<p class="txt">에너지 전반</p>
+					</a></div>
+				<div class="type8"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0110010000,0110020000,0110030000"><i><img src="/main/img/main/v_ico_01.png" alt=""></i>
+						<p class="txt">에너지통계/전망</p>
+					</a></div>
+			</div>
+			<div class="box_list">
+				<div><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0106010000,0106020000,0106030000,0106040000,0106050000"><i><img src="/main/img/main/v_ico_02.png" alt=""></i>
+						<p class="txt">에너지 소비</p>
+					</a></div>
+				<div class="type2"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0102010000,0102020000,0102030000,0102040000,0102050000">
+						<p class="txt">전력</p>
+					</a></div>
+				<div class="type3"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0105010000,0105020000,0105030000,0105040000">
+						<p class="txt">화석연료</p>
+					</a></div>
+			</div>
+			<div class="box_list">
+				<div class="type4"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0101010000,0101020000,0101030000,0101040000,0101050000">
+						<p class="txt">재생에너지</p>
+					</a></div>
+				<div class="type5"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0107010000,0107020000,0107030000">
+						<p class="txt">기후변화</p>
+					</a></div>
+				<div class="type8"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0104010000,0104020000,0104030000"><i><img src="/main/img/main/v_ico_03.png" alt=""></i>
+						<p class="txt">열에너지</p>
+					</a></div>
+			</div>
+			<div class="box_list">
+				<div class="type6"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0103010000,0103020000,0103030000">
+						<p class="txt">수소 및 신에너지</p>
+					</a></div>
+				<div class="type7"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0109010000,0109020000,0109030000,0109040000">
+						<p class="txt">탄소중립 기술</p>
+					</a></div>
+			</div>
+		</div>
+		<div class="box_cotainer tablet">
+			<div class="box_list">
+				<div class="type1"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0108010000,0108020000,0108030000,0108040000,0108050000,0108060000,0108070000,0108080000">
+						<p class="txt">에너지 전반</p>
+					</a></div>
+				<div class="type8"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0110010000,0110020000,0110030000"><i><img src="/main/img/main/v_ico_01.png" alt=""></i>
+						<p class="txt">에너지통계/전망</p>
+					</a></div>
+				<div class="type6"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0106010000,0106020000,0106030000,0106040000,0106050000">
+						<p class="txt">수소 및 신에너지</p>
+					</a></div>
+			</div>
+			<div class="box_list">
+				<div><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0102010000,0102020000,0102030000,0102040000,0102050000"><i><img src="/main/img/main/v_ico_02.png" alt=""></i>
+						<p class="txt">에너지 소비</p>
+					</a></div>
+				<div class="type2"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0105010000,0105020000,0105030000,0105040000">
+						<p class="txt">전력</p>
+					</a></div>
+				<div class="type3"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0104010000,0104020000,0104030000">
+						<p class="txt">화석연료</p>
+					</a></div>
+			</div>
+			<div class="box_list">
+				<div class="type4"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0103010000,0103020000,0103030000">
+						<p class="txt">재생에너지</p>
+					</a></div>
+				<div class="type5"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0101010000,0101020000,0101030000,0101040000,0101050000">
+						<p class="txt">기후변화</p>
+					</a></div>
+				<div class="type8"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0107010000,0107020000,0107030000"><i><img src="/main/img/main/v_ico_03.png" alt=""></i>
+						<p class="txt">열에너지</p>
+					</a></div>
+				<div class="type7"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0109010000,0109020000,0109030000,0109040000">
+						<p class="txt">탄소중립 기술</p>
+					</a></div>
+			</div>
+		</div>
+		<div class="box_cotainer mobile">
+			<div class="box_list">
+				<div class="type1"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0108010000,0108020000,0108030000,0108040000,0108050000,0108060000,0108070000,0108080000">
+						<p class="txt">에너지 전반</p>
+					</a></div>
+				<div class="type8"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0110010000,0110020000,0110030000"><i><img src="/main/img/main/v_ico_01.png" alt=""></i>
+						<p class="txt">에너지통계/전망</p>
+					</a></div>
+				<div class="type6"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0106010000,0106020000,0106030000,0106040000,0106050000">
+						<p class="txt">수소 및 신에너지</p>
+					</a></div>
+				<div class="type4"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0105010000,0105020000,0105030000,0105040000">
+						<p class="txt">재생에너지</p>
+					</a></div>
+				<div class="type8"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0102010000,0102020000,0102030000,0102040000,0102050000"><i><img src="/main/img/main/v_ico_03.png" alt=""></i>
+						<p class="txt">열에너지</p>
+					</a></div>
+			</div>
+			<div class="box_list">
+				<div><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0104010000,0104020000,0104030000"><i><img src="/main/img/main/v_ico_02.png" alt=""></i>
+						<p class="txt">에너지 소비</p>
+					</a></div>
+				<div class="type2"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0107010000,0107020000,0107030000">
+						<p class="txt">전력</p>
+					</a></div>
+				<div class="type3"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0101010000,0101020000,0101030000,0101040000,0101050000">
+						<p class="txt">화석연료</p>
+					</a></div>
+				<div class="type5"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0103010000,0103020000,0103030000">
+						<p class="txt">기후변화</p>
+					</a></div>
+				<div class="type7"><a href="/board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0109010000,0109020000,0109030000,0109040000">
+						<p class="txt">탄소중립 기술</p>
+					</a></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div id="contents">
+	<div class="section section1">
+		<h3 class="title">KEEI 최신 간행물</h3>
+		<div class="wrap">
+			
+<div class="swiper_wrap">
+	<h4 class="s_tit"><img src="/main/img/main/attention.png" alt="attention" />
+		
+			
+			주목해야할 발간물 & 보고서
+		
+	</h4>
+	<div class="swiper">
+	
+		
+		<div class="swiper-wrapper list">
+			
+				<div class="swiper-slide">
+					<a href="/board.es?mid=a10101010000&bid=0001&act=view&list_no=128148">
+						<div class="img">
+							<img src="/boardImgView.es?sid=a1&bid=0027&list_no=128275" alt="최적 수소공급 믹스 분석을 위한 상향식 에너지시스템 모형 구축 연구" onerror="src='/main/img/main/thumb01.png'"/>
+						</div>
+						<strong class="tit">최적 수소공급 믹스 분석을 위한..</strong>
+					</a>
+				</div>
+			
+				<div class="swiper-slide">
+					<a href="/board.es?mid=a10101010000&bid=0001&act=view&list_no=127920">
+						<div class="img">
+							<img src="/boardImgView.es?sid=a1&bid=0027&list_no=128274" alt="핵심광물 재자원화산업 육성을 위한 재정적 지원 규모 및 사회·경제적 효과 분석 연구" onerror="src='/main/img/main/thumb01.png'"/>
+						</div>
+						<strong class="tit">핵심광물 재자원화산업 육성을 위..</strong>
+					</a>
+				</div>
+			
+				<div class="swiper-slide">
+					<a href="/board.es?mid=a10101010000&bid=0001&act=view&list_no=127919">
+						<div class="img">
+							<img src="/boardImgView.es?sid=a1&bid=0027&list_no=128273" alt="재생에너지 분야 잠재 정책 이슈 발굴 연구" onerror="src='/main/img/main/thumb01.png'"/>
+						</div>
+						<strong class="tit">재생에너지 분야 잠재 정책 이슈..</strong>
+					</a>
+				</div>
+			
+				<div class="swiper-slide">
+					<a href="/board.es?mid=a10101010000&bid=0001&act=view&list_no=127918">
+						<div class="img">
+							<img src="/boardImgView.es?sid=a1&bid=0027&list_no=128272" alt="글로벌 자원안보 환경 변화와 주요국 정책 동향 연구" onerror="src='/main/img/main/thumb01.png'"/>
+						</div>
+						<strong class="tit">글로벌 자원안보 환경 변화와 주..</strong>
+					</a>
+				</div>
+			
+				<div class="swiper-slide">
+					<a href="/board.es?mid=a10101010000&bid=0001&act=view&list_no=127546">
+						<div class="img">
+							<img src="/boardImgView.es?sid=a1&bid=0027&list_no=128271" alt="에너지 전환 갈등 쟁점 유형화 연구" onerror="src='/main/img/main/thumb01.png'"/>
+						</div>
+						<strong class="tit">에너지 전환 갈등 쟁점 유형화 연..</strong>
+					</a>
+				</div>
+			
+				<div class="swiper-slide">
+					<a href="/board.es?mid=a10101010000&bid=0001&act=view&list_no=127389">
+						<div class="img">
+							<img src="/boardImgView.es?sid=a1&bid=0027&list_no=128270" alt="원유 도입선 다변화 지원제도 실효성 제고 방안 연구" onerror="src='/main/img/main/thumb01.png'"/>
+						</div>
+						<strong class="tit">원유 도입선 다변화 지원제도 실..</strong>
+					</a>
+				</div>
+			
+				<div class="swiper-slide">
+					<a href="/board.es?mid=a10101010000&bid=0001&act=view&list_no=127491">
+						<div class="img">
+							<img src="/boardImgView.es?sid=a1&bid=0027&list_no=128269" alt="해외 주요국의 바이오가스·바이오메탄 시장 및 정책 동향 연구" onerror="src='/main/img/main/thumb01.png'"/>
+						</div>
+						<strong class="tit">해외 주요국의 바이오가스·바이..</strong>
+					</a>
+				</div>
+			
+				<div class="swiper-slide">
+					<a href="/board.es?mid=a10101010000&bid=0001&act=view&list_no=127309">
+						<div class="img">
+							<img src="/boardImgView.es?sid=a1&bid=0027&list_no=128268" alt="천연수소(natural hydrogen)의 잠재성 분석과 정책적 시사점" onerror="src='/main/img/main/thumb01.png'"/>
+						</div>
+						<strong class="tit">천연수소(natural hydrogen)의 잠..</strong>
+					</a>
+				</div>
+			
+				<div class="swiper-slide">
+					<a href="/board.es?mid=a10101010000&bid=0001&act=view&list_no=127310">
+						<div class="img">
+							<img src="/boardImgView.es?sid=a1&bid=0027&list_no=128267" alt="중동 주요국과의 에너지 협력 전략 연구" onerror="src='/main/img/main/thumb01.png'"/>
+						</div>
+						<strong class="tit">중동 주요국과의 에너지 협력 전..</strong>
+					</a>
+				</div>
+			
+		</div>
+		
+		
+	
+	<div class="control">
+		<div class="pager"><span class="now"></span><span class="bar"><em></em></span><span
+				class="total"></span></div>
+		<button class="prev"><i class="ri-arrow-left-s-line"></i><span
+				class="sr_only">이전</span></button>
+		<button class="next"><i class="ri-arrow-right-s-line"></i><span
+				class="sr_only">다음</span></button>
+		</div>
+	</div>
+</div>
+			
+			<div class="publications">
+				<h3 class="title">KEEI 최신 간행물</h3>
+				<ul>
+					<li>
+						
+
+	
+		
+			
+			
+			
+			<a href="/board.es?mid=a10102020000&bid=0002&list_no=128714&act=view">
+				<p class="img"><img src="/boardImgView.es?sid=a1&bid=0002&list_no=128714" onerror="src='/main/img/main/thumb01.png'" alt="국제유가/시장동향 썸네일 이미지" /></p>
+				<strong class="tit">국제유가/시장동향</strong>
+			</a>
+		
+	
+	
+
+
+
+
+						
+					</li>
+					<li>
+						
+
+	
+		
+			
+			
+			
+			<a href="/board.es?mid=a10103010000&bid=0003&list_no=128755&act=view">
+				<p class="img"><img src="/boardImgView.es?sid=a1&bid=0003&list_no=128755" onerror="src='/main/img/main/thumb01.png'" alt="국제유가/시장동향 썸네일 이미지" /></p>
+				<strong class="tit">에너지시장 인사이트</strong>
+			</a>
+		
+	
+	
+
+
+
+
+						
+					</li>
+					<li>
+						
+
+	
+		
+			
+			
+			
+			<a href="/board.es?mid=a10102050000&bid=0002&list_no=128736&act=view">
+				<p class="img"><img src="/boardImgView.es?sid=a1&bid=0002&list_no=128736" onerror="src='/main/img/main/thumb01.png'" alt="국제유가/시장동향 썸네일 이미지" /></p>
+				<strong class="tit">원전시장 인사이트</strong>
+			</a>
+		
+	
+	
+
+
+
+
+						
+					</li>
+					<li>
+						
+
+	
+		
+			
+			
+			
+			<a href="/board.es?mid=a10102040000&bid=0002&list_no=128438&act=view">
+				<p class="img"><img src="/boardImgView.es?sid=a1&bid=0002&list_no=128438" onerror="src='/main/img/main/thumb01.png'" alt="국제유가/시장동향 썸네일 이미지" /></p>
+				<strong class="tit">에너지포커스</strong>
+			</a>
+		
+	
+	
+
+
+
+
+						
+					</li>
+					<li>
+						
+
+	
+		
+			
+			
+			
+			<a href="/board.es?mid=a10102030000&bid=0002&list_no=128317&act=view">
+				<p class="img"><img src="/boardImgView.es?sid=a1&bid=0002&list_no=128317" onerror="src='/main/img/main/thumb01.png'" alt="국제유가/시장동향 썸네일 이미지" /></p>
+				<strong class="tit">원유시황과 유가전망</strong>
+			</a>
+		
+	
+	
+
+
+
+
+						
+					</li>
+					<li>
+						
+
+	
+		
+			
+			
+			
+			<a href="/board.es?mid=a10102060000&bid=0002&list_no=128259&act=view">
+				<p class="img"><img src="/boardImgView.es?sid=a1&bid=0002&list_no=128259" onerror="src='/main/img/main/thumb01.png'" alt="국제유가/시장동향 썸네일 이미지" /></p>
+				<strong class="tit">에너지경제연구</strong>
+			</a>
+		
+	
+	
+
+
+
+
+						
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="section section2">
+		<!-- 차트영역 -->
+		<div class="group1">
+			<article class="item item1">
+				<h2>실시간 전력수급 현황</h2>
+				
+
+
+    
+        
+            
+                <div>
+                    <ul>
+                        <li class="active"><span>정상</span></li>
+                        <li ><span>관심</span></li>
+                        <li ><span>주의</span></li>
+                        <li ><span>경계</span></li>
+                        <li ><span>심각</span></li>
+                    </ul>
+                    <strong>19.31%</strong>
+                </div>
+                <p>
+                    
+                    <span>2026년 12월 15일 01시 25분 기준</span>
+                     <!-- MW -->
+                     <!-- kW -->
+                    <strong>예비력 1,220만 KW</strong>
+                </p>
+            
+        
+    
+    
+
+			</article>
+
+			<article class="item item2">
+				<h2>LNG 수입가격</h2>
+				<ul class="list">
+					
+
+    
+        
+            
+                <li>
+                    <span>2026.08</span>
+                    <strong>743.0</strong>
+                </li>
+            
+                <li>
+                    <span>2026.09</span>
+                    <strong>853.7</strong>
+                </li>
+            
+                <li>
+                    <span>2026.10</span>
+                    <strong>906.9</strong>
+                </li>
+            
+            
+            <li class="up">
+                <span>전월대비</span>
+                <strong>53.2</strong>
+            </li>
+        
+        
+    
+
+				</ul>
+				<small>출처 : 한국무역협회자료로 산출 ($/ton)</small>
+			</article>
+
+			<article class="item item3">
+				<h2>유연탄 수입가격</h2>
+				<ul class="list">
+					
+
+    
+        
+        
+            
+                <li>
+                    <span>2026.08</span>
+                    <strong>137.9</strong>
+                </li>
+            
+                <li>
+                    <span>2026.09</span>
+                    <strong>138.3</strong>
+                </li>
+            
+                <li>
+                    <span>2026.10</span>
+                    <strong>147.8</strong>
+                </li>
+            
+            
+            <li class="up">
+                <span>전월대비</span>
+                <strong>9.5</strong>
+            </li>
+        
+    
+
+				</ul>
+				<small>출처 : 한국무역협회자료로 산출 ($/ton)</small>
+			</article>
+			
+			<article class="item item4">
+				<h2>국제 원유 가격</h2>
+				<div>
+					
+
+<script src="/highcharts/highcharts.js"></script>
+<script src="/highcharts/modules/exporting.js"></script>
+<script src="/highcharts/modules/export-data.js"></script>
+<script src="/highcharts/modules/accessibility.js"></script>
+
+<script>
+    $(function() {
+        var wtiList = [];
+        var brentList = [];
+        var dubaiList = [];
+        var crtrYmdList = [];
+        
+            wtiList.push(83.15);
+            brentList.push(91.63);
+            dubaiList.push(84.61);
+            crtrYmdList.push('12-04');
+        
+            wtiList.push(81.59);
+            brentList.push(89.89);
+            dubaiList.push(85.70);
+            crtrYmdList.push('12-07');
+        
+            wtiList.push(82.29);
+            brentList.push(90.75);
+            dubaiList.push(84.10);
+            crtrYmdList.push('12-08');
+        
+            wtiList.push(82.01);
+            brentList.push(89.70);
+            dubaiList.push(84.71);
+            crtrYmdList.push('12-09');
+        
+            wtiList.push(81.91);
+            brentList.push(90.18);
+            dubaiList.push(83.01);
+            crtrYmdList.push('12-10');
+        
+            wtiList.push(77.20);
+            brentList.push(84.77);
+            dubaiList.push(79.10);
+            crtrYmdList.push('12-11');
+        
+
+        Highcharts.chart('container', {
+            chart: {
+                type: 'line'
+            },
+            title: {
+                text: ''
+            },
+            xAxis: {
+                categories: crtrYmdList
+            },
+            yAxis: {
+                tickInterval: 5,
+                title: {
+                    text: 'USD per Barrel'
+                }
+            },
+            plotOptions: {
+                line: {
+                    dataLabels: {
+                        enabled: false
+                    },
+                    enableMouseTracking: true
+                }
+            },
+            series: [{
+                name: 'WTI',
+                data: wtiList,
+                color: '#2E64C8',
+                marker: {
+                    enabled: false
+                }
+            }, {
+                name: 'Brent',
+                data: brentList,
+                color: '#20B726',
+                marker: {
+                    enabled: false
+                }
+            }, {
+                name: 'Dubai',
+                data: dubaiList,
+                color: '#E23823',
+                marker: {
+                    enabled: false
+                }
+            }]
+        });
+    });
+</script>
+
+<figure class="highcharts-figure">
+    <div id="container"></div>
+</figure>
+
+				</div>
+			</article>
+			
+			<article class="item item5">
+				<h2>일별 국제 원유 가격</h2>
+				<div class="table">
+					<table>
+						<caption>일별 WTI, Brent, Dubai 가격</caption>
+						
+
+    
+        <thead>
+            <tr>
+                <th scope="col"></th>
+                
+                    <th scope="col">12월 09일</th>
+                
+                    <th scope="col">12월 10일</th>
+                
+                    <th scope="col">12월 11일</th>
+                
+                <th scope="col">전일대비</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row"><span>WTI</span></th>
+                
+                    <td><strong>82.01</strong></td>
+                
+                    <td><strong>81.91</strong></td>
+                
+                    <td><strong>77.20</strong></td>
+                
+                
+                <td class="down"><strong> 4.71</strong></td>
+            </tr>
+            <tr>
+                <th scope="row"><span>Brent</span></th>
+                
+                    <td><strong>89.70</strong></td>
+                
+                    <td><strong>90.18</strong></td>
+                
+                    <td><strong>84.77</strong></td>
+                
+                
+                <td class="down"><strong> 5.41</strong></td>
+            </tr>
+            <tr>
+                <th scope="row"><span>Dubai</span></th>
+                
+                    <td><strong>84.71</strong></td>
+                
+                    <td><strong>83.01</strong></td>
+                
+                    <td><strong>79.10</strong></td>
+                
+                
+                <td class="down"><strong> 3.91</strong></td>
+            </tr>
+        </tbody>
+    
+    
+
+					</table>
+				</div>
+				<small>출처 : 한국석유공사 ($/bbl)</small>
+			</article>
+			
+			<article class="item item6">
+				<h2>월별 국제 원유 가격</h2>
+				<div class="table">
+					<table>
+						<caption>월별 WTI, Brent, Dubai 가격</caption>
+						
+
+    
+        <thead>
+            <tr>
+                <th scope="col"></th>
+                
+                    <th scope="col">2026.09</th>
+                
+                    <th scope="col">2026.10</th>
+                
+                    <th scope="col">2026.11</th>
+                
+                <th scope="col">전월대비</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row"><span>WTI</span></th>
+                
+                    <td><strong>95.69</strong></td>
+                
+                    <td><strong>96.94</strong></td>
+                
+                    <td><strong>86.61</strong></td>
+                
+                
+                <td class="down"><strong> 10.33</strong></td>
+            </tr>
+            <tr>
+                <th scope="row"><span>Brent</span></th>
+                
+                    <td><strong>102.02</strong></td>
+                
+                    <td><strong>108.34</strong></td>
+                
+                    <td><strong>94.91</strong></td>
+                
+                
+                <td class="down"><strong> 13.43</strong></td>
+            </tr>
+            <tr>
+                <th scope="row"><span>Dubai</span></th>
+                
+                    <td><strong>113.71</strong></td>
+                
+                    <td><strong>110.73</strong></td>
+                
+                    <td><strong>90.96</strong></td>
+                
+                
+                <td class="down"><strong> 19.77</strong></td>
+            </tr>
+        </tbody>
+    
+    
+
+					</table>
+				</div>
+				<small>출처 : 한국석유공사 ($/bbl)</small>
+			</article>
+		</div>
+
+		<article class="group2">
+			<h2>주요 에너지통계</h2>
+			
+
+    
+        
+            <ul>
+                <li>
+                    <h3>일차에너지공급</h3>
+
+                    <strong>20,751</strong>
+                    <p>1,000 toe</p>
+                    <span>2026년 05월</span>
+                </li>
+                <li>
+                    <h3>에너지원단위</h3>
+
+                    <strong>0.138</strong>
+                    <p>toe/백만원</p>
+                    <span>2026 Q1</span>
+                </li>
+                <li>
+                    <h3>최종소비</h3>
+
+                    <strong>14,598</strong>
+                    <p>1,000 toe</p>
+                    <span>2026년 05월</span>
+                </li>
+                <li>
+                    <h3>에너지 수입액</h3>
+
+                    <strong>14,058</strong>
+                    <p>Million＄</p>
+                    <span>2026년 05월</span>
+                </li>
+            </ul>
+        
+        
+    
+
+		</article>
+		<!-- //차트영역 -->
+	</div>
+	<div class="section section3">
+		<div class="latest">
+			<article class="group group1 active">
+				<h2 class="label"><a href="">공지사항</a></h2>
+				
+
+
+
+<ul class="list">
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10201010000&bid=0005&list_no=128762&act=view">
+						<span class="date">2026.12.<strong>14</strong></span>
+						<span class="desc">
+							<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> 에너지경제연구원,「2026 에너지·자원안보 전략 포럼」(12/22(화), 서울 코엑스 2층..</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10201010000&bid=0005&list_no=128688&act=view">
+						<span class="date">2026.12.<strong>02</strong></span>
+						<span class="desc">
+							<strong class="title"> [안내] 2026년 에너지경제연구원 홈페이지 고객만족도 조사</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10201010000&bid=0005&list_no=128680&act=view">
+						<span class="date">2026.12.<strong>01</strong></span>
+						<span class="desc">
+							<strong class="title"> [안내] 2026년도 에너지소비실태조사(가정부문) 시행</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10201010000&bid=0005&list_no=128616&act=view">
+						<span class="date">2026.11.<strong>24</strong></span>
+						<span class="desc">
+							<strong class="title"> 2026년도 에너지경제연구원 연구성과 발표회 (12.7.(월) 14:00~17:50, 한국과학기술..</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10201010000&bid=0005&list_no=128615&act=view">
+						<span class="date">2026.11.<strong>24</strong></span>
+						<span class="desc">
+							<strong class="title"> 「기후·에너지 공동 컨퍼런스」(12.2.(수) 9:30~13:00, JW 메리어트 호텔 서울) 사..</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+</ul>
+
+
+
+				<a href="/menu.es?mid=a10201010000" class="more">더보기 +</a>
+			</article>
+			<article class="group group2">
+				<h2 class="label"><a href="https://recruit.keei.re.kr:10443/ext/rec/rec_1000.jsp" target="_blank">채용공고</a></h2>
+				
+
+
+
+<ul class="list">
+	
+		
+		<li>
+			<a href="https://recruit.keei.re.kr:10443/ext/rec/rec_1010.jsp?ANNC_NO=26121001" target="_blank">
+				<span class="date"><strong>2026.12.10</strong></span>
+				<span class="desc">
+					
+					
+					<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> [에너지경제연구원] 공공기관 청년인턴(장애인제한경쟁) 채용 공..</strong>
+				</span>
+			</a>
+		</li>
+	
+		
+		<li>
+			<a href="https://recruit.keei.re.kr:10443/ext/rec/rec_1010.jsp?ANNC_NO=26120801" target="_blank">
+				<span class="date"><strong>2026.12.08</strong></span>
+				<span class="desc">
+					
+					
+					<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> [에너지경제연구원] 위촉연구원 채용공고(에너지조사통계연구실)</strong>
+				</span>
+			</a>
+		</li>
+	
+		
+		<li>
+			<a href="https://recruit.keei.re.kr:10443/ext/rec/rec_1010.jsp?ANNC_NO=26120802" target="_blank">
+				<span class="date"><strong>2026.12.08</strong></span>
+				<span class="desc">
+					
+					
+					<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> [에너지경제연구원] 위촉연구원 채용공고(에너지조사통계연구실)</strong>
+				</span>
+			</a>
+		</li>
+	
+		
+		<li>
+			<a href="https://recruit.keei.re.kr:10443/ext/rec/rec_1010.jsp?ANNC_NO=26111901" target="_blank">
+				<span class="date"><strong>2026.11.19</strong></span>
+				<span class="desc">
+					
+					
+					<strong class="title"> [에너지경제연구원] 2027년도 상반기 정규직(부연구위원 이상) 채..</strong>
+				</span>
+			</a>
+		</li>
+	
+		
+		<li>
+			<a href="https://recruit.keei.re.kr:10443/ext/rec/rec_1010.jsp?ANNC_NO=26111601" target="_blank">
+				<span class="date"><strong>2026.11.17</strong></span>
+				<span class="desc">
+					
+					
+					<strong class="title"> [에너지경제연구원] 공공기관 청년인턴 채용공고(인재개발팀)</strong>
+				</span>
+			</a>
+		</li>
+	
+</ul>
+
+
+
+				<a href="/menu.es?mid=a10204020000" class="more">더보기 +</a>
+			</article>
+			<article class="group group3">
+				<h2 class="label"><a href="">입찰공고</a></h2>
+				
+
+
+
+<ul class="list">
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10205000000&bid=0010&list_no=128713&act=view">
+						<span class="date">2026.12.<strong>08</strong></span>
+						<span class="desc">
+							<strong class="title"> [입찰공고-긴급] 2027년 에너지경제연구원 정보자원 통합유지보수 용역</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10205000000&bid=0010&list_no=128594&act=view">
+						<span class="date">2026.11.<strong>23</strong></span>
+						<span class="desc">
+							<strong class="title"> [입찰공고(재공고)-긴급] 청정수소 인증정보시스템 고도화 사업</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10205000000&bid=0010&list_no=128495&act=view">
+						<span class="date">2026.11.<strong>10</strong></span>
+						<span class="desc">
+							<strong class="title"> [입찰공고-긴급] 청정수소 인증정보시스템 고도화 사업</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10205000000&bid=0010&list_no=128232&act=view">
+						<span class="date">2026.09.<strong>23</strong></span>
+						<span class="desc">
+							<strong class="title"> [입찰공고(재공고)-긴급] 청정수소 인증운영기관 법률자문(사) 위촉</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10205000000&bid=0010&list_no=128161&act=view">
+						<span class="date">2026.09.<strong>11</strong></span>
+						<span class="desc">
+							<strong class="title"> [입찰공고-긴급] 청정수소 인증운영기관 법률자문(사) 위촉</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+</ul>
+
+
+
+				<a href="/menu.es?mid=a10205000000" class="more">더보기 +</a>
+			</article>
+			<article class="group group4">
+				<h2 class="label"><a href="">주요뉴스</a></h2>
+				
+
+
+
+<ul class="list">
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202010000&bid=0007&list_no=128735&act=view">
+						<span class="date">2026.12.<strong>11</strong></span>
+						<span class="desc">
+							<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> 루비오 "베네수 야권 집권해도 美와 맺은 석유계약 파기 안돼"</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202010000&bid=0007&list_no=128734&act=view">
+						<span class="date">2026.12.<strong>11</strong></span>
+						<span class="desc">
+							<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> 정부 "북극항로, 연료비 21% 절감…9천TEU급 선박 운항 가능"</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202010000&bid=0007&list_no=128733&act=view">
+						<span class="date">2026.12.<strong>11</strong></span>
+						<span class="desc">
+							<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> &#x27;친미&#x27; 베네수-콜롬비아 에너지 협력…가스관 재가동 본격화</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202010000&bid=0007&list_no=128732&act=view">
+						<span class="date">2026.12.<strong>11</strong></span>
+						<span class="desc">
+							<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> "7분내 배터리 교체"…中, 대형 전기트럭 시대 연다</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202010000&bid=0007&list_no=128731&act=view">
+						<span class="date">2026.12.<strong>11</strong></span>
+						<span class="desc">
+							<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> 李대통령, 4대 지방협의체에 "태양광 발전사업 대대적 추진하자"(종합)</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+</ul>
+
+
+
+				<a href="/menu.es?mid=a10202010000" class="more">더보기 +</a>
+			</article>
+			<article class="group group5">
+				<h2 class="label"><a href="">보도자료</a></h2>
+				
+
+
+
+<ul class="list">
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202020000&bid=0008&list_no=128761&act=view">
+						<span class="date">2026.12.<strong>14</strong></span>
+						<span class="desc">
+							<strong class="title"><i class="xi-new" aria-hidden="true"></i><span class="sr_only">새글</span> [보도자료] 에너지경제연구원, 12월 22일 「2026 에너지·자원안보 전략 포럼」 개최</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202020000&bid=0008&list_no=128725&act=view">
+						<span class="date">2026.12.<strong>07</strong></span>
+						<span class="desc">
+							<strong class="title"> [보도자료] “재생에너지 이익공유제, 주민 혜택 확대 넘어  공정하고 지속적인 배분..</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202020000&bid=0008&list_no=128724&act=view">
+						<span class="date">2026.12.<strong>07</strong></span>
+						<span class="desc">
+							<strong class="title"> [보도자료] "건축물 에너지원단위 목표관리제, 실효성 확보를 위한 제도 고도화 필요..</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202020000&bid=0008&list_no=128723&act=view">
+						<span class="date">2026.12.<strong>07</strong></span>
+						<span class="desc">
+							<strong class="title"> [보도자료] "재생에너지 확대를 위한 양방향 차액거래계약, 수익 안정성과 시장 효율..</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202020000&bid=0008&list_no=128722&act=view">
+						<span class="date">2026.12.<strong>07</strong></span>
+						<span class="desc">
+							<strong class="title"> [보도자료] "AI 데이터센터… 계통 부담 아닌 &#x27;유연성 자원&#x27;으로 전환이 ..</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+</ul>
+
+
+
+				<a href="/menu.es?mid=a10202020000" class="more">더보기 +</a>
+			</article>
+			<article class="group group6">
+				<h2 class="label"><a href="">기고 및 인용자료</a></h2>
+				
+
+
+
+<ul class="list">
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202030000&bid=0009&list_no=60348&act=view">
+						<span class="date">2024.03.<strong>18</strong></span>
+						<span class="desc">
+							<strong class="title"> 이회성 CF 연합회장 "무탄소 기술 확산 주도, 국격에 부합"</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202030000&bid=0009&list_no=60347&act=view">
+						<span class="date">2024.03.<strong>08</strong></span>
+						<span class="desc">
+							<strong class="title"> 'LNG산업 미래 전략 논의'…LNG포럼 출범</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202030000&bid=0009&list_no=60346&act=view">
+						<span class="date">2023.12.<strong>28</strong></span>
+						<span class="desc">
+							<strong class="title"> 산업부, 청정수소 인증 운영기관에 에너지경제연구원 지정</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202030000&bid=0009&list_no=60345&act=view">
+						<span class="date">2023.12.<strong>27</strong></span>
+						<span class="desc">
+							<strong class="title"> "핵심광물 중국 의존도 절대적…해외자원개발·수입다변화 시급"</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+		
+		
+		<li>
+			
+				
+				
+					<a href="/board.es?mid=a10202030000&bid=0009&list_no=60344&act=view">
+						<span class="date">2023.12.<strong>18</strong></span>
+						<span class="desc">
+							<strong class="title"> 에너지경제硏 "내년 국제유가 배럴당 83달러 예상…올해와 비슷"</strong>
+						</span>
+					</a>
+				
+			
+		</li>
+	
+</ul>
+
+
+
+				<a href="/menu.es?mid=a10202030000" class="more">더보기 +</a>
+			</article>
+		</div>
+
+		<div class="popup swiper-initialized swiper-horizontal swiper-pointer-events swiper-backface-hidden">
+			
+<div class="list">
+
+
+
+		<a href="https://www.pipc.go.kr/" target="_blank" title="새창" rel="noopener"><img src="/upload/popupzone/a1/20240529193510030.png" onerror="this.src='/error/img/noimage.jpg'" alt="개인정보보호 인식주간 캠페인" /></a>
+
+		<a href="https://www.mydatasafe.kr" target="_blank" title="새창" rel="noopener"><img src="/upload/popupzone/a1/20250902172953213.png" onerror="this.src='/error/img/noimage.jpg'" alt="2025 내정보지킴이 캠페인" /></a>
+
+		<a href="https://www.alioplus.go.kr/" target="_blank" title="새창" rel="noopener"><img src="/upload/popupzone/a1/20240615194645362.png" onerror="this.src='/error/img/noimage.jpg'" alt="알리오플러스가 찾아줍니다" /></a>
+
+		<a href="https://www.clean.go.kr/index.es?sid=a1" target="_blank" title="새창" rel="noopener"><img src="/upload/popupzone/a1/20240529193818452.png" onerror="this.src='/error/img/noimage.jpg'" alt="채용비리 통합신고센터" /></a>
+
+		<a href="https://www.clean.go.kr/index.es?sid=a1" target="_blank" title="새창" rel="noopener"><img src="/upload/popupzone/a1/20240615194941093.png" onerror="this.src='/error/img/noimage.jpg'" alt="부패 공익신고" /></a>
+
+
+
+
+</div>
+
+		</div>
+	</div>
+	<div class="section section4">
+		<div class="link">
+			<ul class="list">
+				<li>
+					<a href="/menu.es?mid=a10301000000">
+						<span class="icon"><img src="/main/img/main/icons.png" alt=""></span>
+						<strong class="txt">기관소개</strong>
+					</a>
+				</li>
+				<li>
+					<a href="/menu.es?mid=a10309000000">
+						<span class="icon"><img src="/main/img/main/icons-1.png" alt=""></span>
+						<strong class="txt">오시는길</strong>
+					</a>
+				</li>
+				<li>
+					<a href="/menu.es?mid=a10206010000">
+						<span class="icon"><img src="/main/img/main/icons-2.png" alt=""></span>
+						<strong class="txt">인포그래픽</strong>
+					</a>
+				</li>
+				<li>
+					<a href="/menu.es?mid=a10210010000">
+						<span class="icon"><img src="/main/img/main/icons-3.png" alt=""></span>
+						<strong class="txt">뉴스레터</strong>
+					</a>
+				</li>
+				<li>
+					<a href="/menu.es?mid=a10211010100">
+						<span class="icon"><img src="/main/img/main/icons-4.png" alt=""></span>
+						<strong class="txt">청정수소인증제</strong>
+					</a>
+				</li>
+				<li>
+					<a href="/menu.es?mid=a10307010000">
+						<span class="icon"><img src="/main/img/main/icons-5.png" alt=""></span>
+						<strong class="txt">조직도</strong>
+					</a>
+				</li>
+			</ul>
+		</div>
+		<div class="bnr">
+			<div class="wrap">
+				<a href="https://kesis.keei.re.kr" title="새창열기" target="_blank"><span>국가에너지통계종합정보시스템</span><i
+						class="ri-external-link-line"></i></a>
+				<a href="https://kie.keei.re.kr/cmm/main/mainPage.do" title="새창열기" target="_blank"><span>집단에너지정보넷</span><i
+						class="ri-external-link-line"></i></a>
+				<a href="https://www.keei.re.kr/library" title="새창열기" target="_blank"><span>에너지경제연구원 전자도서관</span><i
+						class="ri-external-link-line"></i></a>
+				<a href="https://www.keei.re.kr/40th" title="새창열기" target="_blank"><span>디지털 역사관</span><i class="ri-external-link-line"></i></a>
+				<a href="https://submission-journal.keei.re.kr/" title="새창열기" target="_blank"><span>에너지경제연구 온라인투고시스템</span><i
+						class="ri-external-link-line"></i></a>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+		</div>
+	</main>
+	<footer id="footer">
+		<div class="footer_wrap">
+			
+
+<div id="fnb">
+    <ul class="fnb1">
+        <li><a href="/menu.es?mid=a10601000000">개인정보처리방침</a></li>
+        <li><a href="/menu.es?mid=a10602000000">영상정보처리기기운영·관리방침</a></li>
+        <li><a href="/menu.es?mid=a10603000000">이메일무단수집거부</a></li>
+        <li><a href="/menu.es?mid=a10604000000">사이트맵</a></li>
+    </ul>
+
+    <ul class="fnb2">
+        <li class="blog"><a target="_blank" href="https://blog.naver.com/keeisns">블로그</a></li>
+        <li class="youtube"><a target="_blank" href="https://www.youtube.com/c/keeisns">유튜브</a></li>
+        <li class="instagram"><a target="_blank" href="https://www.instagram.com/keeisns/">인스타그램</a></li>
+        <li class="facebook"><a target="_blank" href="https://www.facebook.com/checkpoint/828281030927956/?next=https://www.facebook.com/smartKEEI">페이스북</a></li>
+    </ul>
+</div>
+
+<div class="related">
+    <div class="group group1">
+        <a href="" class="label">관련사이트</a>
+
+        <ul class="list">
+            
+
+
+	
+		<a href="https://www.gov.kr/portal/main/nologin" target="_blank" title="새창">정부24</a>
+	
+		<a href="https://www.opm.go.kr/opm/index.do" target="_blank" title="새창">국무조정실 국무총리비서실</a>
+	
+		<a href="https://www.mcee.go.kr/" target="_blank" title="새창">기후에너지환경부</a>
+	
+		<a href="https://www.nrc.re.kr/index.es?sid=a1" target="_blank" title="새창">경제·인문사회연구회</a>
+	
+		<a href="https://www.nkis.re.kr/main.do" target="_blank" title="새창">국가정책연구포털</a>
+	
+		<a href="https://www.alio.go.kr/" target="_blank" title="새창">ALIO</a>
+	
+		<a href="https://job.alio.go.kr/main.do" target="_blank" title="새창">JOB-ALIO</a>
+	
+
+
+
+
+        </ul>
+    </div>
+</div>
+
+<div id="siteinfo">
+    <a href="" class="logo"><img src="/main/img/layout/logo_f.png" alt="에너지경제연구원"></a>
+
+    <p>상호 : 에너지경제연구원</p>
+    <address><span>주소 : (44543) 울산광역시 중구 종가로</span><span>405-11(성안동, 에너지경제연구원)</span></address>
+    <span><span>전화 : 052)714-2114 팩스: 052)714-2028 </span></span>
+
+    <p class="copyright">Copyright. 2024 by Korea Energy Economics Institute. All Rights Reserved.</p>
+    
+</div>
+
+<a href="#header" class="btn_top">TOP</a>
+
+		</div>
+	</footer>
+</div>
+
+<!--[if lt IE 9]><script src="/js/html5.js"></script><![endif]-->
+<link rel="stylesheet" href="/css/printArea.css" media="print" />
+<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon-precomposed" href="/favicon_m.png" />
+
+<!-- 공통 JS -->
+<script src="/main/js/layout.js"></script>
+
+<!-- 메인 JS -->
+<script src="/main/js/main.js"></script>
+
+
+	
+
+	
+	
+<script>
+	//try { initNavigation(1, 0); } catch (e) { console.log(""); }
+	$.ajax({ url:'/logInsert.es?mid=a10000000000' });		// 로그기록
+</script>
+	
+
+</body>
+</html>
+

@@ -1,0 +1,934 @@
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+
+
+
+
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="_csrf_parameter" content="_csrf" /><meta name="_csrf_header" content="X-XSRF-TOKEN" /><meta name="_csrf" content="b15b57fa-458a-4731-a707-4e688c399b8c" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,user-scalable=yes" />
+
+<meta name="title" content="목록 | 공지사항 | KESIS 소개 : 국가에너지통계종합정보시스템" />
+<meta name="description" content="국가에너지통계종합정보시스템,목록 | 공지사항 | KESIS 소개" />
+<meta name="keyword" content="" />
+<meta name="author" content="국가에너지통계종합정보시스템" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="국가에너지통계종합정보시스템" />
+<meta property="og:title" content="목록 | 공지사항 | KESIS 소개 : 국가에너지통계종합정보시스템" />
+<meta property="og:url" content="https://kesis.keei.re.kr/board.es?mid=a10503000000&bid=0037" />
+<meta property="og:description" content="국가에너지통계종합정보시스템" />
+<meta property="og:image" content="/main/img/main/openGraph.png" />
+
+<title>목록 | 공지사항 | KESIS 소개 : 국가에너지통계종합정보시스템</title>
+
+<!-- 공통 CSS -->
+<link rel="stylesheet" href="/main/css/default.css" />
+<link rel="stylesheet" href="/main/css/layout.css" />
+
+<!-- 서브 CSS -->
+<link rel="stylesheet" href="/upload/skin/board/basic.css" />
+<link rel="stylesheet" href="/main/css/sub.css" />
+<link rel="stylesheet" href="/main/css/common.css" />
+<link rel="stylesheet" href="/main/css/board.css" />
+<link rel="stylesheet" href="/main/css/contents.css" />
+
+
+
+<!-- 공통 JS -->
+<script src="/main/js/jquery-1.11.2.min.js"></script>
+<script src="/js/global.js"></script>
+<script src="/main/js/fn.js"></script>
+<script src="/main/js/swiper-bundle.min.js"></script>
+<script src="/main/js/layout.js"></script>
+
+<!-- 서브 JS -->
+<script src="/main/js/sub.js"></script>
+<script src="/ease_src/sEditor/js/HuskyEZCreator.js" charset="UTF-8"></script>
+<script src="/ease_src/js/board.js"></script>
+
+
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FSSS43K2YQ"></script>
+<script>
+	window.dataLayer = window.dataLayer || [];
+	function gtag(){dataLayer.push(arguments);}
+	gtag('js', new Date());
+	gtag('config', 'G-FSSS43K2YQ');
+</script>
+
+
+</head>
+<body>
+
+<p id="skip_nav">
+    <a href="#gnb1">메뉴 바로가기</a>
+	<a href="#contents">본문으로 바로가기</a>
+</p>
+
+<div id="hiddenLayer" style="display:none"></div>
+<div class="mw" id="mw_temp" style="display:none;"></div>
+
+<div id="wrap">
+	
+	
+	
+		
+		
+			<header id="header">
+				<div class="header_wrap">
+					
+
+<h1 id="logo"><a href="/"><span>KESIS</span><span>국가에너지통계 종합정보시스템</span></a></h1>
+
+<ul class="header_util">
+    <li class="int">
+        <ul>
+            <li><a href="/menu.es?mid=a10601000000">고객지원</a></li>
+            <li><a href="/menu.es?mid=a10501000000">KESIS소개</a></li>
+        </ul>
+    </li>
+    <li class="lang">
+        <a href="/eng">EN <span class="hidden">영문 사이트</span></a>
+    </li>
+</ul>
+
+<div class="search">
+    <div class="group">
+        <div class="form">
+            <form action="/aivorySearch" onsubmit="return headValidateForm()">
+                <input type="hidden" id="mid" name="mid" value="a10800000000">
+                <input type="text" placeholder="검색어를 입력해 주세요" class="search_keyword" id="head_keyWord" name="keyWord" title="검색" />
+                <button type="submit" name="button">검색</button>
+            </form>
+            <script>
+                function headValidateForm() {
+                    var keyword = document.getElementById("head_keyWord").value;
+                    if (keyword.trim() === "") {
+                        alert("검색어를 입력하세요.");
+                        return false; // 폼 제출 막기
+                    }
+                    return true;
+                }
+
+                $(function() {
+                    const $input = $('#head_keyWord');
+                    const defaultPlaceholder = $input.attr('placeholder');
+
+                    $input.on('focus', function() {
+                        $(this).attr('placeholder', '');
+                    });
+                    $input.on('blur', function() {
+                        if ($(this).val() === '') {
+                            $(this).attr('placeholder', defaultPlaceholder);
+                        }
+                    });
+                });
+            </script>
+        </div>
+    </div>
+</div>
+					<nav id="gnb1">
+						
+
+<ul id="head_menu" class="topmenu">
+	<li class="lnb1 mnfirst">
+		<a href="/menu.es?mid=a10101000000">에너지수급통계</a>
+		<div class="submenu" style="display:none;">
+			
+
+			<ul class="sub01">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10101000000">국가에너지</a></li>
+				<li class="sub02"><a href="/menu.es?mid=a10102030000">지역에너지</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102030000">광역시도 에너지수급통계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102040000">시군구 에너지수급통계</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03 sublast"><a href="/menu.es?mid=a10103000000">기관별</a></li>
+			</ul>
+			
+
+		</div>
+	</li>
+	<li class="lnb2">
+		<a href="/menu.es?mid=a10201010100">소비·조사통계</a>
+		<div class="submenu" style="display:none;">
+			
+
+			<ul class="sub02">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10201010100">에너지총조사</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201010100">조사개요</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201020000">조사표·지침서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201030100">데이터 다운로드</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201040100">조사결과</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201050100">문의하기</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10202010100">가구에너지패널조사</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202010100">조사개요</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202020000">조사표·지침서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202030100">데이터 다운로드</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202040100">조사결과</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202050100">문의하기</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03 sublast"><a href="/menu.es?mid=a10203010000">에너지소비실태조사(가정부문)</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203010100">조사개요</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203020000">조사표</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203030100">데이터 다운로드</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203040100">조사결과</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203050100">문의하기</a></li>
+						</ul>
+					</div>
+				</li>
+			</ul>
+			
+
+		</div>
+	</li>
+	<li class="lnb3">
+		<a href="/menu.es?mid=a10301010000">연구·발간물</a>
+		<div class="submenu" style="display:none;">
+			
+
+			<ul class="sub03">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10301010000">수급·소비통계</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301010000">에너지통계월보</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301020000">에너지통계연보</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301030000">지역에너지통계연보</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301040000">자주 찾는 에너지통계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301050000">Energy Info. Korea</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301060000">에너지총조사</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301070000">가구에너지패널조사</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10302010000">수급동향·전망</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302010000">에너지수급동향</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302020000">에너지브리프</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302030000">단기 에너지수요전망</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302040000">중기 에너지수요전망</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302050000">장기 에너지수요전망</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302080000">시나리오 분석</a></li>
+							<li class="lnb-detail-item"><a href="https://www.keei.re.kr/board.es?mid=a10102020000&bid=0002&cg_code=C01" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">국제유가 및 시장 동향</a></li>
+							<li class="lnb-detail-item"><a href="https://www.keei.re.kr/board.es?mid=a10102030000&bid=0002&cg_code=C02" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">국제 원유 시황과 유가 전망</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03"><a href="/menu.es?mid=a10303000000">에너지인포그래픽</a></li>
+				<li class="sub04 sublast"><a href="/menu.es?mid=a10304010000">재생에너지 발전단가  (LCOE)</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304010000">재생에너지 LCOE 통계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304020000">LCOE 시뮬레이션</a></li>
+						</ul>
+					</div>
+				</li>
+			</ul>
+			
+
+		</div>
+	</li>
+	<li class="lnb4">
+		<a href="/menu.es?mid=a10401000000">정책DB</a>
+		<div class="submenu" style="display:none;">
+			
+
+
+			<ul class="sub04">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10401000000">에너지기본계획</a></li>
+				<li class="sub02"><a href="/menu.es?mid=a10402000000">탄소중립·녹색성장 기본계획</a></li>
+				<li class="sub03"><a href="/menu.es?mid=a10403000000">전력수급기본계획</a></li>
+				<li class="sub04"><a href="/menu.es?mid=a10404000000">석탄·가스·집단</a></li>
+				<li class="sub05"><a href="/menu.es?mid=a10405000000">전력·신재생·수소</a></li>
+				<li class="sub06"><a href="/menu.es?mid=a10406000000">에너지효율</a></li>
+				<li class="sub07"><a href="/menu.es?mid=a10407000000">자원개발</a></li>
+				<li class="sub08"><a href="/menu.es?mid=a10408000000">온실가스</a></li>
+				<li class="sub09"><a href="/menu.es?mid=a10409000000">기타</a></li>
+				<li class="sub11"><a href="/menu.es?mid=a10411000000">에너지열량 환산기준</a></li>
+				<li class="sub10 sublast"><a href="/menu.es?mid=a10410000000">기존 KESIS 정책DB</a></li>
+			</ul>
+			
+
+		</div>
+	</li>
+	<li class="lnb5">
+		<a href="/menu.es?mid=a10501000000">KESIS 소개</a>
+		<div class="submenu" style="display:none;">
+			
+
+			<ul class="sub05">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10501000000">KESIS란?</a></li>
+				<li class="sub02"><a href="/menu.es?mid=a10502000000">공표일정</a></li>
+				<li class="sub03 sublast"><a href="/menu.es?mid=a10503000000">공지사항</a></li>
+			</ul>
+			
+
+		</div>
+	</li>
+	<li class="lnb6 mnlast">
+		<a href="/menu.es?mid=a10601000000">고객지원</a>
+		<div class="submenu" style="display:none;">
+			
+
+			<ul class="sub06">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10601010000">용어사전</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10601010000">에너지밸런스 용어</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub05"><a href="/menu.es?mid=a10605000000">에너지열량환산</a></li>
+				<li class="sub06"><a href="/menu.es?mid=a10606000000">단위환산기</a></li>
+				<li class="sub03"><a href="/menu.es?mid=a10603000000">자주 찾는 질문</a></li>
+				<li class="sub04 sublast"><a href="/menu.es?mid=a10604000000">문의하기</a></li>
+			</ul>
+			
+
+		</div>
+	</li>
+</ul>
+
+
+					</nav>
+				</div>
+
+				
+					<nav id="gnb2">
+						<a href="" class="control open">전체메뉴 <span class="sr_only">열기</span></a>
+						
+
+<ul id="head_menu_all" class="topmenu_all">
+	<li class="lnb1 mnfirst">
+		<a href="/menu.es?mid=a10101000000">에너지수급통계</a>
+		<div class="submenu">
+			<ul class="sub01">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10101000000">국가에너지</a></li>
+				<li class="sub02"><a href="/menu.es?mid=a10102030000">지역에너지</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102030000">광역시도 에너지수급통계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10102040000">시군구 에너지수급통계</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03 sublast"><a href="/menu.es?mid=a10103000000">기관별</a></li>
+			</ul>
+		</div>
+	</li>
+	<li class="lnb2">
+		<a href="/menu.es?mid=a10201010100">소비·조사통계</a>
+		<div class="submenu">
+			<ul class="sub02">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10201010100">에너지총조사</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201010100">조사개요</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201020000">조사표·지침서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201030100">데이터 다운로드</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201040100">조사결과</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10201050100">문의하기</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10202010100">가구에너지패널조사</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202010100">조사개요</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202020000">조사표·지침서</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202030100">데이터 다운로드</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202040100">조사결과</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10202050100">문의하기</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03 sublast"><a href="/menu.es?mid=a10203010000">에너지소비실태조사(가정부문)</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203010100">조사개요</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203020000">조사표</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203030100">데이터 다운로드</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203040100">조사결과</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10203050100">문의하기</a></li>
+						</ul>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</li>
+	<li class="lnb3">
+		<a href="/menu.es?mid=a10301010000">연구·발간물</a>
+		<div class="submenu">
+			<ul class="sub03">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10301010000">수급·소비통계</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301010000">에너지통계월보</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301020000">에너지통계연보</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301030000">지역에너지통계연보</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301040000">자주 찾는 에너지통계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301050000">Energy Info. Korea</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301060000">에너지총조사</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10301070000">가구에너지패널조사</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub02"><a href="/menu.es?mid=a10302010000">수급동향·전망</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302010000">에너지수급동향</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302020000">에너지브리프</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302030000">단기 에너지수요전망</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302040000">중기 에너지수요전망</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302050000">장기 에너지수요전망</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10302080000">시나리오 분석</a></li>
+							<li class="lnb-detail-item"><a href="https://www.keei.re.kr/board.es?mid=a10102020000&bid=0002&cg_code=C01" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">국제유가 및 시장 동향</a></li>
+							<li class="lnb-detail-item"><a href="https://www.keei.re.kr/board.es?mid=a10102030000&bid=0002&cg_code=C02" target="_blank" rel="noopener noreferrer" title="새창으로 이동" class="linkWindow">국제 원유 시황과 유가 전망</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub03"><a href="/menu.es?mid=a10303000000">에너지인포그래픽</a></li>
+				<li class="sub04 sublast"><a href="/menu.es?mid=a10304010000">재생에너지 발전단가  (LCOE)</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304010000">재생에너지 LCOE 통계</a></li>
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10304020000">LCOE 시뮬레이션</a></li>
+						</ul>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</li>
+	<li class="lnb4">
+		<a href="/menu.es?mid=a10401000000">정책DB</a>
+		<div class="submenu">
+			<ul class="sub04">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10401000000">에너지기본계획</a></li>
+				<li class="sub02"><a href="/menu.es?mid=a10402000000">탄소중립·녹색성장 기본계획</a></li>
+				<li class="sub03"><a href="/menu.es?mid=a10403000000">전력수급기본계획</a></li>
+				<li class="sub04"><a href="/menu.es?mid=a10404000000">석탄·가스·집단</a></li>
+				<li class="sub05"><a href="/menu.es?mid=a10405000000">전력·신재생·수소</a></li>
+				<li class="sub06"><a href="/menu.es?mid=a10406000000">에너지효율</a></li>
+				<li class="sub07"><a href="/menu.es?mid=a10407000000">자원개발</a></li>
+				<li class="sub08"><a href="/menu.es?mid=a10408000000">온실가스</a></li>
+				<li class="sub09"><a href="/menu.es?mid=a10409000000">기타</a></li>
+				<li class="sub11"><a href="/menu.es?mid=a10411000000">에너지열량 환산기준</a></li>
+				<li class="sub10 sublast"><a href="/menu.es?mid=a10410000000">기존 KESIS 정책DB</a></li>
+			</ul>
+		</div>
+	</li>
+	<li class="lnb5">
+		<a href="/menu.es?mid=a10501000000">KESIS 소개</a>
+		<div class="submenu">
+			<ul class="sub05">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10501000000">KESIS란?</a></li>
+				<li class="sub02"><a href="/menu.es?mid=a10502000000">공표일정</a></li>
+				<li class="sub03 sublast"><a href="/menu.es?mid=a10503000000">공지사항</a></li>
+			</ul>
+		</div>
+	</li>
+	<li class="lnb6 mnlast">
+		<a href="/menu.es?mid=a10601000000">고객지원</a>
+		<div class="submenu">
+			<ul class="sub06">
+				<li class="sub01 subfirst"><a href="/menu.es?mid=a10601010000">용어사전</a>
+					<div>
+						<ul class="lnb-detail">
+							<li class="lnb-detail-item"><a href="/menu.es?mid=a10601010000">에너지밸런스 용어</a></li>
+						</ul>
+					</div>
+				</li>
+				<li class="sub05"><a href="/menu.es?mid=a10605000000">에너지열량환산</a></li>
+				<li class="sub06"><a href="/menu.es?mid=a10606000000">단위환산기</a></li>
+				<li class="sub03"><a href="/menu.es?mid=a10603000000">자주 찾는 질문</a></li>
+				<li class="sub04 sublast"><a href="/menu.es?mid=a10604000000">문의하기</a></li>
+			</ul>
+		</div>
+	</li>
+</ul>
+
+
+						<a href="" class="control close">전체메뉴 <span class="sr_only">닫기</span></a>
+					</nav>
+				
+			</header>
+		
+	
+	<main id="main">
+		<div class="main_wrap">
+
+
+
+
+
+
+
+
+		
+
+
+<div id="visual" class="visual5">
+<span class="img"><img src="/main/img/layout/img_sub_visual1.jpg" alt=""></span>
+    <!-- <span class="img"><img src="/main/img/sub/sub_visual05.jpg" alt=""></span> -->
+    <div class="layout">
+        <div class="desc_box">
+            <h3 class="title">공지사항</h3>
+        </div>
+        <nav class="location">
+            <ul class="path">
+                <li class="home"><a href="/index.es?sid=a1">홈홈</a></li>
+                
+                
+                    
+                <li><a href="/menu.es?mid=a10500000000">KESIS 소개</a></li>
+                    
+                <li><a href="/menu.es?mid=a10503000000" class="active">공지사항</a></li>
+                    
+                
+                
+            </ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </nav>
+    </div>
+</div>
+		 <div id="main_container">
+            <div class="layout">
+                <section id="snb" class="sub05">
+                    
+                        
+                        
+                    <h2 class="title">KESIS 소개</h2>
+                        
+                    
+                    <nav class="list">
+                
+                    
+
+<ul id="left_menu_top" class="head_menu_depth">
+	<li id="li0501000000" class="first"><a href="/menu.es?mid=a10501000000" onclick="detailSubMenu('smenu1');">KESIS란?</a>
+	</li>
+	<li id="li0502000000"><a href="/menu.es?mid=a10502000000" onclick="detailSubMenu('smenu2');">공표일정</a>
+	</li>
+	<li id="li0503000000" class="last"><a href="/menu.es?mid=a10503000000" onclick="detailSubMenu('smenu3');">공지사항</a>
+	</li>
+</ul>
+
+
+                
+                    </nav>
+                    
+                </section>
+
+                <section id="contents" tabindex="0">
+                <!--
+                    
+                    
+                    
+                         <h4 id="contents_title">공지사항</h4>
+                    
+                    
+                 -->
+
+                    <div id="contents_body">
+                        
+                        
+
+
+
+
+
+<div class="board_info">
+	<form id="srhForm" name="srhForm" action="/board.es?mid=a10503000000&amp;bid=0037" method="post">
+	<input type="hidden" name="mid" value="a10503000000" />
+	<input type="hidden" name="bid" value="0037" />
+	<input type="hidden" name="nPage" value="1" />
+	
+	<input type="hidden" name="orderby" value="" />
+	<input type="hidden" name="dept_code" value="" />
+	<input type="hidden" name="tag" value="" />
+	<input type="hidden" name="list_no" value="" />
+	<input type="hidden" name="act" value="list" />
+		<fieldset>
+			<legend class="blind">공지사항 검색</legend>
+			<div class="form">
+			
+			<p class="item">
+				<span class="form_select">
+					<select name="keyField" id="select" title="검색어 분류를 선택하세요.">
+						<option value="T">제목</option>
+						<option value="C">내용</option>
+						<option value="" selected="selected">전체</option>
+					</select>
+				</span>
+			</p>
+			<span class="item type1"><input type="text" name="keyWord" class="form_textbox" placeholder="검색어를 입력하세요" title="검색어를 입력하세요" value="" /></span>
+			<span class="item type1 btn"><button type="submit" class="Btn-Gray Xs" onclick="goPage('1'); return false;">검색</button></span>
+			</div>				
+		</fieldset>
+	<div>
+<input type="hidden" name="_csrf" value="b15b57fa-458a-4731-a707-4e688c399b8c" />
+</div></form>
+	<p class="page">
+		<span class="total">전체 <b>41건</b> </span> <span class="current">페이지 <strong>1</strong>/<b>5</b></span>
+		
+		<a class="icon_rss" href="/rss/board.es?mid=a10503000000&bid=0037" target="_blank" title="새창"><span class="IR">RSS</span></a>
+		
+	</p>
+</div>
+	
+<div class="board_list">
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	<table class="tstyle_list">
+		<caption>공지사항 목록 - 번호, 제목, 작성자, 등록일, 첨부파일, 조회수</caption>
+		<colgroup>
+			<col class="w8">
+			
+			
+			<col>
+			<col class="w15">
+			<col class="w15">
+			<col class="w12">
+			<col class="w8">
+		</colgroup>
+		<thead>
+			<tr>
+				<th scope="col">번호</th>
+				
+				
+				<th scope="col">제목</th>
+				
+				<th scope="col">등록일</th>
+				<th scope="col">첨부파일</th>
+				<th scope="col">조회수</th>
+			</tr>
+		</thead>
+		<tbody>
+			
+			
+				
+			<tr>
+				<td class="m_hidden" aria-label="번호"><i class="icon_notice">공지</i></td>
+				
+				
+				<td class="txt_left" aria-label="제목"><strong><a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=2590&nPage=1" onclick="goView('2590'); return false;">[안내] 2026년도 에너지소비실태조사(가정부문) 시행</a></strong></td>
+				
+				<td aria-label="등록일">2026/12/01</td>
+				<td aria-label="첨부파일"></td>
+				<td class="m_hidden" aria-label="조회수">347</td>
+			</tr>
+				
+			
+			
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">41</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=2558&tag=&nPage=1" onclick="goView('2558'); return false;">  2026 『에너지 통계 활용 사례』 숏폼 공모전 수상작 발표</a></td>
+				
+				<td aria-label="등록일">2026/09/22</td>
+				<td aria-label="첨부파일"></td>
+				<td class="m_hidden" aria-label="조회수">708</td>
+			</tr>
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">40</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=2531&tag=&nPage=1" onclick="goView('2531'); return false;">  2026 『에너지 통계 활용 사례』 숏폼 공모전 개최</a></td>
+				
+				<td aria-label="등록일">2026/06/17</td>
+				<td aria-label="첨부파일"><img src="/upload/skin/board/basic/attach.png" alt="3개의 첨부파일" /></td>
+				<td class="m_hidden" aria-label="조회수">2112</td>
+			</tr>
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">39</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=2521&tag=&nPage=1" onclick="goView('2521'); return false;">  [안내] 16차(2025년 기준) 가구에너지패널조사 시행</a></td>
+				
+				<td aria-label="등록일">2026/04/29</td>
+				<td aria-label="첨부파일"><a href="/boardDownload.es?bid=0037&list_no=2521&seq=1"><img src="/upload/skin/board/basic/pdf.png" onerror="this.src='/upload/skin/board/basic/file.png'" alt="2025년 기준(16차) 가구에너지패널조사_팜플렛.pdf" /></a></td>
+				<td class="m_hidden" aria-label="조회수">2435</td>
+			</tr>
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">38</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=2474&tag=&nPage=1" onclick="goView('2474'); return false;">  2025년도 에너지통계 발간물 공표 일정 안내</a></td>
+				
+				<td aria-label="등록일">2025/12/09</td>
+				<td aria-label="첨부파일"></td>
+				<td class="m_hidden" aria-label="조회수">3216</td>
+			</tr>
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">37</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=2471&tag=&nPage=1" onclick="goView('2471'); return false;">  2025년 국가에너지통계종합정보시스템(KESIS) 이용자 만족도 조사</a></td>
+				
+				<td aria-label="등록일">2025/12/02</td>
+				<td aria-label="첨부파일"></td>
+				<td class="m_hidden" aria-label="조회수">2508</td>
+			</tr>
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">36</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=2390&tag=&nPage=1" onclick="goView('2390'); return false;">  [안내] 15차(2024년 기준) 가구에너지패널조사 시행</a></td>
+				
+				<td aria-label="등록일">2025/05/21</td>
+				<td aria-label="첨부파일"><a href="/boardDownload.es?bid=0037&list_no=2390&seq=1"><img src="/upload/skin/board/basic/pdf.png" onerror="this.src='/upload/skin/board/basic/file.png'" alt="15차 가구에너지패널조사 팜플렛_최종.pdf" /></a></td>
+				<td class="m_hidden" aria-label="조회수">2719</td>
+			</tr>
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">35</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=42&tag=&nPage=1" onclick="goView('42'); return false;">  [안내] KESIS 국가에너지통계 종합정보시스템 서비스 개편 오픈일자 안내</a></td>
+				
+				<td aria-label="등록일">2025/04/24</td>
+				<td aria-label="첨부파일"></td>
+				<td class="m_hidden" aria-label="조회수">2639</td>
+			</tr>
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">34</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=41&tag=&nPage=1" onclick="goView('41'); return false;">  2025년 에너지통계 이용 실태 및 만족도 조사 시행 안내</a></td>
+				
+				<td aria-label="등록일">2025/02/12</td>
+				<td aria-label="첨부파일"></td>
+				<td class="m_hidden" aria-label="조회수">2069</td>
+			</tr>
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">33</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=40&tag=&nPage=1" onclick="goView('40'); return false;">  [안내] 2024년 에너지통계연보 재업로드 일정 안내</a></td>
+				
+				<td aria-label="등록일">2024/12/31</td>
+				<td aria-label="첨부파일"></td>
+				<td class="m_hidden" aria-label="조회수">1838</td>
+			</tr>
+
+			<tr>
+				<td class="m_hidden" aria-label="번호">32</td>
+				
+				
+				<td class="txt_left" aria-label="제목">
+<a href="/board.es?mid=a10503000000&bid=0037&act=view&list_no=39&tag=&nPage=1" onclick="goView('39'); return false;">  [안내] 2024년 에너지복지 실태조사 시행</a></td>
+				
+				<td aria-label="등록일">2024/10/11</td>
+				<td aria-label="첨부파일"><img src="/upload/skin/board/basic/attach.png" alt="3개의 첨부파일" /></td>
+				<td class="m_hidden" aria-label="조회수">1983</td>
+			</tr>
+
+		</tbody>
+	</table>
+</div>
+	
+<div class="board_pager">
+
+		<a href="/board.es?mid=a10503000000&bid=0037&nPage=1" class="arr first" onclick="goPage('1'); return false;">처음</a>
+		<a href="/board.es?mid=a10503000000&bid=0037&nPage=1" class="arr prev" onclick="goPage('1'); return false;">이전</a>
+		
+		<span class="group">
+<a href="/board.es?mid=a10503000000&bid=0037&nPage=1" class="active" onclick="goPage('1'); return false;" title="현재 페이지"><strong>1</strong></a><a href="/board.es?mid=a10503000000&bid=0037&nPage=2" onclick="goPage('2'); return false;">2</a><a href="/board.es?mid=a10503000000&bid=0037&nPage=3" onclick="goPage('3'); return false;">3</a><a href="/board.es?mid=a10503000000&bid=0037&nPage=4" onclick="goPage('4'); return false;">4</a><a href="/board.es?mid=a10503000000&bid=0037&nPage=5" onclick="goPage('5'); return false;">5</a>
+		</span>
+		
+		<a href="/board.es?mid=a10503000000&bid=0037&nPage=2" class="arr next" onclick="goPage('2'); return false;">다음</a>
+		<a href="/board.es?mid=a10503000000&bid=0037&nPage=5" class="arr last" onclick="goPage('5'); return false;">마지막</a>
+</div>
+<p class="board_btns">
+</p>
+	
+
+
+
+
+
+			</div>
+		</section>
+	</div>
+</div>
+
+		</div>
+	</main>
+	<div id="quick">
+        <ul class="list">
+        	
+				
+				
+					
+					<li><a href="#" onclick="bookmarkSite(document.querySelector('meta[name=\'title\']').getAttribute('content'), document.querySelector('meta[property=\'og:url\']').getAttribute('content'))"><span>즐겨찾기</span></a></li>
+					
+					<li><a href="#" onclick="window.open('/board.es?mid=a10604000000&bid=0035', '_self');"><span>문의하기</span></a></li>
+				
+			
+        </ul>
+        <a href="#" class="top_btn"><span>TOP</span></a>
+    </div>
+	<footer id="footer">
+		<div class="footer_wrap">
+			
+
+<div class="layout">
+    <div class="footer_top">
+        <ul>
+            <li><a href="/menu.es?mid=a10701000000">이용약관</a></li>
+            <li><a href="https://www.keei.re.kr/menu.es?mid=a10601000000" target="_blank" title="새창이동">개인정보처리방침</a></li>
+            <li><a href="/menu.es?mid=a10703000000">이메일무단수집거부</a></li>
+            <li><a href="mailto:energystat@keei.re.kr">관리자메일</a></li>
+        </ul>
+        <div class="related">
+            <div class="group group1">
+                <a href="" class="label">통계작성기관</a>
+                <ul class="list">
+                    
+
+
+	
+		<li><a href="https://home.kepco.co.kr/kepco/main.do" target="_blank" title="새창">한국전력공사</a></li>
+	
+		<li><a href="https://www.knoc.co.kr/" target="_blank" title="새창">한국석유공사</a></li>
+	
+		<li><a href="https://www.kogas.or.kr/site/koGas/main" target="_blank" title="새창">한국가스공사</a></li>
+	
+		<li><a href="http://www.kpx.or.kr/" target="_blank" title="새창">전력거래소</a></li>
+	
+		<li><a href="https://www.energy.or.kr/" target="_blank" title="새창">한국에너지공단</a></li>
+	
+		<li><a href="http://www.citygas.or.kr/" target="_blank" title="새창">한국도시가스협회</a></li>
+	
+		<li><a href="http://www.kcoal.or.kr/" target="_blank" title="새창">대한석탄협회</a></li>
+	
+
+
+
+
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer_bottom">
+        <div>
+            <div class="desc">
+                <p>상호 : 에너지경제연구원</p>
+                <p>
+                    <span>주소 : (44543) 울산광역시 중구 종가로 405-11 (성안동, 에너지경제연구원)</span>
+                    <span>전화 : <a href="tel:052-714-2114">052)714-2114</a> </span>
+                    <span>팩스 : 052)714-2028</span>
+                </p>
+                <p class="copy">&copy; 2024 by Korea Energy Economics Institute. All rights reserved.</p>
+            </div>
+        </div>
+        <span class="imgs1">기후에너지환경부</span>
+        <span class="imgs2">에너지경제연구원</span>
+    </div>
+</div>
+
+		</div>
+	</footer>
+</div>
+
+<!--[if lt IE 9]><script src="/js/html5.js"></script><![endif]-->
+
+
+	
+<script>
+	try { initNavigation('05'); } catch (e) { console.log(""); }	// 메인메뉴 활성화
+	//try { initNavigationMbl('05'); } catch (e) { console.log(""); }	// 모바일 메인메뉴 활성화
+	try { initLeftMenuLI('0503', '050300'); } catch (e) { console.log(""); }	// 서브메뉴 활성화
+	try { init3DepthMenu('050300'); } catch (e) { console.log(""); }
+	try { init4DepthMenu('05030000'); } catch (e) { console.log(""); }
+	try { init5DepthMenu('0503000000'); } catch (e) { console.log(""); }
+	try { init1DepthComboMenu('05'); } catch (e) { console.log(""); }
+	try { init2DepthComboMenu('0503'); } catch (e) { console.log(""); }
+	try { init3DepthComboMenu('050300'); } catch (e) { console.log(""); }
+	try { init4DepthComboMenu('05030000'); } catch (e) { console.log(""); }
+	try { init5DepthComboMenu('0503000000'); } catch (e) { console.log(""); }
+	$.ajax({ url:'/logInsert.es?mid=a10503000000' });		// 로그기록
+</script>
+	
+	
+
+
+</body>
+</html>
