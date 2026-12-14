@@ -156,6 +156,11 @@ def merge(stored, new):
 
 
 def gas_tables(raw):
+    raw = raw.copy()
+    for name, _, _ in COUNTRIES:   # zero production = not reported (a producing country cannot produce nothing)
+        c = gcol(name, "Production")
+        if c in raw:
+            raw.loc[raw[c] == 0, c] = float("nan")
     days = raw.index.days_in_month
     wide = pd.DataFrame(index=raw.index)
     for name, _, _ in COUNTRIES:
@@ -227,6 +232,9 @@ def fetch_oil(rel_prev, force=False):
 def oil_wide(long):
     iso2name = {iso: n for n, _, iso in COUNTRIES}
     out = {}
+    long = long.copy()
+    zero_prod = (long["FLOW_BREAKDOWN"] == "INDPROD") & long["ENERGY_PRODUCT"].isin(["CRUDEOIL", "TOTCRUDE"]) & (long["OBS_VALUE"] == 0)
+    long.loc[zero_prod, "OBS_VALUE"] = float("nan")   # zero crude production = not reported
     for prod, flow, unit, lab in OIL_KEY:
         sel = long[(long["ENERGY_PRODUCT"] == prod) & (long["FLOW_BREAKDOWN"] == flow) & (long["UNIT_MEASURE"] == unit)]
         for iso, g in sel.groupby("REF_AREA"):
@@ -347,7 +355,13 @@ def main():
              "Every value is the country's own monthly submission to JODI (Joint Organisations Data Initiative), as "
              "reported: not an official publication of the country, hence 'JODI (fallback)' on every sheet and chart.",
              "No Gulf state publishes a monthly gas or oil balance table reachable from GitHub Actions (owner, Dec 2026).",
-             "Gaps are gaps: nothing is estimated, filled or carried forward. A '-' in JODI is blank here.", "",
+             "Gaps are gaps: nothing is estimated, filled or carried forward. A '-' in JODI is blank here.",
+             "JODI writes 0 where a country did not report production (UAE gas 2015-17 all 0, Qatar 27 months): a ZERO gas "
+             "or crude PRODUCTION value is shown blank (a producing country cannot produce nothing). Other zeros are kept "
+             "as reported ('Coverage' counts them).",
+             "REPORTING STOPS: UAE and Qatar crude after Dec 2018, Iran after Jul 2018 (gas too), Oman after Feb 2016 "
+             "(gas May 2015), Iraq crude after Mar 2024, UAE gas after Jan 2017; Saudi Arabia is not in JODI gas. So the "
+             "Gulf totals (all reporting countries only) end early and are not charted.", "",
              "UNITS", "Gas: JODI reports Million Standard Cubic Metres (MSCM); Bcf/d = MSCM x 0.0353147 / days in the "
              "month (DERIVED). Closing stocks stay in MSCM.",
              "Oil: thousand barrels a day (KBD) for flows, thousand barrels (KBBL) for stocks, as JODI reports them.", "",
