@@ -1,0 +1,77 @@
+6
+2026
+3
+3- Public Finance
+ريغتلا ةبسن )ربمتبس - ةياهن (يلامجلإا
+ثلاثلا عبرلا ثلاثلا عبرلا
+Item ربمتبس- رياني ثلاثلا عبرلا Total (End-Sep) Qr.3 Qr.3 2025 نايبلا
+Jan - Sep Qr.3
+⁽¹⁾2026 2025 ⁽¹⁾2026 2025
+(26/25) (26/25)
+Mn. R.O. ينامع ريال نويلم
+(A) Revenues تاداريلإا )أ(
+- Net Oil Revenue 7 1 5,046 4,710 1,714 1,692 6,640 طفنلا تاداريإ ىفاص ـ
+- Gas Revenue 61 124 2,088 1,296 925 412 1,841 زاغلا تاداريإ ـ
+- Corporate Income Tax -12 11 541 615 52 47 657 تاكرشلا ىلع لخدلا ةبيرض ـ
+- Custom Tax 1 -5 181 179 64 68 251 ةيكرمجلا ةبيرضلا ـ
+- Taxes on goods and services 1 -4 511 505 172 180 689 تامدخلاو علسلا ىلع بئارضلا ـ
+- Capital Revenues 215 15 80 25 19 16 37 ةيلامسأر تاداريإ ـ
+ـ Other Revenues 20 23 1,379 1,150 279 227 3,602 ىرخأ تاداريإ ـ
+Total Revenue 16 22 9,828 8,481 3,225 2,641 12,122 تاداريلإا يلامجإ
+(B) Public Spending ماعلا قافنلإا )ب(
+1) Current Expenditure 6 7 6,621 6,227 2,252 2,109 8,726 ةيراجلا تافورصملا )1
+- Defence and Security 8 8 2,417 2,236 836 777 3,066 نملأاو عافدلا -
+- Civil Ministries 7 7 3,586 3,362 1,190 1,111 4,734 ةيندملا تارازولا -
+- Public debt service -2 3 618 630 226 220 880 ماعلا نيدلا ةمدخ -
+2) Investment expenses 11 3 1,224 1,103 426 415 1,577 ةيرامثتسلاا تافورصملا )2
+- Development expenditures for
+11 3 1,224 1,103 426 415 1,517 ةيندملا تارازولل ةيئامنلإا تافورصملا -
+civil ministries
+3) Contributions and other
+9 40 1,723 1,583 590 422 2,280 ىرخأ تاقفنو تامهاسم )3
+expenses
+- Contributions to local, regional ةيميلقاو ةيلحم تاسسؤم يف تامهاسم -
+-48 -41 37 71 14 24 102
+and international institutions ةيلودو
+- Interest subsidy for
+15 -7 30 26 8 9 50 ةيناكسلإاو ةيومنتلا ضورقلا دئاوف معد -
+development and housing loans
+-Electricity sector subsidy 17 293 441 378 153 39 606 ءابرهكلا عاطق معد -
+-Oil products subsidy 414 971 280 55 119 11 124 ةيطفنلا تاجتنملا معد -
+-Food commodities subsidy -43 -12 3 5 1 1 8 ةيئاذغلا علسلا معد -
+-Water sector & Sewage sector
+-22 -11 123 158 41 46 214 يحصلا فرصلا عاطق و هايملا عاطق معد -
+subsidy
+-Waste sector subsidy -59 -100 35 85 0 30 98 تايافنلا عاطق معد -
+-Future obligations allocations -25 -25 225 300 75 100 400 نويد دادس صصخم -
+-Transport sector subsidy 3 -40 63 61 15 25 82 لقنلا عاطق معد -
+-Social protection system subsidy 15 20 486 424 163 136 562 ةيعامتجلاا ةيامحلا ةموظنم معد -
+- Projects with developmental
+0 0 0 0 0 0 0 يومنت رثأ تاذ عيراشم -
+impact
+-Other sectors subsidy -100 -100 0 18 0 0 34 ىرخأ تاعاطق معد -
+4) Expenses under settlement -56,600 15 170 0 -150 -130 0 ةيوستلا ديق تافورصم )4
+Total public spending
+9 11 9,738 8,914 3,119 2,815 12,583 )4+3+2+1( ماعلا قافنلإا يلامجإ
+(1+2+3+4)
+Surplus (+) or deficit (-) - تاداريلإا( )-( زجعلا وأ )+( ضئافلا
+-121 -161 90 -433 106 -174 -461
+(revenue - expenditure) )قافنلإا
+c) Means of Financing ليومتلا لئاسو )ـج
+5( Net External Borrowing⁽²⁾ 41 305 -367 -260 18 4 -567 ⁽²⁾يجراخلا ضارتقلاا يفاص )5
+- Disbursements 293 154 476 121 26 10 529 ةملتسملا ضورقلا -
+- Repayments 121 45 842 381 9 6 1,096 ةددسملا ضورقلا -
+6( Net Local Borrowing⁽²⁾ -66 -57 99 289 303 700 498 ⁽²⁾يلحملا ضارتقلاا يفاص )6
+- Disbursements -37 -45 532 847 303 547 1,267 ةملتسملا ضورقلا -
+- Repayments -22 -100 433 558 0 153 769 ةددسملا ضورقلا -
+7)Withdrawal from reserves 0 0 0 0 0 0 0 تايطايتحلاا نم ليومت )7
+8)The Movement in Net
+0 0 0 0 0 0 -381 ةيموكحلا تاباسحلا ةكرح يفاص )8
+Government Accounts
+Total Financing Means
+-1,019 -20 -268 29 321 398 -450 )8+7+6+5( ليومتلا لئاسو يلامجإ
+(5+6+7+8)
+1-Preliminary . يئدبم -1
+2- Net borrowing = (Disbursements - Repayments) )ةددسملا ضورقلا -ةملتسملا ضورقلا ( = ضارتقلاا يفاص -2
+Source : Ministry of Finance. ةيلاملا ةرازو : ردصملا
+Note : The Sum of Some Numbers May Not Add Up Due the Rounding بيرقتلا ببسب فلتخي نأ نكمي ماقرلاا ضعب عمج لصاح : ةظحلام'

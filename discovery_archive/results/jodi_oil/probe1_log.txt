@@ -1,0 +1,1052 @@
+primary 200 23568913 Sun, 22 Nov 2026 06:02:39 GMT
+['NewProcedure_Primary_CSV.csv']
+primary (6961400, 7) ['REF_AREA', 'TIME_PERIOD', 'ENERGY_PRODUCT', 'FLOW_BREAKDOWN', 'UNIT_MEASURE', 'OBS_VALUE', 'ASSESSMENT_CODE']
+  REF_AREA TIME_PERIOD ENERGY_PRODUCT FLOW_BREAKDOWN UNIT_MEASURE  OBS_VALUE ASSESSMENT_CODE
+0       AE     2002-01       CRUDEOIL        CLOSTLV      CONVBBL  7596.0000               3
+1       AE     2002-01       CRUDEOIL        CLOSTLV         KBBL          -               3
+2       AE     2002-01       CRUDEOIL        CLOSTLV          KBD          x               3
+ENERGY_PRODUCT {'CRUDEOIL': 1740350, 'NGL': 1740350, 'OTHERCRUDE': 1740350, 'TOTCRUDE': 1740350}
+FLOW_BREAKDOWN {'CLOSTLV': 696140, 'DIRECUSE': 696140, 'INDPROD': 696140, 'OSOURCES': 696140, 'REFINOBS': 696140, 'STATDIFF': 696140, 'STOCKCH': 696140, 'TOTEXPSB': 696140, 'TOTIMPSB': 696140, 'TRANSBAK': 696140}
+UNIT_MEASURE {'CONVBBL': 1392280, 'KBBL': 1392280, 'KBD': 1392280, 'KL': 1392280, 'KTONS': 1392280}
+ASSESSMENT_CODE {'3': 5954536, '1': 975870, '2': 30994}
+REF_AREA n 118 ['AE', 'AL', 'AM', 'AO', 'AR', 'AT', 'AU', 'AZ', 'BB', 'BD', 'BE', 'BG', 'BH', 'BM', 'BN', 'BO', 'BR', 'BY', 'BZ', 'CA', 'CH', 'CL', 'CN', 'CO', 'CR', 'CU', 'CY', 'CZ', 'DE', 'DK', 'DO', 'DZ', 'EC', 'EE', 'EG', 'ES', 'FI', 'FR', 'GA', 'GB', 'GD', 'GE', 'GM', 'GQ', 'GR', 'GT', 'GY', 'HK', 'HN', 'HR', 'HT', 'HU', 'ID', 'IE', 'IN', 'IQ', 'IR', 'IS', 'IT', 'JM', 'JP', 'KR', 'KW', 'KZ', 'LT', 'LU', 'LV', 'LY', 'MA', 'MD', 'MK', 'MM', 'MT', 'MU', 'MX', 'MY', 'NE', 'NG', 'NI', 'NL', 'NO', 'NP', 'NZ', 'OM', 'PA', 'PE', 'PG', 'PH', 'PL', 'PT', 'PY', 'QA', 'RO', 'RS', 'RU', 'SA', 'SD', 'SE', 'SG', 'SI', 'SK', 'SR', 'SV', 'SY', 'SZ', 'TH', 'TJ', 'TN', 'TR', 'TT', 'TW', 'UA', 'US', 'UY', 'VE', 'VN', 'YE', 'ZA']
+TIME range 2002-01 2026-09
+                min        max  count     maxall
+REF_AREA                                        
+AE       2002-01-01 2018-12-01    204 2026-09-01
+AO       2007-01-01 2023-11-01    202 2026-09-01
+AR       2002-01-01 2026-07-01    242 2026-08-01
+AT       2002-01-01 2026-09-01    297 2026-09-01
+AU       2002-01-01 2026-09-01    297 2026-09-01
+AZ       2002-01-01 2026-08-01    296 2026-09-01
+BB       2002-01-01 2026-06-01    122 2026-08-01
+BG       2003-01-01 2016-02-01    110 2026-09-01
+BH       2004-01-01 2026-08-01    272 2026-09-01
+BN       2002-01-01 2026-09-01    297 2026-09-01
+BO       2002-01-01 2026-06-01    207 2026-08-01
+BR       2002-01-01 2026-07-01    283 2026-08-01
+BY       2014-01-01 2021-04-01     88 2026-09-01
+BZ       2011-10-01 2014-12-01     23 2026-08-01
+CA       2002-01-01 2026-09-01    297 2026-09-01
+CL       2002-01-01 2026-09-01    297 2026-09-01
+CN       2002-01-01 2026-08-01    296 2026-09-01
+CO       2002-01-01 2026-07-01    207 2026-08-01
+CU       2002-01-01 2013-12-01    132 2026-08-01
+CZ       2002-01-01 2026-09-01    297 2026-09-01
+DE       2002-01-01 2026-09-01    297 2026-09-01
+DK       2002-01-01 2026-09-01    297 2026-09-01
+DZ       2002-01-01 2026-09-01    291 2026-09-01
+EC       2008-01-01 2019-12-01    144 2026-09-01
+EG       2002-01-01 2025-08-01    284 2026-09-01
+ES       2002-01-01 2021-06-01    234 2026-09-01
+FR       2002-01-01 2026-09-01    297 2026-09-01
+GA       2016-01-01 2023-12-01     75 2026-09-01
+GB       2002-01-01 2026-09-01    297 2026-09-01
+GQ       2019-01-01 2023-12-01     60 2026-09-01
+GR       2002-01-01 2026-08-01    268 2026-09-01
+GT       2002-01-01 2025-05-01    232 2026-08-01
+GY       2025-01-01 2026-06-01     14 2026-08-01
+HR       2005-01-01 2026-08-01    260 2026-09-01
+HU       2002-01-01 2026-09-01    297 2026-09-01
+ID       2009-01-01 2026-09-01    213 2026-09-01
+IN       2002-01-01 2026-03-01    291 2026-09-01
+IQ       2007-01-01 2024-03-01    206 2026-09-01
+IR       2002-01-01 2018-07-01    193 2026-09-01
+IT       2002-01-01 2026-09-01    297 2026-09-01
+JM       2018-01-01 2020-08-01     10 2026-08-01
+JP       2002-01-01 2026-09-01    297 2026-09-01
+KR       2005-08-01 2022-09-01    171 2026-09-01
+KW       2002-01-01 2026-09-01    295 2026-09-01
+KZ       2002-01-01 2026-08-01    256 2026-09-01
+LT       2002-01-01 2026-09-01    297 2026-09-01
+LY       2002-01-01 2026-08-01    146 2026-09-01
+MA       2011-01-01 2016-03-01     31 2026-09-01
+MM       2004-01-01 2016-09-01    119 2026-09-01
+MX       2002-01-01 2026-08-01    296 2026-09-01
+MY       2002-01-01 2026-09-01    292 2026-09-01
+NE       2012-01-01 2017-12-01     72 2026-09-01
+NG       2002-01-01 2026-08-01    296 2026-09-01
+NI       2004-01-01 2013-11-01     13 2026-08-01
+NL       2002-01-01 2026-09-01    297 2026-09-01
+NO       2002-01-01 2026-09-01    297 2026-09-01
+NZ       2002-01-01 2026-09-01    297 2026-09-01
+OM       2002-01-01 2016-02-01    131 2026-09-01
+PE       2002-01-01 2026-08-01    296 2026-08-01
+PG       2002-01-01 2023-10-01    123 2026-09-01
+PH       2002-01-01 2026-06-01    289 2026-09-01
+PL       2002-01-01 2026-09-01    297 2026-09-01
+QA       2002-01-01 2018-12-01    204 2026-09-01
+RO       2003-01-01 2026-07-01    283 2026-09-01
+RS       2024-01-01 2026-08-01     32 2026-09-01
+RU       2002-01-01 2023-03-01    255 2026-09-01
+SA       2002-01-01 2026-09-01    297 2026-09-01
+SK       2002-01-01 2021-06-01    181 2026-09-01
+SR       2013-01-01 2026-06-01     24 2026-08-01
+TH       2002-01-01 2026-08-01    296 2026-09-01
+TJ       2014-01-01 2024-01-01    119 2026-09-01
+TN       2009-01-01 2026-06-01    210 2026-09-01
+TR       2002-01-01 2026-09-01    297 2026-09-01
+TT       2002-01-01 2026-06-01    201 2026-08-01
+TW       2002-01-01 2021-01-01    180 2026-09-01
+UA       2011-03-01 2022-01-01    131 2026-09-01
+US       2002-01-01 2026-09-01    297 2026-09-01
+VE       2002-01-01 2026-09-01    297 2026-09-01
+VN       2002-01-01 2023-02-01    116 2026-09-01
+YE       2002-01-01 2009-10-01     93 2026-09-01
+ZA       2002-01-01 2021-12-01    179 2026-09-01
+ENERGY_PRODUCT  FLOW_BREAKDOWN  UNIT_MEASURE
+CRUDEOIL        CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                DIRECUSE        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                INDPROD         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                OSOURCES        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFINOBS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TRANSBAK        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+NGL             CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                DIRECUSE        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                INDPROD         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                OSOURCES        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFINOBS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TRANSBAK        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+OTHERCRUDE      CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                DIRECUSE        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                INDPROD         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                OSOURCES        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFINOBS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TRANSBAK        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+TOTCRUDE        CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                DIRECUSE        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                INDPROD         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                OSOURCES        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFINOBS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TRANSBAK        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+secondary 200 58812184 Sun, 22 Nov 2026 06:03:48 GMT
+['NewProcedure_Secondary_CSV.csv']
+secondary (15663150, 7) ['REF_AREA', 'TIME_PERIOD', 'ENERGY_PRODUCT', 'FLOW_BREAKDOWN', 'UNIT_MEASURE', 'OBS_VALUE', 'ASSESSMENT_CODE']
+  REF_AREA TIME_PERIOD ENERGY_PRODUCT FLOW_BREAKDOWN UNIT_MEASURE  OBS_VALUE ASSESSMENT_CODE
+0       AE     2002-01        GASDIES        CLOSTLV      CONVBBL  7400.0000               3
+1       AE     2002-01        GASDIES        CLOSTLV         KBBL          -               3
+2       AE     2002-01        GASDIES        CLOSTLV          KBD          x               3
+ENERGY_PRODUCT {'GASDIES': 1740350, 'GASOLINE': 1740350, 'JETKERO': 1740350, 'KEROSENE': 1740350, 'LPG': 1740350, 'NAPHTHA': 1740350, 'ONONSPEC': 1740350, 'RESFUEL': 1740350, 'TOTPRODS': 1740350}
+FLOW_BREAKDOWN {'CLOSTLV': 1566315, 'IPTRANSF': 1566315, 'PTRANSF': 1566315, 'RECEIPTS': 1566315, 'REFGROUT': 1566315, 'STATDIFF': 1566315, 'STOCKCH': 1566315, 'TOTDEMO': 1566315, 'TOTEXPSB': 1566315, 'TOTIMPSB': 1566315}
+UNIT_MEASURE {'CONVBBL': 3132630, 'KBBL': 3132630, 'KBD': 3132630, 'KL': 3132630, 'KTONS': 3132630}
+ASSESSMENT_CODE {'3': 12364852, '1': 3077275, '2': 221023}
+REF_AREA n 118 ['AE', 'AL', 'AM', 'AO', 'AR', 'AT', 'AU', 'AZ', 'BB', 'BD', 'BE', 'BG', 'BH', 'BM', 'BN', 'BO', 'BR', 'BY', 'BZ', 'CA', 'CH', 'CL', 'CN', 'CO', 'CR', 'CU', 'CY', 'CZ', 'DE', 'DK', 'DO', 'DZ', 'EC', 'EE', 'EG', 'ES', 'FI', 'FR', 'GA', 'GB', 'GD', 'GE', 'GM', 'GQ', 'GR', 'GT', 'GY', 'HK', 'HN', 'HR', 'HT', 'HU', 'ID', 'IE', 'IN', 'IQ', 'IR', 'IS', 'IT', 'JM', 'JP', 'KR', 'KW', 'KZ', 'LT', 'LU', 'LV', 'LY', 'MA', 'MD', 'MK', 'MM', 'MT', 'MU', 'MX', 'MY', 'NE', 'NG', 'NI', 'NL', 'NO', 'NP', 'NZ', 'OM', 'PA', 'PE', 'PG', 'PH', 'PL', 'PT', 'PY', 'QA', 'RO', 'RS', 'RU', 'SA', 'SD', 'SE', 'SG', 'SI', 'SK', 'SR', 'SV', 'SY', 'SZ', 'TH', 'TJ', 'TN', 'TR', 'TT', 'TW', 'UA', 'US', 'UY', 'VE', 'VN', 'YE', 'ZA']
+TIME range 2002-01 2026-09
+ENERGY_PRODUCT  FLOW_BREAKDOWN  UNIT_MEASURE
+GASDIES         CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                IPTRANSF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                PTRANSF         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                RECEIPTS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFGROUT        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTDEMO         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+GASOLINE        CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                IPTRANSF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                PTRANSF         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                RECEIPTS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFGROUT        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTDEMO         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+JETKERO         CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                IPTRANSF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                PTRANSF         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                RECEIPTS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFGROUT        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTDEMO         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+KEROSENE        CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                IPTRANSF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                PTRANSF         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                RECEIPTS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFGROUT        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTDEMO         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+LPG             CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                IPTRANSF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                PTRANSF         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                RECEIPTS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFGROUT        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTDEMO         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+NAPHTHA         CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                IPTRANSF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                PTRANSF         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                RECEIPTS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFGROUT        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTDEMO         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+ONONSPEC        CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                IPTRANSF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                PTRANSF         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                RECEIPTS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFGROUT        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTDEMO         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+RESFUEL         CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                IPTRANSF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                PTRANSF         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                RECEIPTS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFGROUT        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTDEMO         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+TOTPRODS        CLOSTLV         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                IPTRANSF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                PTRANSF         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                RECEIPTS        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                REFGROUT        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STATDIFF        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                STOCKCH         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTDEMO         CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTEXPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+                TOTIMPSB        CONVBBL         34807
+                                KBBL            34807
+                                KBD             34807
+                                KL              34807
+                                KTONS           34807
+GET https://api.eia.gov/v2/international? 200 1135 application/json
+root {"id": "international", "name": "International", "description": "Country level production, consumption, imports, exports by energy source (petroleum, natural gas, electricity, renewable, etc.)  \r\n        Interactive product:  https://www.eia.gov/international/data/world", "frequency": [{"id": "monthly", "description": "One data point for each month.", "query": "M", "format": "YYYY-MM"}, {"id": "quarterly", "description": "One data point every 3 months.", "query": "Q", "format": "YYYY-\"Q\"Q"}, {"id": "annual", "description": "One data point for each calendar year.", "query": "A", "format": "YYYY"}], "facets": [{"id": "productId", "description": "Product"}, {"id": "activityId", "description": "Activity"}, {"id": "countryRegionId", "description": "Country/Region"}, {"id": "countryRegionTypeId", "description": "Country/Region Type"}, {"id": "dataFlagId", "description": "Data flag ID"}, {"id": "unit", "description": "Unit"}], "data": {"value": []}, "startPeriod": "1949-01", "endPeriod": "2026-08", "defaultDateFormat": "YYYY-MM", "defaultFrequency": "monthly"}
+GET https://api.eia.gov/v2/international/facet/productId? 200 1021 application/json
+/facet/productId {"totalFacets": 18, "facets": [{"id": "53", "name": "Total petroleum and other liquids"}, {"id": "786", "name": "South Korea imports, by source"}, {"id": "788", "name": "Canada imports, by source"}, {"id": "5", "name": "Petroleum and other liquids"}, {"id": "789", "name": "United Kingdom imports, by source"}, {"id": "78", "name": "OECD imports"}, {"id": "58", "name": "NGPL"}, {"id": "787", "name": "U.S. imports, by source"}, {"id": "54", "name": "Refined petroleum products"}, {"id": "56", "name": "Refinery processing gain"}, {"id": "57", "name": "Crude oil including lease condensate"}, {"id": "59", "name": "Other liquids"}, {"id": "55", "name": "Crude oil, NGPL, and other liquids"}, {"id": "784", "name": "Italy imports, by source"}, {"id": "785", "name": "Japan imports, by source"}, {"id": "781", "name": "OECD Europe imports, by source"}, {"id": "782", "name": "France imports, by source"}, {"id": "783", "name": "Germany imports, by source"}]}
+GET https://api.eia.gov/v2/international/facet/activityId? 200 292 application/json
+/facet/activityId {"totalFacets": 4, "facets": [{"id": "2", "name": "Consumption"}, {"id": "1", "name": "Production"}, {"id": "5", "name": "Stocks, OECD"}, {"id": "3", "name": "Imports"}]}
+GET https://api.eia.gov/v2/international/facet/unit? 200 288 application/json
+/facet/unit {"totalFacets": 3, "facets": [{"id": "MBBL", "name": "millions barrels"}, {"id": "MT", "name": "1000 metric tons"}, {"id": "TBPD", "name": "thousand barrels per day"}]}
+GET https://api.eia.gov/v2/international/facet/countryRegionId? 200 9068 application/json
+/facet/countryRegionId {"totalFacets": 268, "facets": [{"id": "ABW", "name": "Aruba"}, {"id": "AFG", "name": "Afghanistan"}, {"id": "AFRC", "name": "Africa"}, {"id": "AGO", "name": "Angola"}, {"id": "ALB", "name": "Albania"}, {"id": "ARE", "name": "United Arab Emirates"}, {"id": "ARG", "name": "Argentina"}, {"id": "ARM", "name": "Armenia"}, {"id": "ASM", "name": "American Samoa"}, {"id": "ASOC", "name": "Asia & Oceania"}, {"id": "ATA", "name": "Antarctica"}, {"id": "ATG", "name": "Antigua and Barbuda"}, {"id": "AUS", "name": "Australia"}, {"id": "AUT", "name": "Austria"}, {"id": "AZE", "name": "Azerbaijan"}, {"id": "BDI", "name": "Burundi"}, {"id": "BEL", "name": "Belgium"}, {"id": "BEN", "name": "Benin"}, {"id": "BFA", "name": "Burkina Faso"}, {"id": "BGD", "name": "Bangladesh"}, {"id": "BGR", "name": "Bulgaria"}, {"id": "BHR", "name": "Bahrain"}, {"id": "BHS", "name": "The Bahamas"}, {"id": "BIH", "name": "Bosnia and Herzegovina"}, {"id": "BLR", "name": "Belarus"}, {"id": "BLZ", "name": "Belize"}, {"id": "BMU", "name": "Bermuda"}, {"id": "BOL", "name": "Bolivia"}, {"id": "BRA", "name": "Brazil"}, {"id": "BRB", "name": "Barbados"}, {"id": "BRN", "name": "Brunei"}, {"id": "BTN", "name": "Bhutan"}, {"id": "BWA", "name": "Botswana"}, {"id": "CAF", "name": "Central African Republic"}, {"id": "CAN", "name": "Canada"}, {"id": "CHE", "name": "Switzerland"}, {"id": "CHL", "name": "Chile"}, {"id": "CHN", "name": "China"}, {"id": "CIV", "name": "Cote d'Ivoire"}, {"id": "CMR", "name": "Cameroon"}, {"id": "COD", "name": "Congo-Kinshasa"}, {"id": "COG", "name": "Congo-Brazzaville"}, {"id": "COK", "name": "Cook Islands"}, {"id": "COL", "name": "Colombia"}, {"id": "COM", "name": "Comoros"}, {"id": "CPV", "name": "Cabo Verde"}, {"id": "CRI", "name": "Costa Rica"}, {"id": "CSAM", "name": "Central & South America"}, {"id": "CSK", "name": "Former Czechoslovakia"}, {"id": "CUB", "name": "Cuba"}, {"id": "CYM", "name": "Cayman Islands"}, {"id": "CYP", "name": "Cyprus"}, {"id": "CZE", "name": "Czechia"}, {"id": "DDR", "name": "Germany, East"}, {"id": "DEU", "name": "Germany"}, {"id": "DEUO", "name": "GM offshore used for load only"}, {"id": "DEUW", "name": "Germany, West"}, {"id": "DJI", "name": "Djibouti"}, {"id": "DMA", "name": "Dominica"}, {"id": "DNK", "name": "Denmark"}, {"id": "DOM", "name": "Dominican Republic"}, {"id": "DZA", "name": "Algeria"}, {"id": "ECU", "name": "Ecuador"}, {"id": "EGY", "name": "Egypt"}, {"id": "ERI", "name": "Eritrea"}, {"id": "ESH", "name": "Western Sahara"}, {"id": "ESP", "name": "Spain"}, {"id": "EST", "name": "Estonia"}, {"id": "ETH", "name": "Ethiopia"}, {"id": "EU27", "name": "European Union"}, {"id": "EURA", "name": "Eurasia"}, {"id": "EURO", "name": "Europe"}, {"id": "FIN", "name": "Finland"}, {"id": "FJI", "name": "Fiji"}, {"id": "FLK", "name": "Falkland Islands"}, {"id": "FRA", "name": "France"}, {"id": "FRO", "name": "Faroe Islands"}, {"id": "FSM", "name": "Micronesia"}, {"id": "GAB", "name": "Gabon"}, {"id": "GBR", "name": "United Kingdom"}, {"id": "GBRO", "name": "UK offshore used for load only"}, {"id": "GEO", "name": "Georgia"}, {"id": "GHA", "name": "Ghana"}, {"id": "GIB", "name": "Gibraltar"}, {"id": "GIN", "name": "Guinea"}, {"id": "GLP", "name": "Guadeloupe"}, {"id": "GMB", "name": "Gambia, The"}, {"id": "GNB", "name": "Guinea-Bissau"}, {"id": "GNQ", "name": "Equatorial Guinea"}, {"id": "GRC", "name": "Greece"}, {"id": "GRD", "name": "Grenada"}, {"id": "GRL", "name": "Greenland"}, {"id": "GTM", "name": "Guatemala"}, {"id": "GUF", "name": "French Guiana"}, {"id": "GUM", "name": "Guam"}, {"id": "GUY", "name": "Guyana"}, {"id": "HITZ", "name": "Hawaiian Trade Zone"}, {"id": "HKG", "name": "Hong Kong"}, {"id": "HND", "name": "Honduras"}, {"id": "HRV", "name": "Croatia"}, {"id": "HTI", "name": "Haiti"}, {"id": "HUN", "name": "Hungary"}, {"id": "IDN", "name": "Indonesia"}, {"id": "IND", "name": "India"}, {"id": "IRL", "name": "Ireland"}, {"id": "IRN", "name": "Iran"}, {"id": "IRQ", "name": "Iraq"}, {"id": "ISL", "name": "Iceland"}, {"id": "ISR", "name": "Israel"}, {"id": "ITA", "name": "Italy"}, {"id": "JAM", "name": "Jamaica"}, {"id": "JOR", "name": "Jordan"}, {"id": "JPN", "name": "Japan"}, {"id": "KAZ", "name": "Kazakhstan"}, {"id": "KEN", "name": "Kenya"}, {"id": "KGZ", "name": "Kyrgyzstan"}, {"id": "KHM", "name": "Cambodia"}, {"id": "KIR", "name": "Kiribati"}, {"id": "KNA", "name": "Saint Kitts and Nevis"}, {"id": "KOR", "name": "South Korea"}, {"id": "KWT", "name": "Kuwait"}, {"id": "LAO", "name": "Laos"}, {"id": "LBN", "name": "Lebanon"}, {"id": "LBR", "name": "Liberia"}, {"id": "LBY", "name": "Libya"}, {"id": "LCA", "name": "Saint Lucia"}, {"id": "LKA", "name": "Sri Lanka"}, {"id": "LSO", "name": "Lesotho"}, {"id": "LTU", "name": "Lithuania"}, {"id": "LUX", "name": "Luxembourg"}, {"id": "LVA", "name": "Latvia"}, {"id": "MAC", "name": "Macau"}, {"id": "MAR", "name": "Morocco"}, {"id": "MDA", "name": "Moldova"}, {"id": "MDG", "name": "Madagascar"}, {"id": "MDV", "name": "Maldives"}, {"id": "MEX", "name": "Mexico"}, {"id": "MIDE", "name": "Middle East"}, {"id": "MKD", "name": "North Macedonia"}, {"id": "MLI", "name": "Mali"}, {"id": "MLT", "name": "Malta"}, {"id": "MMR", "name": "Burma"}, {"id": "MNE", "name": "Montenegro"}, {"id": "MNG", "name": "Mongolia"}, {"id": "MNP", "name": "Northern Mariana Islands"}, {"id": "MOZ", "name": "Mozambique"}, {"id": "MRT", "name": "Mauritania"}, {"id": "MSR", "name": "Montserrat"}, {"id": "MTQ", "name": "Martinique"}, {"id": "MUS", "name": "Mauritius"}, {"id": "MWI", "name": "Malawi"}, {"id": "MYS", "name": "Malaysia"}, {"id": "NAM", "name": "Namibia"}, {"id": "NCL", "name": "New Caledonia"}, {"id": "NER", "name": "Niger"}, {"id": "NGA", "name": "Nigeria"}, {"id": "NIC", "name": "Nicaragua"}, {"id": "NIU", "name": "Niue"}, {"id": "NLD", "name": "Netherlands"}, {"id": "NLDA", "name": "Netherlands Antilles"}, {"id": "NLDO", "name": "NL offshore used for load only"}, {"id": "NOAM", "name": "North America"}, {"id": "NOEC", "name": "Non-OECD"}, {"id":
+GET https://api.eia.gov/v2/international/data/? 200 15383 application/json
+crude prod {"warnings":[{"warning":"incomplete return","description":"The API can only return 5000 rows in JSON format.  Please consider constraining your request with facet, start, or end, or using offset to paginate results."}],"response":{"total":"3448","dateFormat":"YYYY-MM","frequency":"monthly","data":[{"period":"2026-08","productId":"57","productName":"Crude oil including lease condensate","activityId":"1","activityName":"Production","countryRegionId":"ARE","countryRegionName":"United Arab Emirates","countryRegionTypeId":"c","countryRegionTypeName":"Country","dataFlagId":null,"dataFlagDescription":null,"unitName":"thousand barrels per day","value":"4150","unit":"TBPD"},{"period":"2026-08","productId":"57","productName":"Crude oil including lease condensate","activityId":"1","activityName":"Production","countryRegionId":"IRN","countryRegionName":"Iran","countryRegionTypeId":"c","countryRegionTypeName":"Country","dataFlagId":null,"dataFlagDescription":null,"unitName":"thousand barrels per day","value":"2600","unit":"TBPD"},{"period":"2026-08","productId":"57","productName":"Crude oil including lease condensate","activityId":"1","activityName":"Production","countryRegionId":"IRQ","countryRegionName":"Iraq","countryRegionTypeId":"c","countryRegionTypeName":"Country","dataFlagId":null,"dataFlagDescription":null,"unitName":"thousand barrels per day","value":"3740","unit":"TBPD"},{"period":"2026-08","productId":"57","productName":"Crude oil including lease condensate","activityId":"1","activityName":"Production","countryRegionId":"OMN","countryRegionName":"Oman","countryRegionTypeId":"c","countryRegionTypeName":"Country","dataFlagId":null,"dataFlagDescription":null,"unitName":"thousand barrels per day","value":"1123.7","unit":"TBPD"},{"period":"2026-08","productId":"57","productName":"Crude oil including lease condensate","activityId":"1","activityName":"Production","countryRegionId":"QAT","countryRegionName":"Qatar","countryRegionTypeId":"c","countryRegionTypeName":"Country","dataFlagId":null,"dataFlagDescription":null,"unitName":"thousand barrels per day","value":"670","unit":"TBPD"},{"period":"2026-07","productId":"57","productName":"Crude oil including lease condensate","activityId":"1","activityName":"Production","countryRegionId":"ARE","countryRegionName":"United Arab Emirates","countryRegionTypeId":"c","countryRegionTypeName":"Country","dataFlagId":null,"dataFlagDescription":null,"unitName":"thousand barrels per day","value":"4150","unit":"TBPD"},{"period":"20
+GET https://api.eia.gov/v2/international/data/? 200 623 application/json
+crude exports {"response":{"total":"0","dateFormat":"YYYY-MM","frequency":"monthly","data":[],"description":"Country level production, consumption, imports, exports by energy source (petroleum, natural gas, electricity, renewable, etc.)  \r\n        Interactive product:  https:\/\/www.eia.gov\/international\/data\/world"},"request":{"command":"\/v2\/international\/data\/","params":{"frequency":"monthly","data":["value"],"facets":{"productId":["57"],"activityId":["4"],"countryRegionId":["IRQ","ARE","IRN","OMN","QAT"]},"sort":[{"column":"period","direction":"desc"}],"length":"40"}},"apiVersion":"2.1.14","ExcelAddInVersion":"2.1.0"}
+GET https://api.eia.gov/v2/international/data/? 200 1394980 application/json
+activity 1 rows 3795 total 3795
+countryRegionId  countryRegionName                unit
+ABW              Aruba                            TBPD    2026-08
+AFG              Afghanistan                      TBPD    2026-08
+AFRC             Africa                           TBPD    2026-08
+AGO              Angola                           TBPD    2026-08
+ALB              Albania                          TBPD    2026-08
+ARE              United Arab Emirates             TBPD    2026-08
+ARG              Argentina                        TBPD    2026-08
+ARM              Armenia                          TBPD    2026-08
+ASM              American Samoa                   TBPD    2026-08
+ASOC             Asia & Oceania                   TBPD    2026-08
+ATA              Antarctica                       TBPD    2026-08
+ATG              Antigua and Barbuda              TBPD    2026-08
+AUS              Australia                        TBPD    2026-08
+AUT              Austria                          TBPD    2026-08
+AZE              Azerbaijan                       TBPD    2026-08
+BDI              Burundi                          TBPD    2026-08
+BEL              Belgium                          TBPD    2026-08
+BEN              Benin                            TBPD    2026-08
+BFA              Burkina Faso                     TBPD    2026-08
+BGD              Bangladesh                       TBPD    2026-08
+BGR              Bulgaria                         TBPD    2026-08
+BHR              Bahrain                          TBPD    2026-08
+BHS              The Bahamas                      TBPD    2026-08
+BIH              Bosnia and Herzegovina           TBPD    2026-08
+BLR              Belarus                          TBPD    2026-08
+BLZ              Belize                           TBPD    2026-08
+BMU              Bermuda                          TBPD    2026-08
+BOL              Bolivia                          TBPD    2026-08
+BRA              Brazil                           TBPD    2026-08
+BRB              Barbados                         TBPD    2026-08
+BRN              Brunei                           TBPD    2026-08
+BTN              Bhutan                           TBPD    2026-08
+BWA              Botswana                         TBPD    2026-08
+CAF              Central African Republic         TBPD    2026-08
+CAN              Canada                           TBPD    2026-08
+CHE              Switzerland                      TBPD    2026-08
+CHL              Chile                            TBPD    2026-08
+CHN              China                            TBPD    2026-08
+CIV              Cote d'Ivoire                    TBPD    2026-08
+CMR              Cameroon                         TBPD    2026-08
+COD              Congo-Kinshasa                   TBPD    2026-08
+COG              Congo-Brazzaville                TBPD    2026-08
+COK              Cook Islands                     TBPD    2026-08
+COL              Colombia                         TBPD    2026-08
+COM              Comoros                          TBPD    2026-08
+CPV              Cabo Verde                       TBPD    2026-08
+CRI              Costa Rica                       TBPD    2026-08
+CSAM             Central & South America          TBPD    2026-08
+CUB              Cuba                             TBPD    2026-08
+CYM              Cayman Islands                   TBPD    2026-08
+CYP              Cyprus                           TBPD    2026-08
+CZE              Czechia                          TBPD    2026-08
+DEU              Germany                          TBPD    2026-08
+DJI              Djibouti                         TBPD    2026-08
+DMA              Dominica                         TBPD    2026-08
+DNK              Denmark                          TBPD    2026-08
+DOM              Dominican Republic               TBPD    2026-08
+DZA              Algeria                          TBPD    2026-08
+ECU              Ecuador                          TBPD    2026-08
+EGY              Egypt                            TBPD    2026-08
+ERI              Eritrea                          TBPD    2026-08
+ESH              Western Sahara                   TBPD    2026-08
+ESP              Spain                            TBPD    2026-08
+EST              Estonia                          TBPD    2026-08
+ETH              Ethiopia                         TBPD    2026-08
+EU27             European Union                   TBPD    2026-08
+EURA             Eurasia                          TBPD    2026-08
+EURO             Europe                           TBPD    2026-08
+FIN              Finland                          TBPD    2026-08
+FJI              Fiji                             TBPD    2026-08
+FLK              Falkland Islands                 TBPD    2026-08
+FRA              France                           TBPD    2026-08
+FRO              Faroe Islands                    TBPD    2026-08
+GAB              Gabon                            TBPD    2026-08
+GBR              United Kingdom                   TBPD    2026-08
+GEO              Georgia                          TBPD    2026-08
+GHA              Ghana                            TBPD    2026-08
+GIB              Gibraltar                        TBPD    2026-08
+GIN              Guinea                           TBPD    2026-08
+GLP              Guadeloupe                       TBPD    2026-08
+GMB              Gambia, The                      TBPD    2026-08
+GNB              Guinea-Bissau                    TBPD    2026-08
+GNQ              Equatorial Guinea                TBPD    2026-08
+GRC              Greece                           TBPD    2026-08
+GRD              Grenada                          TBPD    2026-08
+GRL              Greenland                        TBPD    2026-08
+GTM              Guatemala                        TBPD    2026-08
+GUF              French Guiana                    TBPD    2026-08
+GUM              Guam                             TBPD    2026-08
+GUY              Guyana                           TBPD    2026-08
+HKG              Hong Kong                        TBPD    2026-08
+HND              Honduras                         TBPD    2026-08
+HRV              Croatia                          TBPD    2026-08
+HTI              Haiti                            TBPD    2026-08
+HUN              Hungary                          TBPD    2026-08
+IDN              Indonesia                        TBPD    2026-08
+IND              India                            TBPD    2026-08
+IRL              Ireland                          TBPD    2026-08
+IRN              Iran                             TBPD    2026-08
+IRQ              Iraq                             TBPD    2026-08
+ISL              Iceland                          TBPD    2026-08
+ISR              Israel                           TBPD    2026-08
+ITA              Italy                            TBPD    2026-08
+JAM              Jamaica                          TBPD    2026-08
+JOR              Jordan                           TBPD    2026-08
+JPN              Japan                            TBPD    2026-08
+KAZ              Kazakhstan                       TBPD    2026-08
+KEN              Kenya                            TBPD    2026-08
+KGZ              Kyrgyzstan                       TBPD    2026-08
+KHM              Cambodia                         TBPD    2026-08
+KIR              Kiribati                         TBPD    2026-08
+KNA              Saint Kitts and Nevis            TBPD    2026-08
+KOR              South Korea                      TBPD    2026-08
+KWT              Kuwait                           TBPD    2026-08
+LAO              Laos                             TBPD    2026-08
+LBN              Lebanon                          TBPD    2026-08
+LBR              Liberia                          TBPD    2026-08
+LBY              Libya                            TBPD    2026-08
+LCA              Saint Lucia                      TBPD    2026-08
+LKA              Sri Lanka                        TBPD    2026-08
+LSO              Lesotho                          TBPD    2026-08
+LTU              Lithuania                        TBPD    2026-08
+LUX              Luxembourg                       TBPD    2026-08
+LVA              Latvia                           TBPD    2026-08
+MAC              Macau                            TBPD    2026-08
+MAR              Morocco                          TBPD    2026-08
+MDA              Moldova                          TBPD    2026-08
+MDG              Madagascar                       TBPD    2026-08
+MDV              Maldives                         TBPD    2026-08
+MEX              Mexico                           TBPD    2026-08
+MIDE             Middle East                      TBPD    2026-08
+MKD              North Macedonia                  TBPD    2026-08
+MLI              Mali                             TBPD    2026-08
+MLT              Malta                            TBPD    2026-08
+MMR              Burma                            TBPD    2026-08
+MNE              Montenegro                       TBPD    2026-08
+MNG              Mongolia                         TBPD    2026-08
+MOZ              Mozambique                       TBPD    2026-08
+MRT              Mauritania                       TBPD    2026-08
+MSR              Montserrat                       TBPD    2026-08
+MTQ              Martinique                       TBPD    2026-08
+MUS              Mauritius                        TBPD    2026-08
+MWI              Malawi                           TBPD    2026-08
+MYS              Malaysia                         TBPD    2026-08
+NAM              Namibia                          TBPD    2026-08
+NCL              New Caledonia                    TBPD    2026-08
+NER              Niger                            TBPD    2026-08
+NGA              Nigeria                          TBPD    2026-08
+NIC              Nicaragua                        TBPD    2026-08
+NIU              Niue                             TBPD    2026-08
+NLD              Netherlands                      TBPD    2026-08
+NLDA             Netherlands Antilles             TBPD    2026-08
+NOAM             North America                    TBPD    2026-08
+NOEC             Non-OECD                         TBPD    2026-08
+NOR              Norway                           TBPD    2026-08
+NPL              Nepal                            TBPD    2026-08
+NRU              Nauru                            TBPD    2026-08
+NZL              New Zealand                      TBPD    2026-08
+OEAO             OECD - Asia And Oceania          TBPD    2026-08
+OECD             OECD                             TBPD    2026-08
+OEEU             OECD - Europe                    TBPD    2026-08
+OENA             OECD - North America             TBPD    2026-08
+OMN              Oman                             TBPD    2026-08
+OPAF             OPEC - Africa                    TBPD    2026-08
+OPEC             OPEC                             TBPD    2026-08
+OPNO             Non-OPEC                         TBPD    2026-08
+OPSA             OPEC - South America             TBPD    2026-08
+PAK              Pakistan                         TBPD    2026-08
+PAN              Panama                           TBPD    2026-08
+PER              Peru                             TBPD    2026-08
+PERG             Persian Gulf                     TBPD    2026-08
+PHL              Philippines                      TBPD    2026-08
+PNG              Papua New Guinea                 TBPD    2026-08
+POL              Poland                           TBPD    2026-08
+PRI              Puerto Rico                      TBPD    2026-08
+PRK              North Korea                      TBPD    2026-08
+PRT              Portugal                         TBPD    2026-08
+PRY              Paraguay                         TBPD    2026-08
+PSE              Palestinian Territories          TBPD    2026-08
+PYF              French Polynesia                 TBPD    2026-08
+QAT              Qatar                            TBPD    2026-08
+REU              Reunion                          TBPD    2026-08
+ROU              Romania                          TBPD    2026-08
+RUS              Russia                           TBPD    2026-08
+RWA              Rwanda                           TBPD    2026-08
+SAU              Saudi Arabia                     TBPD    2026-08
+SDN              Sudan                            TBPD    2026-08
+SEN              Senegal                          TBPD    2026-08
+SGP              Singapore                        TBPD    2026-08
+SHN              Saint Helena                     TBPD    2026-08
+SLB              Solomon Islands                  TBPD    2026-08
+SLE              Sierra Leone                     TBPD    2026-08
+SLV              El Salvador                      TBPD    2026-08
+SOM              Somalia                          TBPD    2026-08
+SPM              Saint Pierre and Miquelon        TBPD    2026-08
+SRB              Serbia                           TBPD    2026-08
+SSD              South Sudan                      TBPD    2026-08
+STP              Sao Tome and Principe            TBPD    2026-08
+SUR              Suriname                         TBPD    2026-08
+SVK              Slovakia                         TBPD    2026-08
+SVN              Slovenia                         TBPD    2026-08
+SWE              Sweden                           TBPD    2026-08
+SWZ              Eswatini                         TBPD    2026-08
+SYC              Seychelles                       TBPD    2026-08
+SYR              Syria                            TBPD    2026-08
+TCA              Turks and Caicos Islands         TBPD    2026-08
+TCD              Chad                             TBPD    2026-08
+TGO              Togo                             TBPD    2026-08
+THA              Thailand                         TBPD    2026-08
+TJK              Tajikistan                       TBPD    2026-08
+TKM              Turkmenistan                     TBPD    2026-08
+TLS              Timor-Leste                      TBPD    2026-08
+TON              Tonga                            TBPD    2026-08
+TTO              Trinidad and Tobago              TBPD    2026-08
+TUN              Tunisia                          TBPD    2026-08
+TUR              Turkiye                          TBPD    2026-08
+TWN              Taiwan                           TBPD    2026-08
+TZA              Tanzania                         TBPD    2026-08
+UGA              Uganda                           TBPD    2026-08
+UKR              Ukraine                          TBPD    2026-08
+URY              Uruguay                          TBPD    2026-08
+USA              United States                    TBPD    2026-08
+USIQ             U.S. Pacific Islands             TBPD    2026-08
+UZB              Uzbekistan                       TBPD    2026-08
+VCT              Saint Vincent/Grenadines         TBPD    2026-08
+VEN              Venezuela                        TBPD    2026-08
+VGB              British Virgin Islands           TBPD    2026-08
+VIR              U.S. Virgin Islands              TBPD    2026-08
+VNM              Vietnam                          TBPD    2026-08
+VUT              Vanuatu                          TBPD    2026-08
+WAK              Wake Island                      TBPD    2026-08
+WORL             World                            TBPD    2026-08
+WP11             Australia and New Zealand        TBPD    2026-08
+WP12             IEO - Africa                     TBPD    2026-08
+WP13             Brazil                           TBPD    2026-08
+WP14             Canada                           TBPD    2026-08
+WP15             China                            TBPD    2026-08
+WP16             India                            TBPD    2026-08
+WP17             Japan                            TBPD    2026-08
+WP18             Mexico                           TBPD    2026-08
+WP19             IEO - Middle East                TBPD    2026-08
+WP21             Western Europe                   TBPD    2026-08
+WP22             Other Americas                   TBPD    2026-08
+WP23             Other Asia-Pacific               TBPD    2026-08
+WP24             Eastern Europe and Eurasia       TBPD    2026-08
+WP25             Russia                           TBPD    2026-08
+WP26             South Korea and other OECD Asia  TBPD    2026-08
+WP27             United States                    TBPD    2026-08
+WSM              Samoa                            TBPD    2026-08
+YEM              Yemen                            TBPD    2026-08
+ZAF              South Africa                     TBPD    2026-08
+ZMB              Zambia                           TBPD    2026-08
+ZWE              Zimbabwe                         TBPD    2026-08
+GET https://api.eia.gov/v2/international/data/? 200 593 application/json
+activity 4 rows 0 total 0
+GET https://www.opec.org/opec_web/en/publications/338.htm 403 5229 text/html; charset=UTF-8
+GET https://www.opec.org/assets/assetdb/momr-december-2025.pdf 200 2296135 application/pdf
+GET https://www.opec.org/opec_web/static_files_project/media/downloads/publications/OPEC_MOMR_Dec_2025.pdf 403 5094 text/html; charset=UTF-8
+GET https://somooil.gov.iq/ 403 5005 text/html; charset=UTF-8
+GET https://somooil.gov.iq/en 403 5014 text/html; charset=UTF-8
+GET https://oil.gov.iq/ 403 2425 text/html
+GET https://mem.gov.om/ 200 2569 text/html
+  title: MEM - Ø§ÙØµÙØ­Ø© Ø§ÙØ±Ø¦ÙØ³ÙØ©
+  links: []
+GET https://data.gov.om/ 200 47965 text/html; charset=utf-8
+  title: Home - DATA PORTAL
+  links: ['http://www.windowsphone.com/en-US/search?q=National+Center+for+Statistics%20oman', 'https://play.google.com/store/search?q=%22National%20Center%20for%20Statistics%22%20Oman&c=apps&hl=en', 'https://itunes.apple.com/eg/artist/national-center-for-statistics/id721507459', 'https://data.gov.om/s3/open-government-data-policy-issued-in-June-2020/open-government-data-policy-issued-in-June-2020.pdf', 'https://data.gov.om/s3/gov_license.pdf']
+GET https://www.ncsi.gov.om/ 200 493285 text/html; charset=utf-8
+  title: 
+  links: ['https://apps.apple.com/eg/developer/national-center-for-statistics-and-information-oman/id721507459', 'https://play.google.com/store/search?q=%22National%20Center%20for%20Statistics%22%20Oman&amp;c=apps&amp;hl=en', 'https://www.ncsi.gov.om/ar/NationalStatistics', 'https://api.ncsi.gov.om/uploads/pdfs/tourism_indicators_repor_t__november_2026_1796618107.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/producer_price_inflation_index___third_quarter_2026_1796615729.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__november_2026_1796027222.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/energy_statistics_indicators__november_2026_1794739664.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/consumer_price_inflation_reportr__october_2026_1794474060.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/tourism_indicators_repor_t___october_2026_1793079916.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/goal_17_partnerships_for_achieving_the_goals_2026_1793009954.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/tourism_indicators_repor_t__september_2026_1792569243.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/monthly_statistical_bulletin__october_2026_1792489912.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/results_of_the_omani_society_survey_on_artificial_intelligence__2026_1792060044.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/foreign_investment_indicators___data_2025_1791951514.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/consumer_price_inflation__september_2026_1791889556.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/quarterly_national_accounts_indicators___second_quarter_2026_1791870943.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/the_contribution_of_the_public_and_private_sectors_to_the_omani_economy_for_the_year_2025_1791867291.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/telecommunications_statistics_2026_1791711399.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/cultur_statistic_2026_1793521690.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/tourism_statistics_bulletin_2026_1782201451.pdf', 'https://api.ncsi.gov.om/uploads/pdfs/producer_price_inflation_index___first_quarter_2026_1781159934.pdf', '/Gov. Service-Guide.pdf', '/assets/docs/gov_license.pdf']
+GET https://www.opec.org/opec_web/en/data_graphs/40.htm 403 5219 text/html; charset=UTF-8
+GET https://www.opec.org/opec_web/static_files_project/media/downloads/publications/ASB2025.pdf 403 5089 text/html; charset=UTF-8
+GET https://asb.opec.org/ 403 5090 text/html; charset=UTF-8
+GET https://www.iea.org/data-and-statistics 403 5207 text/html; charset=UTF-8

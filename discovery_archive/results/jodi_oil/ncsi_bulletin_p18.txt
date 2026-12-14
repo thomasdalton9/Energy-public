@@ -1,0 +1,66 @@
+18
+2026
+15
+15- Producer Price Index
+Change % ريغتلا ةبسن 2026 2026 2025
+(26/25) 2026
+Weights
+Group Item (عبرلا/ثلاثلا عبرلا ثلاثلا عبرلا يناثلا عبرلا ثلاثلا عبرلا ةيعلسلا ةعومجملا
+ثلاثلا عبرلا نازولأا
+يناثلا)
+Q3 (Q3/Q2) Q3 Q2 Q3
+Base Year 2018 2018 ساسأ ةنس
+1-Mining and Quarrying 22.9 -9.5 140.0 154.7 113.9 55.570 رجاحملا للاغتساو نيدعتلا-1
+Crude petroleum and natural gas 23.6 -9.7 141.3 156.5 114.3 53.801 يعيبطلا زاغلاو ماخلا طفنلا
+Metal ores -11.8 0.0 220.7 220.7 250.1 0.028 نداعملا تاماخ
+Stone, sand and clay 0.0 0.0 99.1 99.1 99.1 1.741 لامرو راجحا
+2-Manufacturing 31.7 -3.7 134.1 139.2 101.8 37.372 ةيليوحتلا تاعانصلا-2
+A-Food, Beverages & Textiles ،تابورشملاو ،ةيئاذغلا تاجتنملا-أ
+3.1 1.6 113.3 111.6 109.9 4.680
+Products تاجوسنملاو
+،تاورضخلاو ،هكاوفلاو ،كامسلأا
+Fish, Fruit, Vegetables and Oils 3.6 0.9 115.2 114.2 111.2 1.538
+تويزلاو
+Dairy Products 0.3 0.1 122.3 122.2 122.0 0.187 نابللأا تاجتنم
+Bakery Products and Other Food
+4.7 3.6 117.7 113.7 112.4 1.202 ىرخا ةيئاذغ تاجتنمو زباخملا تاجتنم
+Products
+Beverages 0.3 0.2 99.8 99.6 99.5 0.669 تابورشملا
+Woven Fabrics 7.3 3.5 149.9 144.9 139.7 0.317 ةجوسنم ةشمقا
+Clothes and suits 0.0 0.0 96.8 96.8 96.8 0.753 تلادبو سبلام
+Footwear 7.0 1.7 120.2 118.2 112.3 0.014 ةيذحا
+B-Transportable Goods 42.2 -5.5 137.4 145.4 96.6 21.076 لقنلل ةلباق ىرخأ علس-ب
+Paper Products 11.3 -0.5 106.3 106.8 95.5 0.426 ةيقرو تاجتنم
+Refined petroleum products 61.0 -10.8 157.1 176.2 97.6 11.643 ةرركملا طفنلا تاجتنم
+Chemicals Products 26.6 8.0 118.1 109.3 93.3 5.801 ةيئايميك تاجتنم
+Paints and Pharmaceutical
+8.1 2.9 116.7 113.4 108.0 0.364 ةيلديص تاجتنمو غابصأ
+Products
+Rubber and Plastics Products 5.5 2.9 93.4 90.8 88.5 0.734 كيتسلابلاو طاطملا تاجتنم
+Glass, Cement and Marble
+3.8 -0.3 106.7 107.0 102.8 1.709 ماخرلاو تنمسلااو جاجزلا تاجتنم
+Products
+Furniture and other goods 13.1 0.5 107.8 107.2 95.3 0.399 ىرخا علسو ثاثلاا
+Metal Products, Machinery -ج
+C- 26.4 -1.9 136.4 139.1 107.9 11.616 تادعملاو تانيكاملاو ةيندعملا تاجتنملا
+and Equipment
+Raw and Products of Iron, Steel وأ بلصلا وأ ديدحلا تاجتنمو ماخ
+19.4 -1.1 132.1 133.5 110.6 4.482
+or Aluminum موينموللأا
+Fabricated Products of Iron, بلصلا وأ ديدحلا نم ةعونصم تاجتنم
+37.7 -3.8 137.7 143.2 100.0 4.679
+Steel or Aluminum موينموللأا وأ
+Air Conditioning Units and Oil تويز تاحشرمو فييكت تادحو
+-1.6 -1.5 93.0 94.4 94.5 0.790
+Filters تارايسلا
+Equipment and Heaters Watere مادختسلاا تاذ تادعملاو ءاملا تاناخس
+1.4 0.0 138.5 138.5 136.7 0.461
+for Special Use صاخلا
+Power Transformers, electricity ءابرهكلا عيزوت ةزهجأو ةقاطلا تلاوحم
+38.5 0.8 175.0 173.5 126.3 1.205
+distribution apparatus and cables تلاباكلاو
+3-Electrical Energy 9.2 -0.9 133.3 134.5 122.1 5.780 ةيئابرهكلا ةقاطلا-3
+4-Water -0.1 2.4 102.2 99.8 102.3 1.278 ءاملا-4
+General Price Index 24.8 -6.9 136.9 147.1 109.7 100.000 ماعلا يسايقلا مقرلا
+Source: National Center For Statistics and Information - Quarterly راعسلأ ةيسايقلا ماقرلأل يونس عبرلا حسملا - تامولعملاو ءاصحلإل ينطولا زكرملا :ردصملا
+Survey of Producer price Index. .نيجتنملا
