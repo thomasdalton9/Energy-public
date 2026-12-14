@@ -4070,6 +4070,42 @@ def gulf_jodi(p):
 REGISTRY["gulf_jodi_gas_oil_monthly.xlsx"] = gulf_jodi
 
 
+# ---- World oil supply and exports, JODI (global_oil/JODI_OIL_SUPPLY_EXPORTS.py) ----
+def jodi_oil_world(p):
+    """Top 15 crude exporters, top 12 total net oil exporters (kb/d, as reported to JODI) and the number of reporting countries.
+    Countries ranked by their average over the last 12 months with data; a country that stopped reporting has no recent months
+    and so is not in the top lists (see 'Reporting stopped')."""
+    out = []
+    start = pd.Timestamp("2015-01-01")
+
+    def top(sheet, n, title, name, units):
+        try:
+            d = by_date(read(p, sheet), "date").apply(pd.to_numeric, errors="coerce")
+        except ValueError:
+            return
+        d = d[d.index >= start]
+        if d.empty:
+            return
+        end = d.dropna(how="all").index.max()
+        recent = d.loc[end - pd.DateOffset(months=11):end].mean().dropna().sort_values(ascending=False)
+        cols = list(recent.index[:n])
+        if cols:
+            out.append(spec(name, d[cols].dropna(how="all"), title, units, "line"))
+
+    top("JODI crude exports", 15, "Top 15 crude oil exporters (JODI, as reported)", "Top 15 crude exporters", "thousand b/d")
+    top("JODI net oil exports", 12, "Top 12 total net oil exporters, crude + products (JODI, DERIVED)", "Top net oil exporters", "thousand b/d")
+    try:
+        c = by_date(read(p, "Coverage by month"), "date").apply(pd.to_numeric, errors="coerce")
+        c = c[c.index >= pd.Timestamp("2009-01-01")]
+        out.append(spec("Reporting countries", c, "Countries reporting to JODI Oil (non-blank values per month)", "number of countries", "line"))
+    except ValueError:
+        pass
+    return out
+
+
+REGISTRY["jodi_oil_supply_exports_monthly.xlsx"] = jodi_oil_world
+
+
 # ---- Morocco (africa/morocco_charts.py) ----
 def _morocco(p):
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "africa"))

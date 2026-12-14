@@ -44,6 +44,7 @@ REPO_ROOT = os.path.dirname(HERE)
 sys.path.insert(0, REPO_ROOT)
 sys.path.insert(0, HERE)
 import jodi_store as JS  # noqa: E402
+import oil_fallbacks as FB  # noqa: E402
 import xlsx_notes  # noqa: E402
 
 DEFAULT_OUT = os.path.join(REPO_ROOT, "output", "Data and Chart Outputs", "jodi_oil_supply_exports_monthly.xlsx")
@@ -131,6 +132,7 @@ S_FB_EIA = "FALLBACK EIA crude prod"
 S_FB_EIA_NGL = "FALLBACK EIA crude+NGL prod"
 S_FB_GAP = "FALLBACK gap list"
 S_FB_OPEC = "FALLBACK OPEC MOMR crude"
+S_FB_OMAN = "FALLBACK Oman MEM (NCSI)"
 
 
 def log(*a):
@@ -378,7 +380,7 @@ def main():
     cov, stopped, latest = coverage_tables(raw, w)
     tops, t0, t1 = top_exporters(w)
 
-    eia57 = eia55 = None
+    eia57 = eia55 = opec = oman = None
     if not a.skip_fallback:
         for sheet, prod in ((S_FB_EIA, 57), (S_FB_EIA_NGL, 55)):
             old = read_sheet(a.out, sheet)
@@ -394,8 +396,34 @@ def main():
                 eia57 = res
             else:
                 eia55 = res
+        for sheet, fn in ((S_FB_OPEC, "momr"), (S_FB_OMAN, "oman")):
+            old = read_sheet(a.out, sheet)
+            try:
+                if fn == "momr":
+                    nd, r2, nt = FB.fetch_momr(old, rel_prev, UA, log=log, now=now)
+                    res = FB.merge_wide(old, nd)
+                else:
+                    nd, r2, nt = FB.fetch_oman(old, rel_prev, UA, log=log, now=now)
+                    if len(nd):
+                        nd = pd.DataFrame({"Oman crude oil production (kb/d, MEM via NCSI)": nd["prod_kbbl"] / nd.index.days_in_month,
+                                           "Oman oil exports, 'Total Exports' (kb/d, MEM via NCSI)": nd["exports_kbbl"] / nd.index.days_in_month,
+                                           "Oman oil production (thousand bbl a month)": nd["prod_kbbl"],
+                                           "Oman oil exports (thousand bbl a month)": nd["exports_kbbl"]})
+                    res = FB.merge_wide(old, nd)
+                rels += r2
+                notes_run += [f"{sheet}: {x}" for x in nt[:20]]
+                notes_run.append(f"{sheet}: {0 if res is None else len(res)} months stored, {len(r2)} source documents seen")
+            except Exception as e:  # noqa: BLE001
+                log(f"{sheet} failed: {type(e).__name__}: {e}; stored kept")
+                res = old
+                notes_run.append(f"{sheet}: failed this run ({type(e).__name__}: {e}); stored kept")
+            if fn == "momr":
+                opec = res
+            else:
+                oman = res
     else:
         eia57, eia55 = read_sheet(a.out, S_FB_EIA), read_sheet(a.out, S_FB_EIA_NGL)
+        opec, oman = read_sheet(a.out, S_FB_OPEC), read_sheet(a.out, S_FB_OMAN)
 
     sheets = {}
     sheets[S_TOP] = top_sheet(tops, t0, t1)
@@ -410,7 +438,7 @@ def main():
         sheets[sn] = named(w[key]).reset_index()
     for key, (sn, _lab) in DERIVED.items():
         sheets[sn] = named(w[key]).reset_index()
-    for sn, d in ((S_FB_EIA, eia57), (S_FB_EIA_NGL, eia55)):
+    for sn, d in ((S_FB_EIA, eia57), (S_FB_EIA_NGL, eia55), (S_FB_OPEC, opec), (S_FB_OMAN, oman)):
         if d is not None and len(d):
             d = d.copy()
             d.index.name = "date"
@@ -450,9 +478,15 @@ def main():
              "/international, monthly production, thousand b/d: crude oil including lease condensate, and crude + NGPL + other liquids), "
              "all countries. These are EIA's own compilation/estimates from national and secondary sources - FALLBACK, not the country's "
              f"submission. {S_FB_GAP}: where JODI crude production stopped, the last month EIA covers. "
-             "EIA's international database has NO monthly crude EXPORTS series (only production, consumption, imports): there is no "
-             "reachable monthly crude-exports fallback for the countries JODI lacks (Iraq SOMO and Oman's ministry sites are blocked "
-             "from GitHub Actions; see discovery_archive/results/jodi_oil/).", "",
+             f"{S_FB_OPEC}: OPEC Monthly Oil Market Report, table 'crude oil production based on secondary sources' (OPEC members and "
+             "non-OPEC DoC countries, thousand b/d, last three months of each report from Jan 2021; a later report's value replaces an "
+             "earlier one); a secondary-source average, FALLBACK. "
+             f"{S_FB_OMAN}: Oman Ministry of Energy and Minerals via the National Centre for Statistics and Information, Monthly "
+             "Statistical Bulletin, 'Oil & Gas Sector': oil production and TOTAL EXPORTS in thousand barrels a month (as published; "
+             "kb/d = barrels / days in the month, DERIVED); history builds from the bulletins found (home page, Internet Archive).",
+             "EIA's international database has NO monthly crude EXPORTS series (only production, consumption, imports), and no "
+             "monthly crude-exports source was reachable for Iraq (SOMO, oil.gov.iq answer 403 from GitHub Actions), UAE, Qatar, Iran or "
+             "Russia: only Oman has an exports fallback. See discovery_archive/results/jodi_oil/.", "",
              "RAW STORE", "output/Data and Chart Outputs/jodi_store/jodi_oil_world_raw.csv.gz: numeric KBD/KBBL rows of the series above, APPENDED to "
              "(never overwritten: new keys added, values changed within the last 12 months updated, stored rows never deleted), with "
              "first_seen / last_updated.", "",
