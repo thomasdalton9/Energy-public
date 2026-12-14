@@ -4045,17 +4045,7 @@ def gulf_jodi(p):
     except ValueError:
         o = pd.DataFrame()
     start = pd.Timestamp("2012-01-01")
-    if len(t):
-        tc = [c for c in t.columns if c.startswith("Gulf total |")]
-        tt = t[tc].apply(pd.to_numeric, errors="coerce")
-        tt.columns = [c.replace("Gulf total | ", "").replace(" (Bcf/d)", "") for c in tc]
-        tt = tt[[c for c in ("Production", "Consumption (gross inland deliveries, observed)", "Of which electricity and heat",
-                             "LNG exports", "Pipeline exports", "Pipeline imports") if c in tt]]
-        tt = tt[tt.index >= start].dropna(how="all")
-        if len(tt):
-            out.append(spec("Gulf gas", tt, "Gulf gas: sum of the countries that report to JODI gas (Saudi Arabia is not in JODI gas) (JODI fallback)",
-                            "Bcf/d (monthly average)", "line"))
-    # no Gulf oil total chart: UAE, Qatar, Iran, Oman and Iraq stopped reporting crude to JODI (2016-2024), so a sum
+    # no Gulf gas or oil total chart: UAE, Qatar, Iran, Oman and Iraq stopped reporting crude to JODI (2016-2024), so a sum
     # over all eight ends there and a sum over whoever reports would jump; per-country charts only.
     countries = ["Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait", "Oman", "Bahrain", "Iraq", "Iran"]
     for n in countries:
