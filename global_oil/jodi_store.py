@@ -84,3 +84,51 @@ def write_store(df, path):
     finally:
         if os.path.exists(tmp):
             os.remove(tmp)
+
+
+# ------------------------------------------------------------------ whole-file download (shared with GULF_JODI)
+
+def download_oil_files(base, files, rel_prev, ua, keep=None, areas=None, force=False, log=print, now=lambda: ""):
+    """Download the JODI Oil world zips only when Last-Modified or length differ from `rel_prev`
+    ({'oil primary': 'Last-Modified|Length'}). Returns (frame of NUMERIC rows or None if unchanged, release rows).
+    keep = set of 'PRODUCT|FLOW|UNIT' strings (None = all); areas = set of REF_AREA codes (None = all countries).
+    Non-numeric OBS_VALUE ('-', 'x', blank) rows are dropped: JODI uses them for 'no data'."""
+    import io
+    import zipfile
+
+    import requests
+    s = requests.Session()
+    s.headers.update(ua)
+    rels, changed = [], force
+    for kind, fn in files.items():
+        url = base + fn
+        h = s.head(url, timeout=120, allow_redirects=True)
+        lm, ln = h.headers.get("Last-Modified", ""), h.headers.get("Content-Length", "")
+        rels.append({"Source": f"oil {kind}", "URL": url, "Last-Modified": lm, "Length": ln, "Checked": now()})
+        if rel_prev.get(f"oil {kind}", "") == f"{lm}|{ln}" and not force:
+            log(f"JODI oil {kind}: unchanged ({lm})")
+            continue
+        changed = True
+    if not changed:
+        return None, rels
+    parts = []
+    need = {"REF_AREA", "TIME_PERIOD", "ENERGY_PRODUCT", "FLOW_BREAKDOWN", "UNIT_MEASURE", "OBS_VALUE"}
+    for kind, fn in files.items():
+        r = s.get(base + fn, timeout=900)
+        r.raise_for_status()
+        z = zipfile.ZipFile(io.BytesIO(r.content))
+        member = next(n for n in z.namelist() if n.lower().endswith(".csv"))
+        log(f"JODI oil {kind}: {len(r.content) / 1e6:.1f} MB, member {member}")
+        for chunk in pd.read_csv(z.open(member), dtype=str, chunksize=500_000):
+            chunk.columns = [c.strip().upper() for c in chunk.columns]
+            if not need <= set(chunk.columns):
+                raise RuntimeError(f"JODI oil {kind}: columns {list(chunk.columns)} lack {need - set(chunk.columns)}")
+            m = pd.to_numeric(chunk["OBS_VALUE"], errors="coerce").notna()
+            if areas is not None:
+                m &= chunk["REF_AREA"].isin(areas)
+            if keep is not None:
+                m &= (chunk["ENERGY_PRODUCT"] + "|" + chunk["FLOW_BREAKDOWN"] + "|" + chunk["UNIT_MEASURE"]).isin(keep)
+            c = chunk.loc[m, KEY + ["OBS_VALUE"] + (["ASSESSMENT_CODE"] if "ASSESSMENT_CODE" in chunk else [])].copy()
+            c["File"] = kind
+            parts.append(c)
+    return (pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=KEY + ["OBS_VALUE"])), rels
