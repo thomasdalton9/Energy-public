@@ -1,0 +1,65 @@
+name: South Korea gas (KOGAS files, KEEI monthly energy statistics)
+
+# KOGAS file datasets on data.go.kr (updated quarterly or yearly) and the KEEI Monthly Energy Statistics workbook (one issue a
+# month): both keep history at the source, so 1st and 15th. A file is downloaded only when a new one is posted ('Releases' /
+# 'Issues' sheets of the archives).
+on:
+  schedule:
+    - cron: "7 4 1,15 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas openpyxl requests pyxlsb
+
+      - name: KOGAS supply files (data.go.kr)
+        if: always()
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: timeout 900 python3 south_korea/SOUTH_KOREA_KOGAS_GAS.py --out "output/Data and Chart Outputs/south_korea_gas_kogas.xlsx"
+
+      - name: KEEI Monthly Energy Statistics (KESIS)
+        if: always()
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: timeout 900 python3 south_korea/SOUTH_KOREA_KESIS_MONTHLY.py --out "output/Data and Chart Outputs/south_korea_kesis_monthly.xlsx"
+
+      - name: Add Excel charts and copy scripts
+        if: always()
+        run: |
+          for f in south_korea_gas_kogas south_korea_kesis_monthly; do
+            [ -f "output/Data and Chart Outputs/$f.xlsx" ] && python3 add_charts.py "output/Data and Chart Outputs/$f.xlsx" || echo "chart step skipped/failed for $f.xlsx"
+          done
+          mkdir -p "output/Python Scripts"
+          cp south_korea/SOUTH_KOREA_KOGAS_GAS.py south_korea/SOUTH_KOREA_KESIS_MONTHLY.py south_korea/datagokr.py add_charts.py xlsx_charts.py xlsx_notes.py water_year_chart.py "output/Python Scripts/" || true
+
+      - name: Commit updated archives
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in south_korea_gas_kogas south_korea_kesis_monthly; do
+            [ -f "output/Data and Chart Outputs/$f.xlsx" ] && git add -f "output/Data and Chart Outputs/$f.xlsx"
+          done
+          git add -f "output/Python Scripts" || true
+          git diff --cached --quiet && { echo "Nothing to commit."; exit 0; }
+          git commit -m "South Korea gas (KOGAS, KEEI): automated update"
+          for i in 1 2 3 4 5; do
+            { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          exit 1

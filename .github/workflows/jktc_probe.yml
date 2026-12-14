@@ -13,7 +13,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,13 +25,16 @@ jobs:
           PYTHONUNBUFFERED: "1"
         run: |
           S=$(head -1 discovery_archive/jktc/RUN | tr -d '[:space:]')
-          timeout 780 python3 "discovery_archive/jktc/$S" || echo "probe exited non-zero"
+          timeout 1300 python3 "discovery_archive/jktc/$S" || echo "probe exited non-zero"
       - name: Commit results
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f discovery_archive/results/jktc || true
+          for f in japan_meti_gas_monthly japan_energy_imports_by_origin_monthly south_korea_gas_kogas south_korea_kesis_monthly south_korea_lng_imports_monthly china_shpgx_lng_prices_daily; do
+            [ -f "output/Data and Chart Outputs/$f.xlsx" ] && git add -f "output/Data and Chart Outputs/$f.xlsx"
+          done
           git diff --cached --quiet || git commit -m "JKTC probe results: automated"
           for i in 1 2 3; do
             { git pull --rebase --autostash || git rebase --abort; } && git push && exit 0
