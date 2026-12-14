@@ -1,8 +1,5 @@
-name: JODI oil probe
+name: JODI oil probe (manual)
 on:
-  push:
-    branches: [jodi-oil-world]
-    paths: ["discovery_archive/jodi_oil/**", ".github/workflows/jodi_oil_probe.yml"]
   workflow_dispatch: {}
 permissions:
   contents: write

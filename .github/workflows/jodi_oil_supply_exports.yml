@@ -4,9 +4,6 @@ name: World oil supply and exports (JODI)
 # Last-Modified/length change. The raw-row store is only appended to (global_oil/jodi_store.py). Fallbacks: EIA API v2
 # international (EIA_API_KEY), OPEC MOMR secondary-sources tables, Oman MEM via NCSI.
 on:
-  push:  # TEST-ONLY trigger on the development branch, removed before merge
-    branches: [jodi-oil-world]
-    paths: ["global_oil/**", "add_charts.py", ".github/workflows/jodi_oil_supply_exports.yml"]
   schedule:
     - cron: "47 7 1,15 * *"
   workflow_dispatch:
