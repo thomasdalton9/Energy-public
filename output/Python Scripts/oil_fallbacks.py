@@ -20,23 +20,28 @@ MON_TOKEN = re.compile(r"^[A-Z][a-z]{2} \d{2}$")
 HEAD_TOKEN = re.compile(r"\d{4}|\dQ\d{2}|[A-Z][a-z]{2} \d{2}|[A-Z][a-z]{2}/[A-Z][a-z]{2}")
 
 
-def pdf_pages(content):
-    try:
-        import fitz  # PyMuPDF
-        doc = fitz.open(stream=content, filetype="pdf")
-        for p in doc:
-            yield p.get_text()
-    except ImportError:
-        import pdfplumber
-        with pdfplumber.open(io.BytesIO(content)) as pdf:
-            for p in pdf.pages:
+def pdf_pages(content, needle=None):
+    """Text of the pages (pdfplumber layout: one table row per line). With `needle`, PyMuPDF (fast) first picks the pages whose
+    text contains it, and only those are re-extracted with pdfplumber."""
+    import pdfplumber
+    idx = None
+    if needle:
+        try:
+            import fitz  # PyMuPDF
+            doc = fitz.open(stream=content, filetype="pdf")
+            idx = [i for i, p in enumerate(doc) if needle.lower() in " ".join(p.get_text().split()).lower()]
+        except ImportError:
+            idx = None
+    with pdfplumber.open(io.BytesIO(content)) as pdf:
+        for i, p in enumerate(pdf.pages):
+            if idx is None or i in idx:
                 yield p.extract_text() or ""
 
 
 def parse_momr(content):
     """-> {(country, month Timestamp): tb/d} from every 'based on secondary sources' table in the report."""
     out = {}
-    for text in pdf_pages(content):
+    for text in pdf_pages(content, "based on secondary sources"):
         if "secondary sources" not in text.lower() or "based on secondary sources" not in text.replace("\n", " "):
             continue
         lines = [l.strip() for l in text.split("\n")]
@@ -118,7 +123,7 @@ def merge_wide(stored, new):
 
 def parse_ncsi(content, file_month, file_year):
     """-> {month Timestamp: {'prod_kbbl':..., 'exports_kbbl':...}} (thousand barrels per month) from one bulletin."""
-    for text in pdf_pages(content):
+    for text in pdf_pages(content, "Daily Average Production"):
         if "Oil & Gas Sector" not in text or "Oil Production" not in text:
             continue
         hm = re.search(r"Jan\s*-\s*(\w{3})\s+(\w{3})\s+(\w{3})\s+(\w{3})", text)
@@ -166,8 +171,8 @@ def fetch_oman(stored, rel_prev, ua, log=print, now=lambda: ""):
     new, rels, notes = {}, [], []
     urls = ncsi_bulletin_urls(ua, log)
     for orig, fetch_url in sorted(urls.items()):
-        m = re.search(r"monthly_statistical_bulletin_+([a-z]+)_(\d{4})", orig)
-        if not m or m.group(1) not in MONTHS:
+        m = re.search(r"monthly_statistical_bulletin_+([a-z]+)_?(\d{4})", orig)
+        if not m or m.group(1) not in MONTHS or "_ar_" in orig:   # the Arabic edition repeats the same tables
             continue
         src = f"ncsi bulletin {m.group(2)}-{m.group(1)}"
         if rel_prev.get(src) == "done|" and stored is not None:

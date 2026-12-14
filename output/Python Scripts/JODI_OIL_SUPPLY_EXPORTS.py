@@ -216,7 +216,7 @@ def coverage_tables(raw, w):
                 continue
             nz = s[s != 0]
             last_nz = nz.index.max() if len(nz) else None
-            lag = (latest.year - last_nz.year) * 12 + latest.month - last_nz.month if last_nz is not None else None
+            lag = max(0, (latest.year - last_nz.year) * 12 + latest.month - last_nz.month) if last_nz is not None else None
             shown = w[key][iso].dropna() if iso in w[key] else pd.Series(dtype=float)
             status = "no non-zero value" if last_nz is None else ("STOPPED" if lag > STOP_MONTHS else
                                                                  ("lagging" if lag > 3 else "current"))
@@ -243,8 +243,11 @@ def top_exporters(w):
     for key, title in (("crude_exp", "crude exports"), ("net_oil", "total net oil exports")):
         d = w[key].loc[start:end]
         res = pd.DataFrame({"Average kb/d": d.mean(), "Months reported (of 12)": d.notna().sum()}).dropna()
-        res = res[res["Months reported (of 12)"] > 0].sort_values("Average kb/d", ascending=False)
-        res.insert(0, "Rank", range(1, len(res) + 1))
+        res = res[res["Months reported (of 12)"] > 0]
+        res["_full"] = res["Months reported (of 12)"] >= 9     # ranked only with >= 9 of the 12 months; the rest listed unranked
+        res = res.sort_values(["_full", "Average kb/d"], ascending=[False, False])
+        res.insert(0, "Rank", [i + 1 if f else None for i, f in zip(range(len(res)), res["_full"])])
+        res = res.drop(columns="_full")
         res.insert(1, "Country", [name(c) for c in res.index])
         res.insert(2, "Region", [COUNTRIES.get(c, ("", "Other"))[1] for c in res.index])
         out[title] = res.reset_index(drop=True)
@@ -469,7 +472,7 @@ def main():
              "SHEETS",
              f"{S_TOP}: last 12 complete reported months (the 12 months ending at the latest month in which at least 80% of the usual "
              f"crude-exporting reporters have a value: {t0:%b %Y} - {t1:%b %Y}), ranked by crude exports and by total net oil exports, "
-             "average kb/d and months reported. A country that has stopped reporting is not in the window.",
+             "average kb/d and months reported (ranked only with at least 9 of the 12 months; others follow unranked). A country that has stopped reporting is not in the window.",
              f"{S_COV}: per country and key series: first/last non-zero month, months with a value, months reported as 0, lag. "
              f"{S_STOP}: countries whose reporting stopped. {S_COVM}: number of countries with a value per month.",
              "'JODI ...' sheets: one per measure, date x country.", "",
