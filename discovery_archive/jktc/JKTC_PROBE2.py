@@ -59,12 +59,13 @@ def estat(outdir, lines):
             note(lines, f"e-Stat {label}: list {len(t)} bytes, {len(years)} year links; first {years[:2]}")
             for yl in years[:1] + years[3:4]:
                 t2 = s.get(base + yl.replace("&amp;", "&"), timeout=(12, 60)).text
-                with open(os.path.join(outdir, f"jp_estat_{label}_{re.search(r'year=(\d+)', yl).group(1)}.html"), "w", encoding="utf-8") as f:
+                yr = re.search(r"year=(\d+)", yl).group(1)
+                with open(os.path.join(outdir, f"jp_estat_{label}_{yr}.html"), "w", encoding="utf-8") as f:
                     f.write(t2)
                 rows = re.findall(r'file-download\?statInfId=(\d+)&(?:amp;)?fileKind=(\d)', t2)
                 txt = text_of(t2)
-                i = txt.find("件")
-                note(lines, f"  {yl[-60:]}: {len(rows)} download links {rows[:6]}; months on page: {sorted(set(re.findall(r'(\d{1,2})月', txt)))[:14]}")
+                mons = sorted(set(re.findall(r"(\d{1,2})月", txt)))[:14]
+                note(lines, f"  {yl[-60:]}: {len(rows)} download links {rows[:6]}; months on page: {mons}")
                 note(lines, "  page text: " + txt[txt.find('データセット一覧'):][:900])
                 for sid, kind in rows[:2] + rows[-1:]:
                     r = s.get(f"{base}/stat-search/file-download?statInfId={sid}&fileKind={kind}", timeout=(12, 120))
