@@ -6,7 +6,8 @@ Source: Agency for Natural Resources and Energy (METI), 'Gas Business Production
 results page https://www.enecho.meti.go.jp/statistics/gas/ga001/results.html. Two kinds of workbook are read:
   - the fiscal-year 'summary and time-series' workbooks (総括表・時系列表, one per fiscal year from FY2021; each holds the
     months January of the fiscal year's first calendar year to March of the next), and
-  - the monthly workbooks of the current fiscal year (each holds the last 15 months).
+  - the two newest monthly workbooks of the current fiscal year (each holds the last 15 months, so they bridge from the
+    last fiscal-year workbook to the latest month).
 The value-of-sales (金額) quarterly workbooks and the errata (正誤表) files are not read; an erratum is already in the
 next revision of the fiscal-year workbook. Gas utilities only (gas business licence holders): gas used by power
 companies and industry that buy LNG directly is NOT in these figures.
@@ -235,6 +236,9 @@ def main():
         changed = True
     else:
         files = listing()
+        # each monthly workbook holds 15 months, so the two newest bridge from the last fiscal-year workbook (which ends in
+        # March) to the latest month; the older monthly ones add nothing and each request risks the site's HTTP 202
+        files = [x for x in files if x[1] == "fiscal year"] + [x for x in files if x[1] == "monthly"][-2:]
         # a workbook already on 'Releases' is not requested again (a revision gets a new file name), except the newest
         # fiscal-year workbook and the two newest monthly ones, whose Last-Modified / length are checked
         recheck = {u for u, k, _ in [x for x in files if x[1] == "fiscal year"][-1:] + [x for x in files if x[1] == "monthly"][-2:]}
