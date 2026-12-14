@@ -228,7 +228,7 @@ def main():
     ap.add_argument("--local", nargs="*", help="parse these saved workbooks instead of downloading (test)")
     a = ap.parse_args()
     store, rel = load(a.out)
-    seen = {r["url"]: r for _, r in rel.iterrows()}
+    seen = {r["url"]: r.to_dict() for _, r in rel.iterrows()} if "url" in rel else {}
     changed = False
     if a.local:
         for f in a.local:
