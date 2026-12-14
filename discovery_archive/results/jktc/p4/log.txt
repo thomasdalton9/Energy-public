@@ -1,0 +1,49 @@
+=== jp_gas_fy2022 GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2022/r4soukatsu4-3r.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 255475 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2022/r4soukatsu4-3r.xlsx
+  Last-Modified: Sun, 21 Jun 2026 20:49:02 GMT
+  ETag: "cf3170b423a111a9ffd10c0823fe241d"
+=== jp_gas_fy2023 GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2023/r5soukatsu4-3r3.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 250095 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2023/r5soukatsu4-3r3.xlsx
+  Last-Modified: Sun, 21 Jun 2026 20:49:02 GMT
+  ETag: "30d23687d4dd3ab5fdd32bb9259d2b5e"
+=== jp_gas_m202608 GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/261030.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 78645 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/261030.xlsx
+  Last-Modified: Fri, 30 Oct 2026 01:00:02 GMT
+  ETag: "1212c4c68ae10fcb58569ebde0129d13"
+=== cn_shpgx_js_jkaxlngdajg GET https://www.shpgx.com/js/charts/jkaxlngdajg.js
+  status 200 type application/javascript bytes 950 final https://www.shpgx.com/js/charts/jkaxlngdajg.js
+  Last-Modified: Fri, 22 May 2026 03:12:18 GMT
+  ETag: "6a0fc992-3b6"
+=== cn_shpgx_zhjk_hist GET https://www.shpgx.com/html/zgLNGzhjkdajgzslssj.html
+  status 200 type text/html bytes 33975 final https://www.shpgx.com/html/zgLNGzhjkdajgzslssj.html
+  Last-Modified: Mon, 14 Dec 2026 16:51:10 GMT
+  ETag: W/"6b201e7e-84b7"
+  text: 上海石油天然气交易中心 --> 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与
+=== cn_shpgx_qgjg GET https://www.shpgx.com/html/qgjg.html
+  status 200 type text/html bytes 20867 final https://www.shpgx.com/html/qgjg.html
+  Last-Modified: Mon, 14 Dec 2026 16:51:10 GMT
+  ETag: W/"6b201e7e-5183"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 
+=== cn_shpgx_xyzx_p90 GET https://www.shpgx.com/html/xyzx/index_90.html
+  status 200 type text/html bytes 24354 final https://www.shpgx.com/html/xyzx/index_90.html
+  Last-Modified: Mon, 14 Dec 2026 09:55:15 GMT
+  ETag: W/"6b1fbd03-5f22"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯
+=== cn_shpgx_xyzx_p100 GET https://www.shpgx.com/html/xyzx/index_100.html
+  status 200 type text/html bytes 24467 final https://www.shpgx.com/html/xyzx/index_100.html
+  Last-Modified: Mon, 14 Dec 2026 09:55:15 GMT
+  ETag: W/"6b1fbd03-5f93"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯
+=== cn_shpgx_xyzx_p110 GET https://www.shpgx.com/html/xyzx/index_110.html
+  status 200 type text/html bytes 24780 final https://www.shpgx.com/html/xyzx/index_110.html
+  Last-Modified: Mon, 14 Dec 2026 09:55:16 GMT
+  ETag: W/"6b1fbd04-60cc"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯
+=== cn_shpgx_xyzx_p130 GET https://www.shpgx.com/html/xyzx/index_130.html
+  status 200 type text/html bytes 24700 final https://www.shpgx.com/html/xyzx/index_130.html
+  Last-Modified: Mon, 14 Dec 2026 09:55:17 GMT
+  ETag: W/"6b1fbd05-607c"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯
+=== kr_dgk_kwater GET https://www.data.go.kr/data/15083337/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 169272 final https://www.data.go.kr/data/15083337/fileData.do
+  text: 한국수자원공사_다목적댐 관리현황_20260728 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점

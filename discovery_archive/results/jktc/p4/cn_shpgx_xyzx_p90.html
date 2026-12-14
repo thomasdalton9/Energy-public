@@ -1,0 +1,401 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="private, max-age=600, must-revalidate">
+<title>上海石油天然气交易中心</title>
+	<link rel="stylesheet" href="/css/style.css" type="text/css" />
+	<link href="/css/index.css" rel="stylesheet" type="text/css" />
+	<link href="/css/content.css" rel="stylesheet" type="text/css" />
+	<script type="text/javascript" src="/js/jquery.js"></script>
+
+</head>
+
+<body>
+
+	<script type="text/javascript" src="/js/jquery.js"></script>
+<script>
+function qkeypress(){
+	var q=$("input[name=q]");
+	if(q.val().trim()!=""){
+		$("input[name=q]").autocomplete("enable");
+	}else{
+		$("input[name=q]").autocomplete("disable");
+	}
+}
+function query(){
+	$.post("/createToken.jspx", {}, function(data) {
+		$("#token").val(data.token);
+		$("#searchForm").submit();
+	}, "json");
+}
+$(function() {
+	$("input[name='q']").bind('keypress',function(event){
+	    if(event.keyCode == 13)     
+	    {  
+	    	event.preventDefault();
+	    	query();
+	    }  
+	});
+});
+</script>
+
+
+	<!--头部：语言+logo+导航+搜索-->
+	<div class="top">
+
+<!--  20240314去除语言切换  -->
+<!--
+		<div class="language_bg">
+			<div class="language_block">
+				<a href="##" class="language">English</a>
+				<a href="##" class="language language_now">中文</a>
+			</div>
+		</div>
+-->
+
+		<div class="logo_bg">
+		<div class="logo">
+			<h99 class="logo_area"><img src="/img/logo.png" style=''height:30px"></h99>
+			<div class="phone_tab_icon"><img src="/img/tab.png"></div>
+			<ul class="phone_tab_list">
+				<li class="phone_tab"  onclick="location.href='/'" style='cursor:pointer'>首页</li>
+				<li class="phone_tab"  onclick="location.href='/html/gsxw/'" style='cursor:pointer'>公司新闻</li>
+				<li class="phone_tab"  onclick="location.href='/html/clbj.html'" style='cursor:pointer'>关于我们</li>
+				<li class="phone_tab"  onclick="location.href='/html/gdtrqgp/'" style='cursor:pointer'>上市品种</li>
+				<li class="phone_tab"  onclick="location.href='/html/rslc/'" style='cursor:pointer'>入市指南</li>
+				<li class="phone_tab"  onclick="location.href='/html/qgjg.html'" style='cursor:pointer'>价格与指数</li>
+				<li class="phone_tab"  onclick="location.href='/html/xyzx/'" style='cursor:pointer'>最新资讯</li>
+				<li class="phone_tab"  onclick="location.href='/html/jygg/'" style='cursor:pointer'>通知公告</li>
+				<li class="phone_tab"  onclick="location.href='/html/gdtrqsj.html'" style='cursor:pointer'>历史行情</li>
+				<li class="phone_tab"  onclick="location.href='https://kh.shpgx.com/open/step2'" style='cursor:pointer'>会员中心</li>
+				<li class="phone_tab"  onclick="location.href='/html/xzzq/'" style='cursor:pointer'>下载专区</li>
+
+			</ul>
+		</div>
+		</div>
+		<div class="navigation">
+			<a href="/" class="navigation_tab">首页</a>
+			<div class="navigation_tab ">
+				<a  href='/html/gsxw/' class="navigation_tab_txt ">公司新闻</a>
+				<ul class="navigation_tab_menu">
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/clbj.html' class="navigation_tab_txt ">关于我们</a>
+				<ul class="navigation_tab_menu">
+ 					<li class="navigation_tab_menu1">中心介绍</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/clbj.html'" style='cursor:pointer'>成立背景</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/lnhjzg.html'" style='cursor:pointer'>理念和价值观</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/fzyj.html'" style='cursor:pointer'>发展愿景</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zzjg.html'" style='cursor:pointer'>组织架构</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/tdjs.html'" style='cursor:pointer'>团队建设</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/lxwm.html'" style='cursor:pointer'>联系我们</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/gdtrqgp/' class="navigation_tab_txt ">上市品种</a>
+				<ul class="navigation_tab_menu">
+ 					<li class="navigation_tab_menu1">管道天然气</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/gdtrqgp/'" style='cursor:pointer'>管道天然气挂牌</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/gdtrqjj/'" style='cursor:pointer'>管道天然气竞价</li>
+ 					<li class="navigation_tab_menu1">液化天然气</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/yhtrqgp/'" style='cursor:pointer'>液化天然气挂牌</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/yhtrqjj/'" style='cursor:pointer'>液化天然气竞价</li>
+ 					<li class="navigation_tab_menu1">油品</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/ypgp/'" style='cursor:pointer'>油品挂牌</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/ypjj/'" style='cursor:pointer'>油品竞价</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/LNGjsz/20241227/7235.html'" style='cursor:pointer'>LNG接收站</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/rslc/' class="navigation_tab_txt ">入市指南</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='/html/rslc/'" style='cursor:pointer'>入市流程</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/hygl/'" style='cursor:pointer'>会员管理</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/jygl/'" style='cursor:pointer'>交易管理</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zjyjs/'" style='cursor:pointer'>资金与结算</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/czzn/'" style='cursor:pointer'>操作指南</li>
+ 					<li class="navigation_tab_menu1">规章制度</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zfwj/'" style='cursor:pointer'>政府文件</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/xgxygd/'" style='cursor:pointer'>相关行业规定</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/jyzxglgd/'" style='cursor:pointer'>交易中心管理规定</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/qtgf/'" style='cursor:pointer'>其他规范</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/qgjg.html' class="navigation_tab_txt ">价格与指数</a>
+				<ul class="navigation_tab_menu">
+ 					<li class="navigation_tab_menu1">中石油管道气公开市场价格(CNP)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qgjgydjj.html'" style='cursor:pointer'>全国价格(月度均价)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qyjgydjj.html'" style='cursor:pointer'>区域价格(月度均价)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qgjgcjjg.html'" style='cursor:pointer'>全国价格(场均价格)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qyjgcjjg.html'" style='cursor:pointer'>区域价格(场均价格)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qgjgydlj.html'" style='cursor:pointer'>全国价格(月度累计)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qyjgydlj.html'" style='cursor:pointer'>区域价格(月度累计)</li>
+ 					<li class="navigation_tab_menu1">中国LNG出厂价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qgjg.html'" style='cursor:pointer'>全国价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zgLNGccjgqyzs.html'" style='cursor:pointer'>区域价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/czjg.html'" style='cursor:pointer'>出站价格</li>
+ 					<li class="navigation_tab_menu1">中国管道天然气现货价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zdjg.html'" style='cursor:pointer'>周度价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/ydjj.html'" style='cursor:pointer'>月度均价</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgLNGzhjkdajgzs.html'" style='cursor:pointer'>中国LNG综合进口到岸价格指数</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgyyzhjkdajgzs.html'" style='cursor:pointer'>中国原油综合进口到岸价格指数</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgLPGzhjkdajgzs.html'" style='cursor:pointer'>中国LPG综合进口到岸价格指数</li>
+ 					<li class="navigation_tab_menu1">中国进口现货LNG到岸价格(CLD)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zgjkxhLNGdajg.html'" style='cursor:pointer'>日度价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zgjkxhLNGdajgyjj.html'" style='cursor:pointer'>月度均价</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/LNGbjsj.html'" style='cursor:pointer'>LNG报价数据</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgqcypfjg.html'" style='cursor:pointer'>中国汽柴油批发价格</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgshrlybscgbj.html'" style='cursor:pointer'>中国上海燃料油保税船供报价</li>
+ 					<li class="navigation_tab_menu1">中国(华北)车用LNG加注价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/sjg.html'" style='cursor:pointer'>省价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/djsjg.html'" style='cursor:pointer'>地级市价格</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab navigation_tab_now">
+				<a  href='/html/xyzx/' class="navigation_tab_txt navigation_tab_now">最新资讯</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='/html/bgyw/'" style='cursor:pointer'>保供有我</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/xyzx/'" style='cursor:pointer'>行业资讯</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zcsd/'" style='cursor:pointer'>政策速递</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/jgjx/'" style='cursor:pointer'>价格简讯</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/jygg/' class="navigation_tab_txt ">通知公告</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='/html/jygg/'" style='cursor:pointer'>交易公告</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/hyzq/'" style='cursor:pointer'>调价公告</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/qtgg/'" style='cursor:pointer'>其他公告</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/gdtrqsj.html' class="navigation_tab_txt ">历史行情</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='/html/gdtrqsj.html'" style='cursor:pointer'>管道天然气数据</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/yhtrqsj.html'" style='cursor:pointer'>液化天然气数据</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='https://kh.shpgx.com/open/step2' class="navigation_tab_txt ">会员中心</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='https://kh.shpgx.com/open/step2'" style='cursor:pointer'>会员注册</li>
+					<li class="navigation_tab_menu1" onclick="location.href='https://kh.shpgx.com/open/gpQuery'" style='cursor:pointer'>进度查询</li>
+					<li class="navigation_tab_menu1" onclick="location.href='https://egas.cnfin.com'" style='cursor:pointer'>会员信息平台</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/xzzq/' class="navigation_tab_txt ">下载专区</a>
+				<ul class="navigation_tab_menu">
+
+				</ul>
+			</div>
+
+<!--  20240314去除搜索框  -->
+<!--  
+			<div class="search_bg">
+				<div class="search">
+					<form action="/search.jspx" target="_blank" name="searchForm" id="searchForm">
+					<input  placeholder="请输入关键字" type="text" name="q" value=""   maxlength="50" autocomplete="off"  class="search_input" >
+					<input type="hidden" name="token" id="token" value="" />
+					<a href="javascript:query()" class="search_icon" ></a>
+					</form>
+				</div>
+			</div>
+-->
+
+		</div>
+	</div>	
+	<div class="date_index_bg">
+	<div class="centent2">
+	
+
+		<div class="centent_left_bg">
+			<div class="centent_left">
+				<div class="centent_left_tlt">最新资讯</div>
+				<ul>
+					<a href="/html/bgyw/"><li class="centent_left_menu_tlt  ">保供有我</li></a>
+				</ul>
+				<ul>
+					<a href="/html/xyzx/"><li class="centent_left_menu_tlt  centent_left_menu_now">行业资讯</li></a>
+				</ul>
+				<ul>
+					<a href="/html/zcsd/"><li class="centent_left_menu_tlt  ">政策速递</li></a>
+				</ul>
+				<ul>
+					<a href="/html/jgjx/"><li class="centent_left_menu_tlt  ">价格简讯</li></a>
+				</ul>
+			</div>
+			<!-- div class="centent_left_qr"><img src="/img/foot_qr.png"></div -->
+		</div>
+		
+		<div class="centent_right">
+			<div class="centent_right_tlt">行业资讯</div>
+			<div class="centent_right_chart">
+				<div class="centent_right_list">
+					<span>2024-08-14</span>
+					<a href="/html/xyzx/20240814/6672.html" title="上海南港首次开展“船对船”LNG燃料加注" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">上海南港首次开展“船对船”LNG燃料加注</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-14</span>
+					<a href="/html/xyzx/20240814/6671.html" title="我国建造的最大国际海洋油气平台完工交付" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">我国建造的最大国际海洋油气平台完工交付</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-13</span>
+					<a href="/html/xyzx/20240813/6670.html" title="E-Gas系统：8月5日-11日当周中国LNG进口量约111万吨" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">E-Gas系统：8月5日-11日当周中国LNG进口量约111万吨</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-13</span>
+					<a href="/html/xyzx/20240813/6669.html" title="五大西方能源公司二季度仍显颓势" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">五大西方能源公司二季度仍显颓势</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-13</span>
+					<a href="/html/xyzx/20240813/6668.html" title="我国天然气年消费量将首超4000亿方" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">我国天然气年消费量将首超4000亿方</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-13</span>
+					<a href="/html/xyzx/20240813/6667.html" title="青岛能源集团合资入股中国石化青岛液化天然气有限公司" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">青岛能源集团合资入股中国石化青岛液化天然气有限公司</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-13</span>
+					<a href="/html/xyzx/20240813/6666.html" title="「CLD周评」全球天然气资源价格上涨，CLD上涨" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">「CLD周评」全球天然气资源价格上涨，CLD上涨</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-12</span>
+					<a href="/html/xyzx/20240812/6664.html" title="土耳其将签LNG合同满足国内能源需求" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">土耳其将签LNG合同满足国内能源需求</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-12</span>
+					<a href="/html/xyzx/20240812/6663.html" title="天津港迎进口LNG“双船同靠”" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">天津港迎进口LNG“双船同靠”</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-12</span>
+					<a href="/html/xyzx/20240812/6662.html" title="福建漳州迎来首艘商业性LNG船舶靠泊" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">福建漳州迎来首艘商业性LNG船舶靠泊</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-12</span>
+					<a href="/html/xyzx/20240812/6661.html" title="单日进尺2006米！我国陆上超深井钻探速度创造新纪录" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">单日进尺2006米！我国陆上超深井钻探速度创造新纪录</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-09</span>
+					<a href="/html/xyzx/20240809/6658.html" title="阿联酋ADNOC与大阪燃气签署LNG长协 每年供应80万吨" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">阿联酋ADNOC与大阪燃气签署LNG长协 每年供应80万吨</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-09</span>
+					<a href="/html/xyzx/20240809/6657.html" title="法国上半年大量进口俄罗斯LNG 较去年同期增加了一倍以上" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">法国上半年大量进口俄罗斯LNG 较去年同期增加了一倍以上</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-09</span>
+					<a href="/html/xyzx/20240809/6656.html" title="淡季不淡 华南LNG市场或进入上行通道" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">淡季不淡 华南LNG市场或进入上行通道</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-09</span>
+					<a href="/html/xyzx/20240809/6655.html" title="洋山港LNG燃料加注迎来“双船”阶段" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">洋山港LNG燃料加注迎来“双船”阶段</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-09</span>
+					<a href="/html/xyzx/20240809/6654.html" title="我国在南海探获全球首个超深水超浅层大型气田" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">我国在南海探获全球首个超深水超浅层大型气田</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-08</span>
+					<a href="/html/xyzx/20240808/6653.html" title="7月29日-8月4日中国液化丙烷、丁烷综合进口到岸价格指数为130.16、127.57点" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">7月29日-8月4日中国液化丙烷、丁烷综合进口到岸价格指数为130.16、127.57点</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-08</span>
+					<a href="/html/xyzx/20240808/6652.html" title="7月29日-8月4日中国原油综合进口到岸价格指数为140.18点" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">7月29日-8月4日中国原油综合进口到岸价格指数为140.18点</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-08</span>
+					<a href="/html/xyzx/20240808/6651.html" title="7月29日-8月4日中国LNG综合进口到岸价格指数为136.14点" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">7月29日-8月4日中国LNG综合进口到岸价格指数为136.14点</span></a>
+				</div>
+				<div class="centent_right_list">
+					<span>2024-08-08</span>
+					<a href="/html/xyzx/20240808/6650.html" title="中国海油中标巴西1200万桶原油贸易长约资源" target="_blank" style='color:#333;'><span class="centent_right_list_tlt">中国海油中标巴西1200万桶原油贸易长约资源</span></a>
+				</div>
+<div class="page-large"  >
+      <div style="display:inline-block;">
+<a href="#" class="prev-page" onclick="location.href='index_89.html'"></a>
+		     <a class="Num" href="#" onclick="location.href='index.html'">1</a>
+		     <a class="Num none">...</a>
+		     <a class="Num" href="#" onclick="location.href='index_88.html'">88</a>
+		     <a class="Num" href="#" onclick="location.href='index_89.html'">89</a>
+		     <a class="Num on" href="#" onclick="location.href='index_90.html'">90</a>
+		     <a class="Num" href="#" onclick="location.href='index_91.html'">91</a>
+		     <a class="Num" href="#" onclick="location.href='index_92.html'">92</a>
+		     <a class="Num none">...</a>
+		     <a class="Num" href="#" onclick="location.href='index_260.html'">260</a>
+     <a class="next-page" href="#" onclick="location.href='index_91.html'"></a>
+      </div>
+</div>			</div>
+		</div>
+	</div>
+	</div>
+	
+	
+	<div class="foot_bg">
+	<div class="centent1">
+		<!--友情链接-->
+		<div class="link_bg">
+			<div class="foot_tlt">友情链接</div>
+			<div class="link_1">
+							<a href="http://www.ndrc.gov.cn" class="link" target="_blank">国家发展和改革委员会</a>
+				<a href="http://www.nea.gov.cn/" class="link" target="_blank">国家能源局</a>
+				<a href="https://fgw.sh.gov.cn/" class="link" target="_blank">上海市发展和改革委员会</a>
+				<a href="http://ceis.xinhua08.com/" class="link" target="_blank">中国经济信息社</a>
+			</div>
+			<div class="link_2">
+				<a href="http://www.cnpc.com.cn/cnpc/index.shtml" class="link" target="_blank">中国石油</a>
+				<a href="http://www.sinopec.com" class="link" target="_blank">中国石化</a>
+				<a href="http://www.cnooc.com.cn/" class="link" target="_blank">中国海油</a>
+				<a href="https://www.pipechina.com.cn/" class="link" target="_blank">国家管网</a>
+			</div>
+			<div class="link_2">
+				<a href="http://www.shenergy.com.cn/" class="link" target="_blank">申能集团</a>
+				<a href="http://www.bjgas.com/" class="link" target="_blank">北京燃气</a>
+				<a href="http://www.towngas.com.cn/" class="link" target="_blank">港华燃气</a>
+				<a href="https://www.enn.cn/business/energy.html" class="link" target="_blank">ENN新奥</a>
+			</div>
+			<div class="link_2">
+				<a href="http://www.chinagasholdings.com/" class="link" target="_blank">中国燃气</a>
+				<a href="https://www.chng.com.cn/" class="link" target="_blank">中国华能</a>
+				<a href="https://www.greatgas.cn" class="link" target="_blank">好气网</a>
+			</div>
+		</div>
+		<!--联系我们-->
+		<div class="link_contact">
+			<div class="foot_tlt">联系我们</div>
+			<div class="foot_contact_code"><img src="/img/foot_qr.png"></div>
+		<!--	<div class="foot_contact_text">地址：上海市浦东新区东园路18号中国金融信息中心17层</div>
+			<div class="foot_contact_text">电话：021-68821717</div> -->
+			<div class="foot_contact_text">地址：上海市浦东新区临港新片区云鹃北路18弄C1幢5层6层</div>
+			<div class="foot_contact_text">电话：021-68821717</div>
+                        
+		</div>
+		<!--版权所有-->
+		<!--  <div class="foot_copyright">©版权所有 2019 上海石油天然气交易中心 沪ICP备15013792号</div> -->
+                <div class="foot_copyright"><a href="https://www.shpgx.com/html/qtgg/20240806/6640.html" style="color: #fff;font-size: 13px;display: inline-block;line-height: 20px;margin-right: 20px;" target="_blank">法律声明</a><a href="https://beian.miit.gov.cn/" style="color: #fff;font-size: 13px;display: inline-block;line-height: 20px;" target="_blank" ><br>©版权所有 2019 上海石油天然气交易中心 沪ICP备15013792号-1</a></div>
+               
+	</div>
+	</div>	
+
+<script type="text/javascript" src="/js/main.js"></script>
+<script type="text/javascript" src="/js/index.js"></script>
+<script type="text/javascript" src="/r/cms/front.js"></script>
+<script type="text/javascript">
+$(function () {
+Cms.channelViewCount("", "137");
+});
+</script>
+</body>
+</html>

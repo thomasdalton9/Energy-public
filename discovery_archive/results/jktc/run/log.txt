@@ -1,0 +1,95 @@
+=== japan/JAPAN_METI_GAS.py rc -9 150s
+TIMEOUT after 150s
+b'  read https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2021/r3soukatsu4-3r2.xlsx: 2021-01 to 2022-03\n  read https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2022/r4soukatsu4-3r.xlsx: 2022-01 to 2023-03\n  FAILED https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2023/r5soukatsu4-3r3.xlsx: HTTP 202\n  HEAD failed https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2024/r6soukatsu4-3r5.xlsx: HTTP 202\n  HEAD failed https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2025/r7fy_soukatsu04-03.xlsx: HTTP 202\n'
+=== japan/JAPAN_CUSTOMS_ORIGIN.py rc 0 139s
+  2010: file 000008622932 (2011-03-14), months 1-12, 940 rows
+  2011: file 000012679392 (2012-03-13), months 1-12, 975 rows
+  2012: file 000018862181 (2013-03-13), months 1-12, 1021 rows
+  2013: file 000023618947 (2014-03-13), months 1-12, 963 rows
+  2014: file 000028157008 (2015-03-12), months 1-12, 944 rows
+  2015: file 000031362206 (2016-03-10), months 1-12, 938 rows
+  2016: file 000031528679 (2017-03-13), months 1-12, 931 rows
+  2017: file 000031670721 (2018-03-13), months 1-12, 997 rows
+  2018: file 000031792557 (2019-03-13), months 1-12, 995 rows
+  2019: file 000031907335 (2020-03-13), months 1-12, 953 rows
+  2020: file 000032046103 (2021-11-12), months 1-12, 894 rows
+  2021: file 000032254781 (2022-11-11), months 1-12, 889 rows
+  2022: file 000040117488 (2023-11-14), months 1-12, 870 rows
+  2023: file 000040223276 (2024-11-13), months 1-12, 841 rows
+  2024: file 000040368900 (2025-11-13), months 1-12, 824 rows
+  2025: file 000040524685 (2026-11-12), months 1-12, 830 rows
+  2026: file 000040532757 (2026-11-27), months 1-10, 657 rows
+wrote /home/runner/work/Energy-public/Energy-public/output/Data and Chart Outputs/japan_energy_imports_by_origin_monthly.xlsx: 2010-01 to 2026-10, 15462 rows
+
+--- add_charts japan_energy_imports_by_origin_monthly.xlsx rc 0 3s
+japan_energy_imports_by_origin_monthly.xlsx: 5 chart(s)
+
+=== south_korea/SOUTH_KOREA_KOGAS_GAS.py rc 0 187s
+  15049902 Regional by use: 한국가스공사_지역본부별 용도별 천연가스 공급량_20260930 (837 rows to 2026-09-01)
+  15049906 Terminal send-out: 한국가스공사_월별 천연가스 생산량_20260930 (129 rows to 2026-09-01)
+  15049904 Regional supply: 한국가스공사_월별 지역본부별 천연가스 공급량_20260930 (129 rows to 2026-09-01)
+  15127555 Daily power: 한국가스공사_발전용 가스 일일 공급량_20260630 (2007 rows to 2026-06-30)
+  15112209 By use 2013-22: 한국가스공사_월별 용도별 천연가스 공급량_20221231 (120 rows to 2022-12-01)
+  15040824 Annual stock: 한국가스공사_연도별 천연가스 재고 통계현황_20241231 (26 rows to 2024)
+  3053100 Annual balance: 산업통상부_천연가스 수급관련_20251231 (38 rows to 2025)
+  3074325 Annual sales by use: 한국가스공사_판매현황_20241231 (25 rows to 2024)
+wrote /home/runner/work/Energy-public/Energy-public/output/Data and Chart Outputs/south_korea_gas_kogas.xlsx: ['Monthly', 'Regional by use', 'Regional supply', 'Daily power', 'By use 2013-22', 'Annual stock', 'Annual balance', 'Annual sales by use', 'Terminal send-out', 'Releases']
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KOGAS_GAS.py:217: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+  attempt 1/5 https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15049906&p: ConnectionError
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KOGAS_GAS.py:217: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+  attempt 1/5 https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000007708360&f: ConnectionError
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KOGAS_GAS.py:217: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KOGAS_GAS.py:217: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+  attempt 1/5 https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=15112209&p: ConnectionError
+  attempt 1/5 https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId=FILE_000000002687231&f: ConnectionError
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KOGAS_GAS.py:217: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KOGAS_GAS.py:217: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+  attempt 1/5 https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=3053100&pu: ConnectionError
+  attempt 2/5 https://www.data.go.kr/tcs/dss/selectFileDataDownload.do?publicDataPk=3053100&pu: ConnectionError
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KOGAS_GAS.py:217: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KOGAS_GAS.py:217: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KOGAS_GAS.py:157: Pandas4Warning: Sorting by default when concatenating all DatetimeIndex is deprecated.  In the future, pandas will respect the default of `sort=False`. Specify `sort=True` or `sort=False` to silence this message. If you see this warnings when not directly calling concat, report a bug to pandas.
+  m = pd.concat(parts, axis=1).sort_index()
+
+--- add_charts south_korea_gas_kogas.xlsx rc 0 1s
+south_korea_gas_kogas.xlsx: 5 chart(s)
+
+=== south_korea/SOUTH_KOREA_KESIS_MONTHLY.py rc 0 21s
+  read 에너지통계월보(2025.03).xlsx (list_no 640): xlsx, 2022-12 to 2024-12, tables ['Gas overview', 'Gas imports', 'Gas consumption', 'City gas', 'Fuel for power', 'Gas prices']
+  read 에너지통계월보(2024.09).xlsx (list_no 615): xlsx, 1997-01 to 2024-06, tables ['Gas overview', 'Gas imports', 'Gas consumption', 'City gas', 'Fuel for power', 'Gas prices']
+  read 에너지통계월보 (2026.09)_2026년 11월호.xlsb (list_no 2582): xlsb, 2024-09 to 2026-09, tables ['Gas overview', 'Gas imports', 'Gas consumption', 'City gas', 'Fuel for power', 'Gas prices']
+  read 에너지통계월보 (2025.11).xlsb (list_no 2469): xlsb, 2023-09 to 2025-09, tables ['Gas overview', 'Gas imports', 'Gas consumption', 'City gas', 'Fuel for power', 'Gas prices']
+wrote /home/runner/work/Energy-public/Energy-public/output/Data and Chart Outputs/south_korea_kesis_monthly.xlsx: 357 months 1997-01 to 2026-09
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KESIS_MONTHLY.py:326: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "last_month": idx.max().strftime("%Y-%m"), "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KESIS_MONTHLY.py:326: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "last_month": idx.max().strftime("%Y-%m"), "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KESIS_MONTHLY.py:326: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "last_month": idx.max().strftime("%Y-%m"), "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+/home/runner/work/Energy-public/Energy-public/south_korea/SOUTH_KOREA_KESIS_MONTHLY.py:326: Pandas4Warning: Timestamp.utcnow is deprecated and will be removed in a future version. Use Timestamp.now('UTC') instead.
+  "last_month": idx.max().strftime("%Y-%m"), "read": pd.Timestamp.utcnow().strftime("%Y-%m-%d")}
+
+--- add_charts south_korea_kesis_monthly.xlsx rc 0 1s
+south_korea_kesis_monthly.xlsx: 5 chart(s)
+
+=== south_korea/SOUTH_KOREA_LNG_IMPORTS.py rc 0 5s
+portal file: 한국가스공사_한국의 대륙별 천연가스 수입 현황_20260131
+same file as the stored release; nothing to download.
+
+--- add_charts south_korea_lng_imports_monthly.xlsx rc 0 1s
+south_korea_lng_imports_monthly.xlsx: 2 chart(s)
+
+=== asia/CHINA_SHPGX_LNG.py rc 0 68s
+wrote /home/runner/work/Energy-public/Energy-public/output/Data and Chart Outputs/china_shpgx_lng_prices_daily.xlsx: 546 days 2024-09-25 to 2026-12-14, latest national 6637 yuan/t
+
+--- add_charts china_shpgx_lng_prices_daily.xlsx rc 0 1s
+china_shpgx_lng_prices_daily.xlsx: 2 chart(s)
+

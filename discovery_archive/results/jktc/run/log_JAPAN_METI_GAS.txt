@@ -1,0 +1,17 @@
+=== japan/JAPAN_METI_GAS.py rc 0 677s
+  read https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2021/r3soukatsu4-3r2.xlsx: 2021-01 to 2022-03
+  read https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2022/r4soukatsu4-3r.xlsx: 2022-01 to 2023-03
+  read https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2023/r5soukatsu4-3r3.xlsx: 2023-01 to 2024-03
+  read https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2024/r6soukatsu4-3r5.xlsx: 2024-01 to 2025-03
+  read https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2025/r7fy_soukatsu04-03.xlsx: 2025-01 to 2026-03
+  FAILED https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/260630.xlsx: HTTP 202
+  FAILED https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/260731.xlsx: HTTP 202
+  read https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/260831.xlsx: 2025-04 to 2026-06
+  FAILED https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/260930.xlsx: HTTP 202
+  FAILED https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/261030.xlsx: HTTP 202
+  read https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/261130.xlsx: 2025-07 to 2026-09
+wrote /home/runner/work/Energy-public/Energy-public/output/Data and Chart Outputs/japan_meti_gas_monthly.xlsx: 69 months 2021-01 to 2026-09
+
+--- add_charts japan_meti_gas_monthly.xlsx rc 0 1s
+japan_meti_gas_monthly.xlsx: 4 chart(s)
+

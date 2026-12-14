@@ -20,8 +20,11 @@ import pandas as pd
 import requests
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # repo root, for xlsx_notes
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import datagokr  # noqa: E402
 import xlsx_notes  # noqa: E402
 
+PK = 15088508
 PAGE = "https://www.data.go.kr/data/15088508/fileData.do"
 DL = "https://www.data.go.kr/cmm/cmm/fileDownload.do?atchFileId={fid}&fileDetailSn=1"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
@@ -47,12 +50,9 @@ def get(url):
 
 
 def release_info():
-    html = get(PAGE).text
-    name = re.search(r"파일데이터명[^<]*</[^>]+>\s*<[^>]+>\s*([^<]{3,120})", html)
-    fid = re.search(r"atchFileId=(\w+)", html)
-    if not fid:
-        raise RuntimeError("no download id found on the data.go.kr dataset page")
-    return (name.group(1).strip() if name else ""), fid.group(1)
+    """(file name, uddi, serial). Since late 2026 the dataset page no longer carries the download id; the file name is
+    the page title and the id comes from the portal's own download call (south_korea/datagokr.py)."""
+    return datagokr.file_info(PK)
 
 
 def parse(raw):
@@ -83,12 +83,13 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f"  stored workbook unreadable ({type(e).__name__}); starting again", file=sys.stderr)
             old = rel_old = None
-    name, fid = release_info()
-    print(f"portal file: {name} ({fid})", flush=True)
+    name, uddi, sn = release_info()
+    print(f"portal file: {name}", flush=True)
     if old is not None and rel_old is not None and len(rel_old) and str(rel_old["file_name"].iloc[0]) == name:
         print("same file as the stored release; nothing to download.", flush=True)
         return
-    new = parse(get(DL.format(fid=fid)).content)
+    raw, fid = datagokr.download(PK, uddi, sn)
+    new = parse(raw)
     if old is not None:
         cut = new.index.max() - pd.DateOffset(months=REVISION_MONTHS)
         keep = old[old.index < cut]

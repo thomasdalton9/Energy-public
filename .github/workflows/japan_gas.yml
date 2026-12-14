@@ -1,0 +1,65 @@
+name: Japan gas (METI gas statistics, imports by origin)
+
+# METI gas business statistics (fiscal-year and monthly workbooks stay listed) and Japan Customs imports by origin country
+# (yearly CSV files on e-Stat, replaced monthly): both keep history at the source, so 1st and 15th. Each run reads only
+# workbooks / year files that are new or changed (sheet 'Releases' of each archive).
+on:
+  schedule:
+    - cron: "13 5 1,15 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas openpyxl requests
+
+      - name: METI gas business statistics
+        if: always()
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: timeout 900 python3 japan/JAPAN_METI_GAS.py --out "output/Data and Chart Outputs/japan_meti_gas_monthly.xlsx"
+
+      - name: Imports by origin (Japan Customs via e-Stat)
+        if: always()
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: timeout 1200 python3 japan/JAPAN_CUSTOMS_ORIGIN.py --out "output/Data and Chart Outputs/japan_energy_imports_by_origin_monthly.xlsx"
+
+      - name: Add Excel charts and copy scripts
+        if: always()
+        run: |
+          for f in japan_meti_gas_monthly japan_energy_imports_by_origin_monthly; do
+            [ -f "output/Data and Chart Outputs/$f.xlsx" ] && python3 add_charts.py "output/Data and Chart Outputs/$f.xlsx" || echo "chart step skipped/failed for $f.xlsx"
+          done
+          mkdir -p "output/Python Scripts"
+          cp japan/JAPAN_METI_GAS.py japan/JAPAN_CUSTOMS_ORIGIN.py japan/japan_customs_country_codes.csv japan/japan_charts.py add_charts.py xlsx_charts.py xlsx_notes.py water_year_chart.py "output/Python Scripts/" || true
+
+      - name: Commit updated archives
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for f in japan_meti_gas_monthly japan_energy_imports_by_origin_monthly; do
+            [ -f "output/Data and Chart Outputs/$f.xlsx" ] && git add -f "output/Data and Chart Outputs/$f.xlsx"
+          done
+          git add -f "output/Python Scripts" || true
+          git diff --cached --quiet && { echo "Nothing to commit."; exit 0; }
+          git commit -m "Japan gas statistics and imports by origin: automated update"
+          for i in 1 2 3 4 5; do
+            { git pull --rebase --autostash -X theirs || git rebase --abort; } && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((i * 5))
+          done
+          exit 1

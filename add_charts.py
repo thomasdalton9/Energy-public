@@ -3313,6 +3313,7 @@ REGISTRY = {
     "china_nbs_retail_sales_monthly.xlsx": china_nbs_series,
     "china_fx_usd_daily.xlsx": china_fx_usd,
     "china_ndrc_gas_monthly.xlsx": lambda p: china_nbs_series(p, "NDRC"),
+    "china_shpgx_lng_prices_daily.xlsx": lambda p: china_nbs_series(p, "Shanghai Petroleum and Natural Gas Exchange"),
     "china_nea_capacity_monthly.xlsx": lambda p: china_nbs_series(p, "NEA"),
     "china_nea_consumption_monthly.xlsx": lambda p: china_nbs_series(p, "NEA"),
     "china_gacc_energy_imports_monthly.xlsx": lambda p: china_nbs_series(p, "GACC customs"),
@@ -3530,8 +3531,118 @@ def south_korea_lng(p):
             spec("LNG price", px, "South Korea LNG import unit price (KOGAS, value / weight)", "US$ per tonne", "line")]
 
 
+def south_korea_kogas(p):
+    """KOGAS supply files (data.go.kr): each file on its own basis, shown side by side, never netted."""
+    out = []
+    m = by_date(read(p, "Monthly"), "month")
+    use = {"Power_supply_t": "Power generation", "City_gas_supply_t": "City gas"}
+    cols = {k: v for k, v in use.items() if k in m and m[k].notna().any()}
+    if cols:
+        out.append(spec("Supply by use", (m[list(cols)] / 1e6).rename(columns=cols).dropna(how="all"),
+                        "South Korea KOGAS gas supply by use (KOGAS regional-headquarters file)", "Mt per month",
+                        "stacked_bar"))
+    so = {"Terminal_sendout_t": "LNG terminal send-out", "Supply_all_regions_t": "Supply, all regional headquarters"}
+    cols = {k: v for k, v in so.items() if k in m and m[k].notna().any()}
+    if cols:
+        out.append(spec("Terminal send-out", (m[list(cols)] / 1e6).rename(columns=cols).dropna(how="all"),
+                        "South Korea KOGAS LNG terminal send-out and regional supply", "Mt per month", "line"))
+    try:
+        d = by_date(read(p, "Daily power"), "date")
+        out.append(spec("Daily gas for power", daily((d[["Power_gas_supply_t"]] / 1000.0).rename(
+            columns={"Power_gas_supply_t": "Gas supplied for power generation"}).dropna(), "2021-01-01"),
+            "South Korea KOGAS gas supplied for power generation (daily)", "kt per day", "line", "%b/%y"))
+    except Exception:  # noqa: BLE001 - sheet not yet stored
+        pass
+    try:
+        a = by_date(read(p, "Annual stock"), "year")
+        st = {"Stock_t": "Stock", "Max_operating_stock_t": "Maximum operating stock", "Min_operating_stock_t": "Minimum operating stock"}
+        out.append(spec("Annual stock", (a[[c for c in st if c in a]] / 1e6).rename(columns=st).dropna(how="all"),
+                        "South Korea KOGAS natural gas stock and operating stock limits (annual)", "Mt", "line", "%Y"))
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        a = by_date(read(p, "Annual sales by use"), "year")
+        nm = {"City_gas_residential_business_heating_kt": "City gas: residential and business heating",
+              "City_gas_general_kt": "City gas: general", "City_gas_industrial_kt": "City gas: industrial",
+              "City_gas_cooling_heating_kt": "City gas: cooling/heating", "City_gas_transport_kt": "City gas: transport",
+              "City_gas_other_kt": "City gas: other", "Power_kt": "Power generation"}
+        out.append(spec("Annual sales by use", (a[[c for c in nm if c in a]] / 1000.0).rename(columns=nm).dropna(how="all"),
+                        "South Korea KOGAS gas sales by use (annual)", "Mt per year", "stacked_bar", "%Y"))
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def south_korea_kesis(p, start="2018-01-01"):
+    """KEEI Monthly Energy Statistics: gas use by sector, LNG imports by country, LNG stock, city gas use, LNG for power."""
+    out = []
+    c = by_date(read(p, "Gas consumption"), "month")
+    c = c[c.index >= start]
+    nm = {"Electricity_only_kt": "Power (electricity-only)", "CHP_and_heat_only_kt": "CHP and heat plants",
+          "Gas_manufacturing_kt": "City gas manufacturing", "Transformation_own_use_kt": "Transformation own use",
+          "Industry_kt": "Industry (direct)"}
+    cols = {k: v for k, v in nm.items() if k in c and c[k].notna().any()}
+    if cols:
+        out.append(spec("Gas use by sector", (c[list(cols)] / 1000.0).rename(columns=cols).dropna(how="all"),
+                        "South Korea natural gas consumption by sector (KEEI Monthly Energy Statistics)", "Mt per month",
+                        "stacked_bar"))
+    g = by_date(read(p, "Gas imports"), "month")
+    g = g[g.index >= start]
+    ctry = [x for x in g.columns if x.endswith("_kt") and x != "Total_kt"]
+    if ctry and "Total_kt" in g:
+        w = g[ctry].rename(columns=lambda x: x[:-3].replace("_", " "))
+        w = w[w.sum().sort_values(ascending=False).index]
+        w["Other"] = (g["Total_kt"] - g[ctry].sum(axis=1)).clip(lower=0)
+        out.append(spec("LNG imports by country", (w / 1000.0).dropna(how="all"),
+                        "South Korea LNG imports by country (KEEI Monthly Energy Statistics, KITA data)", "Mt per month",
+                        "stacked_bar"))
+    o = by_date(read(p, "Gas overview"), "month")
+    if "Stock_kt" in o and o["Stock_kt"].notna().sum() > 24:
+        lvl = o["Stock_kt"].dropna()
+        last = lvl.index.max()
+        title = "South Korea LNG stock, month-end (KEEI)"
+        if "Stock_change_kt" in o:
+            # KEEI printed the stock level to its last .xlsx issue and prints the monthly stock change since (positive = draw):
+            # DERIVED level = last published level less the cumulative published changes (checked over Jul 2023 - Jun 2024,
+            # where both exist: within 15 kt of the published level)
+            ch = o["Stock_change_kt"][o.index > last].dropna()
+            if len(ch) and ch.index.min() == last + pd.DateOffset(months=1) and \
+                    len(ch) == (ch.index.max().to_period("M") - last.to_period("M")).n:
+                lvl = pd.concat([lvl, lvl.iloc[-1] - ch.cumsum()])
+                title = (f"South Korea LNG stock, month-end (KEEI; published to {last:%b %Y}, then DERIVED from KEEI's "
+                         "monthly stock changes)")
+        lvl.index = lvl.index + pd.offsets.MonthEnd(0)
+        out.append({"name": "LNG stock", "sheet": "Water year - LNG stock",
+                    "water_year": lvl.resample("D").interpolate(limit=31, limit_area="inside"), "title": title,
+                    "units": "kt", "y_decimals": 0})
+    try:
+        cg = by_date(read(p, "City gas"), "month")
+        cg = cg[cg.index >= start]
+        nm = {"Residential_TJ": "Residential", "Commercial_public_TJ": "Commercial and public", "Industry_TJ": "Industry",
+              "Transport_TJ": "Transport", "Power_and_heat_input_TJ": "Power and heat plants"}
+        cols = {k: v for k, v in nm.items() if k in cg and cg[k].notna().any()}
+        if cols:
+            out.append(spec("City gas use", (cg[list(cols)] / 1000.0).rename(columns=cols).dropna(how="all"),
+                            "South Korea city gas consumption by sector (KEEI Monthly Energy Statistics)", "PJ per month",
+                            "stacked_bar"))
+    except Exception:  # noqa: BLE001
+        pass
+    try:
+        f = by_date(read(p, "Fuel for power"), "month")
+        f = f[f.index >= start]
+        if "LNG_kt" in f:
+            out.append(spec("LNG for power", f[["LNG_kt"]].rename(columns={"LNG_kt": "LNG burned for power generation"}).dropna(),
+                            "South Korea LNG burned for power generation (KEEI Monthly Energy Statistics)", "kt per month",
+                            "line"))
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
 REGISTRY.update({
     "south_korea_lng_imports_monthly.xlsx": south_korea_lng,
+    "south_korea_gas_kogas.xlsx": south_korea_kogas,
+    "south_korea_kesis_monthly.xlsx": south_korea_kesis,
     "south_korea_power_generation_monthly.xlsx": south_korea_generation,
     "south_korea_power_capacity.xlsx": power_capacity("South Korea installed capacity by fuel (KPX EPSIS)"),
     "south_korea_smp.xlsx": south_korea_smp,
@@ -3725,6 +3836,8 @@ REGISTRY.update({
     "japan_mof_energy_imports_monthly.xlsx": _japan("mof_imports"),
     "japan_lng_stock_weekly.xlsx": _japan("lng_stock_weekly"),
     "japan_meti_electric_power_stats.xlsx": _japan("meti_stats"),
+    "japan_meti_gas_monthly.xlsx": _japan("meti_gas"),
+    "japan_energy_imports_by_origin_monthly.xlsx": _japan("customs_origin"),
 })
 
 

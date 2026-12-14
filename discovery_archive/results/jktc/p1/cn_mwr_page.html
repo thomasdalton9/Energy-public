@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="render" content="webkit">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <title>全国水雨情信息</title>
+    <link href="css/base.css" rel="stylesheet" type="text/css">
+    <link href="css/list.css" rel="stylesheet" type="text/css">
+    <link href="css/idangerous.swiper.css" rel="stylesheet" type="text/css">
+
+<script src="/js/jsonfont_other.js"/ ></script>
+</head>
+<body>
+<div class="wrapper">
+    <div class="header">
+        <div class="top">
+            <span class="fr">欢迎您来到全国水雨情信息网站!</span>
+            <span id="date">
+                </span>
+        </div>
+        <img class="hidden-m" src="images/ysq_banner.png" width="100%">
+    </div>
+    <div class="content">
+        <div class="nav hidden-m">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="hh_hs.html">洪旱告警</a></li>
+            <li class="on"><a href="sq_dtcx.html?v=1.0">水情查询</a></li>
+            
+        </div>
+        <div class="nav_m">
+            <div class="logo_m">
+                <img src="images/logo_m.jpg" width="100%">
+            </div>
+            <ul>
+                <li><a href="hh_hs.html">洪旱告警</a></li>
+                <li><a class="on" href="sq_dtcx.html?v=1.0">水情查询</a></li>
+                
+            </ul>
+        </div>
+
+        <div class="items">
+            <div class="items-nav">
+                <a href="sq_dtcx.html?v=1.0">
+                    <li>地图查询</li>
+                </a>
+                <a href="sq_djdh.html?v=1.0">
+                    <li>大江大河</li>
+                </a>
+                <a href="sq_dxsk.html?v=1.0">
+                    <li class="on">大型水库</li>
+                </a>
+                <a href="sq_zdysq.html?v=1.0">
+                    <li>重点雨水情</li>
+                </a>
+                <a href="sq_qgryl.html?v=1.0">
+                    <li>全国日雨量</li>
+                </a>
+            </div>
+
+            <!--表格、地图内容显示-->
+            <div id="hdcontent">
+                <table align="center" width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tbody>
+                    <tr>
+                        <td align="center" class="tabletit">
+                            <font class="wordShowTitle">全国大型水库实时水情</font>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <table align="center" width="100%" border="0" cellspacing="0" cellpadding="0">
+                    <tbody>
+                    <tr>
+                        <td align="center" class="tabletit">
+                            <font class="wordShow">编制：水利部信息中心</font>
+                        </td>
+                        <td align="center" class="tabletit">
+                            <font class="wordShow">报表日期：<span id="hddate">----年--月--日</span></font>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+                <table align="center" width="100%" cellspacing="0" cellpadding="0" border="1" bordercolor="#000000"
+                       style="MARGIN:auto;BORDER-COLLAPSE: collapse">
+                    <tbody>
+                    <tr class="th-title">
+                        <td class="hidden-m" width="13%" align="center" class="sstable">流域</td>
+                        <td class="hidden-m" width="13%" align="center" class="sstable">行政区划</td>
+                        <td class="hidden-m" width="16%" align="center" class="sstable">河名</td>
+                        <td width="12%" align="center" class="sstable">库名</td>
+                        <td width="14%" align="center" class="sstable">时间</td>
+                        <td width="10%" align="center" class="sstable">库水位(米)</td>
+                        <td width="12%" align="center" class="sstable">日变幅(米)</td>
+                       
+                    </tr>
+                    </tbody>
+                </table>
+                <div id="hdtable" class="ssdiv">
+                    <table width="1002" cellspacing="0" cellpadding="0" border="1" bordercolor="#000000"
+                           style="MARGIN:auto;BORDER-COLLAPSE: collapse">
+                        <tbody id="DataContainer">
+
+                        </tbody>
+                    </table>
+                    <script id="DataTmpl" type="text/x-jquery-tmpl">
+                        <tr class="td-show-1">
+                            <td class="hidden-m" align="center" width="13%" class="sstable">{{= bsnm}}</td>
+                            <td class="hidden-m" align="center" width="13%" class="sstable">{{= addvnm}}</td>
+                            <td class="hidden-m" align="center" width="16%" class="sstable">{{= rvnm}}</td>
+                            <td align="center" width="12%" class="sstable" style="cursor:hand;color:#0023E1">{{= stnm}}</td>
+							
+							
+							 <td align="center" width="14%" class="sstable">${$.dataFormat(tm,"MM-dd hh:mm")}</td>
+							
+
+                            {{if rz=="0"}}
+							 <td align="center" width="10%" class="sstable" style="cursor:hand;color:#0023E1">--</td>
+							{{else}}
+                            <td align="center" width="10%" class="sstable" style="cursor:hand;color:#0023E1">{{= rz}}</td>
+                            {{/if}}
+
+							{{if rzRange=="0"}}
+							 <td align="center" width="12%" class="sstable">--</td> 
+							{{else}}
+                             <td align="center" width="12%" class="sstable">{{= rzRange}}</td>
+                            {{/if}}
+
+							
+                        </tr>
+                    </script>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="share">
+        <span class="fr wb" onclick="doweibo()"><a title="分享到新浪微博"></a></span>
+        <span class="fr wx" onclick="dowechat()"><a title="分享到微信"></a></span>
+        <span class="fr qq" onclick="doQQ()"><a title="分享到QQ"></a></span>
+        <span class="fr">分享：</span>
+        <div id="wechat" style="position:absolute; top: -280px; right: 120px; width: 220px; z-index:999; display:none" align="center">
+            <table border="0" cellspacing="0" cellpadding="0" width="200" style="border:#d8d8d8 1px solid; background:#fff" align="center">
+              <tr>
+                <td>
+                    <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                      <tr>
+                        <td align="left" style="color:#000; font-size:12px; padding-left:10px; font-weight:bold;">分享到微信朋友圈</td>
+                        <td width="38" align="center" onclick="closewechat();" style="color:#999; font-size:16px; font-weight:bold; cursor:pointer;">×</td>
+                      </tr>
+                    </table>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" height="170"><div id="qrcode_top"></div></td>
+              </tr>
+              <tr>
+                <td style="color:#666; line-height:22px; padding:10px; padding-right:0; text-aligin:center">打开微信，点击底部的“发现”，使用“扫一扫”即可将网页分享至朋友圈。</td>
+              </tr>
+            </table>
+        </div>
+    </div>
+	<div class="footer">
+       <p>京ICP备19050848号  ▕  &nbsp;&nbsp;全国水雨情信息网版权所有，未经书面授权禁止使用</p>
+    </div>
+</div>
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.qrcode.min.js"></script>
+<script src="js/idangerous.swiper.min.js"></script>
+<script src="js/jquery.SuperSlide.js"></script>
+<script src="js/main.js"></script>
+<script src="js/dateformat.js"></script>
+<script src="js/tmpl/jquery.tmpl.min.js"></script>
+<script>
+    $("#hdtable").height($(document).height()-369);
+    loadData();
+    function loadData() {
+        $.ajax({
+            type: "POST",
+            url: "/OTMemizdjDmllgc/OTMthwvbjQhky",
+            data: null,
+			contentType:'application/json',
+            dataType: "json",
+            success: function (json) {
+                if (json.returncode == 0) {
+                    $("#hddate").text($.dataFormat(json.result[0].tm,"yyyy年MM月dd日"));
+                    var result = json.result;
+                    if (result && result.length > 0) {
+                        $("#DataContainer").empty();
+                        $("#DataTmpl").tmpl(result).appendTo("#DataContainer");
+                    }
+                }
+            }, error: function (jqXHR, textStatus, errorThrown) {
+                console.log(textStatus);
+                console.log(errorThrown);
+            }
+        });
+    };
+</script>
+
+
+<script language="JavaScript" charset="utf-8" src="//pv.mwr.gov.cn/count/10000066/10000066.js" ignoreapd="1" ></script>
+<script language="javascript">
+	var _yfx_trackdata = _yfx_trackdata || [];		
+	var _yfx_website = "10000005";			
+	(function() {
+	    var yfxjs = document.createElement("script");
+	    yfxjs.charset = "utf-8";
+	    yfxjs.src = "//fwtj.mwr.gov.cn/count/yeefxcount.js";
+	    var yfxjs_t = document.getElementsByTagName("script")[0];
+	    yfxjs_t.parentNode.insertBefore(yfxjs, yfxjs_t);
+	})();
+</script>
+
+
+</body>
+</html>

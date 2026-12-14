@@ -1,0 +1,499 @@
+=== jp_gas_2026_261130_xlsx GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/261130.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 79926 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/261130.xlsx
+  Last-Modified: Mon, 30 Nov 2026 01:00:02 GMT
+  ETag: "3cfbe1315182e4c33b79e865599959c8"
+=== jp_gas_2026_260630_xlsx GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/260630.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 78716 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2026/260630.xlsx
+  Last-Modified: Tue, 30 Jun 2026 08:15:49 GMT
+  ETag: "3359d0f8fed635b077245b39611f6f24"
+=== jp_gas_2025_r7fy_soukatsu04_03_xlsx GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2025/r7fy_soukatsu04-03.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 427866 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2025/r7fy_soukatsu04-03.xlsx
+  Last-Modified: Mon, 31 Aug 2026 01:00:03 GMT
+  ETag: "ad5983a6abfbeaae9b04bbfc359bc147"
+=== jp_gas_2024_r6soukatsu4_3r5_xlsx GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2024/r6soukatsu4-3r5.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 257204 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2024/r6soukatsu4-3r5.xlsx
+  Last-Modified: Sun, 21 Jun 2026 20:49:01 GMT
+  ETag: "bcded551c195f165c8f62cc755a14677"
+=== jp_gas_2021_r3soukatsu4_3r2_xlsx GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2021/r3soukatsu4-3r2.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 245776 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2021/r3soukatsu4-3r2.xlsx
+  Last-Modified: Sun, 21 Jun 2026 20:49:02 GMT
+  ETag: "cb1a7121ebff63e0f1a3caedb7919850"
+=== jp_gas_2025_soukatsu_h29_r7_seigo_xlsx GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2025/soukatsu_h29-r7_seigo.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 464415 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2025/soukatsu_h29-r7_seigo.xlsx
+  Last-Modified: Sun, 21 Jun 2026 20:48:57 GMT
+  ETag: "43e3b9b4fecc25bffe5e67a3170ba4e5"
+=== jp_gas_2025_jikei2504r_seigo_xlsx GET https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2025/jikei2504r_seigo.xlsx
+  status 200 type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet bytes 32496 final https://www.enecho.meti.go.jp/statistics/gas/ga001/xls/2025/jikei2504r_seigo.xlsx
+  Last-Modified: Sun, 21 Jun 2026 20:48:58 GMT
+  ETag: "f70e84c667a0854c32b433fa47e6183d"
+=== jp_gas_estat GET https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00551130&tstat=000001025200
+  status 200 type text/html; charset=UTF-8 bytes 464500 final https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00551130&tstat=000001025200
+  text: ガス事業生産動態統計調査 | ファイル | 統計データを探す | 政府統計の総合窓口 メインコンテンツに移動 English Japanese お問い合わせ ヘルプ 統計で見る日本 e-Statは、日本の統計が閲覧できる政府統計ポータルサイトです ログイン 新規登録 統計データを探す すべて 分野から探す 国土・気象 人口・世帯 労働・賃金 農林水産業 鉱工業 商業・サービス業 企業・家計・経済 住宅・土地・建設 エネルギー・水 運輸・観光 情報通信・科学技術 教育・文化・スポーツ・生活 行財政 司法・安全・環境 社会保障・衛生 国際 その他 組織から探す 内閣官房 人事院 内閣府 公正取引委
+  links matching /stat-search/files\?|file-download/: 186
+    /en/stat-search/files?page=1&amp;toukei=00551130&amp;tstat=000001025200
+    /stat-search/files?page=1&amp;toukei=00551130&amp;tstat=000001025200
+    /stat-search/files?bunya_l=01
+    /stat-search/files?bunya_l=02
+    /stat-search/files?bunya_l=03
+    /stat-search/files?bunya_l=04
+    /stat-search/files?bunya_l=05
+    /stat-search/files?bunya_l=06
+    /stat-search/files?bunya_l=07
+    /stat-search/files?bunya_l=08
+    /stat-search/files?bunya_l=09
+    /stat-search/files?bunya_l=10
+    /stat-search/files?bunya_l=11
+    /stat-search/files?bunya_l=12
+    /stat-search/files?bunya_l=13
+    /stat-search/files?bunya_l=14
+    /stat-search/files?bunya_l=15
+    /stat-search/files?bunya_l=16
+    /stat-search/files?bunya_l=99
+    /stat-search/files?kikan=00000
+    /stat-search/files?kikan=00020
+    /stat-search/files?kikan=00100
+    /stat-search/files?kikan=00120
+    /stat-search/files?kikan=00130
+    /stat-search/files?kikan=00160
+    /stat-search/files?kikan=00170
+    /stat-search/files?kikan=00190
+    /stat-search/files?kikan=00200
+    /stat-search/files?kikan=00201
+    /stat-search/files?kikan=00202
+    /stat-search/files?kikan=00250
+    /stat-search/files?kikan=00300
+    /stat-search/files?kikan=00350
+    /stat-search/files?kikan=00351
+    /stat-search/files?kikan=00400
+    /stat-search/files?kikan=00401
+    /stat-search/files?kikan=00402
+    /stat-search/files?kikan=00450
+    /stat-search/files?kikan=00452
+    /stat-search/files?kikan=00500
+    /stat-search/files?kikan=00501
+    /stat-search/files?kikan=00502
+    /stat-search/files?kikan=00550
+    /stat-search/files?kikan=00551
+    /stat-search/files?kikan=00552
+    /stat-search/files?kikan=00553
+    /stat-search/files?kikan=00600
+    /stat-search/files?kikan=00601
+    /stat-search/files?kikan=00604
+    /stat-search/files?kikan=00650
+    /stat-search/files?kikan=00700
+    /stat-search/files?toukei_kind=6
+    /stat-search/files?iroha=1
+    /stat-search/files?iroha=2
+    /stat-search/files?iroha=4
+    /stat-search/files?iroha=5
+    /stat-search/files?iroha=6
+    /stat-search/files?iroha=7
+    /stat-search/files?iroha=9
+    /stat-search/files?iroha=10
+    /stat-search/files?iroha=11
+    /stat-search/files?iroha=12
+    /stat-search/files?iroha=13
+    /stat-search/files?iroha=14
+    /stat-search/files?iroha=15
+    /stat-search/files?iroha=16
+    /stat-search/files?iroha=17
+    /stat-search/files?iroha=18
+    /stat-search/files?iroha=19
+    /stat-search/files?iroha=20
+    /stat-search/files?iroha=21
+    /stat-search/files?iroha=22
+    /stat-search/files?iroha=24
+    /stat-search/files?iroha=25
+    /stat-search/files?iroha=26
+    /stat-search/files?iroha=27
+    /stat-search/files?iroha=28
+    /stat-search/files?iroha=29
+    /stat-search/files?iroha=30
+    /stat-search/files?iroha=31
+=== jp_ep002_2_1 GET https://www.enecho.meti.go.jp/statistics/electric_power/ep002/xls/2026/2-1-2026.xlsx
+  status 202 type text/html; charset=UTF-8 bytes 0 final https://www.enecho.meti.go.jp/statistics/electric_power/ep002/xls/2026/2-1-2026.xlsx
+  text: 
+=== kr_dgk_js GET https://www.data.go.kr/js/biz/datset/script_fileDetail.js
+  ERROR ConnectTimeout: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /js/biz/datset/script_fileDetail.js (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7f188470a4d0>, 'Connection to www.data.go.kr timed ou
+=== kr_dgk_md GET https://www.data.go.kr/data/15112209/fileData.do?format=md
+  ERROR ConnectTimeout: HTTPSConnectionPool(host='www.data.go.kr', port=443): Max retries exceeded with url: /data/15112209/fileData.do?format=md (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.data.go.kr', port=443) at 0x7f18878ccf10>, 'Connection to www.data.go.kr timed o
+=== kr_kesis_monthly GET https://kesis.keei.re.kr/menu.es?mid=a10301010000
+  status 200 type text/html;charset=UTF-8 bytes 862535 final https://kesis.keei.re.kr/board.es?mid=a10301010000&bid=0013
+  text: 목록 | 에너지통계월보 | 수급·소비통계 | 연구·발간물 : 국가에너지통계종합정보시스템 메뉴 바로가기 본문으로 바로가기 KESIS 국가에너지통계 종합정보시스템 고객지원 KESIS소개 EN 영문 사이트 검색 에너지수급통계 국가에너지 지역에너지 광역시도 에너지수급통계 시군구 에너지수급통계 기관별 소비·조사통계 에너지총조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 가구에너지패널조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 에너지소비실태조사(가정부문) 조사개요 조사표 데이터 다운로드 조사결과 문의하기 연구·발간물 수급·소비통계 에너지통계월보 에너지통계연보 지역에너지통계연보 자주 찾는 에너지통계 Energy Info. Korea 에너지총조사 가구에너지패널조사 수급동향·전망 에너지수급동향 에너지브리프 단기 에너지수요전망 중기 에너지수요전망 장기 에너지수요전망 시나리오 분석 국제유가 및 시장 동향 국제 원유 시황과 유가 전망 에너지인포그래픽 재생에너지 발전단가 (LCOE) 재생에너지 LCOE 통계 LCOE 시뮬레이션 정책DB 에너지기본계획 탄소중립·녹색성장 기본계획 전력수급기본계획 석탄·가스·집단 전력·신재생·수소 에너지효율 자원개발 온실가스 기타 에너지열량 환산기준 기존 KESIS 정책DB KESIS 소개 KESIS란? 공표일정 공지사항 고객지원 용어사전 에너지밸런스 용어 에너지열량환산 단위환산기 자주 찾는 질문 문의하기 전체메뉴 열기 에너지수급통계 국가에너지 지역에너지 광역시도 에너지수급통계 시군구 에너지수급통계 기관별 소비·조사통계 에너지총조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 가구에너지패널조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 에너지소비실태조사(가정부문) 조사개요 조사표 데이터 다운로드 조사결과 문의하기 연구·발간물 수급·소비통계 에너지통계월보 에너지통계연보 지역에너지통계연보 자주 찾는 에너지통계 Energy Info. Korea 에너지총조사 가구에너지패널조사 수급동향·전망 에너지수급동향 에너지브리프 단기 에너지수요전망 중기 에너지수요전망 장기 에너지수요전망 시나리오 분석 국제유가 및 시장 동향 국제 원유 시황과 유가 전망 에너지인포그래픽 재생에너지 발전단가 (LCOE) 재생에너지 LCOE 통계 LCOE 시뮬레이션 정책DB 에너지기본계획 탄소중립·녹색성장 기본계획 전력수급기본계획 석탄·가스·집단 전력·신재생·수소 에너지효율 자원개발 온실가
+  links matching /Download|\.pdf|\.xls|list_no|file/: 11
+    /publication/fileDownAll.es?bid=0013&list_no=2582
+    /publication/fileDownAll.es?bid=0013&list_no=2572
+    /publication/fileDownAll.es?bid=0013&list_no=2564
+    /publication/fileDownAll.es?bid=0013&list_no=2551
+    /publication/fileDownAll.es?bid=0013&list_no=2541
+    /publication/fileDownAll.es?bid=0013&list_no=2532
+    /publication/fileDownAll.es?bid=0013&list_no=2528
+    /publication/fileDownAll.es?bid=0013&list_no=2517
+    /publication/fileDownAll.es?bid=0013&list_no=2505
+    /publication/fileDownAll.es?bid=0013&list_no=2501
+    /attachFiles/publication/43e4bb04-7c17-433f-a974-a4ec5892c786.jpg
+=== kr_kesis_freq GET https://kesis.keei.re.kr/menu.es?mid=a10301040000
+  status 200 type text/html;charset=UTF-8 bytes 105810 final https://kesis.keei.re.kr/board.es?mid=a10301040000&bid=0016
+  text: 목록 | 자주 찾는 에너지통계 | 수급·소비통계 | 연구·발간물 : 국가에너지통계종합정보시스템 메뉴 바로가기 본문으로 바로가기 KESIS 국가에너지통계 종합정보시스템 고객지원 KESIS소개 EN 영문 사이트 검색 에너지수급통계 국가에너지 지역에너지 광역시도 에너지수급통계 시군구 에너지수급통계 기관별 소비·조사통계 에너지총조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 가구에너지패널조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 에너지소비실태조사(가정부문) 조사개요 조사표 데이터 다운로드 조사결과 문의하기 연구·발간물 수급·소비통계 에너지통계월보 에너지통계연보 지역에너지통계연보 자주 찾는 에너지통계 Energy Info. Korea 에너지총조사 가구에너지패널조사 수급동향·전망 에너지수급동향 에너지브리프 단기 에너지수요전망 중기 에너지수요전망 장기 에너지수요전망 시나리오 분석 국제유가 및 시장 동향 국제 원유 시황과 유가 전망 에너지인포그래픽 재생에너지 발전단가 (LCOE) 재생에너지 LCOE 통계 LCOE 시뮬레이션 정책DB 에너지기본계획 탄소중립·녹색성장 기본계획 전력수급기본계획 석탄·가스·집단 전력·신재생·수소 에너지효율 자원개발 온실가스 기타 에너지열량 환산기준 기존 KESIS 정책DB KESIS 소개 KESIS란? 공표일정 공지사항 고객지원 용어사전 에너지밸런스 용어 에너지열량환산 단위환산기 자주 찾는 질문 문의하기 전체메뉴 열기 에너지수급통계 국가에너지 지역에너지 광역시도 에너지수급통계 시군구 에너지수급통계 기관별 소비·조사통계 에너지총조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 가구에너지패널조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 에너지소비실태조사(가정부문) 조사개요 조사표 데이터 다운로드 조사결과 문의하기 연구·발간물 수급·소비통계 에너지통계월보 에너지통계연보 지역에너지통계연보 자주 찾는 에너지통계 Energy Info. Korea 에너지총조사 가구에너지패널조사 수급동향·전망 에너지수급동향 에너지브리프 단기 에너지수요전망 중기 에너지수요전망 장기 에너지수요전망 시나리오 분석 국제유가 및 시장 동향 국제 원유 시황과 유가 전망 에너지인포그래픽 재생에너지 발전단가 (LCOE) 재생에너지 LCOE 통계 LCOE 시뮬레이션 정책DB 에너지기본계획 탄소중립·녹색성장 기본계획 전력수급기본계획 석탄·가스·집단 전력·신재생·수소 에너지효율 자원개발
+  links matching /Download|\.pdf|\.xls|list_no|file/: 1
+    /attachFiles/publication/d674b987-5e5a-44d7-b2fb-ce48f70ed0b8.jpg
+=== kr_kesis_trend GET https://kesis.keei.re.kr/menu.es?mid=a10302010000
+  status 200 type text/html;charset=UTF-8 bytes 538652 final https://kesis.keei.re.kr/board.es?mid=a10302010000&bid=0018
+  text: 목록 | 에너지수급동향 | 수급동향·전망 | 연구·발간물 : 국가에너지통계종합정보시스템 메뉴 바로가기 본문으로 바로가기 KESIS 국가에너지통계 종합정보시스템 고객지원 KESIS소개 EN 영문 사이트 검색 에너지수급통계 국가에너지 지역에너지 광역시도 에너지수급통계 시군구 에너지수급통계 기관별 소비·조사통계 에너지총조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 가구에너지패널조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 에너지소비실태조사(가정부문) 조사개요 조사표 데이터 다운로드 조사결과 문의하기 연구·발간물 수급·소비통계 에너지통계월보 에너지통계연보 지역에너지통계연보 자주 찾는 에너지통계 Energy Info. Korea 에너지총조사 가구에너지패널조사 수급동향·전망 에너지수급동향 에너지브리프 단기 에너지수요전망 중기 에너지수요전망 장기 에너지수요전망 시나리오 분석 국제유가 및 시장 동향 국제 원유 시황과 유가 전망 에너지인포그래픽 재생에너지 발전단가 (LCOE) 재생에너지 LCOE 통계 LCOE 시뮬레이션 정책DB 에너지기본계획 탄소중립·녹색성장 기본계획 전력수급기본계획 석탄·가스·집단 전력·신재생·수소 에너지효율 자원개발 온실가스 기타 에너지열량 환산기준 기존 KESIS 정책DB KESIS 소개 KESIS란? 공표일정 공지사항 고객지원 용어사전 에너지밸런스 용어 에너지열량환산 단위환산기 자주 찾는 질문 문의하기 전체메뉴 열기 에너지수급통계 국가에너지 지역에너지 광역시도 에너지수급통계 시군구 에너지수급통계 기관별 소비·조사통계 에너지총조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 가구에너지패널조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 에너지소비실태조사(가정부문) 조사개요 조사표 데이터 다운로드 조사결과 문의하기 연구·발간물 수급·소비통계 에너지통계월보 에너지통계연보 지역에너지통계연보 자주 찾는 에너지통계 Energy Info. Korea 에너지총조사 가구에너지패널조사 수급동향·전망 에너지수급동향 에너지브리프 단기 에너지수요전망 중기 에너지수요전망 장기 에너지수요전망 시나리오 분석 국제유가 및 시장 동향 국제 원유 시황과 유가 전망 에너지인포그래픽 재생에너지 발전단가 (LCOE) 재생에너지 LCOE 통계 LCOE 시뮬레이션 정책DB 에너지기본계획 탄소중립·녹색성장 기본계획 전력수급기본계획 석탄·가스·집단 전력·신재생·수소 에너지효율 자원개발 온실가
+  links matching /Download|\.pdf|\.xls|list_no|file/: 254
+    /boardDownload.es?bid=0018&list_no=188&seq=2
+    /boardDownload.es?bid=0018&list_no=188&seq=3
+    /boardDownload.es?bid=0018&list_no=190&seq=2
+    /boardDownload.es?bid=0018&list_no=190&seq=3
+    /boardDownload.es?bid=0018&list_no=212&seq=1
+    /boardDownload.es?bid=0018&list_no=212&seq=2
+    /boardDownload.es?bid=0018&list_no=213&seq=1
+    /boardDownload.es?bid=0018&list_no=215&seq=1
+    /boardDownload.es?bid=0018&list_no=215&seq=2
+    /boardDownload.es?bid=0018&list_no=216&seq=1
+    /boardDownload.es?bid=0018&list_no=216&seq=2
+    /boardDownload.es?bid=0018&list_no=217&seq=1
+    /boardDownload.es?bid=0018&list_no=217&seq=2
+    /boardDownload.es?bid=0018&list_no=218&seq=1
+    /boardDownload.es?bid=0018&list_no=218&seq=2
+    /boardDownload.es?bid=0018&list_no=219&seq=1
+    /boardDownload.es?bid=0018&list_no=219&seq=2
+    /boardDownload.es?bid=0018&list_no=226&seq=1
+    /boardDownload.es?bid=0018&list_no=226&seq=2
+    /boardDownload.es?bid=0018&list_no=228&seq=1
+    /boardDownload.es?bid=0018&list_no=228&seq=2
+    /boardDownload.es?bid=0018&list_no=234&seq=1
+    /boardDownload.es?bid=0018&list_no=234&seq=2
+    /boardDownload.es?bid=0018&list_no=237&seq=1
+    /boardDownload.es?bid=0018&list_no=237&seq=2
+    /boardDownload.es?bid=0018&list_no=242&seq=1
+    /boardDownload.es?bid=0018&list_no=242&seq=2
+    /boardDownload.es?bid=0018&list_no=249&seq=1
+    /boardDownload.es?bid=0018&list_no=249&seq=2
+    /boardDownload.es?bid=0018&list_no=252&seq=1
+    /boardDownload.es?bid=0018&list_no=252&seq=2
+    /boardDownload.es?bid=0018&list_no=255&seq=1
+    /boardDownload.es?bid=0018&list_no=255&seq=2
+    /boardDownload.es?bid=0018&list_no=258&seq=1
+    /boardDownload.es?bid=0018&list_no=258&seq=2
+    /boardDownload.es?bid=0018&list_no=261&seq=1
+    /boardDownload.es?bid=0018&list_no=261&seq=2
+    /boardDownload.es?bid=0018&list_no=265&seq=1
+    /boardDownload.es?bid=0018&list_no=265&seq=2
+    /boardDownload.es?bid=0018&list_no=285&seq=1
+    /boardDownload.es?bid=0018&list_no=285&seq=3
+    /boardDownload.es?bid=0018&list_no=286&seq=1
+    /boardDownload.es?bid=0018&list_no=286&seq=3
+    /boardDownload.es?bid=0018&list_no=287&seq=1
+    /boardDownload.es?bid=0018&list_no=287&seq=3
+    /boardDownload.es?bid=0018&list_no=288&seq=1
+    /boardDownload.es?bid=0018&list_no=288&seq=2
+    /boardDownload.es?bid=0018&list_no=290&seq=3
+    /boardDownload.es?bid=0018&list_no=290&seq=4
+    /boardDownload.es?bid=0018&list_no=293&seq=1
+    /boardDownload.es?bid=0018&list_no=293&seq=2
+    /boardDownload.es?bid=0018&list_no=298&seq=1
+    /boardDownload.es?bid=0018&list_no=298&seq=2
+    /boardDownload.es?bid=0018&list_no=300&seq=2
+    /boardDownload.es?bid=0018&list_no=300&seq=3
+    /boardDownload.es?bid=0018&list_no=302&seq=2
+    /boardDownload.es?bid=0018&list_no=302&seq=3
+    /boardDownload.es?bid=0018&list_no=306&seq=2
+    /boardDownload.es?bid=0018&list_no=306&seq=3
+    /boardDownload.es?bid=0018&list_no=310&seq=1
+=== cn_shpgx_zgLNGccjgqyzs GET https://www.shpgx.com/html/zgLNGccjgqyzs.html
+  status 200 type text/html bytes 24322 final https://www.shpgx.com/html/zgLNGccjgqyzs.html
+  Last-Modified: Mon, 14 Dec 2026 16:51:10 GMT
+  ETag: W/"6b201e7e-5f02"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格
+  links matching /\.js|marketstock|data|html/xyzx/: 12
+    /js/jquery.js
+    /html/xyzx/
+    /js/charts/echarts.min.js
+    /js/charts/china.js
+    /js/charts/area.js
+    /js/index_chart.js
+    /js/data.js
+    /js/bootstrap.min.js
+    /js/My97DatePicker/WdatePicker.js
+    /js/area_chart.js
+    /js/main.js
+    /js/index.js
+=== cn_shpgx_czjg GET https://www.shpgx.com/html/czjg.html
+  status 200 type text/html bytes 22068 final https://www.shpgx.com/html/czjg.html
+  Last-Modified: Mon, 14 Dec 2026 16:51:10 GMT
+  ETag: W/"6b201e7e-5634"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格
+  links matching /\.js|marketstock|data|html/xyzx/: 12
+    /js/jquery.js
+    /html/xyzx/
+    /js/charts/echarts.min.js
+    /js/charts/china.js
+    /js/charts/area.js
+    /js/index_chart.js
+    /js/data.js
+    /js/My97DatePicker/WdatePicker.js
+    /js/jquery.mypagination.js
+    /js/charts/chuzhanjiage.js
+    /js/main.js
+    /js/index.js
+=== cn_shpgx_zgLNGzhjkdajgzs GET https://www.shpgx.com/html/zgLNGzhjkdajgzs.html
+  status 200 type text/html bytes 22275 final https://www.shpgx.com/html/zgLNGzhjkdajgzs.html
+  Last-Modified: Mon, 14 Dec 2026 16:51:10 GMT
+  ETag: W/"6b201e7e-5703"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格
+  links matching /\.js|marketstock|data|html/xyzx/: 9
+    /js/jquery.js
+    /html/xyzx/
+    /js/charts/echarts.min.js
+    /js/charts/china.js
+    /js/charts/area.js
+    /js/index_chart.js
+    /js/data.js
+    /js/main.js
+    /js/index.js
+=== cn_shpgx_zgjkxhLNGdajg GET https://www.shpgx.com/html/zgjkxhLNGdajg.html
+  status 200 type text/html bytes 23432 final https://www.shpgx.com/html/zgjkxhLNGdajg.html
+  Last-Modified: Mon, 14 Dec 2026 16:51:10 GMT
+  ETag: W/"6b201e7e-5b88"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格
+  links matching /\.js|marketstock|data|html/xyzx/: 9
+    /js/jquery.js
+    /html/xyzx/
+    /js/charts/echarts.min.js
+    /js/charts/china.js
+    /js/charts/area.js
+    /js/index_chart.js
+    /js/data.js
+    /js/main.js
+    /js/index.js
+=== cn_shpgx_LNGbjsj GET https://www.shpgx.com/html/LNGbjsj.html
+  status 200 type text/html bytes 22671 final https://www.shpgx.com/html/LNGbjsj.html
+  Last-Modified: Mon, 14 Dec 2026 16:51:10 GMT
+  ETag: W/"6b201e7e-588f"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格
+  links matching /\.js|marketstock|data|html/xyzx/: 12
+    /js/jquery.js
+    /html/xyzx/
+    /js/charts/echarts.min.js
+    /js/charts/china.js
+    /js/charts/area.js
+    /js/index_chart.js
+    /js/data.js
+    /js/My97DatePicker/WdatePicker.js
+    /js/jquery.mypagination.js
+    /js/charts/lngprice.js
+    /js/main.js
+    /js/index.js
+=== cn_shpgx_ydjj GET https://www.shpgx.com/html/ydjj.html
+  status 200 type text/html bytes 21159 final https://www.shpgx.com/html/ydjj.html
+  Last-Modified: Mon, 14 Dec 2026 16:51:10 GMT
+  ETag: W/"6b201e7e-52a7"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格
+  links matching /\.js|marketstock|data|html/xyzx/: 10
+    /js/jquery.js
+    /html/xyzx/
+    /js/charts/echarts.min.js
+    /js/charts/png_china.js
+    /js/index_chart.js
+    /js/My97DatePicker/WdatePicker.js
+    /js/jquery.mypagination.js
+    /js/charts/png_2.js
+    /js/main.js
+    /js/index.js
+=== cn_shpgx_zdjg GET https://www.shpgx.com/html/zdjg.html
+  status 200 type text/html bytes 21496 final https://www.shpgx.com/html/zdjg.html
+  Last-Modified: Mon, 14 Dec 2026 16:51:10 GMT
+  ETag: W/"6b201e7e-53f8"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格
+  links matching /\.js|marketstock|data|html/xyzx/: 10
+    /js/jquery.js
+    /html/xyzx/
+    /js/charts/echarts.min.js
+    /js/charts/png_china.js
+    /js/index_chart.js
+    /js/My97DatePicker/WdatePicker.js
+    /js/jquery.mypagination.js
+    /js/charts/png_1.js
+    /js/main.js
+    /js/index.js
+=== cn_shpgx_xyzx_20261208_10452 GET https://www.shpgx.com/html/xyzx/20261208/10452.html
+  status 200 type text/html bytes 32296 final https://www.shpgx.com/html/xyzx/20261208/10452.html
+  Last-Modified: Tue, 08 Dec 2026 01:50:16 GMT
+  ETag: W/"6b176258-7e28"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 我的位置： 最新资讯 &nbsp;&gt; 行业资讯 E-Gas系统：11月30日-12月6日当周中国LNG进口量约95万吨 时间：2026-12-08 09:58:54 来源：新华财经 中国天然气信息终端（E-Gas系统）发布的实时LNG进口到船数据显示，11月30日-12月6日当周，预估中国通过沿海LNG接收站进口LNG共计13船，进口量约95万吨，前值为118万吨。 表1：11月30日-12月6日中国LNG进口分析 数据来源：中国天然气信息终端（E-Gas系统） 从进口来源国看，11月30日-12月6日当周，中国LNG进口来源国
+  links matching /\.js|marketstock|data|html/xyzx/: 5
+    /js/jquery.js
+    /html/xyzx/
+    /js/main.js
+    /js/index.js
+    /r/cms/front.js
+=== cn_shpgx_xyzx_ GET https://www.shpgx.com/html/xyzx/
+  status 200 type text/html bytes 24621 final https://www.shpgx.com/html/xyzx/
+  Last-Modified: Mon, 14 Dec 2026 09:55:11 GMT
+  ETag: W/"6b1fbcff-602d"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 最新资讯 保供有我 行业资讯 政策速递 价格简讯 行业资讯 2026-12-11 单月21船！申能洋山LNG双站“多线并进”跑出加速度 2026-12-11 海关总署：前11个月我国原油进口量同比减少13.7% 2026-12-10 国际能源署报告认为——石油市场初显再平衡迹象 2026-12-10 11月30日-12月6日中国液化丙烷、丁烷综合进口到岸价格指数为142.94、122.26点 2026-12-10 11月30日-12月6日中国原油综合进口到岸价格指数为179.55点 2026-12-10 11月30日-12月6日中国液
+  links matching /\.js|marketstock|data|html/xyzx/: 25
+    /js/jquery.js
+    /html/xyzx/
+    /html/xyzx/20261211/10476.html
+    /html/xyzx/20261211/10475.html
+    /html/xyzx/20261210/10467.html
+    /html/xyzx/20261210/10466.html
+    /html/xyzx/20261210/10465.html
+    /html/xyzx/20261210/10464.html
+    /html/xyzx/20261209/10456.html
+    /html/xyzx/20261209/10455.html
+    /html/xyzx/20261209/10454.html
+    /html/xyzx/20261208/10452.html
+    /html/xyzx/20261208/10451.html
+    /html/xyzx/20261207/10443.html
+    /html/xyzx/20261207/10441.html
+    /html/xyzx/20261207/10440.html
+    /html/xyzx/20261204/10436.html
+    /html/xyzx/20261204/10435.html
+    /html/xyzx/20261204/10434.html
+    /html/xyzx/20261203/10426.html
+    /html/xyzx/20261203/10425.html
+    /html/xyzx/20261203/10424.html
+    /js/main.js
+    /js/index.js
+    /r/cms/front.js
+=== cn_shpgx_jgjx_ GET https://www.shpgx.com/html/jgjx/
+  status 200 type text/html bytes 23427 final https://www.shpgx.com/html/jgjx/
+  Last-Modified: Mon, 02 Nov 2026 02:08:24 GMT
+  ETag: W/"6ae7f098-5b83"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 最新资讯 保供有我 行业资讯 政策速递 价格简讯 价格简讯 2026-11-02 上海石油天然气交易中心关于调整“价格简讯”发布渠道的通知 2026-10-23 SHPGX价格简讯（2026年10月23日） 2026-10-22 SHPGX价格简讯（2026年10月22日） 2026-10-21 SHPGX价格简讯（2026年10月21日） 2026-10-20 SHPGX价格简讯（2026年10月20日） 2026-10-19 SHPGX价格简讯（2026年10月19日） 2026-10-16 SHPGX价格简讯（2026年10月1
+  links matching /\.js|marketstock|data|html/xyzx/: 5
+    /js/jquery.js
+    /html/xyzx/
+    /js/main.js
+    /js/index.js
+    /r/cms/front.js
+=== cn_shpgx_LNGjsz_20241227_7235 GET https://www.shpgx.com/html/LNGjsz/20241227/7235.html
+  status 200 type text/html bytes 47547 final https://www.shpgx.com/html/LNGjsz/20241227/7235.html
+  Last-Modified: Mon, 27 Jul 2026 01:24:55 GMT
+  ETag: W/"6a66b367-b9bb"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 我的位置： 上市品种 &nbsp;&gt; LNG接收站 上海石油天然气交易中心合作LNG接收站基本信息 时间：2024-12-27 17:15:55 来源：上海石油天然气交易中心 序号 接收站名称 企业名称 股东情况 项目位置 接卸能力 (万吨/年) 储存容量(万立方方) 可接卸船型 气化外输能力 连接管网 剩余窗口期 状态 1 新天唐山LNG接收站 曹妃甸新天液化天然气有限公司 新天绿能股份有限公司51% 河北建设投资集团有限责任公司29% 唐山曹妃甸发展投资集团有限公司20% 河北省唐山市曹妃甸区 500 160 8-26.6万立方米船型 4000万方/天 自有外输管道（曹宝段、宝永段），与河北省内输气管网联通，可
+  links matching /\.js|marketstock|data|html/xyzx/: 5
+    /js/jquery.js
+    /html/xyzx/
+    /js/main.js
+    /js/index.js
+    /r/cms/front.js
+=== cn_shpgx_yhtrqsj GET https://www.shpgx.com/html/yhtrqsj.html
+  status 200 type text/html bytes 19349 final https://www.shpgx.com/html/yhtrqsj.html
+  Last-Modified: Thu, 22 Oct 2026 16:52:43 GMT
+  ETag: W/"6ada3f5b-4b95"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 历史行情 管道天然气数据 液化天然气数据 &nbsp; &nbsp; &nbsp; &nbsp; LNG数据 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 全部 华东区 华北区 华南区 华中区 西南区 西北区 东北区 挂牌日期 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 商品名称 --> 挂牌日期 挂牌价 成交价 挂牌量 成交量 交收截止日 交收地 友情链接 国家发展和改革委员会 国家能源局 上海市发展和改革委员会 中国经济信息社
+  links matching /\.js|marketstock|data|html/xyzx/: 12
+    /js/jquery.js
+    /html/xyzx/
+    /js/charts/echarts.min.js
+    /js/charts/china.js
+    /js/charts/area.js
+    /js/index_chart.js
+    /js/data.js
+    /js/My97DatePicker/WdatePicker.js
+    /js/jquery.mypagination.js
+    /js/charts/yhtrqsj.js
+    /js/main.js
+    /js/index.js
+=== cn_shpgx_gdtrqsj GET https://www.shpgx.com/html/gdtrqsj.html
+  status 200 type text/html bytes 19187 final https://www.shpgx.com/html/gdtrqsj.html
+  Last-Modified: Thu, 22 Oct 2026 16:52:43 GMT
+  ETag: W/"6ada3f5b-4af3"
+  text: 上海石油天然气交易中心 English 中文 --> 首页 公司新闻 关于我们 上市品种 入市指南 价格与指数 最新资讯 通知公告 历史行情 会员中心 下载专区 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 --> 历史行情 管道天然气数据 液化天然气数据 &nbsp; &nbsp; 管道气数据 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; 全部 华东区 华北区 华南区 华中区 西南区 西北区 东北区 挂牌日期 商品名称 --> 挂牌日期 挂牌价 成交价 挂牌量 成交量 交收截止日 交收地 友情链接 国家发展和改革委员会 国家能源局 上海市发展和改革委员会 中国经济信息社 中国石油 中国石化 中国海油 国家管网 申能集团 北京燃气 港华燃气 ENN新奥 中国燃气 中国华能 好气网 联系我们 地址：上海市浦东新
+  links matching /\.js|marketstock|data|html/xyzx/: 12
+    /js/jquery.js
+    /html/xyzx/
+    /js/charts/echarts.min.js
+    /js/charts/china.js
+    /js/charts/area.js
+    /js/index_chart.js
+    /js/data.js
+    /js/My97DatePicker/WdatePicker.js
+    /js/jquery.mypagination.js
+    /js/charts/gdtrqsj.js
+    /js/main.js
+    /js/index.js
+=== cn_shpgx_js_data.js GET https://www.shpgx.com/js/data.js
+  status 200 type application/javascript bytes 2558 final https://www.shpgx.com/js/data.js
+  Last-Modified: Fri, 22 May 2026 03:12:07 GMT
+  ETag: W/"6a0fc987-9fe"
+=== cn_shpgx_js_index_chart.js GET https://www.shpgx.com/js/index_chart.js
+  status 200 type application/javascript bytes 63835 final https://www.shpgx.com/js/index_chart.js
+  Last-Modified: Mon, 16 Nov 2026 03:08:22 GMT
+  ETag: W/"6afa73a6-f95b"
+=== cn_shpgx_js_main.js GET https://www.shpgx.com/js/main.js
+  status 200 type application/javascript bytes 9934 final https://www.shpgx.com/js/main.js
+  Last-Modified: Fri, 22 May 2026 03:12:11 GMT
+  ETag: W/"6a0fc98b-26ce"
+=== cn_shpgx_js_index.js GET https://www.shpgx.com/js/index.js
+  status 200 type application/javascript bytes 2142 final https://www.shpgx.com/js/index.js
+  Last-Modified: Fri, 22 May 2026 03:12:07 GMT
+  ETag: W/"6a0fc987-85e"
+=== cn_shpgx_js_charts_index_lngprice.js GET https://www.shpgx.com/js/charts/index_lngprice.js
+  status 200 type application/javascript bytes 1696 final https://www.shpgx.com/js/charts/index_lngprice.js
+  Last-Modified: Fri, 22 May 2026 03:12:18 GMT
+  ETag: W/"6a0fc992-6a0"
+=== cn_pipechina_infor GET https://www.pipechina.com.cn/infor.html
+  status 200 type text/html bytes 33611 final https://www.pipechina.com.cn/infor.html
+  Last-Modified: Tue, 24 Nov 2026 01:52:00 GMT
+  ETag: W/"6b04edc0-834b"
+  text: 信息公开_国家石油天然气管网集团有限公司_国家管网,石油,天然气,管网 请输入关键字 确定 业务领域 人才招聘 交易平台 社会责任 新闻动态 党的建设 信息公开 企业文化 关于我们 首页 信息公开 通知公告 查看更多 2026.11.05 琼粤天然气管道环评公众参与第一次公示 2026.11.05 铜梁—遵义天然气管道项目首次生态环境影响评价信息公开 2026.03.16 大庆—长岭天然气管道项目环境影响评价公众参与第三次公示 2025.12.30 川气东送二线天然气管道工程(三阶段)环境影响评价报批前公示 2025.12.30 大庆—长岭天然气管道项目环境影响评价公众参与第二次公示 2025.11.13 长春—石家庄天然气管道工程（三阶段）环境影响报告书报批前公示 2025.11.13 川气东送二线天然气管道工程川渝鄂段(三阶段)环境影响评价公众参与征求意... 2025.09.18 广西LNG外输管道复线（百色-文山）工程变更环境影响报告书报批前补充公... 2025.08.25 苏皖豫干线项目（滨海—鲁山）环境影响评价报批前公示 重大事项 查看更多 2026.01.23 国家石油天然气管网集团有限公司企业负责人2022-2024年任期激励收入情况 2026.01.07 国家石油天然气管网集团有限公司企业负责人2024年度薪酬情况 2024.12.27 国家石油天然气管网集团有限公司企业负责人2023年度薪酬情况 2023.12.25 国家石油天然气管网集团有限公司企业负责人2022年度薪酬情况 2023.02.01 国家石油天然气管网集团有限公司企业负责人2019-2021年任期激励收入情况 2023.01.31 国家石油天然气管网集团有限公司企业负责人2021年度薪酬情况 2021.12.30 国家石油天然气管网集团有限公司负责人2020年度薪酬情况 法律法规 设施信息 公开目录 合规管理 合规管理 政府机构 中国政府网 外交部 国防部 发展和改革委 教育部 科学技术部 工业和信息化部 国家民委 公安部 民政部 司法部 财政部 人力资源和社会保障部 自然资源部 生态环境部 住房和城乡建设部 交通运输部 水利部 商务部 文化和旅游部 应急管理部 审计署 国资委 国家税务总局 国家统计局 国务院参事室 中国科学院 中国社会科学院 中国工程院 国务院发展研究中心 中央纪委国家监委 国家知识产权局 国家能源局 知名媒体 人民日报 新华社 光明日报 经济日报 中央人民广播电台 中国国际广播电台 中国日报 中国青年报 人民网 新华网 中国网 央视网 中国日报网 国际在线 中国青年网 中国经济网 中国新闻网 其他链接 腾讯 搜狐 新浪 网易 百度 凤凰 中国国家管道大会 国家管网集团 微博 国家管网集团 公众号 国家管网集团 公众号 --> 国家管网集团 公众号 能源监管热线 公众号 App 国家管网集团 视频号 Copyright © 2024 国家石油天然气管网集团有限公司 All Rights Reserved 京ICP备19059167号-1 京公网安备 11010502055618 网站地图 | 法律声明 | 常见问题
+  links matching /html/: 36
+    /business.html
+    /social.html
+    /newslist.html
+    /zyjs.html
+    /infor.html
+    /culture.html
+    /profile.html
+    /tzgg.html
+    /front/tzgg/3006294.html
+    /front/tzgg/3006293.html
+    /front/tzgg/3004720.html
+    /front/tzgg/3004123.html
+    /front/tzgg/3004122.html
+    /front/tzgg/3003827.html
+    /front/tzgg/3003826.html
+    /front/tzgg/3003522.html
+    /front/tzgg/3003412.html
+    /zdsx.html
+    /front/zdsx/3004276.html
+    /front/zdsx/3004162.html
+    /front/zdsx/3002216.html
+    /front/zdsx/2001224.html
+    /front/zdsx/5208.html
+    /front/zdsx/5207.html
+    /front/zdsx/3297.html
+    tzgg_g7yU_100.html
+    /jtgg.html
+    /xxgkjtjj.html
+    /hggl.html
+    http://epaper.gmw.cn/gmrb/html/2023-06/28/nbs.D110000gmrb_01.htm
+    http://paper.ce.cn/pc/layout/202306/28/node_01.html
+    https://www.cri.cn/index.html
+    http://zqb.cyol.com/html/2023-06/28/nbs.D110000zgqnb_01.htm
+    /sitemap.html
+    /flsm.html
+    /cjwt.html
+=== cn_pipechina_etrading GET https://e-trading.pipechina.com.cn/
+  status 405 type text/html; charset=utf-8 bytes 2657 final https://e-trading.pipechina.com.cn/
+  text: 405 {"traceid":"781bad6617972679562525291e00a6","lang":"cn"}
+  links matching /\.js|html|api/: 0
+=== cn_ctgpc GET https://www.ctgpc.com.cn/
+  ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+=== cn_ctg_en GET https://www.ctg.com.cn/en/
+  ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+=== cn_cjh_https GET https://www.cjh.com.cn/sqindex.html
+  ERROR ConnectTimeout: HTTPSConnectionPool(host='www.cjh.com.cn', port=443): Max retries exceeded with url: /sqindex.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.cjh.com.cn', port=443) at 0x7f18878dfd90>, 'Connection to www.cjh.com.cn timed out. (connect timeout=12
+=== cn_hubei_sq GET http://113.57.190.228:8001/web/Report/BigMSKReport
+  ERROR ConnectTimeout: HTTPConnectionPool(host='113.57.190.228', port=8001): Max retries exceeded with url: /web/Report/BigMSKReport (Caused by ConnectTimeoutError(<HTTPConnection(host='113.57.190.228', port=8001) at 0x7f18878aef10>, 'Connection to 113.57.190.228 timed out. (connect
+=== cn_ndrc_mdyqy GET https://www.ndrc.gov.cn/fggz/jjyxtj/mdyqy/index.html
+  status 200 type text/html bytes 32591 final https://www.ndrc.gov.cn/fggz/jjyxtj/mdyqy/index.html
+  Last-Modified: Thu, 23 May 2024 15:14:58 GMT
+  ETag: W/"32591-1716477298000"
+  text: 煤电油气运-国家发展和改革委员会 首页 &nbsp;&gt;&nbsp; 发展改革工作 &nbsp;&gt;&nbsp; 经济运行与调节 &nbsp;&gt;&nbsp; 煤电油气运 发展改革工作 全部 机关办公 --> --> 机关办公 --> --> 业务工作 --> --> --> --> 学思践悟 --> --> --> --> --> --> --> 发改政研 --> --> 发改政研 
+  links matching /\d{6}/t\d+/: 0

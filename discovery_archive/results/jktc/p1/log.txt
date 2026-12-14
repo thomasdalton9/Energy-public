@@ -1,0 +1,963 @@
+=== jp_meti_gas_index GET https://www.enecho.meti.go.jp/statistics/gas/ga001/
+  status 200 type text/html bytes 7326 final https://www.enecho.meti.go.jp/statistics/gas/ga001/
+  Last-Modified: Tue, 01 Dec 2026 02:41:00 GMT
+  ETag: "5d0972aaed02f940cb7792610e379267"
+  text: ガス事業生産動態統計調査｜資源エネルギー庁 ホーム &gt; 統計・各種データ &gt; ガス関連 &gt; ガス事業生産動態統計調査 ガス事業生産動態統計調査 お知らせ 現在、お知らせはありません。 --> 2026年4月30日 正誤表を更新しました 更新情報 2026年11月30日 2026年9月分を更新しました NEW 2026年10月30日 2026年8月分を更新しました 2026年9月30日 2026年7月分を更新しました 2026年8月31日 2026年6月分を更新しました 調査の概要 調査の目的 調査の沿革 調査の根拠法令 調査の対象 抽出方法 調査事項 調査票 調査の時期 調査の方法 民間委託の状況 統計の利活用の状況 その他 調査の結果 結果の概要 NEW 統計表一覧 NEW 正誤情報 利用上の注意 用語の解説 推計方法 その他 公表予定 公表形態 Q&amp;A 最近の見直し 各種参考情報 その他 お問合せ先 電力・ガス事業部 ガス市場整備室 電話：03-3501-2963 FAX：03-3580-8541 最終更新日：2026年11月30日
+  links matching /ga001|xls|pdf|results/: 8
+    /statistics/gas/ga001/summary.html
+    /statistics/gas/ga001/results.html
+    /statistics/gas/ga001/published_schedule_r8.html
+    /statistics/gas/ga001/published_form.html
+    /statistics/gas/ga001/faq.html
+    /statistics/gas/ga001/review.html
+    /statistics/gas/ga001/referance.html
+    /statistics/gas/ga001/others.html
+=== jp_meti_gas_results GET https://www.enecho.meti.go.jp/statistics/gas/ga001/results.html
+  status 200 type text/html bytes 17885 final https://www.enecho.meti.go.jp/statistics/gas/ga001/results.html
+  Last-Modified: Tue, 01 Dec 2026 02:41:00 GMT
+  ETag: "234572e45e29e0d472d55b92f49203e5"
+  text: 調査の結果（ガス事業生産動態統計調査）｜資源エネルギー庁 ホーム &gt; 統計・各種データ &gt; ガス関連 &gt; ガス事業生産動態統計調査 &gt; 調査の結果（ガス事業生産動態統計調査） 調査の結果（ガス事業生産動態統計調査） 調査の結果 結果の概要 統計表一覧 正誤情報 利用上の注意 用語の解説 推計方法 その他 結果の概要 2026年度（令和8年度） 月次報 9月分 NEW 8月分 7月分 6月分 5月分 4月分 統計表一覧 2026年度（令和8年度）月次報 &nbsp; 総括表/時系列表 9月 9月(xlsx形式) NEW 8月 8月(xlsx形式) 7月 7月(xlsx形式) 6月 6月(xlsx形式) 5月 5月(xlsx形式) 4月 4月(xlsx形式) 2026年度（令和8年度）四半期報 &nbsp; 総括表/時系列表 4-6月期 4-6月期(xlsx形式) 2025年度（令和7年度） 総括表・時系列表（令和7年4月～令和8年3月）（EXCEL形式） 四半期報：金額総括表（令和7年4月～令和8年3月）（EXCEL形式） 2024年度（令和6年度） 総括表・時系
+  links matching /\.(xlsx?|csv|pdf|zip)(\?|$)/: 23
+    xls/2026/261130.xlsx
+    xls/2026/261030.xlsx
+    xls/2026/260930.xlsx
+    xls/2026/260831.xlsx
+    xls/2026/260731.xlsx
+    xls/2026/260630.xlsx
+    xls/2026/r08_kingaku04-06.xlsx
+    /statistics/gas/ga001/xls/2025/r7fy_soukatsu04-03.xlsx
+    /statistics/gas/ga001/xls/2025/r7fy_kingakusoukatsu04-03.xlsx
+    /statistics/gas/ga001/xls/2024/r6soukatsu4-3r5.xlsx
+    /statistics/gas/ga001/xls/2024/r6kingakusoukatsu_fy_r2.xlsx
+    /statistics/gas/ga001/xls/2023/r5soukatsu4-3r3.xlsx
+    /statistics/gas/ga001/xls/2023/r5kingakusoukatsu_fy_r2.xlsx
+    /statistics/gas/ga001/xls/2022/r4soukatsu4-3r.xlsx
+    /statistics/gas/ga001/xls/2022/r4kingakusoukatsu_fy_r2.xlsx
+    /statistics/gas/ga001/xls/2021/r3soukatsu4-3r2.xlsx
+    /statistics/gas/ga001/xls/2021/r3kingakusoukatsu_fy_r.xlsx
+    /statistics/gas/ga001/xls/2024/soukatsu_r6_seigo.xlsx
+    /statistics/gas/ga001/xls/2024/kingakusoukatsu_r5_r6_seigo_r.xlsx
+    /statistics/gas/ga001/xls/2025/soukatsu_h29-r7_seigo.xlsx
+    /statistics/gas/ga001/xls/2025/kingakusoukatsu_h30-r7_seigo_r.xlsx
+    /statistics/gas/ga001/xls/2025/jikei2504r_seigo.xlsx
+    /statistics/gas/ga001/xls/2024/r6soukatsu4-3r2_seigo.xlsx
+=== jp_meti_gas_top GET https://www.enecho.meti.go.jp/statistics/gas/
+  status 200 type text/html bytes 3482 final https://www.enecho.meti.go.jp/statistics/gas/
+  Last-Modified: Sun, 21 Jun 2026 20:48:52 GMT
+  ETag: "8b357b043e8b6b65be497af706dcb1d0"
+  text: ガス関連｜資源エネルギー庁 ホーム &gt; 統計・各種データ &gt; ガス関連 ガス関連 &nbsp; 統計名 区分 周期 ガス事業生産動態統計調査 基幹統計 月 ガス事業生産動態統計調査（ガス小売事業（特定ガス発生設備においてガスを発生させ、導管によりこれを供給するものに限る。）） 基幹統計 月 「統計情報」のTOPに戻る
+  links matching /gas|xls/: 0
+=== jp_meti_ep002_results GET https://www.enecho.meti.go.jp/statistics/electric_power/ep002/results.html
+  status 200 type text/html bytes 9619 final https://www.enecho.meti.go.jp/statistics/electric_power/ep002/results.html
+  Last-Modified: Wed, 02 Dec 2026 15:00:05 GMT
+  ETag: "fddadfe83a54881bc8d3ab1b7db2ca8c"
+  text: 統計表一覧｜資源エネルギー庁 ホーム &gt; 統計・各種データ &gt; 電力関連 &gt; 電力調査統計 &gt; 統計表一覧 統計表一覧 2026年度 統計表一覧 よくある問い合わせはこちら 結果概要 結果概要（PDF形式） 発電所数・出力 1-(1) 電気事業者の発電所数、出力（EXCEL形式） 1-(2) 都道府県別発電所数、出力（EXCEL形式） 発電実績 2-(1) 発電実績（EXCEL形式） 2-(2) 都道府県別発電実績（EXCEL形式） 需要実績 3-(1) 電力需要実績（EXCEL形式） 3-(2) 都道府県別電力需要実績（EXCEL形式） 燃料実績 4 火力発電燃料実績（EXCEL形式） 自家用発電 自家用発電所等運転半期報結果 市町村別発電・需要実績(2025年度) 6-(1) 市町村別需要電力量（EXCEL形式） 6-(2) 市町村別逆潮流量（EXCEL形式） 訂正情報 電力調査統計の訂正について（EXCEL形式） （参考）機械判読用レイアウト版 1-(1)電気事業者の発電所数、出力（EXCEL形式） 1-(2)都道府県別発電所数、出力（EXCEL形式） 2-(1)発電実績（EXCEL形式） 2-(2)都道府県別発電実績（EXCEL形式） 3-(1)電力需要実績（EXCEL形式） 3-(2)都道府県別電力需要実績（EXCEL形式） 4火力発電燃料実績（EXCEL形式） よくある問い合わせについて よくある問い合わせ (PDF形式) 【利用上の注意】 なし 【用語の解説】 なし 【その他】 なし 過去のデータはこちら お問合せ先 経済産業省 資源エネルギー庁 電力・ガス事業部 電力産業・市場室 電話：代表 03-3501-1748｜内線 4741～4746
+  links matching /\.(xlsx?|csv|pdf|zip)(\?|$)/: 19
+    /statistics/electric_power/ep002/pdf/2026/0-2026.pdf
+    /statistics/electric_power/ep002/xls/2026/1-1-2026.xlsx
+    /statistics/electric_power/ep002/xls/2026/1-2-2026.xlsx
+    /statistics/electric_power/ep002/xls/2026/2-1-2026.xlsx
+    /statistics/electric_power/ep002/xls/2026/2-2-2026.xlsx
+    /statistics/electric_power/ep002/xls/2026/3-1-2026.xlsx
+    /statistics/electric_power/ep002/xls/2026/3-2-2026.xlsx
+    /statistics/electric_power/ep002/xls/2026/4-2026.xlsx
+    /statistics/electric_power/ep002/xls/2025/6-1-2025.xlsx
+    /statistics/electric_power/ep002/xls/2025/6-2-2025.xlsx
+    /statistics/electric_power/ep002/xls/2026/teisei-2026.xlsx
+    /statistics/electric_power/ep002/xls/2026/1-1-2026n.xlsx
+    /statistics/electric_power/ep002/xls/2026/1-2-2026n.xlsx
+    /statistics/electric_power/ep002/xls/2026/2-1-2026n.xlsx
+    /statistics/electric_power/ep002/xls/2026/2-2-2026n.xlsx
+    /statistics/electric_power/ep002/xls/2026/3-1-2026n.xlsx
+    /statistics/electric_power/ep002/xls/2026/3-2-2026n.xlsx
+    /statistics/electric_power/ep002/xls/2026/4-2026n.xlsx
+    /statistics/electric_power/ep002/pdf/faq.pdf
+=== jp_meti_seidou_shigen GET https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/07_shigen.html
+  status 403 type text/html bytes 5045 final https://www.meti.go.jp/statistics/tyo/seidou/result/ichiran/07_shigen.html
+  Last-Modified: Mon, 24 Aug 2026 07:11:49 GMT
+  ETag: W/"c3bb143a530e398af9a1c1a440f0189c"
+  text: 指定されたページまたはファイルは存在しません （METI/経済産業省） すべての機能をご利用いただくにはJavascriptを有効にしてください。Javascriptを無効のまま閲覧される方は サイトマップからページをご覧ください。 印刷 指定されたページまたはファイルは存在しません アクセスしていただいたページは、削除もしくは移動した可能性があります。 大変お手数ですが、アドレス（URL）をご確認の上再度お探しいただくか、 トップページやサイトマップ、またはページ上部のサイト内検索をご利用ください。 経済産業省ウェブサイトトップページ サイトマップ お探しのページが国立国会図書館の「インターネット資料収集保存事業（Web Archiving Project）」ホームページに保存されている場合がありますのでご利用下さい。 「インターネット資料収集保存事業（Web Archiving Project）」ホームページ Page Not Found We apologize for the inconvenience. The page you are trying to reach cou
+  links matching /\.(xlsx?|csv|pdf|zip)(\?|$)/: 0
+=== jp_meti_sekiyuka GET https://www.meti.go.jp/statistics/tyo/sekiyuka/index.html
+  status 200 type text/html bytes 17185 final https://www.meti.go.jp/statistics/tyo/sekiyuka/index.html
+  Last-Modified: Mon, 14 Dec 2026 04:30:12 GMT
+  ETag: "737254cbf45531d9029528cbf61142e9"
+  text: ﻿ 石油統計（確報）（METI/経済産業省） すべての機能をご利用いただくにはJavascriptを有効にしてください。Javascriptを無効のまま閲覧される方は サイトマップからページをご覧ください。 統計トップページに戻る 印刷 経済産業省ホーム 統計 石油統計（確報） 石油統計 統計トップページに戻る 統計表一覧 速報 (Preliminary Report on Petroleum Statistics) --> 速報 Preliminary Report on Petroleum Statistics 確報（資源・エネルギー統計（石油））(Monthly Report of Mineral Resources and Petroleum Products Statistics(Petroleum)) 年報(Yearbook of Mineral Resources and Petroleum Products Statistics(Petroleum)) ■速報 「石油統計速報」の名称で公表しています。 最新の石油統計速報は、こちらからご覧ください。 生産関係のデータは 
+  links matching /\.(xlsx?|csv|pdf|zip)(\?|$)|result/: 57
+    xls/se202610kakji.xlsx
+    pdf/se202610kakji.pdf
+    xls/se202609kakji.xlsx
+    pdf/se202609kakji.pdf
+    xls/se202608kakji.xlsx
+    pdf/se202608kakji.pdf
+    xls/se202607kakji.xlsx
+    pdf/se202607kakji.pdf
+    xls/se202606kakji.xlsx
+    pdf/se202606kakji.pdf
+    xls/se202605kakji.xlsx
+    pdf/se202605kakji.pdf
+    xls/se202604kakji.xlsx
+    pdf/se202604kakji.pdf
+    xls/se202603kakji.xlsx
+    pdf/se202603kakji.pdf
+    xls/se202602kakji.xlsx
+    pdf/se202602kakji.pdf
+    xls/se202601kakji.xlsx
+    pdf/se202601kakji.pdf
+    pdf/202402seigohyo.pdf
+    pdf/202502seigohyo.pdf
+    xls/se202610kakse.xlsx
+    pdf/se202610kakse.pdf
+    xls/se202609kakse.xlsx
+    pdf/se202609kakse.pdf
+    xls/se202608kakse.xlsx
+    pdf/se202608kakse.pdf
+    xls/se202607kakse.xlsx
+    pdf/se202607kakse.pdf
+    xls/se202606kakse.xlsx
+    pdf/se202606kakse.pdf
+    xls/se202605kakse.xlsx
+    pdf/se202605kakse.pdf
+    xls/se202604kakse.xlsx
+    pdf/se202604kakse.pdf
+    xls/se202603kakse.xlsx
+    pdf/se202603kakse.pdf
+    xls/se202602kakse.xlsx
+    pdf/se202602kakse.pdf
+    xls/se202601kakse.xlsx
+    pdf/se202601kakse.pdf
+    ../seidou/result-3.html
+    xls/h2dhhpe2025k.xlsx
+    pdf/h2dhhpe2025k.pdf
+    xls/h2dhhpe2024k.xlsx
+    pdf/h2dhhpe2024k.pdf
+    pdf/h2dhh2025kre.pdf
+    xls/h2dhhpe2023k.xlsx
+    pdf/h2dhhpe2023k.pdf
+    pdf/h2dhh2024kre.pdf
+    xls/h2dhhpe2022k.xlsx
+    pdf/h2dhhpe2022k.pdf
+    pdf/h2dhh2023kre.pdf
+    xls/h2dhhpe2021k.xlsx
+    pdf/h2dhhpe2021k.pdf
+    pdf/h2dhh2022kre.pdf
+=== jp_estat_trade_files GET https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350300&tstat=000001013141
+  status 200 type text/html; charset=UTF-8 bytes 255189 final https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350300&tstat=000001013141
+  text: 普通貿易統計 貿易統計_全国分 | ファイル | 統計データを探す | 政府統計の総合窓口 メインコンテンツに移動 English Japanese お問い合わせ ヘルプ 統計で見る日本 e-Statは、日本の統計が閲覧できる政府統計ポータルサイトです ログイン 新規登録 統計データを探す すべて 分野から探す 国土・気象 人口・世帯 労働・賃金 農林水産業 鉱工業 商業・サービス業 企業・家計・経済 住宅・土地・建設 エネルギー・水 運輸・観光 情報通信・科学技術 教育・文化・スポーツ・生活 行財政 司法・安全・環境 社会保障・衛生 国際 その他 組織から探す 内閣官房 人事院 内閣府 公正取引委員会 警察庁 消費者庁 こども家庭庁 個人情報保護委員会 総務省 公害等調整委員会 消防庁 法務省 外務省 財務省 国税庁 文部科学省 文化庁 スポーツ庁 厚生労働省 中央労働委員会 農林水産省 林野庁 水産庁 経済産業省 資源エネルギー庁 特許庁 中小企業庁 国土交通省 観光庁 海上保安庁 環境省 防衛省 主要な統計から探す ５０音から探す あ い う え お か き く け こ さ し す せ そ た ち つ て と な に ぬ ね の は ひ ふ へ ほ ま み む め も や &nbsp; ゆ &nbsp; よ ら り る れ ろ わ すべて見る 分野から探す 国土・気象 人口・世帯 労働・賃金 農林水産業 鉱工業 商業・サービス業 企業・家計・経済 住宅・土地・建設 エネルギー・水 運輸・観光 情報通信・科学技術 教育・文化・スポーツ・生活 行財政 司法・安全・環境 社会保障・衛生 国際 その他 組織から探す 内閣官房 人事院 内閣府 公正取引委員会 警察庁 消費者庁 こども家庭庁 個人情報保護委員会 総務省 公害等調整委員会 消防庁 法務省 外務省 財務省 国税庁 文部科学省 文化庁 スポーツ庁 厚生労働省 中央労働委員会 農林水産省 林野庁 水産庁 経済産業省 資源エネルギー庁 特許庁 中小企業庁 国土交通省 観光庁 海上保安庁 環境省 防衛省 データベース 分野から探す 人口・世帯 労働・賃金 農林水産業 鉱工業 商業・サービス業 企業・家計・経済 住宅・土地・建設 エネルギー・水 運輸・観光 情報通信・科学技術 教育・文化・スポーツ・生活 行財政 司法・安全・環境 社会保障・衛生 国際 その他 組織から探す 人事院 内閣府 公正取引委員会 警察庁 こども家庭庁 総務省 公害等調整委員会 消防庁 法務省 外務省 財務省 国税庁 文部科学省 文化庁 スポーツ庁 厚生労働省 中央労働委員会 農林水産省 林野庁 水産庁 経済産業省 資源エネルギー庁 特許庁 中小企業庁 国土交通省 観光庁 環境省 防衛省 主要な統計から探す ５０音から探す あ い う え お か き く け こ さ し す せ そ た ち つ て と な に ぬ ね の は ひ ふ へ ほ ま み む め も や &nbsp; ゆ &nbsp; よ ら り る れ ろ わ すべて見る ファイル 分野から探す 国土・気象 人口・世帯 労働・賃金 農林水産業 鉱工業 商業・サービス業 企業・家計・経済 住宅・土地・建設 エネルギー・水 運輸・観光 情報通信・科学技術 教育・文化・スポーツ・生活 行財政 司法・安全・環境 社会保障・衛生 国際 その他 組織から探す 内閣官房 人事院 内閣府 公正取引委員会 警察庁 消費者庁 こども家庭庁 個人情報保護委員会 総務省 公害等調整委員会
+  links matching /stat-search|file-download/: 279
+    /en/stat-search/files?page=1&amp;toukei=00350300&amp;tstat=000001013141
+    /stat-search/files?page=1&amp;toukei=00350300&amp;tstat=000001013141
+    /stat-search
+    /stat-search?bunya_l=01
+    /stat-search?bunya_l=02
+    /stat-search?bunya_l=03
+    /stat-search?bunya_l=04
+    /stat-search?bunya_l=05
+    /stat-search?bunya_l=06
+    /stat-search?bunya_l=07
+    /stat-search?bunya_l=08
+    /stat-search?bunya_l=09
+    /stat-search?bunya_l=10
+    /stat-search?bunya_l=11
+    /stat-search?bunya_l=12
+    /stat-search?bunya_l=13
+    /stat-search?bunya_l=14
+    /stat-search?bunya_l=15
+    /stat-search?bunya_l=16
+    /stat-search?bunya_l=99
+    /stat-search?kikan=00000
+    /stat-search?kikan=00020
+    /stat-search?kikan=00100
+    /stat-search?kikan=00120
+    /stat-search?kikan=00130
+    /stat-search?kikan=00160
+    /stat-search?kikan=00170
+    /stat-search?kikan=00190
+    /stat-search?kikan=00200
+    /stat-search?kikan=00201
+    /stat-search?kikan=00202
+    /stat-search?kikan=00250
+    /stat-search?kikan=00300
+    /stat-search?kikan=00350
+    /stat-search?kikan=00351
+    /stat-search?kikan=00400
+    /stat-search?kikan=00401
+    /stat-search?kikan=00402
+    /stat-search?kikan=00450
+    /stat-search?kikan=00452
+    /stat-search?kikan=00500
+    /stat-search?kikan=00501
+    /stat-search?kikan=00502
+    /stat-search?kikan=00550
+    /stat-search?kikan=00551
+    /stat-search?kikan=00552
+    /stat-search?kikan=00553
+    /stat-search?kikan=00600
+    /stat-search?kikan=00601
+    /stat-search?kikan=00604
+    /stat-search?kikan=00650
+    /stat-search?kikan=00700
+    /stat-search?toukei_kind=6
+    /stat-search?iroha=1
+    /stat-search?iroha=2
+    /stat-search?iroha=4
+    /stat-search?iroha=5
+    /stat-search?iroha=6
+    /stat-search?iroha=7
+    /stat-search?iroha=9
+    /stat-search?iroha=10
+    /stat-search?iroha=11
+    /stat-search?iroha=12
+    /stat-search?iroha=13
+    /stat-search?iroha=14
+    /stat-search?iroha=15
+    /stat-search?iroha=16
+    /stat-search?iroha=17
+    /stat-search?iroha=18
+    /stat-search?iroha=19
+    /stat-search?iroha=20
+    /stat-search?iroha=21
+    /stat-search?iroha=22
+    /stat-search?iroha=24
+    /stat-search?iroha=25
+    /stat-search?iroha=26
+    /stat-search?iroha=27
+    /stat-search?iroha=28
+    /stat-search?iroha=29
+    /stat-search?iroha=30
+=== jp_estat_trade_files_layout GET https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013180&tclass2=000001013182
+  status 200 type text/html; charset=UTF-8 bytes 165522 final https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013180&tclass2=000001013182
+  text: 普通貿易統計 貿易統計_全国分 品別国別表 輸入 | ファイル | 統計データを探す | 政府統計の総合窓口 メインコンテンツに移動 English Japanese お問い合わせ ヘルプ 統計で見る日本 e-Statは、日本の統計が閲覧できる政府統計ポータルサイトです ログイン 新規登録 統計データを探す すべて 分野から探す 国土・気象 人口・世帯 労働・賃金 農林水産業 鉱工業 商業・サービス業 企業・家計・経済 住宅・土地・建設 エネルギー・水 運輸・観光 情報通信・科学技術 教育・文化・スポーツ・生活 行財政 司法・安全・環境 社会保障・衛生 国際 その他 組織から探す 内閣官房 人事院 内閣府 公正取引委員会 警察庁 消費者庁 こども家庭庁 個人情報保護委員会 総務省 公害等調整委員会 消防庁 法務省 外務省 財務省 国税庁 文部科学省 文化庁 スポーツ庁 厚生労働省 中央労働委員会 農林水産省 林野庁 水産庁 経済産業省 資源エネルギー庁 特許庁 中小企業庁 国土交通省 観光庁 海上保安庁 環境省 防衛省 主要な統計から探す ５０音から探す あ い う え お か き く け こ さ し す せ そ た ち つ て と な に ぬ ね の は ひ ふ へ ほ ま み む め も や &nbsp; ゆ &nbsp; よ ら り る れ ろ わ すべて見る 分野から探す 国土・気象 人口・世帯 労働・賃金 農林水産業 鉱工業 商業・サービス業 企業・家計・経済 住宅・土地・建設 エネルギー・水 運輸・観光 情報通信・科学技術 教育・文化・スポーツ・生活 行財政 司法・安全・環境 社会保障・衛生 国際 その他 組織から探す 内閣官房 人事院 内閣府 公正取引委員会 警察庁 消費者庁 こども家庭庁 個人情報保護委員会 総務省 公害等調整委員会 消防庁 法務省 外務省 財務省 国税庁 文部科学省 文化庁 スポーツ庁 厚生労働省 中央労働委員会 農林水産省 林野庁 水産庁 経済産業省 資源エネルギー庁 特許庁 中小企業庁 国土交通省 観光庁 海上保安庁 環境省 防衛省 データベース 分野から探す 人口・世帯 労働・賃金 農林水産業 鉱工業 商業・サービス業 企業・家計・経済 住宅・土地・建設 エネルギー・水 運輸・観光 情報通信・科学技術 教育・文化・スポーツ・生活 行財政 司法・安全・環境 社会保障・衛生 国際 その他 組織から探す 人事院 内閣府 公正取引委員会 警察庁 こども家庭庁 総務省 公害等調整委員会 消防庁 法務省 外務省 財務省 国税庁 文部科学省 文化庁 スポーツ庁 厚生労働省 中央労働委員会 農林水産省 林野庁 水産庁 経済産業省 資源エネルギー庁 特許庁 中小企業庁 国土交通省 観光庁 環境省 防衛省 主要な統計から探す ５０音から探す あ い う え お か き く け こ さ し す せ そ た ち つ て と な に ぬ ね の は ひ ふ へ ほ ま み む め も や &nbsp; ゆ &nbsp; よ ら り る れ ろ わ すべて見る ファイル 分野から探す 国土・気象 人口・世帯 労働・賃金 農林水産業 鉱工業 商業・サービス業 企業・家計・経済 住宅・土地・建設 エネルギー・水 運輸・観光 情報通信・科学技術 教育・文化・スポーツ・生活 行財政 司法・安全・環境 社会保障・衛生 国際 その他 組織から探す 内閣官房 人事院 内閣府 公正取引委員会 警察庁 消費者庁 こども家庭庁 個人情報保護委員会 総務省
+  links matching /file-download|statInfId/: 0
+=== jp_customs_download_page GET https://www.customs.go.jp/toukei/info/tsdl.htm
+  status 200 type text/html bytes 34897 final https://www.customs.go.jp/toukei/info/tsdl.htm
+  Last-Modified: Thu, 28 Dec 2023 08:00:07 GMT
+  text: 統計表一覧(e-Stat)&nbsp;:&nbsp;財務省貿易統計 Trade Statistics of Japan このサイトではJavascript機能をONにしてご利用ください。 このページの本文へ メニュー 貿易統計検索ページ 統計表一覧 報道発表資料 よくある質問 税関ホームページ English English 現在位置： トップページ &nbsp;&gt;&nbsp;統計表一覧(e-Stat) 統計表一覧(e-Stat) 普通貿易統計（CSV形式の統計表） e-Statへのリンクとなります。 一部の過去分についてはPDF形式もあります。 全国分 品別国別表 （各品目（9桁の統計品目番号別）について、どの国と貿易しているかの統計表） 輸出 輸入 統計品別表 （各品目（9桁の統計品目番号別）の世界全体との貿易についての統計表） 輸出 輸入 国別品別表 （各国別にどのような品目（9桁の統計品目番号）を貿易しているかの統計表） 輸出 輸入 国別総額表 （各国との貿易の総額の統計表） 輸出 輸入 概況品別表 （各概況品の世界全体との貿易についての統計表） 輸出 輸入 概況品別国別表 （各概況品について、どの国と貿易しているのかの統計表） 輸出 輸入 国別概況品別表 （各国別にどのような概況品を貿易しているかの統計表） 輸出 輸入 概況品別統計品目表 輸出 輸入 貿易指数表 [ 貿易指数（対世界）の推移（昭和35年〜令和4年） ] &nbsp; 全国分（運送形態別） 航空貨物品別国別表 輸出 輸入 海上コンテナ貨物品別国別表 輸出 輸入 航空貨物統計品別表 輸出 輸入 海上コンテナ貨物統計品別表 輸出 輸入 航空貨物国別品別表 輸出 輸入 海上コンテナ貨物国別品別表 輸出 輸入 航空貨物国別総額表 輸出 輸入 海上コンテナ貨物国別総額表 輸出 輸入 税関別 税関別一覧表 税関別品別国別表 輸出 輸入 統計品別税関一覧表 輸出 輸入 税関別国別品別表 輸出 輸入 統計品別国別税関一覧表 輸出 輸入 税関別概況品別国別表 輸出 輸入 概況品別税関一覧表 輸出 輸入 税関別国別概況品別表 輸出 輸入 概況品別国別税関一覧表 輸出 輸入 貿易概況 州別輸出入時系列表 地域（国）別輸出入時系列表 商品特殊分類別時系列表 主要商品別時系列表 輸出 輸入 商品特殊分類別地域別表 主要地域（国）別主要品別表 輸出 輸入 航空貨物主要品別表 輸出 輸入 税関別輸出入額表 （旧：主要港別輸出入額表） 貿易指数の推移表 年訂正情報 税関別品別国別訂正表 輸出 輸入 品別国別訂正表 輸出 輸入 品別訂正表 輸出 輸入 &nbsp; 特殊貿易統計 金統計 輸出 輸入 船用品統計 機用品統計 通過貿易統計 &nbsp; 船舶・航空機統計 2009年以降の統計表（CSV形式）について、country番号100は日本国籍のデータとなります。 国籍別船舶入港表（全国分） 国籍別船舶入港表（港別） 国籍別航空機入港表（全国分） 国籍別航空機入港表（港別） 各種コード 輸出統計品目表 輸入統計品目表 （実行関税率表） 概況品コード 統計国名符号表 その他のコード 貿易統計ホ-ムペ-ジの使い方 検索機能の使い方 利用上の注意 お問合せ お問合せについて 統計閲覧場所のご案内 ページの先頭へ ページの先頭へ 著作権等 免責事項 プライバシーポリシー ウェブアクセシビリティ方針 よくある質問 お問合せ 〒100-8940&nbsp;東京都千代田区霞が関3-1-1（財務省関税局） Cop
+  links matching /e-stat|csv|zip|download/: 76
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013180&tclass2=000001013181&cycle_facet=cycle&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013180&tclass2=000001013182&cycle_facet=cycle&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013183&tclass2=000001013184&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013183&tclass2=000001013185&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013186&tclass2=000001013187&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013186&tclass2=000001013188&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013189&tclass2=000001013190&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013189&tclass2=000001013191&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013192&tclass2=000001013193&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013192&tclass2=000001013194&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013195&tclass2=000001013196&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013195&tclass2=000001013197&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013198&tclass2=000001013199&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013198&tclass2=000001013200&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013201&tclass2=000001013202&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013201&tclass2=000001013203&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013204&tclass2val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013205&tclass2=000001013206&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013205&tclass2=000001013207&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013217&tclass2=000001013218&tclass3val=0&metadata=1&data=1
+     https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013217&tclass2=000001013219&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013208&tclass2=000001013209&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013208&tclass2=000001013210&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013220&tclass2=000001013221&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013220&tclass2=000001013222&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013211&tclass2=000001013212&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013211&tclass2=000001013213&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013223&tclass2=000001013224&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013223&tclass2=000001013225&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013214&tclass2=000001013215&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013214&tclass2=000001013216&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013226&tclass2=000001013227&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013142&cycle=1&tclass1=000001013226&tclass2=000001013228&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013143&cycle=1&tclass1=000001013229&tclass2=000001013230&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013143&cycle=1&tclass1=000001013229&tclass2=000001013231&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013144&cycle=1&tclass1=000001013241&tclass2=000001013242&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013144&cycle=1&tclass1=000001013241&tclass2=000001013243&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013143&cycle=1&tclass1=000001013232&tclass2=000001013233&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013143&cycle=1&tclass1=000001013232&tclass2=000001013234&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013144&cycle=1&tclass1=000001013244&tclass2=000001013245&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013144&cycle=1&tclass1=000001013244&tclass2=000001013246&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013143&cycle=1&tclass1=000001013235&tclass2=000001013236&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013143&cycle=1&tclass1=000001013235&tclass2=000001013237&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013144&cycle=1&tclass1=000001013247&tclass2=000001013248&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013144&cycle=1&tclass1=000001013247&tclass2=000001013249&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013143&cycle=1&tclass1=000001013238&tclass2=000001013239&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013143&cycle=1&tclass1=000001013238&tclass2=000001013240&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013144&cycle=1&tclass1=000001013250&tclass2=000001013251&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013144&cycle=1&tclass1=000001013250&tclass2=000001013252&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013253&tclass2val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013254&tclass2val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013255&tclass2val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013256&tclass2=000001013257&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013256&tclass2=000001013258&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013259&tclass2val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013260&tclass2=000001013261&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013260&tclass2=000001013262&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013263&tclass2=000001013264&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013263&tclass2=000001013265&tclass3val=0&metadata=1&data=1
+    https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013137&cycle=1&tclass1=000001013266&tclass2val=0&metadata=1&data=1
+=== jp_customs_srch_lng GET https://www.customs.go.jp/toukei/srch/index.htm?M=01&P=1,2,,,,,,,,4,1,2025,0,0,0,2,271111000,,,,,,,,,,1,,,,,,,,,,,,,,,,,,,,,20
+  status 200 type text/html bytes 965 final https://www.customs.go.jp/toukei/srch/index.htm?M=01&P=1,2,,,,,,,,4,1,2025,0,0,0,2,271111000,,,,,,,,,,1,,,,,,,,,,,,,,,,,,,,,20
+  Last-Modified: Sun, 28 Jul 2024 15:00:00 GMT
+  ETag: "3c5-61e4fff9d1c00"
+  text: 財務省貿易統計（検索ページ） :財務省貿易統計 Trade Statistics of Japan ブラウザのJavascript機能をONにしないと、貿易統計検索が行なえません。
+=== jp_customs_srch_cgi GET https://www.customs.go.jp/toukei/srch/indexe.htm?M=01&P=1,2,,,,,,,,4,1,2025,0,0,0,2,271111000,,,,,,,,,,1,,,,,,,,,,,,,,,,,,,,,20
+  status 200 type text/html bytes 967 final https://www.customs.go.jp/toukei/srch/indexe.htm?M=01&P=1,2,,,,,,,,4,1,2025,0,0,0,2,271111000,,,,,,,,,,1,,,,,,,,,,,,,,,,,,,,,20
+  Last-Modified: Sun, 28 Jul 2024 15:00:00 GMT
+  ETag: "3c7-61e4fff9d1c00"
+  text: ﻿ Trade Statistics ( Search ) :Trade Statistics of Japan Ministry of Finance Unless it turns ON the Javascript function of a browser, search in a site cannot be performed.
+=== jp_customs_suii GET https://www.customs.go.jp/toukei/suii/html/time.htm
+  status 200 type text/html bytes 16405 final https://www.customs.go.jp/toukei/suii/html/time.htm
+  Last-Modified: Thu, 26 Nov 2026 23:30:33 GMT
+  text: 輸出入額の推移（地域（国）別･主要商品別）&nbsp;:&nbsp;財務省貿易統計 Trade Statistics of Japan このサイトではJavascript機能をONにしてご利用ください。 このページの本文へ メニュー 貿易統計検索ページ 統計表一覧 報道発表資料 よくある質問 税関ホームページ English English 現在位置： トップページ &nbsp;&gt;&nbsp;輸出入額の推移（地域（国）別･主要商品別） 輸出入額の推移（地域（国）別･主要商品別） 輸出入額の推移（地域（国）別） 1979年以降のデータを元に作成しています。 全てＣＳＶ形式のファイルで、金額の単位は千円です。 ファイルを展開すると各地域の輸出入額の他、当該地域に含まれるすべての国の輸出入額が表示されます。 地 域 年別推移 月別推移 2025年以前：確定値 2025年以前：確定値 輸出：2026年1-10月&nbsp;&nbsp;&nbsp;確報値 輸入：2026年1-9月&nbsp;&nbsp;&nbsp;確報値 2026年10月&nbsp;&nbsp; &nbsp;&nbsp;&
+  links matching /csv|data/: 60
+    data/d41ca.csv
+    data/d41ma.csv
+    data/d42ca001.csv
+    data/d42ma001.csv
+    data/d42ca002.csv
+    data/d42ma002.csv
+    data/d42ca003.csv
+    data/d42ma003.csv
+    data/d42ca004.csv
+    data/d42ma004.csv
+    data/d42ca005.csv
+    data/d42ma005.csv
+    data/d42ca006.csv
+    data/d42ma006.csv
+    data/d42ca007.csv
+    data/d42ma007.csv
+    data/d42ca008.csv
+    data/d42ma008.csv
+    data/d42ca009.csv
+    data/d42ma009.csv
+    data/d42ca010.csv
+    data/d42ma010.csv
+    data/d42ca012.csv
+    data/d42ma012.csv
+    data/d51ca.csv
+    data/d51ma.csv
+    data/d61ca.csv
+    data/d61ma.csv
+    data/d52ca001.csv
+    data/d52ma001.csv
+    data/d62ca001.csv
+    data/d62ma001.csv
+    data/d52ca002.csv
+    data/d52ma002.csv
+    data/d62ca002.csv
+    data/d62ma002.csv
+    data/d52ca003.csv
+    data/d52ma003.csv
+    data/d62ca003.csv
+    data/d62ma003.csv
+    data/d52ca004.csv
+    data/d52ma004.csv
+    data/d62ca004.csv
+    data/d62ma004.csv
+    data/d52ca005.csv
+    data/d52ma005.csv
+    data/d62ca005.csv
+    data/d62ma005.csv
+    data/d52ca006.csv
+    data/d52ma006.csv
+    data/d62ca006.csv
+    data/d62ma006.csv
+    data/d52ca007.csv
+    data/d52ma007.csv
+    data/d62ca007.csv
+    data/d62ma007.csv
+    data/d52ca008.csv
+    data/d52ma008.csv
+    data/d62ca008.csv
+    data/d62ma008.csv
+=== jp_mlit_dam GET https://www.mlit.go.jp/river/toukei_chousa/index.html
+  status 200 type text/html bytes 16289 final https://www.mlit.go.jp/river/toukei_chousa/index.html
+  Last-Modified: Wed, 28 Oct 2026 09:14:52 GMT
+  ETag: W/"d51febfc91d199ee45f3c5256552030c"
+  text: ﻿ 統計・調査結果 - 国土交通省水管理・国土保全局 水管理・国土保全トップ 河川 ダム 砂防 海岸 水資源 下水道 防災 環境 利用 国際 情報・技術 ホーム &gt; 政策・仕事 &gt; 水管理・国土保全 &gt; 統計・調査結果 統計・調査結果 河川 日本の川 国土交通省所管事業費一覧 国土交通省河川局所管事業費一覧 治水事業費の推移 一級河川の河川延長等調＊指定年度別・地方整備局別(PDFファイル 85KB) 一級河川の河川延長等調 * 都道府県別(PDFファイル 82KB) 一級河川の河川延長等調 * 水系別・指定年度別・地方整備局等別(PDFファイル 301KB) 一級水系の流況(平成22年)(PDFファイル 122ＫＢ) 一級水系の正常流量 直轄河川管理施設状況(PDFファイル 66KB) 平成24年7月の九州の豪雨災害等を踏まえた堤防の緊急点検結果 二級河川の都道府県別河川延長等調(PDFファイル 80KB) 準用河川の都道府県別河川延長等調(PDFファイル 114KB) 日本の主な湖沼 一級水系流域内降水量状況(平成22年)(PDFファイル 136ＫＢ) 県庁所在地
+  links matching /dam|csv|xls/: 1
+    https://www.mlit.go.jp/river/dam/index.html
+=== jp_river_dam_summary GET http://www1.river.go.jp/
+  status 200 type text/html; charset=utf-8 bytes 161631 final https://www1.river.go.jp/
+  text: 国土交通省 水文水質データベース 国土交通省 水文水質データベース Water Information System 操作説明 FAQ・問合せ 読み込み中... ホーム 水文水質データベースとは 水文水質観測の概要 利用上の注意 FAQ・問合せ Copyright © 2026 国土交通省 Ministry of Land, Infrastructure, Transport and Tourism 国土交通省 水文水質データベース Water Information System 操作説明 FAQ・問合せ ホーム 水文水質データベースとは 水文水質観測の概要 関連資料 関連サイトリンク ホーム 水文水質データベースとは 水文水質観測の概要 利用上の注意 FAQ・問合せ Copyright © 2026 国土交通省 Ministry of Land, Infrastructure, Transport and Tourism 観測所を探す 観測所諸元 から検索 地図 から検索 水系単位の 観測所一括検索 一括 ダウンロード お知らせ 種別選択： すべて お知らせ データ更新 メンテナン
+  links matching /cgi|dam/: 0
+=== jp_river_kawabou GET https://www.river.go.jp/kawabou/pc/tm?zm=5&clat=36&clon=138&fld=0&mapType=0&viewGrpStg=0&viewRd=1&viewRW=1&viewRiver=1&viewPoint=1&ext=dam
+  status 200 type text/html bytes 9796 final https://www.river.go.jp/kawabou/pc/tm?zm=5&clat=36&clon=138&fld=0&mapType=0&viewGrpStg=0&viewRd=1&viewRW=1&viewRiver=1&viewPoint=1&ext=dam
+  Last-Modified: Wed, 28 Oct 2026 05:37:50 GMT
+  text: 川の防災情報 - 国土交通省 We're sorry but web doesn't work properly without JavaScript enabled. Please enable it to continue. 川の防災情報 河川 river 雨量 precipitation 降雨 rainfall 水位 water level 水質 Water Quality 河川カメラ River camera 海象 潮位 tide level ダム dam 洪水予報 水防警報 水位到達 積雪 fallen snow ダム放流 XRAIN Xバンドレーダ Cバンドレーダ レーダ雨量 浸水想定 水害 水災害 川 川の 防災 防災情報 災害 洪水 台風 浸水 高潮 大雨 流況 disaster prevention dam discharge 放流量 貯水位 貯水率 流入量 ライブカメラ 水位周知
+=== jp_occto GET https://www.occto.or.jp/
+  status 200 type text/html; charset=UTF-8 bytes 115572 final https://www.occto.or.jp/
+  Last-Modified: Mon, 14 Dec 2026 06:04:04 GMT
+  ETag: W/"1c374-66291cf10ca60"
+  text: 電力広域的運営推進機関 アクセス お問合せ 採用情報 JP EN 広域機関とは 業務紹介 各種手続き 各種情報提供 委員会・検討会 各種専用システムログイン SEARCH 各種手続き Procedure 各種情報提供 Information 委員会・検討会 Committee and working group 広域機関とは About us 業務紹介 Our works 広域予備率Web公表システム 各種専用システムログイン 報告書・取りまとめ 意見募集 手続き・マニュアル早見表 最新トピックス 採用情報 調達情報 資金調達情報 アクセス お問合せ 広域機関とは 理事長あいさつ 組織情報 予
+=== jp_jga_stats GET https://www.gas.or.jp/tokei/
+  status 200 type text/html; charset=utf-8 bytes 125387 final https://www.gas.or.jp/
+  text: TOP | 日本ガス協会 --> 天然ガスの特徴・種類 天然ガスの特徴 都市ガス・天然ガスとは ＬＮＧ（エルエヌジー）とは 天然ガスの環境特性 天然ガスの種類 天然ガスの種類 天然ガスの資源量 天然ガスの取引量 都市ガスが届くまで 都市ガスが届くまで 日本のＬＮＧ基地と主要導管網 都市ガスの製造 都市ガスの供給 ガスの利用 ガスの利用 家庭用ガス機器 ガスのある暮らし ガス温水式浴室暖房乾燥機・ミストサウナ ガス温水式床暖房 Ｓｉセンサーコンロ ガスファンヒーター ガス炊飯器 ガス衣類乾燥機 エネファーム（家庭用燃料電池） 概要 特長 仕組み 普及状況 レジリエンス機能 エコウィル（ガスエンジン給湯器） 概要 特長 仕組み 普及状況 ブルー＆グリーンプロジェクト --> エコジョーズ（省エネ高効率給湯器） 概要 特長 仕組み 普及状況 これまでの取り組み ブルー＆グリーンプロジェクト ガス空調 概要 個別分散方式（GHP） セントラル方式（吸収冷温水機） ガスコージェネレーションシステム 概要 特長 特長 普及状況 導入事例 スマートエネルギーネットワーク ダウンロード --> 産業用
+  links matching /\.(xlsx?|csv|pdf|zip)(\?|$)|tokei/: 26
+    /pdf/gas-life/lng_for_ships.pdf
+    /pdf/anzen/naikan_kouji_panf.pdf
+    /pdf/anzen/security_taisaku.pdf
+    /gastainable/CNAP/CNAP.pdf
+    /pdf/about/seikaiintou.pdf
+    /pdf/about/notice2009020201.pdf
+    /pdf/about/jp_privacy.pdf
+    /pdf/about/31teikan.pdf
+    /pdf/about/2026keikaku.pdf?20260424
+    /pdf/about/2025houkoku.pdf?20260612
+    /pdf/about/2022-2025taisyaku.pdf
+    /pdf/anzen/hoankoujoukeikaku2020.pdf
+    https://ffi.go.jp/assets/pdf/nihongasukyokai.pdf
+    /oshirase/261001.pdf
+    /oshirase/260909_1.pdf
+    /oshirase/260716.pdf
+    /newsrelease/39c6e105bdca12f8096078c671a9fdd9.pdf
+    /newsrelease/6258f49a99a52013b7b1ac20430b03f2.pdf
+    /newsrelease/3ba797c8055604fe717e3ab93963cf22_1.pdf
+    /newsrelease/47cec5c5b9c4f14ccebd026a40bd816c.pdf
+    /newsrelease/b5901d73f7b7e780e89a8a07fbe777f7.pdf
+    /pdf/kankyo/taisaku/sakugenkoukenryou.pdf
+    /pdf/about/gasvision2030.pdf
+    /pdf/common/riyoukiyaku.pdf
+    /pdf/common/socialmediapolicy.pdf
+    /pdf/common/compliance_desk.pdf
+=== kr_dgk_15049904 GET https://www.data.go.kr/data/15049904/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 212431 final https://www.data.go.kr/data/15049904/fileData.do
+  text: 한국가스공사_월별 지역본부별 천연가스 공급량_20260930 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 한국가스공사_월별 지역본부별 천연가스 공급량 Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 주기성 과거 데이터 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(Rest
+  links matching /atchFileId/: 0
+=== kr_dgk_15049932 GET https://www.data.go.kr/data/15049932/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 213366 final https://www.data.go.kr/data/15049932/fileData.do
+  text: 한국가스공사_월별 일평균 천연가스 공급량_20260930 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 한국가스공사_월별 일평균 천연가스 공급량 Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 주기성 과거 데이터 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(RestAPI 
+  links matching /atchFileId/: 0
+=== kr_dgk_15040819 GET https://www.data.go.kr/data/15040819/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 215752 final https://www.data.go.kr/data/15040819/fileData.do
+  text: 한국가스공사_월별 시도별 도시가스 판매현황_20241201 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 한국가스공사_월별 시도별 도시가스 판매현황 Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 주기성 과거 데이터 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(RestAP
+  links matching /atchFileId/: 0
+=== kr_dgk_3074325 GET https://www.data.go.kr/data/3074325/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 209839 final https://www.data.go.kr/data/3074325/fileData.do
+  text: 한국가스공사_판매현황_20241231 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 한국가스공사_판매현황 Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 주기성 과거 데이터 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(RestAPI 기반의 JSON/XML)로 자동변환하여 
+  links matching /atchFileId/: 0
+=== kr_dgk_15066085 GET https://www.data.go.kr/data/15066085/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 214705 final https://www.data.go.kr/data/15066085/fileData.do
+  text: 한국가스공사_발전용 천연가스 수요 월별 기온 민감도_20210901 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 한국가스공사_발전용 천연가스 수요 월별 기온 민감도 Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(RestAPI
+  links matching /atchFileId/: 0
+=== kr_dgk_15088371 GET https://www.data.go.kr/data/15088371/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 207525 final https://www.data.go.kr/data/15088371/fileData.do
+  text: 한국가스공사_천연가스 국가수요실적 및 비중_20201231 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 한국가스공사_천연가스 국가수요실적 및 비중 Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(RestAPI 기반의 JSON/
+  links matching /atchFileId/: 0
+=== kr_dgk_15065928 GET https://www.data.go.kr/data/15065928/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 206938 final https://www.data.go.kr/data/15065928/fileData.do
+  text: 한국가스공사_월간 도시가스판매량 가중평균 전국 기온_20201231 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 한국가스공사_월간 도시가스판매량 가중평균 전국 기온 Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(RestAPI
+  links matching /atchFileId/: 0
+=== kr_dgk_15102989 GET https://www.data.go.kr/data/15102989/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 210315 final https://www.data.go.kr/data/15102989/fileData.do
+  text: 한국가스공사_천연가스 용도별 TDR_20241231 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 한국가스공사_천연가스 용도별 TDR Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 주기성 과거 데이터 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(RestAPI 기반의 JS
+  links matching /atchFileId/: 0
+=== kr_dgk_3053100 GET https://www.data.go.kr/data/3053100/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 208105 final https://www.data.go.kr/data/3053100/fileData.do
+  text: 산업통상부_천연가스 수급관련_20251231 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 산업통상부_천연가스 수급관련 Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 주기성 과거 데이터 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(RestAPI 기반의 JSON/XML)로
+  links matching /atchFileId/: 0
+=== kr_dgk_15049906 GET https://www.data.go.kr/data/15049906/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 206516 final https://www.data.go.kr/data/15049906/fileData.do
+  text: 한국가스공사_월별 천연가스 생산량_20260930 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 한국가스공사_월별 천연가스 생산량 Quick AI Summary 관심목록에 추가 0 0 파일데이터 선택됨 오픈 API 추천데이터 이 페이지의 구성 데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 주기성 과거 데이터 도움말 공공데이터활용지원센터는 공공데이터포털에 개방되는 3단계 이상의 오픈 포맷 파일데이터를 오픈 API(RestAPI 기반의 JSON
+  links matching /atchFileId/: 0
+=== kr_dgk_15157111 GET https://www.data.go.kr/data/15157111/fileData.do
+  status 200 type text/html;charset=UTF-8 bytes 168546 final https://www.data.go.kr/data/15157111/fileData.do
+  text: 기후에너지환경부_에너지수급현황_20251031 | 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 이용안내 문의하기 소개 이용가이드 정책 품질관리 홈 회원가입 English 로그인을 해주세요 공공데이터 데이터활용 기업공공데이터 문제해결지원센터 정보공유 이용안내 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 전체메뉴 닫기 DATA.GO.KR 공공데이터포털 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 공공데이터맵 공공데이터 시각화 국민참여지도 위치정보 시각화 공공데이터 활용사례 공공데이터 우수사례 기업공공데이터 문제해결지원센터 정보공유 공공 Git저장소 데이터 공유하기 공지사항 자료실 포털뉴스 이용안내 문의하기 소개 이용가이드 정책 품질관리 회원 회원가입 로그인 바로가기 링크 공공데이터전략위원회 공공데이터분쟁조정위원회 공공데이터 활용 창업경진대회 공공데이터 지원 오픈스퀘어-D 오픈데이터 포럼 전체메뉴 닫기 홈 CSV 새창 열림 새창 열림 새창 열림 기후에너지환경부_에너지수급현황 Quick AI Summary 관심목록에 추가 새창열림 바로가기 0 0 이 페이지의 구성 파일데이터 상세 파일데이터 정보 표준 메타데이터 이용 조건 및 라이선스 정보 미리보기 추천데이터 파일데이터 정보 데이터 오류·개선 의견이 있으신가요? 데이터 개선요청 오류신고 및 문의 기본 정보 파일데이터명 기후에너지환경부_에너지수급현황_20251031 분류체계 산업
+  links matching /atchFileId/: 0
+=== kr_dgk_search_kogas GET https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%ED%95%9C%EA%B5%AD%EA%B0%80%EC%8A%A4%EA%B3%B5%EC%82%AC%20%EC%B2%9C%EC%97%B0%EA%B0%80%EC%8A%A4
+  status 200 type text/html;charset=UTF-8 bytes 466046 final https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%ED%95%9C%EA%B5%AD%EA%B0%80%EC%8A%A4%EA%B3%B5%EC%82%AC%20%EC%B2%9C%EC%97%B0%EA%B0%80%EC%8A%A4
+  text: 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 
+  links matching //data/\d+/fileData/: 10
+    /data/15049906/fileData.do
+    /data/15088508/fileData.do
+    /data/3047530/fileData.do
+    /data/15052154/fileData.do
+    /data/15020719/fileData.do
+    /data/15052058/fileData.do
+    /data/15049904/fileData.do
+    /data/15103658/fileData.do
+    /data/15040824/fileData.do
+    /data/15049902/fileData.do
+=== kr_dgk_search_sales GET https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%B2%9C%EC%97%B0%EA%B0%80%EC%8A%A4%20%ED%8C%90%EB%A7%A4
+  status 200 type text/html;charset=UTF-8 bytes 464211 final https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%B2%9C%EC%97%B0%EA%B0%80%EC%8A%A4%20%ED%8C%90%EB%A7%A4
+  text: 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 
+  links matching //data/\d+/fileData/: 10
+    /data/15102989/fileData.do
+    /data/3074325/fileData.do
+    /data/15040819/fileData.do
+    /data/15127555/fileData.do
+    /data/15046165/fileData.do
+    /data/15036318/fileData.do
+    /data/3043958/fileData.do
+    /data/15046913/fileData.do
+    /data/15103234/fileData.do
+    /data/15140651/fileData.do
+=== kr_dgk_search_stock GET https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%B2%9C%EC%97%B0%EA%B0%80%EC%8A%A4%20%EC%9E%AC%EA%B3%A0
+  status 200 type text/html;charset=UTF-8 bytes 436721 final https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%B2%9C%EC%97%B0%EA%B0%80%EC%8A%A4%20%EC%9E%AC%EA%B3%A0
+  text: 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 
+  links matching //data/\d+/fileData/: 2
+    /data/15040824/fileData.do
+    /data/15138940/fileData.do
+=== kr_dgk_search_power_gas GET https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EB%B0%9C%EC%A0%84%EC%9A%A9%20%EC%B2%9C%EC%97%B0%EA%B0%80%EC%8A%A4
+  status 200 type text/html;charset=UTF-8 bytes 464704 final https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EB%B0%9C%EC%A0%84%EC%9A%A9%20%EC%B2%9C%EC%97%B0%EA%B0%80%EC%8A%A4
+  text: 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 
+  links matching //data/\d+/fileData/: 10
+    /data/15052154/fileData.do
+    /data/15066085/fileData.do
+    /data/15052058/fileData.do
+    /data/15129722/fileData.do
+    /data/15127555/fileData.do
+    /data/15049930/fileData.do
+    /data/15102989/fileData.do
+    /data/15088312/fileData.do
+    /data/15088371/fileData.do
+    /data/15112209/fileData.do
+=== kr_dgk_search_keei GET https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%97%90%EB%84%88%EC%A7%80%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%9B%90
+  status 200 type text/html;charset=UTF-8 bytes 463966 final https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%97%90%EB%84%88%EC%A7%80%EA%B2%BD%EC%A0%9C%EC%97%B0%EA%B5%AC%EC%9B%90
+  text: 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 
+  links matching //data/\d+/fileData/: 10
+    /data/15020863/fileData.do
+    /data/15027002/fileData.do
+    /data/3055014/fileData.do
+    /data/15067447/fileData.do
+    /data/15151296/fileData.do
+    /data/15012077/fileData.do
+    /data/15177534/fileData.do
+    /data/3081754/fileData.do
+    /data/15046911/fileData.do
+    /data/15130018/fileData.do
+=== kr_dgk_search_hydro GET https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%88%98%EB%A0%A5%20%EB%B0%9C%EC%A0%84%EB%9F%89%20%EC%9D%BC%EB%B3%84
+  status 200 type text/html;charset=UTF-8 bytes 436635 final https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%88%98%EB%A0%A5%20%EB%B0%9C%EC%A0%84%EB%9F%89%20%EC%9D%BC%EB%B3%84
+  text: 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 
+  links matching //data/\d+/fileData/: 2
+    /data/15164786/fileData.do
+    /data/15083337/fileData.do
+=== kr_dgk_search_gen_hourly GET https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%8B%9C%EA%B0%84%EB%B3%84%20%EB%B0%9C%EC%A0%84%EB%9F%89
+  status 200 type text/html;charset=UTF-8 bytes 465387 final https://www.data.go.kr/tcs/dss/selectDataSetList.do?dType=FILE&keyword=%EC%8B%9C%EA%B0%84%EB%B3%84%20%EB%B0%9C%EC%A0%84%EB%9F%89
+  text: 공공데이터포털 콘텐츠 바로가기 푸터 바로가기 이 누리집은 대한민국 공식 전자정부 누리집입니다. --> 이 누리집은 대한민국 공식 전자정부 누리집입니다. DATA.GO.KR 공공데이터포털 English 로그인 회원가입 전체메뉴 전체메뉴 열기 공공데이터 공공데이터 AI 검색 데이터목록 데이터 큐레이션 국가중점데이터 공공데이터 제공신청 분쟁조정 신청 데이터활용 
+  links matching //data/\d+/fileData/: 10
+    /data/15065269/fileData.do
+    /data/15065387/fileData.do
+    /data/15065239/fileData.do
+    /data/15108268/fileData.do
+    /data/15095865/fileData.do
+    /data/15062390/fileData.do
+    /data/15178526/fileData.do
+    /data/15132422/fileData.do
+    /data/15043386/fileData.do
+    /data/15043406/fileData.do
+=== kr_keei_home GET https://www.keei.re.kr/
+  status 200 type text/html;charset=UTF-8 bytes 77742 final https://www.keei.re.kr/
+  text: 에너지경제연구원 본문으로 바로가기 상단배너 0 건 닫기 오늘하루열지않기 오늘 하루 열지 않습니다. 닫기 세계 에너지시장 인사이트 정보공개 EN 영문 사이트 열기 검색 검색 닫기 연구 연구 에너지 정책 분야 국책연구기관으로서 에너지정책 연구를 선도합니다. 연구보고서 전체보기 기본연구보고서 수시연구보고서 이슈리포트 자체연구보고서 간행물 전체보기 국제유가/시장동향 국제원유 시황과 유가 전망 에너지포커스 세계 원전시장 인사이트 에너지경제연구 세계 에너지시장 인사이트 인사이트 원문보기 인사이트 상세보기 과거자료 통계/동향 소통 소통 에너지경
+  links matching /board|stat|pdf|xls/: 68
+    /css/board.css
+    https://www.keei.re.kr/board.es?mid=a10201010000&bid=0005&list_no=128688&act=view&act=view&list_no=128688
+    https://www.keei.re.kr/board.es?mid=a10201010000&bid=0005&act=view&list_no=126792
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0108010000,0108020000,0108030000,0108040000,0108050000,0108060000,0108070000,0108080000
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0110010000,0110020000,0110030000
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0106010000,0106020000,0106030000,0106040000,0106050000
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0102010000,0102020000,0102030000,0102040000,0102050000
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0105010000,0105020000,0105030000,0105040000
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0101010000,0101020000,0101030000,0101040000,0101050000
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0107010000,0107020000,0107030000
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0104010000,0104020000,0104030000
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0103010000,0103020000,0103030000
+    /board.es?mid=a10101010000&bid=0001&nPage=1&arr_data01_str=0109010000,0109020000,0109030000,0109040000
+    /board.es?mid=a10101010000&bid=0001&act=view&list_no=128148
+    /boardImgView.es?sid=a1&bid=0027&list_no=128275
+    /board.es?mid=a10101010000&bid=0001&act=view&list_no=127920
+    /boardImgView.es?sid=a1&bid=0027&list_no=128274
+    /board.es?mid=a10101010000&bid=0001&act=view&list_no=127919
+    /boardImgView.es?sid=a1&bid=0027&list_no=128273
+    /board.es?mid=a10101010000&bid=0001&act=view&list_no=127918
+    /boardImgView.es?sid=a1&bid=0027&list_no=128272
+    /board.es?mid=a10101010000&bid=0001&act=view&list_no=127546
+    /boardImgView.es?sid=a1&bid=0027&list_no=128271
+    /board.es?mid=a10101010000&bid=0001&act=view&list_no=127389
+    /boardImgView.es?sid=a1&bid=0027&list_no=128270
+    /board.es?mid=a10101010000&bid=0001&act=view&list_no=127491
+    /boardImgView.es?sid=a1&bid=0027&list_no=128269
+    /board.es?mid=a10101010000&bid=0001&act=view&list_no=127309
+    /boardImgView.es?sid=a1&bid=0027&list_no=128268
+    /board.es?mid=a10101010000&bid=0001&act=view&list_no=127310
+    /boardImgView.es?sid=a1&bid=0027&list_no=128267
+    /board.es?mid=a10102020000&bid=0002&list_no=128714&act=view
+    /boardImgView.es?sid=a1&bid=0002&list_no=128714
+    /board.es?mid=a10103010000&bid=0003&list_no=128755&act=view
+    /boardImgView.es?sid=a1&bid=0003&list_no=128755
+    /board.es?mid=a10102050000&bid=0002&list_no=128736&act=view
+    /boardImgView.es?sid=a1&bid=0002&list_no=128736
+    /board.es?mid=a10102040000&bid=0002&list_no=128438&act=view
+    /boardImgView.es?sid=a1&bid=0002&list_no=128438
+    /board.es?mid=a10102030000&bid=0002&list_no=128317&act=view
+    /boardImgView.es?sid=a1&bid=0002&list_no=128317
+    /board.es?mid=a10102060000&bid=0002&list_no=128259&act=view
+    /boardImgView.es?sid=a1&bid=0002&list_no=128259
+    /board.es?mid=a10201010000&bid=0005&list_no=128762&act=view
+    /board.es?mid=a10201010000&bid=0005&list_no=128688&act=view
+    /board.es?mid=a10201010000&bid=0005&list_no=128680&act=view
+    /board.es?mid=a10201010000&bid=0005&list_no=128616&act=view
+    /board.es?mid=a10201010000&bid=0005&list_no=128615&act=view
+    /board.es?mid=a10205000000&bid=0010&list_no=128713&act=view
+    /board.es?mid=a10205000000&bid=0010&list_no=128594&act=view
+=== kr_keei_monthly GET https://www.keei.re.kr/board.es?mid=a10103020000&bid=0015
+  status 200 type text/html;charset=UTF-8 bytes 43635 final https://www.keei.re.kr/board.es?mid=a10103020000&bid=0015
+  text: 목록 | 인사이트 상세보기 | 세계 에너지시장 인사이트 | 연구 : 에너지경제연구원 본문으로 바로가기 세계 에너지시장 인사이트 정보공개 EN 영문 사이트 열기 검색 검색 닫기 연구 연구 에너지 정책 분야 국책연구기관으로서 에너지정책 연구를 선도합니다. 연구보고서 전체보기 기본연구보고서 수시연구보고서 이슈리포트 자체연구보고서 간행물 전체보기 국제유가/시장동향 국제원유 시황과 유가 전망 에너지포커스 세계 원전시장 인사이트 에너지경제연구 세계 에너지시장 인사이트 인사이트 원문보기 인사이트 상세보기 과거자료 통계/동향 소통 소통 에너지경제연구원의 새로운 소식을 전하고 소통합니다. 공지사항 공지사항 주요행사 에너지 주요소식 주요뉴스 보도자료 기고 및 인용자료 SNS 소식 블로그 유튜브 인재채용 채용안내 채용공고 KEEI 인재상 입찰공고 자료실 에너지 인포그래픽 세미나/발표자료 MOU 현황 논문모집안내 연구과제 제안 소식지 소식지 신청/해지 지난 소식지 보기 청정수소인증제 청정수소인증제 개요 공지 및 문의 신청서 제출 소개 소개 에너지 정책 싱크탱크, 에너지경제연구원을 소개합니다. 기관소개 원장실 인사말 약력 원장동정 역대원장 연혁 조직안내 조직도 부서별 소개 홍보관 홍보자료 연차보고서 CI 소개 홍보동영상 사진갤러리 디지털 역사관 인권경영 인권경영 지침 및 헌장 인권경영 추진현황 인권침해 신고 및 구제 절차 윤리경영 윤리경영 전략체계 윤리경영 추진체계 윤리경영 규범 ESG경영 ESG경영 ESG경영 추진현황 오시는 길 정보공개 정보공개 정보공개 안내 정보공개 제도안내 정보공개청구 사전정보공표 공공데이터 공공데이터 제도안
+  links matching /board|file|pdf|xls/: 20
+    /css/board.css
+    /upload/skin/board/basic.css
+    /ease_src/js/board.js
+    /rss/board.es?mid=a10103020000&bid=0015
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=128425&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=128424&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=128423&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=128422&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=126550&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=126548&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=126597&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=126545&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=126282&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&act=view&list_no=126281&tag=&nPage=1
+    /board.es?mid=a10103020000&bid=0015&nPage=1
+    /board.es?mid=a10103020000&bid=0015&nPage=2
+    /board.es?mid=a10103020000&bid=0015&nPage=3
+    /board.es?mid=a10103020000&bid=0015&nPage=4
+    /board.es?mid=a10103020000&bid=0015&nPage=5
+    /board.es?mid=a10103020000&bid=0015&nPage=6
+=== kr_kesis_monthly_board GET https://www.kesis.net/board.es?mid=a10503000000&bid=0037
+  status 200 type text/html;charset=UTF-8 bytes 37265 final https://kesis.keei.re.kr/board.es?mid=a10503000000&bid=0037
+  text: 목록 | 공지사항 | KESIS 소개 : 국가에너지통계종합정보시스템 메뉴 바로가기 본문으로 바로가기 KESIS 국가에너지통계 종합정보시스템 고객지원 KESIS소개 EN 영문 사이트 검색 에너지수급통계 국가에너지 지역에너지 광역시도 에너지수급통계 시군구 에너지수급통계 기관별 소비·조사통계 에너지총조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 가구에너지패널조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 에너지소비실태조사(가정부문) 조사개요 조사표 데이터 다운로드 조사결과 문의하기 연구·발간물 수급·소비통계 에너지통계월보 에너지통계연보 지역에너지통계연보 자주 찾는 에너지통계 Energy Info. Korea 에너지총조사 가구에너지패널조사 수급동향·전망 에너지수급동향 에너지브리프 단기 에너지수요전망 중기 에너지수요전망 장기 에너지수요전망 시나리오 분석 국제유가 및 시장 동향 국제 원유 시황과 유가 전망 에너지인포그래픽 재생에너지 발전단가 (LCOE) 재생에너지 LCOE 통계 LCOE 시뮬레이션 정책DB 에너지기본계획 탄소중립·녹색성장 기본계획 전력수급기본계획 석탄·가스·집단 전력·신재생·수소 에너지효율 자원개발 온실가스 기타 에너지열량 환산기준 기존 KESIS 정책DB KESIS 소개 KESIS란? 공표일정 공지사항 고객지원 용어사전 에너지밸런스 용어 에너지열량환산 단위환산기 자주 찾는 질문 문의하기 전체메뉴 열기 에너지수급통계 국가에너지 지역에너지 광역시도 에너지수급통계 시군구 에너지수급통계 기관별 소비·조사통계 에너지총조사 조사개요 조사표·지침서 데이터 다운로드 조사결과 문의하기 가
+  links matching /board|file|pdf|xls/: 27
+    /upload/skin/board/basic.css
+    /main/css/board.css
+    /ease_src/js/board.js
+    https://www.keei.re.kr/board.es?mid=a10102020000&bid=0002&cg_code=C01
+    https://www.keei.re.kr/board.es?mid=a10102030000&bid=0002&cg_code=C02
+    /rss/board.es?mid=a10503000000&bid=0037
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=2590&nPage=1
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=2558&tag=&nPage=1
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=2531&tag=&nPage=1
+    /upload/skin/board/basic/attach.png
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=2521&tag=&nPage=1
+    /boardDownload.es?bid=0037&list_no=2521&seq=1
+    /upload/skin/board/basic/pdf.png
+    /upload/skin/board/basic/file.png
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=2474&tag=&nPage=1
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=2471&tag=&nPage=1
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=2390&tag=&nPage=1
+    /boardDownload.es?bid=0037&list_no=2390&seq=1
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=42&tag=&nPage=1
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=41&tag=&nPage=1
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=40&tag=&nPage=1
+    /board.es?mid=a10503000000&bid=0037&act=view&list_no=39&tag=&nPage=1
+    /board.es?mid=a10503000000&bid=0037&nPage=1
+    /board.es?mid=a10503000000&bid=0037&nPage=2
+    /board.es?mid=a10503000000&bid=0037&nPage=3
+    /board.es?mid=a10503000000&bid=0037&nPage=4
+    /board.es?mid=a10503000000&bid=0037&nPage=5
+=== kr_kosis_gas_sales GET https://kosis.kr/statHtml/statHtml.do?orgId=388&tblId=TX_38803_A019A
+  status 200 type text/html;charset=utf-8 bytes 1220 final https://kosis.kr/statHtml/statHtml.do?sso=ok&returnurl=https%3A%2F%2Fkosis.kr%3A443%2FstatHtml%2FstatHtml.do%3FtblId%3DTX_38803_A019A%26orgId%3D388%26
+  text: 국가데이터처::error ' border="0"/>
+=== kr_kogas_ir GET https://www.kogas.or.kr/site/eng/1040403000000
+  status 404 type text/html; charset=EUC-KR bytes 3736 final https://www.kogas.or.kr/site/eng/1040403000000
+  text: "> 한국가스공사 버튼으로 가기 주소가 잘못 입력되었거나, 변경 혹은 삭제되어 요청하신 페이지를 찾을 수 없습니다 입력하신 주소가 정확한지 다시 한번 확인해 주세요. 문의사항이 있을 경우 관리자에서 문의하시기 바랍니다. 홈 바로가기 대표전화 : (053) 670-0114
+  links matching /\.(xlsx?|csv|pdf|zip)(\?|$)|board/: 0
+=== kr_kogas_ir_ko GET https://www.kogas.or.kr/site/koGas/1040403000000
+  status 200 type text/html; charset=UTF-8 bytes 970184 final https://www.kogas.or.kr/site/koGas/1040403000000
+  text: 천연가스 요금(원료비) 본문으로 가기 주메뉴로 가기 카피라이트로 가기 어린이 KOGAS Language 홈페이지 언어 선택 KOR ENG 통합검색 통합검색 통합검색 통합검색 분류 선택 통합검색 메뉴 게시물 웹문서 부서/직원 검색어 입력 검색하기 전체메뉴 전체메뉴 정보공개 정보공개 경영공시 KOGAS정보 정보공개제도 공공데이터제공 사전정보공표 사업실명제 IR정보 본인전송요구 KOGAS소개 KOGAS소개 KOGAS개요 CEO인사말 공사연혁 조직안내 채용정보 CIP 찾아오시는 길 국민소통 국민소통 고객헌장 고객지원제도 온라인민원 혁신경영 ESG 경영 ESG 경영 ESG 경영 환경(E) 사회(S) 지배구조(G) 가스정보 가스정보 천연가스정보 천연가스투어 천연가스요금정보 도시가스열량제도 천연가스보고서 용어사전 주요사업 주요사업 천연가스사업 해외사업 연구개발 수소신사업 홍보센터 홍보센터 KOGAS홍보자료 천연가스홍보관 KOGAS 웹진 선수단 뉴스룸 가스화재 훈련센터 가스연구원 천연가스요금정보 HOME 가스정보 천연가스요금정보 천연가스 도매요금 이전메뉴 다음메뉴 도시가스용 천연가스 도매요금 발전용 천연가스 요금 천연가스 도매요금 천연가스 탱크로리 직공급 요금 페이스북 --> 트위터 --> 블로그 --> 카카오스토리 --> 전자점자 바로보기 전자점자 다운로드 페이스북 트위터 블로그 천연가스 요금(원료비) 천연가스 요금(원료비) 천연가스 요금(공급비용) 가스의 제조를 위한 LNG의 구입에 소요되는 비용으로서 LNG 도입비용과 도입부대비(제세공과금, 부취제, 검정료 등) 로 구성 도시가스용 원료비 ‘도시가스요금 원료비 연동제 시행지침’에 따라 민수용은 2개월(홀수월) 및 상업용·도시가스발전용은 1개월 주기로 산정 원료비 단가는 도입가격에 관세 등 제세공과금을 가산하여 산정 도입가격은 도입계약별 가격공식에 추정유가 및 추정환율을 적용한 금액을 도입계약별 물량으로 가중평균하여 산정 좌우로 움직여보세요 --> 도시가스 원료비에 대한 구분, 민수용, 상업용, 도시가스발전용 정보를 확인할 수 있습니다. 구분 민수용 상업용 도시가스발전용 용도 구분 주택용, 일반용 업무난방용, 냉난방공조용, 산업용, 수송용 열병합용, 연료전지용, 열전용설비용 산정주기 및 조정 조건 2개월(홀수월) 산정 · 산정원료비가 기준원료비*를 ±3% 초과**하여 변동될 경우 요금 조정 매월 조정 · 변동폭 무관 자동조정 매월 조정 · 변동폭 무관 자동조정 유보 조건 
+  links matching /\.(xlsx?|csv|pdf|zip)(\?|$)|board|down/: 39
+    /site/koGas/goBoard.do?boardNo=21&Key=1060101000000&Key=1060100000000
+    /site/koGas/goBoard.do?boardNo=74&Key=1060400000000
+    /site/koGas/goBoard.do?boardNo=35&Key=1050701000000&Key=1050700000000
+    /site/koGas/goBoard.do?boardNo=44&Key=1010800000000
+    /site/koGas/goBoard.do?boardNo=102&Key=1040600000000
+    /site/koGas/goBoard.do?boardNo=24&Key=1020100000000
+    /site/koGas/goBoard.do?boardNo=71&Key=1010300000000
+    /site/koGas/goBoard.do?boardNo=6&Key=1010200000000
+    /site/koGas/goBoard.do?boardNo=110&Key=1090200000000
+    /site/koGas/goBoard.do?boardNo=26&amp;Key=1070200000000
+    /fileList/web_mark2.pdf
+    /fileList/ai_mark.pdf
+    https://www.kogas.or.kr/site/koGas/goBoard.do?boardNo=60&Key=1050809020000
+    /site/koGas/goBoard.do?boardNo=12&Key=1050102000000
+    /site/koGas/goBoard.do?boardNo=21&Key=1060101000000
+    /site/koGas/goBoard.do?boardNo=74&Key=1060401000000
+    /site/koGas/goBoard.do?boardNo=74&Key=1060402000000
+    /site/koGas/goBoard.do?boardNo=5&Key=1060403000000
+    /site/koGas/goBoard.do?boardNo=4&Key=1060502000000
+    /site/koGas/goBoard.do?boardNo=35&Key=1050701000000
+    /site/koGas/goBoard.do?boardNo=58&Key=1050705000000
+    /site/koGas/goBoard.do?boardNo=44&Key=1010801000000
+    /site/koGas/goBoard.do?boardNo=69&Key=1010804000000
+    /site/koGas/goBoard.do?boardNo=48&Key=1010805000000
+    /site/koGas/goBoard.do?boardNo=56&Key=1020409000000
+    /site/koGas/goBoard.do?boardNo=102&Key=1040601000000
+    /site/koGas/goBoard.do?boardNo=27&Key=1040602000000
+    /site/koGas/goBoard.do?boardNo=30&Key=1040603000000
+    /site/koGas/goBoard.do?boardNo=32&Key=1040604000000
+    /site/koGas/goBoard.do?boardNo=24&Key=1020101000000
+    /site/koGas/goBoard.do?boardNo=34&Key=1020102000000
+    /site/koGas/goBoard.do?boardNo=55&Key=1020103000000
+    /site/koGas/goBoard.do?boardNo=47&Key=1020208000000
+    /site/koGas/goBoard.do?boardNo=71&Key=1010303000000
+    /site/koGas/goBoard.do?boardNo=6&Key=1010201000000
+    /site/koGas/goBoard.do?boardNo=41&Key=1010202000000
+    /site/koGas/goBoard.do?boardNo=95&Key=1010203000000
+    /site/koGas/goBoard.do?boardNo=110&Key=1090201000000
+    /site/koGas/goBoard.do?boardNo=26&Key=1070200000000
+=== kr_citygas GET http://www.citygas.or.kr/info/stats.jsp
+  status 404 type text/html;charset=utf-8 bytes 903 final http://www.citygas.or.kr/info/stats.jsp
+  text: HTTPステータス 404 – 見つかりません。 HTTPステータス 404 – 見つかりません。 タイプ ステータスレポート メッセージ 파일 [&#47;info&#47;stats.jsp]을(를) 찾을 수 없습니다. 説明 オリジンサーバーは、ターゲットリソースの現在の表現を見つけられなかったか、またはそれが存在することを開示するつもりはありません。 Apache Tomcat/9.0.68
+  links matching /\.(xlsx?|csv|pdf|zip)(\?|$)|stat/: 0
+=== cn_ctg_page GET https://www.ctg.com.cn/sxjt/sqqk/index.html
+  ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+=== cn_ctg_data POST https://www.ctg.com.cn/eportal/ui?moduleId=50c13b5c83554779aad47d71c1d1d8d8&&struts.portlet.mode=view&struts.portlet.action=/portlet/waterFront!getDatas.action
+  ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+=== cn_ctg_data_old POST https://www.ctg.com.cn/eportal/ui?moduleId=50c13b5c83554779aad47d71c1d1d8d8&&struts.portlet.mode=view&struts.portlet.action=/portlet/waterFront!getDatas.action
+  ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+=== cn_ctg_http POST http://www.ctg.com.cn/eportal/ui?moduleId=50c13b5c83554779aad47d71c1d1d8d8&&struts.portlet.mode=view&struts.portlet.action=/portlet/waterFront!getDatas.action
+  ERROR ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+=== cn_mwr_reservoir GET http://xxfb.mwr.cn/hydroSearch/greatRsvr
+  status 200 type application/json;charset=UTF-8 bytes 345825 final http://xxfb.mwr.cn/hydroSearch/greatRsvr
+  text: {"message":"ok","result":[{"addvnm":"#00VhRY105J_1797268367133otltag㷁㰕#FontTag","bsnm":"#00VhRY105J_1797268367133otltag㾩㺥#FontTag","createTime":"2026-12-14 15:40:32","idNo":"#00VhRY105J_1797268367133otltag㯃㯍㯃#FontTag","importantSection":"#00VhRY105J_1797268367133otltag㳓#FontTag","lgtd":"","lttd":"","rvnm":"#00VhRY105J_1797268367133otltag䂋㹓㺥#FontTag","rz":"#00VhRY105J_1797268367133otltag㯉㮽.㯋㯉#FontTag","rzRange":"#00VhRY105J_1797268367133otltag㮻.㮻㯃#FontTag","stType":"#00VhRY105J_1797268367133otltag㯵㯷㯽㯵#FontTag","stnm":"#00VhRY105J_1797268367133otltag㿇㿑㾩#FontTag","tm":"2026-12-14 08:00:00"},{"addvnm":"#00VhRY105J_1797268367133otltag㷁㰕#FontTag","bsnm":"#00VhRY105J_1797268367133otltag㾩㺥#FontTag","createTime":"2026-12-14 15:40:32","idNo":"#00VhRY105J_1797268367133otltag㯃㯍㯅#FontTag","importantSection":"#00VhRY105J_1797268367133otltag㳓#FontTag","lgtd":"","lttd":"","rvnm":"#00VhRY105J_1797268367133otltag㰯㼻㻇#FontTag","rz":"#00VhRY105J_1797268367133otltag㮿㯇㯍.㮿㯍#FontTag","rzRange":"#00VhRY105J_1797268367133otltag-㮻.㮻㯁#FontTag","stType":"#00VhRY105J_1797268367133otltag㯵㯷㯽㯵#FontTag","stnm":"#00VhRY105J_1797268367133otltag㰏㹏㹯#FontTag","tm":"2026-12-14 08:00:00"},{"addvnm":"#00VhRY105J_1797268367133otltag㷁㰕#FontTag","bsnm":"#00VhRY105J_1797268367133otltag㾩㺥#FontTag","createTime":"2026-12-14 15:40:32","idNo":"#00VhRY105J_1797268367133otltag㯃㯍㯇#FontTag","importantSection":"#00VhRY105J_1797268367133otltag㳓#FontTag","lgtd":"","lttd":"","rvnm":"#00VhRY105J_1797268367133otltag㰕㺥#FontTag","rz":"#00
+=== cn_mwr_page GET http://xxfb.mwr.cn/sq_dxsk.html
+  status 200 type text/html;charset=UTF-8 bytes 9776 final http://xxfb.mwr.cn/sq_dxsk.html
+  Last-Modified: Tue, 07 Jul 2026 08:39:02 GMT
+  ETag: W/"9677-1783413542780"
+  text: 全国水雨情信息 欢迎您来到全国水雨情信息网站! 首页 洪旱告警 水情查询 洪旱告警 水情查询 地图查询 大江大河 大型水库 重点雨水情 全国日雨量 全国大型水库实时水情 编制：水利部信息中心 报表日期： ----年--月--日 流域 行政区划 河名 库名 时间 库水位(米) 日变幅(米) 分享： 分享到微信朋友圈 × 打开微信，点击底部的“发现”，使用“扫一扫”即可将网页分享至朋友圈。 京ICP备19050848号 ▕ &nbsp;&nbsp;全国水雨情信息网版权所有，未经书面授权禁止使用
+  links matching /\.js|hydro/: 10
+    /js/jsonfont_other.js
+    js/jquery.min.js
+    js/jquery.qrcode.min.js
+    js/idangerous.swiper.min.js
+    js/jquery.SuperSlide.js
+    js/main.js
+    js/dateformat.js
+    js/tmpl/jquery.tmpl.min.js
+    //pv.mwr.gov.cn/count/10000066/10000066.js
+    //fwtj.mwr.gov.cn/count/yeefxcount.js
+=== cn_cjh GET http://www.cjh.com.cn/sqindex.html
+  ERROR ConnectTimeout: HTTPConnectionPool(host='www.cjh.com.cn', port=80): Max retries exceeded with url: /sqindex.html (Caused by ConnectTimeoutError(<HTTPConnection(host='www.cjh.com.cn', port=80) at 0x6ffc0cbf6050>, 'Connection to www.cjh.com.cn timed out. (connect timeout=12)'))
+=== cn_cjw GET http://www.cjw.gov.cn/zwzc/sssq/
+  ERROR ConnectTimeout: HTTPConnectionPool(host='www.cjw.gov.cn', port=80): Max retries exceeded with url: /zwzc/sssq/ (Caused by ConnectTimeoutError(<HTTPConnection(host='www.cjw.gov.cn', port=80) at 0x6ffc0cc04c50>, 'Connection to www.cjw.gov.cn timed out. (connect timeout=12)'))
+=== cn_pipechina GET https://www.pipechina.com.cn/
+  status 200 type text/html bytes 152749 final https://www.pipechina.com.cn/index.html
+  Last-Modified: Mon, 14 Dec 2026 02:24:52 GMT
+  ETag: W/"6b1f5374-254ad"
+  text: 国家石油天然气管网集团有限公司 请输入关键字 确定 业务领域 人才招聘 交易平台 社会责任 新闻动态 党的建设 信息公开 企业文化 关于我们 管网微视 琼粤天然气管道环评公众参与第一次公示 2026.11.05 铜梁—遵义天然气管道项目首次生态环境影响评价信息公开 2026.11.05 大庆—长岭天然气管道项目环境影响评价公众参与第三次公示 2026.03.16 川气东送二线天然气管道工程(三阶段)环境影响评价报批前公示 2025.12.30 大庆—长岭天然气管道项目环境影响评价公众参与第二次公示 2025.12.30 头条新闻 “确保经济工作始终沿着正确方向稳步前进” ——二〇二六年中央经济工作会议侧记 查看更多 集团要闻 查看更多 国家管网集团首次斩获中国青年志愿服务项目... 2026.11.27 何仲文会见澳大利亚西澳州州长罗杰·库克 2026.11.04 2026年全国石油石化行
+  links matching /gpkf|kfxx|html/: 73
+    /business.html
+    /social.html
+    /newslist.html
+    /zyjs.html
+    /infor.html
+    /culture.html
+    /profile.html
+    /front/tzgg/3006294.html
+    /front/tzgg/3006293.html
+    /front/tzgg/3004720.html
+    /front/tzgg/3004123.html
+    /front/tzgg/3004122.html
+    /front/syxw/3006621.html
+    /groupnews.html
+    /front/news/3006526.html
+    /front/news/3006287.html
+    /front/news/3006020.html
+    /front/news/3005945.html
+    /front/news/3005922.html
+    /front/news/3006618.html
+    /front/news/3006601.html
+    /front/news/3006554.html
+    /front/news/3006502.html
+    /front/news/3006493.html
+    /front/news/3006491.html
+    /front/ddjs/3006626.html
+    /front/ddjs/3006625.html
+    /front/ddjs/3006623.html
+    /front/ddjs/3006624.html
+    /front/ddjs/3006622.html
+    /front/ddjs/3006604.html
+    /gzdt.html
+    /front/news/3006627.html
+    /front/news/3006610.html
+    /front/news/3006609.html
+    /front/news/3006584.html
+    /front/news/3006585.html
+    /front/news/3006587.html
+    /industrynews.html
+    /front/news/3006634.html
+=== cn_pipechina_open GET https://gpkf.pipechina.com.cn/
+  ERROR ConnectionError: HTTPSConnectionPool(host='gpkf.pipechina.com.cn', port=443): Max retries exceeded with url: / (Caused by NameResolutionError("HTTPSConnection(host='gpkf.pipechina.com.cn', port=443): Failed to resolve 'gpkf.pipechina.com.cn' ([Errno -2] Name or service not kno
+=== cn_shpgx GET https://www.shpgx.com/html/xxzx.html
+  status 200 type text/html bytes 33975 final https://www.shpgx.com/html/xxzx.html
+  Last-Modified: Mon, 14 Dec 2026 13:10:10 GMT
+  ETag: W/"6b1feab2-84b7"
+  text: 上海石油天然气交易中心 --> 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 x 最新资讯 丨News --> --> 公司新闻 通知公告 行业资讯 会员专
+  links matching /html|api/: 109
+    /html/gsxw/
+    /html/clbj.html
+    /html/lnhjzg.html
+    /html/fzyj.html
+    /html/zzjg.html
+    /html/tdjs.html
+    /html/lxwm.html
+    /html/gdtrqgp/
+    /html/gdtrqjj/
+    /html/yhtrqgp/
+    /html/yhtrqjj/
+    /html/ypgp/
+    /html/ypjj/
+    /html/LNGjsz/20241227/7235.html
+    /html/rslc/
+    /html/hygl/
+    /html/jygl/
+    /html/zjyjs/
+    /html/czzn/
+    /html/zfwj/
+    /html/xgxygd/
+    /html/jyzxglgd/
+    /html/qtgf/
+    /html/qgjg.html
+    /html/qgjgydjj.html
+    /html/qyjgydjj.html
+    /html/qgjgcjjg.html
+    /html/qyjgcjjg.html
+    /html/qgjgydlj.html
+    /html/qyjgydlj.html
+    /html/zgLNGccjgqyzs.html
+    /html/czjg.html
+    /html/zdjg.html
+    /html/ydjj.html
+    /html/zgLNGzhjkdajgzs.html
+    /html/zgyyzhjkdajgzs.html
+    /html/zgLPGzhjkdajgzs.html
+    /html/zgjkxhLNGdajg.html
+    /html/zgjkxhLNGdajgyjj.html
+    /html/LNGbjsj.html
+=== cn_shpgx_lng GET https://www.shpgx.com/html/yhtrq.html
+  status 200 type text/html bytes 33975 final https://www.shpgx.com/html/yhtrq.html
+  Last-Modified: Mon, 14 Dec 2026 13:10:10 GMT
+  ETag: W/"6b1feab2-84b7"
+  text: 上海石油天然气交易中心 --> 首页 公司新闻 关于我们 中心介绍 成立背景 理念和价值观 发展愿景 组织架构 团队建设 联系我们 上市品种 管道天然气 管道天然气挂牌 管道天然气竞价 液化天然气 液化天然气挂牌 液化天然气竞价 油品 油品挂牌 油品竞价 LNG接收站 入市指南 入市流程 会员管理 交易管理 资金与结算 操作指南 规章制度 政府文件 相关行业规定 交易中心管理规定 其他规范 价格与指数 中石油管道气公开市场价格(CNP) 全国价格(月度均价) 区域价格(月度均价) 全国价格(场均价格) 区域价格(场均价格) 全国价格(月度累计) 区域价格(月度累计) 中国LNG出厂价格 全国价格 区域价格 出站价格 中国管道天然气现货价格 周度价格 月度均价 中国LNG综合进口到岸价格指数 中国原油综合进口到岸价格指数 中国LPG综合进口到岸价格指数 中国进口现货LNG到岸价格(CLD) 日度价格 月度均价 LNG报价数据 中国汽柴油批发价格 中国上海燃料油保税船供报价 中国(华北)车用LNG加注价格 省价格 地级市价格 最新资讯 保供有我 行业资讯 政策速递 价格简讯 通知公告 交易公告 调价公告 其他公告 历史行情 管道天然气数据 液化天然气数据 会员中心 会员注册 进度查询 会员信息平台 下载专区 x 最新资讯 丨News --> --> 公司新闻 通知公告 行业资讯 会员专
+  links matching /html|api|\.js/: 123
+    /js/My97DatePicker/WdatePicker.js
+    /js/charts/echarts.min.js
+    /js/charts/china.js
+    /js/charts/area.js
+    /adspace.jspx?id=2
+    /js/jquery.js
+    /html/gsxw/
+    /html/clbj.html
+    /html/lnhjzg.html
+    /html/fzyj.html
+    /html/zzjg.html
+    /html/tdjs.html
+    /html/lxwm.html
+    /html/gdtrqgp/
+    /html/gdtrqjj/
+    /html/yhtrqgp/
+    /html/yhtrqjj/
+    /html/ypgp/
+    /html/ypjj/
+    /html/LNGjsz/20241227/7235.html
+    /html/rslc/
+    /html/hygl/
+    /html/jygl/
+    /html/zjyjs/
+    /html/czzn/
+    /html/zfwj/
+    /html/xgxygd/
+    /html/jyzxglgd/
+    /html/qtgf/
+    /html/qgjg.html
+    /html/qgjgydjj.html
+    /html/qyjgydjj.html
+    /html/qgjgcjjg.html
+    /html/qyjgcjjg.html
+    /html/qgjgydlj.html
+    /html/qyjgydlj.html
+    /html/zgLNGccjgqyzs.html
+    /html/czjg.html
+    /html/zdjg.html
+    /html/ydjj.html
+=== cn_cec_https GET https://www.cec.org.cn/
+  ERROR ConnectTimeout: HTTPSConnectionPool(host='www.cec.org.cn', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.cec.org.cn', port=443) at 0x6ffc0ddbee90>, 'Connection to www.cec.org.cn timed out. (connect timeout=12)'))
+=== cn_cec_http GET http://www.cec.org.cn/
+  ERROR ConnectTimeout: HTTPConnectionPool(host='www.cec.org.cn', port=80): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPConnection(host='www.cec.org.cn', port=80) at 0x6ffc0cbfb490>, 'Connection to www.cec.org.cn timed out. (connect timeout=12)'))
+=== cn_cec_bare GET https://cec.org.cn/
+  ERROR ConnectTimeout: HTTPSConnectionPool(host='cec.org.cn', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='cec.org.cn', port=443) at 0x6ffc0dd9a790>, 'Connection to cec.org.cn timed out. (connect timeout=12)'))
+=== cn_cec_ceci GET https://www.cec.org.cn/menu/index.html?542
+  ERROR ConnectTimeout: HTTPSConnectionPool(host='www.cec.org.cn', port=443): Max retries exceeded with url: /menu/index.html?542 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.cec.org.cn', port=443) at 0x6ffc0dde73d0>, 'Connection to www.cec.org.cn timed out. (connect tim
+=== cn_cec_english GET https://english.cec.org.cn/
+  ERROR ConnectTimeout: HTTPSConnectionPool(host='english.cec.org.cn', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='english.cec.org.cn', port=443) at 0x6ffc0dde4810>, 'Connection to english.cec.org.cn timed out. (connect timeout=12
+=== cn_nea_coal GET https://www.nea.gov.cn/sjzz/mts/index.htm
+  status 200 type text/html bytes 116607 final https://www.nea.gov.cn/sjzz/mts/index.htm
+  text: 国家能源局-煤炭司 您的当前位置： 首页&gt; 煤炭司 煤炭司 首 页 具体职责 工作进展 联系我们 工作进展 国家发展改革委、国家能源局等部门在山西召开加快煤矿复产增产保供工作推进会 2026-10-16 国家能源局等部门部署煤炭安全稳产保供工作 2026-09-18 国家发展改革委 国家能源局关于印发《煤炭工业发展“十五五”规划》的通知 2026-08-10 国家能源局关于印发《鄂尔多斯盆地东部区域煤层气增储上产行动方案（2026—2030年）》的通知 2026-07-27 国家能源局举办2026年煤层气勘探开发高级研修班 2026-07-06 国家能源局召开深层煤层气勘探开发专题会议 2026-07-02 对十四届全国人大四次会议第2927号建议的答复国能建煤炭〔2026〕7号 2026-06-30 国家能源局综合司关于印发煤矿智能化技术升级应用试点项目名单的通知 2026-02-09 国家能源局关于推进煤炭与新能源融合发展的指导意见 2025-11-07 国家能源局关于加快推进煤炭洗选高质量发展的意见 2025-10-17 国家能源局关于印发《煤炭矿区总体规划编制技术指引》的通知 2025-09-17 关于十四届全国人大三次会议第0920号建议的答复摘要 2025-09-08 关于十四届全国人大三次会议第8646号建议的答复摘要 2025-09-08 关于十四届全国人大三
+  links matching /html|json/: 21
+    ../../20261016/ebb1791485284508bdef0255346785ff/c.html
+    ../../20260918/4b76982ceaba46e7bb364f64b90ee48e/c.html
+    ../../20260810/78279aaa5a884a5fbdcf771fccbdf417/c.html
+    http://www.nea.gov.cn/20260727/a331c1b872314b86a428a846a0bfd38e/c.html
+    ../../20260706/320d329d684a4bb9822bd9cffdc562d3/c.html
+    ../../20260702/724b1aebd4d2447cafd50657d4fcfe5e/c.html
+    http://www.nea.gov.cn/20260630/6a94d2275e1d4bdd98b7607ba8869f6e/c.html
+    http://www.nea.gov.cn/20260209/ea5b9bede4764590bff3c62244f6f57c/c.html
+    https://www.nea.gov.cn/20251107/8b990f43dc774fc88c643614205e383d/c.html
+    https://www.nea.gov.cn/20251017/7ea998503bad4d24bb2334cf41f300d9/c.html
+    http://www.nea.gov.cn/20250917/d694cd9000ba478591e1c9e6d7d8ee1e/c.html
+    http://www.nea.gov.cn/20250908/a03813c08b16454cb184a84bef84237e/c.html
+    http://www.nea.gov.cn/20250908/d08166c6d76642bb943fe5ab8d71b54d/c.html
+    http://www.nea.gov.cn/20250908/eff8483f60ab49d19937e6e9cf5db017/c.html
+    http://www.nea.gov.cn/20250908/d3d6b6030a80462c8154051f9bc476df/c.html
+    http://www.nea.gov.cn/20250908/c698436172bc472b811cd9e4dba35e16/c.html
+    http://www.nea.gov.cn/20250908/b6fe496788f44cc9a4c684fda81c9c7c/c.html
+    ../../20250731/3f2d5ae1944848939e9d5e1f40ebb4ac/c.html
+    www.nea.gov.cn/20250716/9732c3b74434435b97a2cff81476a08b/c.html
+    http://www.nea.gov.cn/20250716/43ea1fc9a3e24c34bc46360ebfcae885/c.html
+    ../../20250704/c61482a95c6c443da9496900147d4098/c.html
+=== cn_ndrc_yx GET https://www.ndrc.gov.cn/fggz/jjyxtj/mdyqy/
+  status 200 type text/html bytes 32591 final https://www.ndrc.gov.cn/fggz/jjyxtj/mdyqy/
+  Last-Modified: Thu, 23 May 2024 15:14:58 GMT
+  ETag: W/"32591-1716477298000"
+  text: 煤电油气运-国家发展和改革委员会 首页 &nbsp;&gt;&nbsp; 发展改革工作 &nbsp;&gt;&nbsp; 经济运行与调节 &nbsp;&gt;&nbsp; 煤电油气运 发展改革工作 全部 机关办公 --> --> 机关办公 --> --> 业务工作 --> --> --> --> 学思践悟 --> --> --> --> --> --> --> 发改政研 --> --> 发改政研 --> --> 经济数据概览 --> --> --> --> 社会关切回应 --> --> --> --> 新媒体解读 --> --> --> --> --> --> --> 发展战略和规划 --> --> 发展战略和规划 --> --> 国家发展战略和规划 --> --> --> --> 国家级专项规划 --> --> --> --> 地方发展规划 --> --> --> --> 发展规划工作 --> --> --> --> --> --> --> 发改综合 --> --> 发改综合 --> --> 国内经济监测 --> --> 工业经济 --> 投资运行 --> 市场消费 --> 价格情况 --> 财政收支 --> 货币金融 --> 就业情况 --> 地区经济 --> --> --> 国际经济监测 --> --> 先行指数 --> 大宗商品市场情况 --> 国别分析 --> --> -
+  links matching /t20\d+/: 0
+=== cn_cctd GET https://www.cctd.com.cn/
+  status 200 type text/html; charset=gbk bytes 148949 final https://www.cctd.com.cn/
+  text: CCTD中国煤炭市场网 --> CCTD中国煤炭市场网 &nbsp;|&nbsp; 2026-12-15 00:58 星期二 --> --> --> --> --> --> --> --> --> --> --> --> --> --> 中国煤炭运销协会 --> 首页 煤炭资讯 煤炭市场分析 煤炭数据库 煤炭智库 煤炭价格中心 煤市智慧大脑 聚焦双碳 --> 动力煤期货 English 煤市智慧大脑 品牌榜 数据服务 品牌会议 运销管理软件 智慧营销 智慧物流 煤市数字云图 --> 品牌榜 无烟煤 --> 大数据研究院 煤市智慧大脑 --> 数据服务 品牌会议 运销管理软件 智慧营销 --> 
+  links matching /list|stock|kc/: 85
+    index.php?m=content&c=index&a=lists&catid=688
+    https://www.cctd.com.cn/index.php?m=content&c=index&a=lists&catid=170
+    list-353-1.html
+    list-354-1.html
+    list-167-1.html
+    list-360-1.html
+    index.php?m=content&c=index&a=lists&catid=520
+    index.php?m=content&c=index&a=lists&catid=757
+    index.php?m=content&c=index&a=lists&catid=705
+    index.php?m=content&c=index&a=lists&catid=614
+    index.php?m=content&c=index&a=lists&catid=732
+    /index.php?m=content&c=index&a=lists&catid=626
+    index.php?m=content&c=index&a=lists&catid=723
+    index.php?m=content&c=index&a=lists&catid=724
+    index.php?m=content&c=index&a=lists&catid=508
+    index.php?m=content&c=index&a=lists&catid=733
+    index.php?m=content&c=index&a=lists&catid=722
+    https://www.cctd.com.cn/index.php?m=content&c=index&a=lists&catid=843
+    https://www.cctd.com.cn/list-193-1.html
+    https://www.cctd.com.cn/index.php?m=content&c=index&a=lists&catid=182
+    index.php?m=content&c=index&a=lists&catid=626
+    https://www.cctd.com.cn/index.php?m=content&c=index&a=lists&catid=470&htmlname=HBHCKJ5
+    https://www.cctd.com.cn/index.php?m=content&c=index&a=lists&catid=454&data=CCTD%C7%D8%BB%CA%B5%BA%B6%AF%C1%A6%C3%BA%BC%DB%B8%F1&name=CCTD%C7%D8%BB%CA%B5%BA%B6%AF%C1%A6%C3%BA%BC%DB%B8%F1
+    https://www.cctd.com.cn/index.php?m=content&c=index&a=lists&catid=479&data=CCTD%CC%C6%C9%BD%C1%B6%BD%B9%C3%BA%BC%DB%B8%F1&name=CCTD%CC%C6%C9%BD%C1%B6%BD%B9%C3%BA%BC%DB%B8%F1
+    https://www.cctd.com.cn/index.php?m=content&c=index&a=lists&catid=472&data=CCTD%D0%EC%D6%DD%CE%DE%D1%CC%C3%BA%BC%DB%B8%F1&name=CCTD%D0%EC%D6%DD%CE%DE%D1%CC%C3%BA%BC%DB%B8%F1
+    list-361-1.html
+    list-792-1.html
+    list-13-1.html
+    list-74-1.html
+    list-70-1.html
+=== tw_datagov_cpc POST https://data.gov.tw/api/front/dataset/list
+  status 200 type application/json bytes 288754 final https://data.gov.tw/api/front/dataset/list
+  text: {"success":true,"code":200,"message":"","payload":{"search_count":105,"search_result":[{"agency_name":"經濟部能源署","agency_tid":44689,"category_dataset_tid":32386,"category_dataset_name":"檔案資料","category_tid":249,"category_name":"公共資訊","changed":{"date":"2026-12-11 17:01:12.000000","timezone":"Asia\/Taipei","timezone_type":3},"charge":"免費","check_freq_tid":20544,"content":"國內使用天然氣之用戶數","coverage_spatial":"","coverage_temporal_start":{"date":"2015-01-01 00:00:00.000000","timezone":"Asia\/Taipei","timezone_type":3},"dataset_status":"c01","dataset_status_name":"已上架","dataset_type":"a01","language":"zh","liaison_displayname":"戴小姐","liaison_emails":["jjdai@moeaea.gov.tw"],"liaison_phone":"02-27721370#6226","license_tid":20500,"license_name":"政府資料開放授權條款-第1版","metadata_changed":{"date":"2026-06-22 14:10:33.000000","timezone":"Asia\/Taipei","timezone_type":3},"nid":41603,"note":"授權說明網址: http:\/\/data.gov.tw\/license","note_internal":"","pubdate":{"date":"2016-12-27 00:00:00.000000","timezone":"Asia\/Taipei","timezone_type":3},"quality_badge_type":"金","quality_check_status":1,"status":1,"schema_badge_type":"","title":"天然氣用戶總數","topic_tid":0,"updatefreq_desc":"不定期更新","api_detect_status":0,"api_doc_url":[],"dataset_resource_description":"項次 ,民國年 ,天然氣用戶總數 ,資料所屬資關 ,備註 ","dataset_resource_note":"國內使用天然氣之用戶數","all_file_format_tid":["6402"],"all_amount":"1","all_file_format_name":["CSV"],"all_url":["https:\/\/www.moeaea.gov.tw\/ECW\/populace\/opendata\/wHandOpenData_File.ashx?set_id=149"],"all_encoding":["UTF-8"],"data_fields":[{"name":"項次","desc":""},{"name":"民國年","desc":""},{"name":"天然氣用戶總數","desc":""},{"name":"資料所屬資關","desc":""},{"name":"備註","desc":""}],"all_field_desc":[[{"name":"項次","desc":""},{"name":"民國年","desc":""},{"name":"天然氣用戶總數","desc":""},{"name":"資料所屬資關","desc":""},{"name":"備註","desc":""}]],"all_related_url":"","all_tag_tid":["18041","72792"],"all_tag_name":["天然氣用戶數","AI-Ready Data 詮釋資料框架指標"],"dataset_view_times":5833,"resource_download_times":880,"resource_download_times_past_7days":1,"comment_quantity":0,"vote_average_percent":100,"vote_quantity":1,"central_government_level_1":{"tid":428,"name":"行政院","vocabulary_sno":10,"parent":21000,"description":"","weight":321,"name_en":"Executive Yuan"},"central_government_level_2":{"tid":443,"name":"經濟部","vocabulary_sno":10,"parent":428,"description":"","weight":224,"name_en":"Ministry of Economic Affairs"},"central_government_level_3":{"tid":44689,"name":"經濟部能源署","vocabulary_sno":10,"parent":443,"description":null,"weight":449,"name_en":"Ministry of Economic Affairs"},"is_high_application":"1","high_application_sub_category":"能源管理\/ 能源資源","_ingest_timestamp":"2026-12-14 05:17:54","textual_name":"否","textual":"0","agency_name_en":"Ministry of Economic Affairs","check_freq_name":"不更新"},{"agency_name":"台灣中油股份有限公司","agency_name_en":"CPC Corporation, Taiwan","agency_tid":950,"category_dataset_tid":32386,"category_dataset_name":"檔案資料","category_tid":249,"category_name":"公共資訊","changed":{"date":"2026-12-11 15:14:44.0
+=== tw_cpc_open GET https://www.cpc.com.tw/opendata.aspx
+  status 404 type text/html bytes 1229 final https://www.cpc.com.tw/opendata.aspx
+  text: 404 - 找不到檔案或目錄。 Server Error 404 - File or directory not found. The resource you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+  links matching /csv|json|xml|open/: 0

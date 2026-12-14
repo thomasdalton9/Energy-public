@@ -1,0 +1,600 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="private, max-age=600, must-revalidate">
+<title>上海石油天然气交易中心</title>
+	<link rel="stylesheet" href="/css/style.css" type="text/css" />
+	<link href="/css/index.css" rel="stylesheet" type="text/css" />
+	<link href="/css/content.css" rel="stylesheet" type="text/css" />
+
+</head>
+
+<body>
+	<script type="text/javascript" src="/js/jquery.js"></script>
+<script>
+function qkeypress(){
+	var q=$("input[name=q]");
+	if(q.val().trim()!=""){
+		$("input[name=q]").autocomplete("enable");
+	}else{
+		$("input[name=q]").autocomplete("disable");
+	}
+}
+function query(){
+	$.post("/createToken.jspx", {}, function(data) {
+		$("#token").val(data.token);
+		$("#searchForm").submit();
+	}, "json");
+}
+$(function() {
+	$("input[name='q']").bind('keypress',function(event){
+	    if(event.keyCode == 13)     
+	    {  
+	    	event.preventDefault();
+	    	query();
+	    }  
+	});
+});
+</script>
+
+
+	<!--头部：语言+logo+导航+搜索-->
+	<div class="top">
+
+<!--  20240314去除语言切换  -->
+<!--
+		<div class="language_bg">
+			<div class="language_block">
+				<a href="##" class="language">English</a>
+				<a href="##" class="language language_now">中文</a>
+			</div>
+		</div>
+-->
+
+		<div class="logo_bg">
+		<div class="logo">
+			<h99 class="logo_area"><img src="/img/logo.png" style=''height:30px"></h99>
+			<div class="phone_tab_icon"><img src="/img/tab.png"></div>
+			<ul class="phone_tab_list">
+				<li class="phone_tab"  onclick="location.href='/'" style='cursor:pointer'>首页</li>
+				<li class="phone_tab"  onclick="location.href='/html/gsxw/'" style='cursor:pointer'>公司新闻</li>
+				<li class="phone_tab"  onclick="location.href='/html/clbj.html'" style='cursor:pointer'>关于我们</li>
+				<li class="phone_tab"  onclick="location.href='/html/gdtrqgp/'" style='cursor:pointer'>上市品种</li>
+				<li class="phone_tab"  onclick="location.href='/html/rslc/'" style='cursor:pointer'>入市指南</li>
+				<li class="phone_tab"  onclick="location.href='/html/qgjg.html'" style='cursor:pointer'>价格与指数</li>
+				<li class="phone_tab"  onclick="location.href='/html/xyzx/'" style='cursor:pointer'>最新资讯</li>
+				<li class="phone_tab"  onclick="location.href='/html/jygg/'" style='cursor:pointer'>通知公告</li>
+				<li class="phone_tab"  onclick="location.href='/html/gdtrqsj.html'" style='cursor:pointer'>历史行情</li>
+				<li class="phone_tab"  onclick="location.href='https://kh.shpgx.com/open/step2'" style='cursor:pointer'>会员中心</li>
+				<li class="phone_tab"  onclick="location.href='/html/xzzq/'" style='cursor:pointer'>下载专区</li>
+
+			</ul>
+		</div>
+		</div>
+		<div class="navigation">
+			<a href="/" class="navigation_tab">首页</a>
+			<div class="navigation_tab ">
+				<a  href='/html/gsxw/' class="navigation_tab_txt ">公司新闻</a>
+				<ul class="navigation_tab_menu">
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/clbj.html' class="navigation_tab_txt ">关于我们</a>
+				<ul class="navigation_tab_menu">
+ 					<li class="navigation_tab_menu1">中心介绍</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/clbj.html'" style='cursor:pointer'>成立背景</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/lnhjzg.html'" style='cursor:pointer'>理念和价值观</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/fzyj.html'" style='cursor:pointer'>发展愿景</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zzjg.html'" style='cursor:pointer'>组织架构</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/tdjs.html'" style='cursor:pointer'>团队建设</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/lxwm.html'" style='cursor:pointer'>联系我们</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab navigation_tab_now">
+				<a  href='/html/gdtrqgp/' class="navigation_tab_txt navigation_tab_now">上市品种</a>
+				<ul class="navigation_tab_menu">
+ 					<li class="navigation_tab_menu1">管道天然气</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/gdtrqgp/'" style='cursor:pointer'>管道天然气挂牌</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/gdtrqjj/'" style='cursor:pointer'>管道天然气竞价</li>
+ 					<li class="navigation_tab_menu1">液化天然气</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/yhtrqgp/'" style='cursor:pointer'>液化天然气挂牌</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/yhtrqjj/'" style='cursor:pointer'>液化天然气竞价</li>
+ 					<li class="navigation_tab_menu1">油品</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/ypgp/'" style='cursor:pointer'>油品挂牌</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/ypjj/'" style='cursor:pointer'>油品竞价</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/LNGjsz/20241227/7235.html'" style='cursor:pointer'>LNG接收站</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/rslc/' class="navigation_tab_txt ">入市指南</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='/html/rslc/'" style='cursor:pointer'>入市流程</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/hygl/'" style='cursor:pointer'>会员管理</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/jygl/'" style='cursor:pointer'>交易管理</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zjyjs/'" style='cursor:pointer'>资金与结算</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/czzn/'" style='cursor:pointer'>操作指南</li>
+ 					<li class="navigation_tab_menu1">规章制度</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zfwj/'" style='cursor:pointer'>政府文件</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/xgxygd/'" style='cursor:pointer'>相关行业规定</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/jyzxglgd/'" style='cursor:pointer'>交易中心管理规定</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/qtgf/'" style='cursor:pointer'>其他规范</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/qgjg.html' class="navigation_tab_txt ">价格与指数</a>
+				<ul class="navigation_tab_menu">
+ 					<li class="navigation_tab_menu1">中石油管道气公开市场价格(CNP)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qgjgydjj.html'" style='cursor:pointer'>全国价格(月度均价)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qyjgydjj.html'" style='cursor:pointer'>区域价格(月度均价)</li>
+ 					<li class="navigation_tab_menu1">中国LNG出厂价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/qgjg.html'" style='cursor:pointer'>全国价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zgLNGccjgqyzs.html'" style='cursor:pointer'>区域价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/czjg.html'" style='cursor:pointer'>出站价格</li>
+ 					<li class="navigation_tab_menu1">中国管道天然气现货价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zdjg.html'" style='cursor:pointer'>周度价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/ydjj.html'" style='cursor:pointer'>月度均价</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgLNGzhjkdajgzs.html'" style='cursor:pointer'>中国LNG综合进口到岸价格指数</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgyyzhjkdajgzs.html'" style='cursor:pointer'>中国原油综合进口到岸价格指数</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgLPGzhjkdajgzs.html'" style='cursor:pointer'>中国LPG综合进口到岸价格指数</li>
+ 					<li class="navigation_tab_menu1">中国进口现货LNG到岸价格(CLD)</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zgjkxhLNGdajg.html'" style='cursor:pointer'>日度价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/zgjkxhLNGdajgyjj.html'" style='cursor:pointer'>月度均价</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/LNGbjsj.html'" style='cursor:pointer'>LNG报价数据</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgqcypfjg.html'" style='cursor:pointer'>中国汽柴油批发价格</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zgshrlybscgbj.html'" style='cursor:pointer'>中国上海燃料油保税船供报价</li>
+ 					<li class="navigation_tab_menu1">中国(华北)车用LNG加注价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/sjg.html'" style='cursor:pointer'>省价格</li>
+					<li class="navigation_tab_menu2" onclick="location.href='/html/djsjg.html'" style='cursor:pointer'>地级市价格</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/xyzx/' class="navigation_tab_txt ">最新资讯</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='/html/bgyw/'" style='cursor:pointer'>保供有我</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/xyzx/'" style='cursor:pointer'>行业资讯</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/zcsd/'" style='cursor:pointer'>政策速递</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/jgjx/'" style='cursor:pointer'>价格简讯</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/jygg/' class="navigation_tab_txt ">通知公告</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='/html/jygg/'" style='cursor:pointer'>交易公告</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/hyzq/'" style='cursor:pointer'>调价公告</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/qtgg/'" style='cursor:pointer'>其他公告</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/gdtrqsj.html' class="navigation_tab_txt ">历史行情</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='/html/gdtrqsj.html'" style='cursor:pointer'>管道天然气数据</li>
+					<li class="navigation_tab_menu1" onclick="location.href='/html/yhtrqsj.html'" style='cursor:pointer'>液化天然气数据</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='https://kh.shpgx.com/open/step2' class="navigation_tab_txt ">会员中心</a>
+				<ul class="navigation_tab_menu">
+					<li class="navigation_tab_menu1" onclick="location.href='https://kh.shpgx.com/open/step2'" style='cursor:pointer'>会员注册</li>
+					<li class="navigation_tab_menu1" onclick="location.href='https://kh.shpgx.com/open/gpQuery'" style='cursor:pointer'>进度查询</li>
+					<li class="navigation_tab_menu1" onclick="location.href='https://egas.cnfin.com'" style='cursor:pointer'>会员信息平台</li>
+
+				</ul>
+			</div>
+			<div class="navigation_tab ">
+				<a  href='/html/xzzq/' class="navigation_tab_txt ">下载专区</a>
+				<ul class="navigation_tab_menu">
+
+				</ul>
+			</div>
+
+<!--  20240314去除搜索框  -->
+<!--  
+			<div class="search_bg">
+				<div class="search">
+					<form action="/search.jspx" target="_blank" name="searchForm" id="searchForm">
+					<input  placeholder="请输入关键字" type="text" name="q" value=""   maxlength="50" autocomplete="off"  class="search_input" >
+					<input type="hidden" name="token" id="token" value="" />
+					<a href="javascript:query()" class="search_icon" ></a>
+					</form>
+				</div>
+			</div>
+-->
+
+		</div>
+	</div>	<div class="center_content_tab">
+		<a class="center_content_tab_list_my">我的位置：</a>
+		<a class="center_content_tab_list_my center_content_tab_list" href="/html/gdtrqgp/">上市品种 &nbsp;&gt; </a>
+		<a class="center_content_tab_list_my center_content_tab_list" href="/html/LNGjsz/20241227/7235.html">LNG接收站</a>
+	</div>
+	<div class="date_index_bg">
+	<div class="centent2"  style="background: none;">
+		<div class="center_content_bg" style="width: 1200px;">
+			<div class="center_content_tlt">
+				<span class="center_content_tlt_text">上海石油天然气交易中心合作LNG接收站基本信息</span>
+				<span class="center_content_tlt_ifo">时间：2024-12-27 17:15:55 </span>
+				<span class="center_content_tlt_ifo">来源：上海石油天然气交易中心 </a></span>
+				<div class="center_content_tlt_line"></div>
+			</div>
+			<div class="center_content" style="overflow-x: auto;width: 1200px;">
+				<table cellpadding="0" cellspacing="0" width="3320" style="width: 1800px;">
+    <colgroup>
+        <col width="46" style=";width:60px"/>
+        <col width="148" style=";width:200px"/>
+        <col width="321" style=";width:300px"/>
+        <col width="916" style=";width:300px"/>
+        <col width="413" style=";width:250px"/>
+        <col width="161" style=";width:100px"/>
+        <col width="168" style=";width:100px"/>
+        <col width="176" style=";width:130px"/>
+        <col width="148" style=";width:130px"/>
+        <col width="604" style=";width:150px"/>
+        <col width="95" style=";width:100px"/>
+        <col width="123" style=";width:80px"/>
+    </colgroup>
+    <tbody>
+        <tr height="18" style="height:18px" class="firstRow">
+            <td height="18" width="47" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left-width: 1px; border-left-color: rgb(155, 194, 230); background: rgb(91, 155, 213);">
+                序号
+            </td>
+            <td width="148" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                接收站名称
+            </td>
+            <td width="321" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                企业名称
+            </td>
+            <td width="916" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                股东情况
+            </td>
+            <td width="413" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                项目位置
+            </td>
+            <td width="161" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                接卸能力 (万吨/年)
+            </td>
+            <td width="168" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                储存容量(万立方方)
+            </td>
+            <td width="176" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                可接卸船型
+            </td>
+            <td width="148" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                气化外输能力
+            </td>
+            <td width="604" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                连接管网
+            </td>
+            <td width="95" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                剩余窗口期
+            </td>
+            <td width="123" style="font-size: 15px; color: white; font-weight: 700; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right-width: 1px; border-right-color: rgb(155, 194, 230); border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left: none; background: rgb(91, 155, 213);">
+                状态
+            </td>
+        </tr>
+        <tr height="18" style="height:18px">
+            <td height="18" style="font-size: 15px; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left-width: 1px; border-left-color: rgb(155, 194, 230); background: rgb(221, 235, 247);">
+                1
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                新天唐山LNG接收站
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                曹妃甸新天液化天然气有限公司
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                新天绿能股份有限公司51%<br/>河北建设投资集团有限责任公司29%<br/>唐山曹妃甸发展投资集团有限公司20%
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                河北省唐山市曹妃甸区
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                500
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                160
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                8-26.6万立方米船型
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                4000万方/天
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                自有外输管道（曹宝段、宝永段），与河北省内输气管网联通，可上载至国家管网
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)"></td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right-width: 1px;border-right-color: rgb(155, 194, 230);border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                已投运
+            </td>
+        </tr>
+        <tr height="18" style="height:18px">
+            <td height="18" style="font-size: 15px; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left-width: 1px; border-left-color: rgb(155, 194, 230);">
+                2
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                北燃天津LNG接收站
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                北京燃气集团（天津）天然气销售有限公司
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                北京市燃气集团有限责任公司100%
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                天津市南港工业区
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                500
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                216
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                最大26万立方米船型
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                6000万方/天
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                蒙西管道<br/>中俄东线（待连接）
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none"></td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right-width: 1px;border-right-color: rgb(155, 194, 230);border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                已投运
+            </td>
+        </tr>
+        <tr height="18" style="height:18px">
+            <td height="18" style="font-size: 15px; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left-width: 1px; border-left-color: rgb(155, 194, 230); background: rgb(221, 235, 247);">
+                3
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                芜湖LNG接收站
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                安徽长江液化天然气有限责任公司
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                淮河能源燃气集团有限责任公司100%
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                安徽省芜湖长江大桥综合经济开发区高安街道疏港路6号
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                150
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                20
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                6000-40000立方米船型
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                100吨/小时
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                芜湖中燃等城燃管网
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                库存9万吨
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right-width: 1px;border-right-color: rgb(155, 194, 230);border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                已投运
+            </td>
+        </tr>
+        <tr height="18" style="height:18px">
+            <td height="18" style="font-size: 15px; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left-width: 1px; border-left-color: rgb(155, 194, 230);">
+                4
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                温州华港LNG接收站
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                温州华港石化码头有限公司
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                华峰集团有限公司100%
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                浙江省温州市洞头区状元岙港区C作业区
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                300
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                48
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                最大18.2万立方米船型
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                80亿方/年（二期）
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                川气二线<br/>浙江省管网<br/>（二期）
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none"></td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right-width: 1px;border-right-color: rgb(155, 194, 230);border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                已投产
+            </td>
+        </tr>
+        <tr height="18" style="height:18px">
+            <td height="18" style="font-size: 15px; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left-width: 1px; border-left-color: rgb(155, 194, 230); background: rgb(221, 235, 247);">
+                5
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                中交烟台LNG接收站
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                中城乡(烟台)液化天然气有限公司
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                中城乡（烟台）能源投资有限公司60%<br/>保利协鑫石油天然气（烟台）控股有限公司21%<br/>山东环亚国际能源集散中心有限公司19%
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                山东省烟台市西港
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                590
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                100
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                最大26.6万立方米船型
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                56亿方/年
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                北干线
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)"></td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right-width: 1px;border-right-color: rgb(155, 194, 230);border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                计划2025年投产
+            </td>
+        </tr>
+        <tr height="18" style="height:18px">
+            <td height="18" style="font-size: 15px; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left-width: 1px; border-left-color: rgb(155, 194, 230);">
+                6
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                中交营口LNG接收站
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                中交营口液化天然气有限公司
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                中交城乡能源有限责任公司60%<br/>燊能(营口)液化天然气有限公司25%<br/>中国天辰工程有限公司15%
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                辽宁省营口市
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                620
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                80
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                8-26.6万立方米船型
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                28亿方/年
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                大沈线
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none"></td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right-width: 1px;border-right-color: rgb(155, 194, 230);border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none">
+                计划2026年投产
+            </td>
+        </tr>
+        <tr height="18" style="height:18px">
+            <td height="18" style="font-size: 15px; font-family: 宋体; border-top-width: 1px; border-top-color: rgb(155, 194, 230); border-right: none; border-bottom-width: 1px; border-bottom-color: rgb(155, 194, 230); border-left-width: 1px; border-left-color: rgb(155, 194, 230); background: rgb(221, 235, 247);">
+                7
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                协鑫如东LNG接收站
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                协鑫汇东如东液化天然气有限公司
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                协鑫石油天然气有限公司51%<br/>太平洋能源投资(南通)有限公司49%
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                江苏省南通市如东县
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                350
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                40
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                最大21.7万立方米船型
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)"></td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                江苏沿海管道
+            </td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right: none;border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)"></td>
+            <td style="font-size: 15px;font-family: 宋体;border-top-width: 1px;border-top-color: rgb(155, 194, 230);border-right-width: 1px;border-right-color: rgb(155, 194, 230);border-bottom-width: 1px;border-bottom-color: rgb(155, 194, 230);border-left: none;background: rgb(221, 235, 247)">
+                计划2025年投产
+            </td>
+        </tr>
+    </tbody>
+</table>
+<p>
+    <br/>
+</p>
+			</div>
+		</div>
+	</div>
+	</div>
+	
+	<div class="foot_bg">
+	<div class="centent1">
+		<!--友情链接-->
+		<div class="link_bg">
+			<div class="foot_tlt">友情链接</div>
+			<div class="link_1">
+							<a href="http://www.ndrc.gov.cn" class="link" target="_blank">国家发展和改革委员会</a>
+				<a href="http://www.nea.gov.cn/" class="link" target="_blank">国家能源局</a>
+				<a href="https://fgw.sh.gov.cn/" class="link" target="_blank">上海市发展和改革委员会</a>
+				<a href="http://ceis.xinhua08.com/" class="link" target="_blank">中国经济信息社</a>
+			</div>
+			<div class="link_2">
+				<a href="http://www.cnpc.com.cn/cnpc/index.shtml" class="link" target="_blank">中国石油</a>
+				<a href="http://www.sinopec.com" class="link" target="_blank">中国石化</a>
+				<a href="http://www.cnooc.com.cn/" class="link" target="_blank">中国海油</a>
+				<a href="https://www.pipechina.com.cn/" class="link" target="_blank">国家管网</a>
+			</div>
+			<div class="link_2">
+				<a href="http://www.shenergy.com.cn/" class="link" target="_blank">申能集团</a>
+				<a href="http://www.bjgas.com/" class="link" target="_blank">北京燃气</a>
+				<a href="http://www.towngas.com.cn/" class="link" target="_blank">港华燃气</a>
+				<a href="https://www.enn.cn/business/energy.html" class="link" target="_blank">ENN新奥</a>
+			</div>
+			<div class="link_2">
+				<a href="http://www.chinagasholdings.com/" class="link" target="_blank">中国燃气</a>
+				<a href="https://www.chng.com.cn/" class="link" target="_blank">中国华能</a>
+				<a href="https://www.greatgas.cn" class="link" target="_blank">好气网</a>
+			</div>
+		</div>
+		<!--联系我们-->
+		<div class="link_contact">
+			<div class="foot_tlt">联系我们</div>
+			<div class="foot_contact_code"><img src="/img/foot_qr.png"></div>
+		<!--	<div class="foot_contact_text">地址：上海市浦东新区东园路18号中国金融信息中心17层</div>
+			<div class="foot_contact_text">电话：021-68821717</div> -->
+			<div class="foot_contact_text">地址：上海市浦东新区临港新片区云鹃北路18弄C1幢5层6层</div>
+			<div class="foot_contact_text">电话：021-68821717</div>
+                        
+		</div>
+		<!--版权所有-->
+		<!--  <div class="foot_copyright">©版权所有 2019 上海石油天然气交易中心 沪ICP备15013792号</div> -->
+                <div class="foot_copyright"><a href="https://www.shpgx.com/html/qtgg/20240806/6640.html" style="color: #fff;font-size: 13px;display: inline-block;line-height: 20px;margin-right: 20px;" target="_blank">法律声明</a><a href="https://beian.miit.gov.cn/" style="color: #fff;font-size: 13px;display: inline-block;line-height: 20px;" target="_blank" ><br>©版权所有 2019 上海石油天然气交易中心 沪ICP备15013792号-1</a></div>
+               
+	</div>
+	</div>	
+<script type="text/javascript" src="/js/jquery.js"></script>
+<script type="text/javascript" src="/js/main.js"></script>
+<script type="text/javascript" src="/js/index.js"></script>
+<script type="text/javascript" src="/r/cms/front.js"></script>
+<script type="text/javascript">
+$(function () {
+Cms.viewCount("", "7235");
+});
+</script>
+
+</body>
+</html>
