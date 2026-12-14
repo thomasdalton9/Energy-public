@@ -4044,7 +4044,7 @@ def gulf_jodi(p):
         o = by_date(read(p, "Oil monthly (JODI fallback)"), "date").apply(pd.to_numeric, errors="coerce")
     except ValueError:
         o = pd.DataFrame()
-    start = pd.Timestamp("2015-01-01")
+    start = pd.Timestamp("2012-01-01")
     if len(t):
         tc = [c for c in t.columns if c.startswith("Gulf total |")]
         tt = t[tc].apply(pd.to_numeric, errors="coerce")
@@ -4053,16 +4053,10 @@ def gulf_jodi(p):
                              "LNG exports", "Pipeline exports", "Pipeline imports") if c in tt]]
         tt = tt[tt.index >= start].dropna(how="all")
         if len(tt):
-            out.append(spec("Gulf gas", tt, "Gulf gas production, consumption and exports, all 8 countries (JODI fallback)",
+            out.append(spec("Gulf gas", tt, "Gulf gas: sum of the countries that report to JODI gas (Saudi Arabia is not in JODI gas) (JODI fallback)",
                             "Bcf/d (monthly average)", "line"))
-    if len(o):
-        oc = [c for c in o.columns if c.startswith("Gulf total |") and "(KBD)" in c and any(
-            k in c for k in ("Crude production", "Crude exports", "Crude refinery intake", "Crude direct use"))]
-        if oc:
-            ot = o.loc[o.index >= start, oc].dropna(how="all")
-            ot.columns = [c.replace("Gulf total | ", "").replace(" (KBD)", "") for c in oc]
-            out.append(spec("Gulf crude", ot, "Gulf crude production, exports, refinery intake and direct burn (JODI fallback)",
-                            "thousand b/d", "line"))
+    # no Gulf oil total chart: UAE, Qatar, Iran, Oman and Iraq stopped reporting crude to JODI (2016-2024), so a sum
+    # over all eight ends there and a sum over whoever reports would jump; per-country charts only.
     countries = ["Saudi Arabia", "United Arab Emirates", "Qatar", "Kuwait", "Oman", "Bahrain", "Iraq", "Iran"]
     for n in countries:
         gc = [c for c in g.columns if c.startswith(n + " |") and c.endswith("(Bcf/d)") and "Stock change" not in c]
