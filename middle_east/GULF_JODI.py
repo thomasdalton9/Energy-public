@@ -5,7 +5,10 @@ Bahrain, Iraq, Iran -> output/Data and Chart Outputs/gulf_jodi_gas_oil_monthly.x
 WHY JODI: no Gulf state publishes monthly gas or oil balances that GitHub Actions can reach as a table (owner, Dec 2026:
 'one script for JODI'). JODI data are each country's own monthly submission to the Joint Organisations Data
 Initiative; they are not that country's official publication, so every series, sheet and chart says 'JODI (fallback)'.
-Gaps are left as gaps; nothing is estimated or filled. Reported values are used as reported (unlike Egypt, LNG exports
+Gaps are left as gaps; nothing is estimated or filled.
+REPORTING STOPS (JODI Oil file of Dec 2026, crude production): UAE and Qatar stop after Dec 2018, Iran after Jul 2018,
+Oman after Feb 2016, Iraq after Mar 2024; Saudi Arabia, Kuwait and Bahrain are current. Saudi Arabia is not in JODI's
+gas country list at all. 'Coverage' shows first/last month per country and series. Reported values are used as reported (unlike Egypt, LNG exports
 are taken from JODI's own LNG rows: the Gulf exporters report them and there is no other balance to imply them from).
 
 SOURCES
@@ -111,23 +114,28 @@ def fetch_gas(stored, full=False):
     h0 = (start.year - EG.JODI_T0.year) * 12 + start.month - 1
     last = (v.n_time or 0) - 1
     times = list(range(h0, last + 1)) if v.n_time else None
-    body = v.download({"Country": sorted(handles.values()), "Product": [0], "BALANCE": None, "Unit": [0], "TIME": times})
     frames, notes = [], []
-    for name, label, _ in COUNTRIES:
+    for name, label, _ in COUNTRIES:   # one download per country: the viewer refuses a multi-country, all-month table
+        if name not in handles:
+            notes.append(f"{name}: not in the JODI gas country list")
+            log(f"  {name}: not in the JODI gas country list")
+            continue
         try:
+            body = v.download({"Country": [handles[name]], "Product": [0], "BALANCE": None, "Unit": [0], "TIME": times})
             df = EG.parse_jodi(body, label)
             if df.dropna(how="all").empty:
-                raise RuntimeError("no rows in the multi-country download")
-        except Exception as e:  # noqa: BLE001  (a wrong handle guess: retry this country alone, checked by label)
-            log(f"  {name}: {e}; fetching alone")
+                raise RuntimeError(f"handle {handles[name]} gave no {label} rows")
+        except Exception as e:  # noqa: BLE001  (a wrong handle guess: EGYPT_GAS.country_handle checks by label)
+            log(f"  {name}: {e}; checking the handle by label")
             try:
                 h, lab = v.country_handle(label)
                 df = EG.parse_jodi(v.download({"Country": [h], "Product": [0], "BALANCE": None, "Unit": [0], "TIME": times}), label)
-                notes.append(f"{name}: handle {h} ({lab}) fetched alone")
+                notes.append(f"{name}: handle {h} ({lab})")
             except Exception as e2:  # noqa: BLE001
                 log(f"  {name}: not available ({e2})")
                 notes.append(f"{name}: not available from JODI gas ({type(e2).__name__})")
                 continue
+        log(f"  {name}: {df.dropna(how='all').shape[0]} months")
         df.columns = [gcol(name, c.replace("_JODI_fallback_mcm", "")) for c in df.columns]
         frames.append(df)
     new = pd.concat(frames, axis=1) if frames else pd.DataFrame()
@@ -206,7 +214,7 @@ def fetch_oil(rel_prev, force=False):
             need = {"REF_AREA", "TIME_PERIOD", "ENERGY_PRODUCT", "FLOW_BREAKDOWN", "UNIT_MEASURE", "OBS_VALUE"}
             if not need <= set(chunk.columns):
                 raise RuntimeError(f"JODI oil {kind}: columns {list(chunk.columns)} lack {need - set(chunk.columns)}")
-            c = chunk[chunk["REF_AREA"].isin(isos)].copy()
+            c = chunk[chunk["REF_AREA"].isin(isos) & chunk["OBS_VALUE"].notna() & (chunk["OBS_VALUE"].str.strip() != "")].copy()
             c["File"] = kind
             parts.append(c)
     long = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
