@@ -29,6 +29,8 @@ the 'Jan-Feb' raw tabs); the NBS monthly history starts in Sep 2013 (the earlies
 Gas: only natural gas OUTPUT (NBS) is built. Gas consumption, imports (pipeline and LNG), storage and sector demand
 have no official source reachable from GitHub Actions (see the Sources tab), so there is no gas balance and nothing
 is estimated.
+The gas dashboard also carries the Shanghai Petroleum and Natural Gas Exchange's daily LNG ex-terminal price index by
+coastal province (yuan per tonne as published; an exchange index, the one non-ministry source on this master).
 
 Reads (doesn't refetch) the workbooks the scheduled pulls write to "output/Data and Chart Outputs/". A missing input
 is listed on its Dashboard and skipped. To add a dataset: append it to the lists below plus a SOURCES entry.
@@ -57,6 +59,7 @@ DATA_DIR = sam.DATA_DIR
 PROD = "china_nbs_energy_production_monthly.xlsx"
 IND = "china_nbs_industrial_output_monthly.xlsx"
 GAS = "china_ndrc_gas_monthly.xlsx"
+SHPGX = "china_shpgx_lng_prices_daily.xlsx"
 IMPORTS = "china_gacc_energy_imports_monthly.xlsx"
 PRICES = "china_nbs_market_prices_10day.xlsx"
 PPI = "china_nbs_ppi_monthly.xlsx"
@@ -91,7 +94,8 @@ FUELS = [("CN", "China", PROD, (), "energy production",
          ("CN", "China", IMPORTS, ("Data",), "energy imports", {"crude oil and product i", "coal imports"})]
 GAS_SETS = [("CN", "China", GAS, ("Data", "Jan-Feb"), "gas consumption", {"gas apparent consumptio", "gas consumption y-y"}),
             ("CN", "China", PROD, (), "energy production", {"natural gas output"}),
-            ("CN", "China", IMPORTS, (), "energy imports", {"natural gas imports"})]
+            ("CN", "China", IMPORTS, (), "energy imports", {"natural gas imports"}),
+            ("CN", "China", SHPGX, ("Data",), "LNG ex-terminal prices", None)]
 INDUSTRY = [("CN", "China", IND, ("Data", "Jan-Feb"), "industrial output",
              {"iron and steel output", "cement output", "plate glass output", "non-ferrous metals outp",
               "chemicals output", "vehicle output", "cloth output", "machine tool output",
@@ -123,6 +127,9 @@ SOURCES = {
               "Quantity and Value (English site)", "http://english.customs.gov.cn/Statistics/Statistics?ColumnId=2"),
     GAS: ("National Development and Reform Commission (NDRC), Operation Bureau, national natural gas operation "
           "bulletin (全国天然气运行快报): apparent consumption", "https://www.ndrc.gov.cn/fggz/jjyxtj/"),
+    SHPGX: ("Shanghai Petroleum and Natural Gas Exchange (SHPGX), LNG ex-terminal price index (LNG出站价格), national and "
+            "ten coastal provinces/cities, daily, yuan per tonne (an exchange index, not a government statistic)",
+            "https://www.shpgx.com/html/czjg.html"),
     PROD: (f"{NBS}, monthly 'industrial added value' release, table of output of major industrial products "
            "(industrial enterprises above designated size)", "https://www.stats.gov.cn/sj/zxfb/"),
     IND: (f"{NBS}, monthly 'industrial added value' release, table of output of major industrial products",
@@ -181,6 +188,26 @@ DASHBOARD_ONLY = {}
 
 # Sources checked and NOT built (filled in from the probe runs, discovery_archive/china/ and results/china/).
 NOT_AVAILABLE = [
+    ("China", "LNG terminal send-out and inventory, underground gas storage", "PipeChina (pipechina.com.cn, open-access pages), "
+     "Shanghai Petroleum and Natural Gas Exchange (shpgx.com), NDRC, NEA", "No volume data published",
+     "https://www.shpgx.com/html/czjg.html",
+     "Checked 14 Dec 2026 (discovery_archive/jktc/JKTC_PROBE1-4.py): PipeChina's main site loads but shows no terminal or "
+     "storage operating data (its open-access subdomain does not resolve, the e-trading host answers HTTP 405); NDRC and NEA "
+     "pages carry policy news only. SHPGX publishes PRICES: the daily LNG ex-terminal price index by coastal province is "
+     "built (china_shpgx_lng_prices_daily.xlsx, from 25 Sep 2024, yuan per tonne, shown as published and not converted). "
+     "SHPGX also reposts a weekly Xinhua 'E-Gas' estimate of LNG arrivals from ship tracking (text posts): a third-party "
+     "estimate, not built."),
+    ("China", "Three Gorges and Yangtze reservoir level, inflow and outflow (daily)", "China Three Gorges Corporation "
+     "(ctg.com.cn, ctgpc.com.cn), Changjiang Water Resources Commission (cjw.gov.cn, cjh.com.cn), Ministry of Water Resources "
+     "(xxfb.mwr.cn)", "Not reachable / obfuscated", "http://xxfb.mwr.cn/",
+     "Checked 14 Dec 2026: ctg.com.cn and ctgpc.com.cn reset the connection from GitHub Actions; cjw.gov.cn, cjh.com.cn and the "
+     "Hubei hydrology site time out. The Ministry of Water Resources' large-reservoir list answers, but the reservoir names and "
+     "values are deliberately scrambled with a custom web font and the page keeps no history; that protection was not "
+     "circumvented. Nothing is built."),
+    ("China", "Coal burn and coal stocks at power plants", "China Electricity Council, CCTD (China Coal Transportation and "
+     "Distribution Association), NEA", "Not reachable / paid", "https://www.cec.org.cn/",
+     "cec.org.cn (www, bare and english hosts, http and https) timed out again on 14 Dec 2026; CCTD's daily coastal-plant "
+     "burn and stock figures are a subscription service; NEA's coal pages are policy news. Nothing is built."),
     ("China", "Natural gas: production, imports, sector demand, storage, LNG terminals",
      "No official source reachable beyond the three built here", "Not built",
      "https://www.ndrc.gov.cn/fggz/jjyxtj/",
