@@ -5,9 +5,11 @@ charts - the same layout and chart code as the other masters (south_america/SOUT
   Dashboard - Power      power generation by source (average GW, the nine OCCTO-linked TSO areas), area demand, solar and wind
                          output control, JEPX day-ahead spot prices by area (JPY per kWh and US$ per MWh, converted at the
                          Federal Reserve H.10 yen rate of each day), installed capacity by type (METI/ANRE statistics)
-  Dashboard - Gas        LNG imports (Ministry of Finance, Mt per month), power-company LNG stock (ANRE weekly; METI month-end
-                         as an Oct-Sep water-year chart), LNG receipts and consumption at power stations (METI)
-  Dashboard - Fuels      crude oil, coal and LPG imports (Ministry of Finance)
+  Dashboard - Gas        LNG imports (Ministry of Finance, Mt per month) and LNG imports by origin country (Japan Customs
+                         via e-Stat), power-company LNG stock (ANRE weekly; METI month-end as an Oct-Sep water-year chart),
+                         LNG receipts and consumption at power stations (METI), city gas sales by use, production, LNG
+                         receipts/consumption and month-end LNG stock at the gas utilities (METI gas business statistics)
+  Dashboard - Fuels      crude oil, coal and LPG imports (Ministry of Finance), and by origin country (Japan Customs)
   Dashboard - Long-term  annual summary and history from 2000 (fundamentals.py)
   <chart> data           the table each Dashboard chart plots
   <dataset> raw          the full data sheet(s) from each source workbook
@@ -18,8 +20,10 @@ Okinawa's island grid is not reachable from GitHub Actions and is not in it). Pr
 appears only on the annual Long-term page.
 
 Gas: Japan imports LNG only (no pipeline gas); the Ministry of Finance monthly release gives weights (Mt, not converted to a
-gas volume) without an origin split, METI/ANRE give the power sector's LNG stock and use. No city-gas/LNG sales by sector or
-LNG imports by origin were reachable (see the Sources tab); nothing is estimated.
+gas volume) without an origin split; the origin split comes from Japan Customs' 'principal commodity by country' yearly
+CSV files on e-Stat. METI/ANRE give the power sector's LNG stock and use, and METI's gas business statistics the gas
+utilities' sales by use, LNG receipts, consumption and stock (gas utilities only - LNG bought directly by industry is in
+neither). Nothing is estimated and no LNG weight is converted to a gas volume.
 
 Reads (doesn't refetch) the workbooks the scheduled pulls write to "output/Data and Chart Outputs/". A missing input
 is listed on its Dashboard and skipped. To add a dataset: append it to the lists below plus a SOURCES entry.
@@ -53,15 +57,21 @@ FX = "japan_fx_usd_daily.xlsx"
 MOF = "japan_mof_energy_imports_monthly.xlsx"
 METI = "japan_meti_electric_power_stats.xlsx"
 LNGSTOCK = "japan_lng_stock_weekly.xlsx"
+METIGAS = "japan_meti_gas_monthly.xlsx"
+ORIGIN = "japan_energy_imports_by_origin_monthly.xlsx"
 
 # (dashboard, [(code, country, workbook, raw sheets, short name, charts to show (None = all))])
 POWER = [("JP", "Japan", GEN, ("Daily", "Areas", "Coverage"), "power generation", None),
          ("JP", "Japan", JEPX, ("Daily",), "JEPX spot prices", None),
          ("JP", "Japan", METI, ("Capacity",), "METI statistics", {"Capacity"})]
 GAS_SETS = [("JP", "Japan", MOF, ("Monthly", "Releases"), "energy imports", {"LNG imports"}),
+            ("JP", "Japan", ORIGIN, ("LNG t", "Releases"), "imports by origin", {"LNG by origin"}),
             ("JP", "Japan", LNGSTOCK, ("Weekly", "Month-end reference"), "LNG stock", None),
-            ("JP", "Japan", METI, ("Fuel",), "METI statistics", {"LNG stock", "LNG use"})]
-FUELS = [("JP", "Japan", MOF, (), "energy imports", {"Coal and LPG imports", "Crude oil imports"})]
+            ("JP", "Japan", METI, ("Fuel",), "METI statistics", {"LNG stock", "LNG use"}),
+            ("JP", "Japan", METIGAS, ("Gas", "Feedstock", "Production by gas", "Releases"), "city gas", None)]
+FUELS = [("JP", "Japan", MOF, (), "energy imports", {"Coal and LPG imports", "Crude oil imports"}),
+         ("JP", "Japan", ORIGIN, ("Crude oil kl", "Steam coal t", "Coking coal t", "LPG t"), "imports by origin",
+          {"Crude oil by origin", "Steam coal by origin", "Coking coal by origin", "LPG by origin"})]
 FED_URL = "https://www.federalreserve.gov/releases/h10/hist/dat00_ja.htm"
 
 SOURCES = {
@@ -79,6 +89,13 @@ SOURCES = {
     METI: ("Agency for Natural Resources and Energy (METI), electric power statistics: power stations and maximum output of "
            "electricity business operators (table 1) and thermal fuel receipts, consumption and stocks (table 4)",
            "https://www.enecho.meti.go.jp/statistics/electric_power/ep002/results.html"),
+    METIGAS: ("Agency for Natural Resources and Energy (METI), Gas Business Production Dynamics Statistics "
+              "(ガス事業生産動態統計): gas utilities' production, purchases, sales by use and LNG receipts, consumption and stock",
+              "https://www.enecho.meti.go.jp/statistics/gas/ga001/results.html"),
+    ORIGIN: ("Ministry of Finance / Japan Customs, Trade Statistics of Japan, 'Principal commodity by country' (概況品別国別表), "
+             "imports; yearly CSV files on e-Stat",
+             "https://www.e-stat.go.jp/stat-search/files?toukei=00350300&tstat=000001013141&cycle=1"
+             "&tclass1=000001013195&tclass2=000001013197"),
     LNGSTOCK: ("Agency for Natural Resources and Energy (METI), weekly LNG stock of the large power companies "
                "(発電用LNGの在庫状況)",
                "https://www.enecho.meti.go.jp/category/electricity_and_gas/electricity_measures/pdf/denryoku_LNG_stock.pdf"),
@@ -91,7 +108,8 @@ EMBER = set()
 OPERATORS = {}
 DASHBOARD_ONLY = {}
 
-# Sources checked from GitHub Actions on 10 Oct 2026 (discovery_archive/japan/JAPAN_SOURCES_PROBE*.py) and NOT built.
+# Sources checked from GitHub Actions on 10 Oct 2026 (discovery_archive/japan/JAPAN_SOURCES_PROBE*.py) and 14 Dec 2026
+# (discovery_archive/jktc/JKTC_PROBE1-4.py) and NOT built.
 NOT_AVAILABLE = [
     ("Japan", "Okinawa power generation by source", "Okinawa Electric Power Company (okinawa-epco.co.jp / okiden.co.jp)",
      "Not reachable", "https://www.okinawa-epco.co.jp/",
@@ -118,12 +136,22 @@ NOT_AVAILABLE = [
      "Not reachable", "https://www.occtonet.occto.or.jp/",
      "occtonet.occto.or.jp does not resolve from GitHub Actions; occto.or.jp itself loads but has no data links. The same "
      "area-by-source figures are published by the nine operators and are used instead."),
-    ("Japan", "LNG imports by origin country, city-gas and LNG sales by sector", "MOF customs trade statistics database (e-Stat / "
-     "customs.go.jp/toukei/srch), METI gas statistics", "Not built",
+    ("Japan", "Customs query database (commodity by country, 9-digit codes)", "customs.go.jp/toukei/srch", "Script-only form",
      "https://www.customs.go.jp/toukei/srch/indexe.htm",
-     "The customs commodity-by-country tables are a JavaScript query form (the CSV downloads are totals by country only) and "
-     "e-Stat's API needs a registered application key. METI's gas statistics pages were not found as downloadable tables. "
-     "The monthly press release gives LNG, crude oil, LPG and coal weights without an origin split, and that is what is built."),
+     "The query form is JavaScript only. The origin split on the dashboards comes instead from the 'principal commodity by "
+     "country' yearly CSV files that e-Stat serves as plain downloads (no key), at principal-commodity level (LNG, crude oil, "
+     "steam and coking coal, LPG); 9-digit HS detail is not built."),
+    ("Japan", "LNG and gas bought directly by industry and power companies (sales by sector for the whole market)",
+     "METI gas business statistics cover gas utilities only", "Not published",
+     "https://www.enecho.meti.go.jp/statistics/gas/ga001/results.html",
+     "City gas sales by use (residential, commercial, industrial, other) are built from the gas business statistics. Gas used "
+     "by power stations is on the METI electric power statistics tab (LNG in tonnes). No official monthly figure joins the two "
+     "into one national gas balance, and none is computed."),
+    ("Japan", "Hydro reservoir storage and dam inflow", "MLIT Water Information System (www1.river.go.jp), river.go.jp "
+     "'kawabou' dam pages", "Script-driven, not built", "http://www1.river.go.jp/",
+     "Checked 14 Dec 2026 (discovery_archive/jktc/JKTC_PROBE1.py): the pages load but are script-driven query pages; no "
+     "bulk file or national storage total was found and nothing is built. Hydro output itself is on the power dashboard "
+     "from the TSO area files."),
     ("Japan", "Spot LNG price (JKM) and Asian LNG benchmarks", "S&P Global Platts / CME", "Paid only",
      "https://www.spglobal.com/commodityinsights/en/market-insights/topics/lng",
      "No free official source for JKM was found; not scraped."),
@@ -247,8 +275,8 @@ def main():
     sources = []
 
     sections = [(dash_power, "Japan - power generation (TSO area data, average GW), demand, JEPX prices and capacity", POWER),
-                (dashes[0], "Japan - LNG: imports (Ministry of Finance) and power-company stocks and use (METI/ANRE)", GAS_SETS),
-                (dashes[1], "Japan - crude oil, coal and LPG imports (Ministry of Finance)", FUELS)]
+                (dashes[0], "Japan - LNG imports (Ministry of Finance, by origin from Japan Customs), power-company LNG (METI/ANRE) and city gas (METI)", GAS_SETS),
+                (dashes[1], "Japan - crude oil, coal and LPG imports (Ministry of Finance; by origin from Japan Customs)", FUELS)]
     counts = []
     for dash, heading, datasets in sections:
         charts, rows, missing = collect(wb, datasets, args.data_dir, used, sources)
