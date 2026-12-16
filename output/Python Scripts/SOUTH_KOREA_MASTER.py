@@ -6,7 +6,10 @@ their charts - the same layout and chart code as the other masters (south_americ
                          fuel (GW), capacity factors (generation / capacity), peak and minimum demand (GW), system
                          marginal price (SMP) monthly and daily in US$/MWh, hours each fuel set the SMP
   Dashboard - Gas        LNG imports by origin region (Mt per month) and import unit price (KOGAS), LNG burned by power
-                         generators (annual, KPX EPSIS)
+                         generators (annual, KPX EPSIS); KOGAS supply by use (power, city gas), LNG terminal send-out, daily
+                         gas supplied for power, annual stock and sales by use (KOGAS files on data.go.kr); natural gas
+                         consumption by sector, LNG imports by country, month-end LNG stock (Oct-Sep water-year chart), city
+                         gas use by sector and LNG burned for power, monthly (KEEI Monthly Energy Statistics)
   Dashboard - Long-term  annual summary and history from 2000 (fundamentals.py)
   <chart> data           the table each Dashboard chart plots
   <dataset> raw          the full data sheet(s) from each source workbook
@@ -19,10 +22,14 @@ behind-the-meter systems (so solar is understated). The SMP is converted from KR
 with the Federal Reserve H.10 won per US$ rate (south_korea/KOREA_FX_USD.py): daily SMP at the rate of the day (or the last
 rate published before it), monthly SMP at the mean of the month's published rates.
 
-Gas: LNG imports by origin region are the Korea Gas Corporation (KOGAS) file dataset on the Public Data Portal (monthly,
-tonnes, about an 8-month lag); LNG burned for power is EPSIS's annual table. KOGAS's own site, KESIS, the customs portals and
-Petronet publish no tables reachable from GitHub Actions (see the Sources tab), so there is no sector demand, storage or
-terminal-inventory series and no gas balance; nothing is estimated and no energy or volume conversion of LNG is made.
+Gas: LNG imports by origin region, supply by use and region, terminal send-out, daily supply for power and the annual stock
+are Korea Gas Corporation (KOGAS) file datasets on the Public Data Portal (tonnes; KOGAS supply only, so LNG imported directly
+by power companies and industry is not in them; each file is on its own basis and they are shown side by side, not netted).
+The national monthly picture - consumption by sector, imports by country, stock, city gas - is the Korea Energy Economics
+Institute's Monthly Energy Statistics (KESIS Excel workbook of each issue; preliminary for the current and previous year).
+KEEI printed the month-end LNG stock level until its last .xlsx issue and prints the monthly stock change since: the stock
+chart continues the level with those changes and says DERIVED in its title. LNG burned for power is also EPSIS's annual
+table. No energy or volume conversion of LNG is made and nothing is estimated.
 
 Reads (doesn't refetch) the workbooks the scheduled pulls write to "output/Data and Chart Outputs/". A missing input is listed on
 its Dashboard and skipped.
@@ -61,7 +68,13 @@ POWER = [("KR", "South Korea", GEN, ("Data", "Annual"), "generation", {"Generati
          ("KR", "South Korea", DEM, ("Daily",), "demand", None),
          ("KR", "South Korea", SMP, ("Monthly", "Marginal fuel", "Daily"), "SMP", {"Marginal fuel"})]
 LNG = "south_korea_lng_imports_monthly.xlsx"
-GAS_SETS = [("KR", "South Korea", LNG, ("Data",), "LNG imports", None),
+KOGAS = "south_korea_gas_kogas.xlsx"
+KESIS = "south_korea_kesis_monthly.xlsx"
+GAS_SETS = [("KR", "South Korea", KESIS, ("Gas overview", "Gas imports", "Gas consumption", "City gas", "Fuel for power",
+                                          "Gas prices", "Issues"), "KEEI monthly", None),
+            ("KR", "South Korea", KOGAS, ("Monthly", "Daily power", "Regional by use", "Annual stock", "Annual balance",
+                                          "Annual sales by use", "By use 2013-22", "Releases"), "KOGAS supply", None),
+            ("KR", "South Korea", LNG, ("Data",), "LNG imports", None),
             ("KR", "South Korea", GAS, ("Annual",), "gas use for power", None)]
 
 KPX = "Korea Power Exchange (KPX), Electric Power Statistics Information System (EPSIS)"
@@ -77,6 +90,13 @@ SOURCES = {
     GAS: (f"{KPX}: generation fuel consumption (annual)", "https://epsis.kpx.or.kr/epsisnew/selectEkgeFfuChart.do?menuId=060200"),
     LNG: ("Korea Gas Corporation (KOGAS), 'Korea's natural gas imports by continent', Public Data Portal (data.go.kr) file dataset "
           "15088508 (CSV, free download, monthly from 1988)", "https://www.data.go.kr/data/15088508/fileData.do"),
+    KOGAS: ("Korea Gas Corporation (KOGAS) and the Ministry of Trade, Industry and Energy, file datasets on the Public Data "
+            "Portal (data.go.kr): supply by regional headquarters and use (15049902), LNG terminal send-out (15049906), regional "
+            "supply (15049904), daily supply for power (15127555), supply by use 2013-22 (15112209), annual stock (15040824), "
+            "annual supply and demand (3053100), annual sales by use (3074325)", "https://www.data.go.kr/data/15049902/fileData.do"),
+    KESIS: ("Korea Energy Economics Institute (KEEI), Korea Energy Statistical Information System (KESIS), Monthly Energy "
+            "Statistics (에너지통계월보), Excel workbook of each issue (imports from KITA)",
+            "https://kesis.keei.re.kr/board.es?mid=a10301010000&bid=0013"),
     FX: ("Board of Governors of the Federal Reserve System, H.10 Foreign Exchange Rates: noon buying rates in New York, "
          "South Korean won per US dollar (the series FRED republishes as DEXKOUS); used to convert the SMP to US$", FED_URL),
 }
@@ -88,19 +108,22 @@ OPERATORS = {}
 DASHBOARD_ONLY = {}
 
 NOT_AVAILABLE = [
-    ("South Korea", "Natural gas / LNG: KOGAS sales and supply by sector, inventory, terminal send-out",
-     "Korea Gas Corporation (kogas.or.kr) and its Public Data Portal file datasets", "Site reachable, no data tables; LNG imports by origin built",
-     "https://www.kogas.or.kr/site/koGas/1030302000000",
-     "kogas.or.kr answers (HTTP 200) but its import/transport, sales and production pages are descriptive text; its boards list "
-     "quarterly 'Gas Industry' PDFs and articles only. The free file datasets on data.go.kr give LNG imports by continent (built) "
-     "and monthly domestic production (15049906: a count with no unit stated in the file, so not charted) and Japan/China/Taiwan "
-     "import prices to Jun 2023 (15117762, not charted). No sector sales, storage or terminal inventory table found "
-     "(searches in discovery_archive/results/south_korea/probe13.txt, probe15.txt)."),
-    ("South Korea", "Energy statistics monthly / national energy balance (KEEI)", "KESIS, kesis.net", "Reachable, script-rendered",
-     "https://www.kesis.net/menu.es?mid=a10101000000",
-     "The statistics tables are loaded by script from /stat/list/*.es; plain requests to those endpoints returned an HTTP 500 or "
-     "empty answers (discovery_archive/results/south_korea/probe13.txt), and the monthly bulletin is a board of publications "
-     "with no attachment links for an anonymous visitor. Not built."),
+    ("South Korea", "LNG stock more often than monthly, stock by terminal, KOGAS sales by sector monthly",
+     "Korea Gas Corporation (kogas.or.kr) and its Public Data Portal file datasets", "Not published",
+     "https://www.data.go.kr/data/15040824/fileData.do",
+     "kogas.or.kr has descriptive pages only. The data.go.kr files that exist are built (supply by use and region, terminal "
+     "send-out, daily supply for power, annual stock, annual sales by use). KOGAS publishes its stock once a year (15040824); "
+     "the monthly national stock comes from KEEI's bulletin. No weekly stock, stock by terminal or monthly sales by city-gas "
+     "class was found (checked 14 Dec 2026, discovery_archive/jktc/JKTC_PROBE3.py)."),
+    ("South Korea", "KESIS statistics tables (script-rendered query pages)", "KESIS, kesis.keei.re.kr /stat/list/*.es",
+     "Not used; the bulletin workbook is built instead", "https://kesis.keei.re.kr/board.es?mid=a10301010000&bid=0013",
+     "The on-line tables are loaded by script and answered HTTP 500 or empty to plain requests (10 Oct 2026). The Monthly "
+     "Energy Statistics board does serve each issue's Excel workbook to an anonymous visitor (boardDownload.es, found "
+     "14 Dec 2026), and that is what the master reads."),
+    ("South Korea", "Multipurpose dam storage and inflow (hydro)", "K-water, data.go.kr dataset 15083337", "Not built",
+     "https://www.data.go.kr/data/15083337/fileData.do",
+     "The dataset page has no plain file download (it is served through another download route / an API that needs a key); "
+     "hydro is about 1% of Korean generation. Not pursued."),
     ("South Korea", "LNG and crude imports by origin (customs)", "Korea Customs Service UNI-PASS trade statistics (unipass.customs.go.kr), "
      "KITA K-stat (stat.kita.net), data.go.kr", "Reachable, query tools need a browser session or key",
      "https://unipass.customs.go.kr/ets/index_eng.do",
@@ -274,7 +297,7 @@ def main():
     counts = []
     for dash, heading, datasets in (
             (dash_power, "South Korea - power: generation, capacity, demand and system marginal price (KPX EPSIS)", POWER),
-            (dash_gas, "South Korea - gas: LNG imports (KOGAS) and LNG burned for power (KPX EPSIS)", GAS_SETS)):
+            (dash_gas, "South Korea - gas: consumption, imports, stock and city gas (KEEI), KOGAS supply and imports, LNG for power (KPX EPSIS)", GAS_SETS)):
         charts, rows, missing = collect(wb, datasets, args.data_dir, used, sources)
         if datasets is POWER:
             cf, why = capacity_factor_chart(wb, used, args.data_dir)
